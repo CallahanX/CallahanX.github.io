@@ -340,7 +340,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     const phrases = [
       'Bilgisayar Programcılığı Öğrencisi',
       'Web & Bulut (AWS) Geliştirici Adayı',
-      'ellerimi kodla kirletirim.',
+      'Computer Programming Student',
       'const callahan = true;'
     ];
     if (reduceMotion) { el.textContent = phrases[0]; return; }
