@@ -256,7 +256,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
   }
 
   /* ----------------------------------------------------------
-     DOCK: ses kontrolleri + kaydırınca kompakt göz
+     DOCK: kaydırınca kompakt, boş köşeye süzülen göz
      ---------------------------------------------------------- */
   function initDock() {
     try {
@@ -264,30 +264,104 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       if (!isNaN(v)) Sound.volume = clamp(v, 0, 1);
     } catch (e) { /* yoksay */ }
 
-    const vol = $('#vol');
-    if (vol) vol.addEventListener('input', () => Sound.setVolume(Number(vol.value) / 100));
-    const bind = (sel, fn) => { const b = $(sel); if (b) b.addEventListener('click', fn); };
-    bind('#snd-prev', () => Sound.prev());
-    bind('#snd-next', () => Sound.next());
-    bind('#snd-play', () => Sound.togglePlay());
-    Sound.syncUI();
-
     const onScroll = () => document.body.classList.toggle('scrolled', window.scrollY > 120);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+
+    /* --- Gezgin göz: içeriği kapatmayan en boş köşeye süzülür, fare yaklaşınca kaçar --- */
+    const dock = $('#optik');
+    if (!dock) return;
+    const M = 14, HEAD = 74;
+    const SLOTS = ['br', 'tr', 'bl', 'tl', 'mr', 'ml'];
+    const TEXT_SEL = 'h1,h2,h3,h4,p,li,label,input,textarea,pre,.btn,.term-body,.proj-idx,.hero-meta,.badge,.status-badge,.sec-head';
+    let cur = 'br', lastMove = 0, timer = 0;
+
+    function coords(slot, w, h) {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const l = M, r = Math.max(M, vw - w - M), t = HEAD, b = Math.max(t, vh - h - M);
+      const mid = Math.max(t, (vh - h) / 2);
+      return { tl: [l, t], tr: [r, t], bl: [l, b], br: [r, b], ml: [l, mid], mr: [r, mid] }[slot];
+    }
+    function rects() {
+      const vh = window.innerHeight, vw = window.innerWidth, out = [];
+      document.querySelectorAll(TEXT_SEL).forEach(el => {
+        if (dock.contains(el) || el.closest('.site-header')) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
+        out.push(r);
+      });
+      return out;
+    }
+    function score(slot, w, h, list) {
+      const [x, y] = coords(slot, w, h);
+      let s = 0;
+      for (const r of list) {
+        const ox = Math.min(x + w + 8, r.right) - Math.max(x - 8, r.left);
+        const oy = Math.min(y + h + 8, r.bottom) - Math.max(y - 8, r.top);
+        if (ox > 0 && oy > 0) s += ox * oy;
+      }
+      return s;
+    }
+    function place(slot) {
+      const w = dock.offsetWidth, h = dock.offsetHeight;
+      const [x, y] = coords(slot, w, h);
+      dock.style.left = Math.round(x) + 'px';
+      dock.style.top = Math.round(y) + 'px';
+      cur = slot;
+    }
+    function best(exclude, pointer) {
+      const w = dock.offsetWidth, h = dock.offsetHeight, list = rects();
+      let pick = null, min = Infinity;
+      SLOTS.forEach(s => {
+        if (s === exclude) return;
+        let sc = score(s, w, h, list);
+        if (pointer) {
+          const [x, y] = coords(s, w, h);
+          if (pointer.x > x - 90 && pointer.x < x + w + 90 && pointer.y > y - 90 && pointer.y < y + h + 90) sc += 1e9;
+        }
+        if (sc < min) { min = sc; pick = s; }
+      });
+      return { slot: pick, score: min, list, w, h };
+    }
+    function evaluate() {
+      if (document.hidden || document.body.classList.contains('game-open')) return;
+      const w = dock.offsetWidth, h = dock.offsetHeight;
+      const here = score(cur, w, h, rects());
+      if (here < 600) { place(cur); return; }       // bulunduğu yer yeterince boş
+      const b = best(cur);
+      if (b.slot && b.score + 1500 < here) place(b.slot); else place(cur);
+    }
+    const schedule = () => { clearTimeout(timer); timer = setTimeout(evaluate, 180); };
+
+    place(cur);
+    requestAnimationFrame(() => { evaluate(); requestAnimationFrame(() => dock.classList.add('dock-ready')); });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', () => { place(cur); schedule(); }, { passive: true });
+    const btn = $('#eye-btn');
+    if (btn) btn.addEventListener('transitionend', e => { if (e.propertyName === 'width') { place(cur); schedule(); } });
+    setInterval(() => { if (!document.hidden) evaluate(); }, 2000);
+
+    // Fare yaklaşınca (tıklama değil) başka köşeye kaç; dokunmatikte devre dışı
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || document.body.classList.contains('game-open')) return;
+      const now = performance.now();
+      if (now - lastMove < 900) return;
+      const [x, y] = [parseFloat(dock.style.left) || 0, parseFloat(dock.style.top) || 0];
+      const w = dock.offsetWidth, h = dock.offsetHeight, P = 34;
+      if (e.clientX > x - P && e.clientX < x + w + P && e.clientY > y - P && e.clientY < y + h + P) {
+        const b = best(cur, { x: e.clientX, y: e.clientY });
+        if (b.slot) { lastMove = now; place(b.slot); }
+      }
+    }, { passive: true });
   }
 
   /* ----------------------------------------------------------
-     5. HUD: FARE KOORDİNATLARI
+     5. HUD: FARE TAKİBİ (göz bu değerleri okur)
      ---------------------------------------------------------- */
   function initHUD() {
-    const hx = $('#hud-x');
-    const hy = $('#hud-y');
     const update = (x, y) => {
       mouse.x = x;
       mouse.y = y;
-      if (hx) hx.textContent = String(Math.round(x)).padStart(4, '0');
-      if (hy) hy.textContent = String(Math.round(y)).padStart(4, '0');
     };
     window.addEventListener('pointermove', e => update(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', e => {
@@ -334,7 +408,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drops = Array.from({ length: clamp(Math.floor(w / 90), 6, 18) }, () => newDrop(true));
+      drops = Array.from({ length: clamp(Math.floor(w / 60), 10, 30) }, () => newDrop(true));
     }
     function draw() {
       ctx.clearRect(0, 0, w, h);
@@ -344,7 +418,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
         ctx.textBaseline = 'top';
         d.lines.forEach((txt, i) => {
           const isHead = i === d.lines.length - 1;
-          ctx.globalAlpha = isHead ? 1 : 0.25 + ((i + 1) / d.lines.length) * 0.5;
+          ctx.globalAlpha = isHead ? 1 : 0.4 + ((i + 1) / d.lines.length) * 0.55;
           ctx.fillStyle = isHead ? '#ffffff' : d.color;
           ctx.fillText(txt, d.x, d.y + i * lh);
         });
@@ -435,38 +509,12 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       if (this.muted && this.volume > 0) this.muted = false;
       try { localStorage.setItem('callahan_vol', String(this.volume)); } catch (e) { /* yoksay */ }
       this.applyVolume();
-      this.syncUI();
     },
     setMuted(m) {
       this.muted = m;
       this.applyVolume();
-      this.syncUI();
     },
     toggleMute() { this.setMuted(!this.muted); toast(this.muted ? 'Ses kapalı' : 'Ses açık'); },
-
-    /* ---- Dock arayüzünü durumla eşitle ---- */
-    syncUI() {
-      const play = $('#snd-play');
-      const label = $('#snd-track');
-      const mute = $('#mute-btn');
-      const vol = $('#vol');
-      const isPlaying = !!(this.el && this.playing && !this.el.paused);
-      const started = !!(this.el && this.el.src && this.el.currentTime > 0 && !this.el.ended);
-      if (play) {
-        play.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
-        play.setAttribute('aria-label', isPlaying ? 'Duraklat' : 'Oynat');
-      }
-      if (label) label.textContent = `TRACK ${this.current + 1}/${this.TRACKS.length} · ${isPlaying ? 'ÇALIYOR' : (started ? 'DURAKLATILDI' : 'HAZIR')}`;
-      if (mute) {
-        mute.setAttribute('aria-pressed', String(this.muted));
-        mute.setAttribute('aria-label', this.muted ? 'Sesi aç' : 'Sesi kapat');
-      }
-      if (vol) {
-        const pct = Math.round(this.volume * 100);
-        vol.value = String(pct);
-        vol.style.setProperty('--v', (this.muted ? 0 : pct) + '%');
-      }
-    },
 
     /* ---- Müzik ---- */
     _wire() {
@@ -499,7 +547,6 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       this.current = i;
       this.silent = 0;
       this.el.src = this.TRACKS[i];
-      this.syncUI();
       const p = this.el.play();
       if (p && p.catch) {
         p.catch(err => {
@@ -619,7 +666,6 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       else if (this.mode === 'matrix') s = 'MATRIX LINK';
       else if (Sound.playing) s = 'AUDIO SYNC';
       this.statusEl.textContent = s;
-      Sound.syncUI();
     },
     setMode(m) {
       if (!this.card) return;
@@ -656,7 +702,6 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     const ticksG = $('#eye-ticks');
     const fibersG = $('#iris-fibers');
     const codeG = $('#pupil-code');
-    const bars = $$('#spectrum i');
     const NS = 'http://www.w3.org/2000/svg';
     const mk = (tag, attrs) => {
       const e = document.createElementNS(NS, tag);
@@ -669,19 +714,19 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     };
 
     // Derece çizgileri
-    for (let i = 0; i < 72; i++) {
-      const major = i % 6 === 0;
-      const [x1, y1] = polar(major ? 100 : 103, i * 5);
-      const [x2, y2] = polar(108, i * 5);
+    for (let i = 0; i < 36; i++) {
+      const major = i % 3 === 0;
+      const [x1, y1] = polar(major ? 100 : 103, i * 10);
+      const [x2, y2] = polar(108, i * 10);
       ticksG.appendChild(mk('line', {
         x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2),
         class: 'e-stroke', 'stroke-width': major ? 1.4 : 0.7, opacity: major ? 0.9 : 0.45
       }));
     }
     // Iris lifleri
-    for (let i = 0; i < 28; i++) {
-      const [x1, y1] = polar(17, i * (360 / 28));
-      const [x2, y2] = polar(29, i * (360 / 28) + 3);
+    for (let i = 0; i < 14; i++) {
+      const [x1, y1] = polar(17, i * (360 / 14));
+      const [x2, y2] = polar(29, i * (360 / 14) + 5);
       fibersG.appendChild(mk('line', {
         x1: x1.toFixed(2), y1: y1.toFixed(2), x2: x2.toFixed(2), y2: y2.toFixed(2),
         class: 'e-stroke', 'stroke-width': 0.7, opacity: 0.5
@@ -751,7 +796,6 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       iris.setAttribute('transform', `translate(${pos.x.toFixed(2)} ${pos.y.toFixed(2)}) translate(120 120) scale(${s.toFixed(3)}) translate(-120 -120)`);
       if (pupil) pupil.setAttribute('transform', `translate(${(pos.x * PUPIL_EXTRA).toFixed(2)} ${(pos.y * PUPIL_EXTRA).toFixed(2)})`);
       if (halo) halo.setAttribute('opacity', clamp(0.15 + beat * 0.7, 0, 1).toFixed(2));
-      for (let i = 0; i < bars.length; i++) bars[i].style.height = Math.round(12 + clamp(lv.bars[i], 0, 1) * 88) + '%';
 
       // Diyafram (deklanşör / hack kilidi)
       const target = Eye.lock || (now < Eye.blinkUntil ? 1 : 0);
@@ -799,6 +843,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     let hIndex = 0;
     let mode = 'normal';   // normal | guess | snake | typing | nick | matrix | htop
     let busy = false;
+    let purging = false;
 
     /* ---------- Yardımcılar ---------- */
     function print(text = '', cls = '') {
@@ -852,8 +897,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
         'Üniversite  : OSTİM Teknik Üniversitesi - Bilgisayar Programcılığı (1. Sınıf)',
         'Lise        : OSTİM Şehit Alper Zor MTAL - Elektrik-Elektronik / Haberleşme Teknolojisi',
         'Program     : 2027 Türkiye Siber Vatan Programı',
-        'Proje       : Görme Engelliler İçin Akıllı Baston (TÜBİTAK 2209-A)',
-        'Felsefe     : Teoride kalma, ellerini kodla kirlet.'
+        'Proje       : Görme Engelliler İçin Akıllı Baston (TÜBİTAK 2209-A)'
       ],
       'hedefler.log': [
         '[INFO] Hedefler yükleniyor...',
@@ -1125,10 +1169,65 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     }
 
     /* ---------- Müzik ---------- */
+    const EQ = '▁▂▃▄▅▆▇█';
+    const meter = (frac, n) => {
+      const f = Math.round(clamp(frac, 0, 1) * n);
+      return '█'.repeat(f) + '░'.repeat(n - f);
+    };
+    const mmss = s => (isFinite(s) && s >= 0) ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '--:--';
+    function npState() {
+      const el = Sound.el;
+      const isPlaying = !!(el && Sound.playing && !el.paused);
+      const started = !!(el && el.src && el.currentTime > 0 && !el.ended);
+      return { el, isPlaying, state: isPlaying ? '▶ Çalıyor' : (started ? '❚❚ Duraklatıldı' : '■ Durdu') };
+    }
+    function npTime() {
+      const { el } = npState();
+      const cur = el ? el.currentTime : 0, dur = el ? el.duration : NaN;
+      return `  Süre    : ${mmss(cur)} / ${mmss(dur)}  [${meter(isFinite(dur) && dur > 0 ? cur / dur : 0, 20)}]`;
+    }
+    function npEq() {
+      const lv = Sound.sample(performance.now());
+      return '  EQ      : ' + lv.bars.map(v => EQ[clamp(Math.round(v * 7), 0, 7)]).join(' ');
+    }
+    function volLine() {
+      const pct = Math.round(Sound.volume * 100);
+      return `  Ses     : [${meter(Sound.volume, 10)}] ${pct}%${Sound.muted ? '  (SESSİZ)' : ''}`;
+    }
+    function nowPlaying() {
+      const { isPlaying, state } = npState();
+      print('♪ NOW PLAYING', 'info');
+      print(`  Parça   : Track ${Sound.current + 1}/${Sound.TRACKS.length}  (${Sound.TRACKS[Sound.current]})`);
+      print(`  Durum   : ${state}`, isPlaying ? 'ok' : 'dim');
+      const vl = print(volLine());
+      const tl = print(npTime(), 'info');
+      const el = print(npEq(), 'info');
+      if (isPlaying && !reduceMotion) {
+        // Çalarken süre ve ekolayzer satırları ~8 sn canlı güncellenir
+        const t0 = Date.now();
+        const iv = setInterval(() => {
+          if (!el.isConnected || Date.now() - t0 > 8000) { clearInterval(iv); return; }
+          tl.textContent = npTime();
+          el.textContent = npEq();
+          vl.textContent = volLine();
+        }, 250);
+      }
+    }
     function musicList() {
       print('Müzik Çalar:', 'info');
       Sound.TRACKS.forEach((t, i) => print(`  [${i + 1}] Track ${i + 1}  (${t})`));
-      print('Komutlar: play [1-3] · pause · stop · next · prev · music', 'dim');
+      print('');
+      nowPlaying();
+      print('Komutlar: play [1-3] · pause · stop · next · prev · vol <0-100> · mute · unmute · nowplaying', 'dim');
+    }
+    function setVol(args) {
+      if (!args.length) { print(volLine().trim(), 'info'); return; }
+      const raw = args[0];
+      let n = Number(raw.replace(/^[+-]/, ''));
+      if (!raw || !/^[+-]?\d{1,3}$/.test(raw) || n > 100) { print('Kullanım: vol <0-100>  (örn. vol 40, vol +10, vol -10)', 'err'); return; }
+      if (/^[+-]/.test(raw)) n = Math.round(Sound.volume * 100) + (raw[0] === '-' ? -n : n);
+      Sound.setVolume(clamp(n, 0, 100) / 100);
+      print(volLine().trim(), 'ok');
     }
 
     /* ---------- Sayı tahmin oyunu ---------- */
@@ -1732,7 +1831,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     }
 
     /* ---------- Komutlar ---------- */
-    const row = (c, d) => print('  ' + c.padEnd(18) + '- ' + d);
+    const row = (c, d) => print('  ' + c.padEnd(27) + '- ' + d);
     const commands = {
       help() {
         print('╔═ BİLGİ ═══════════════════════════════', 'info');
@@ -1769,10 +1868,12 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
         ].forEach(([c, d]) => row(c, d));
         print('╠═ MÜZİK ═══════════════════════════════', 'info');
         [
-          ['music / liste', 'parça listesi'],
+          ['music / nowplaying', 'parça listesi + çalan parça, EQ'],
           ['play [1-3]', 'parçayı çal'],
           ['pause / stop', 'duraklat / durdur'],
-          ['next / prev', 'sonraki / önceki parça']
+          ['next / prev', 'sonraki / önceki parça'],
+          ['vol <0-100>', 'ses seviyesi (+10 / -10 de olur)'],
+          ['mute / unmute', 'sesi kapat / aç']
         ].forEach(([c, d]) => row(c, d));
         print('╠═ OYUNLAR & SIRALAMA ══════════════════', 'info');
         [
@@ -1815,7 +1916,24 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       },
       whoami() { print('callahan', 'ok'); },
       tarih() { print(new Date().toLocaleString('tr-TR')); },
-      clear() { out.innerHTML = ''; },
+      clear() {
+        const snap = Array.from(out.children);
+        if (!snap.length || purging) return;
+        if (reduceMotion) { snap.forEach(n => n.remove()); return; }
+        purging = true;
+        const tail = snap.slice(-30);
+        snap.slice(0, -30).forEach(n => n.remove());
+        tail.forEach((n, i) => { n.style.animationDelay = (i * 5) + 'ms'; n.classList.add('purge'); });
+        const lab = print('[PURGING BUFFER...]', 'purge-label');
+        scrollDown();
+        setTimeout(() => {
+          tail.forEach(n => n.remove());
+          lab.remove();
+          purging = false;
+          body.scrollTop = 0;
+          input.focus();
+        }, 340);
+      },
       pwd() { print('/home/callahan'); },
       ls(args) {
         const names = Object.keys(FILES);
@@ -1861,10 +1979,14 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       },
       music() { musicList(); },
       liste() { musicList(); },
+      nowplaying() { nowPlaying(); },
+      vol(args) { setVol(args); },
+      mute() { Sound.setMuted(true); print('Ses kapatıldı. (unmute ile aç)', 'info'); },
+      unmute() { Sound.setMuted(false); print('Ses açıldı. ' + volLine().trim(), 'ok'); },
       play(args) {
         if (!args.length) { Sound.resumeOrPlay(); return; }
         const n = Number(args[0]);
-        if (!Number.isInteger(n) || n < 1 || n > Sound.TRACKS.length) { print('Geçersiz parça. Kullanım: play 1 … play ${Sound.TRACKS.length}', 'err'); return; }
+        if (!Number.isInteger(n) || n < 1 || n > Sound.TRACKS.length) { print(`Geçersiz parça. Kullanım: play 1 … play ${Sound.TRACKS.length}`, 'err'); return; }
         Sound.play(n - 1);
       },
       pause() {
@@ -1890,6 +2012,8 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     commands['hakkımda'] = commands.hakkimda;
     commands.repos = commands.github;
     commands.breach = commands.hack;
+    commands.volume = commands.vol;
+    commands.np = commands.nowplaying;
     commands.date = commands.tarih;
     commands['eğitim'] = commands.egitim;
     commands['iletişim'] = commands.iletisim;
@@ -1943,7 +2067,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
 
     // Açılış mesajı
     print('CallahanOS v2.6 — hoş geldin!', 'info');
-    print("Komutlar için 'help' yaz. Yeni: aws, nmap, neofetch, invaders, breach, matrix", 'dim');
+    print("Komutlar için 'help' yaz. Müzik: play 1, vol 50, nowplaying · Yeni: aws, nmap, invaders", 'dim');
     print('');
 
     input.addEventListener('keydown', e => {
@@ -2039,7 +2163,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
         { g: 'Aç', label: 'LinkedIn profilini aç', act: () => window.open(LINKEDIN_URL, '_blank', 'noopener') },
         term('hack', 'hack'), term('breach', 'breach'), term('matrix', 'matrix'),
         term('play 1', 'play 1'), term('play 2', 'play 2'), term('play 3', 'play 3'),
-        term('stop (müziği durdur)', 'stop'),
+        term('stop (müziği durdur)', 'stop'), term('nowplaying', 'nowplaying'), term('vol 50', 'vol 50'), term('mute', 'mute'),
         term('snake', 'snake'), term('invaders', 'invaders'), term('aws s3 ls', 'aws s3 ls'), term('aws status', 'aws status'), term('nmap', 'nmap -sV callahan.dev'), term('github', 'github'), term('htop', 'htop'),
         term('hiz (yazma testi)', 'hiz'), term('skorlar', 'skorlar'), term('neofetch', 'neofetch'),
         { g: 'Ses', label: 'Sesi aç / kapat', act: () => Sound.toggleMute() }
@@ -2128,14 +2252,12 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
   })();
 
   /* ----------------------------------------------------------
-     12. KOPYALA BUTONLARI + SES BUTONU
+     12. KOPYALA BUTONLARI
      ---------------------------------------------------------- */
   function initMisc() {
     $$('.copy-btn[data-copy]').forEach(btn => {
       btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.getAttribute('aria-label').replace(/ (bağlantısını|adresini) kopyala$/, '')));
     });
-    const mute = $('#mute-btn');
-    if (mute) mute.addEventListener('click', () => Sound.toggleMute());
   }
 
   /* ----------------------------------------------------------

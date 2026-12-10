@@ -175,7 +175,11 @@
           <button type="button" data-cmd="htop">htop</button>
           <button type="button" data-cmd="hash callahan">hash</button>
           <button type="button" data-cmd="traceroute aws.amazon.com">traceroute</button>
-          <button type="button" data-cmd="music">music</button>
+          <button type="button" data-cmd="play 1">play 1</button>
+          <button type="button" data-cmd="stop">stop</button>
+          <button type="button" data-cmd="nowplaying">nowplaying</button>
+          <button type="button" data-cmd="vol 40">vol 40</button>
+          <button type="button" data-cmd="mute">mute</button>
           <button type="button" data-cmd="snake">snake</button>
           <button type="button" data-cmd="invaders">invaders</button>
           <button type="button" data-cmd="hiz">hiz</button>
@@ -247,7 +251,6 @@
             <ul class="info-list">
               <li><span class="k">Kurum</span><span class="v">OSTİM Teknik Üniversitesi</span></li>
               <li><span class="k">Alan</span><span class="v">Web &amp; Bulut (AWS)</span></li>
-              <li><span class="k">Felsefe</span><span class="v">Teoride kalma, ellerini kodla kirlet.</span></li>
             </ul>
           </div>
         </div>
@@ -262,8 +265,8 @@
     </div>
   </footer>
 
-  <!-- Yüzer optik sensör + ses kontrolü (her sayfa konumunda görünür) -->
-  <aside class="eye-dock" id="optik" aria-label="Optik sensör ve müzik kontrolü">
+  <!-- Yüzer optik sensör (sayfa düzenine göre boş köşelere süzülür) -->
+  <aside class="eye-dock" id="optik" aria-label="Optik sensör">
     <div class="eye-hud eye-hud-top"><span class="hud-name">OPTICAL_SENSOR // v2.6 · </span>STATUS: <b id="eye-status">TRACKING</b></div>
 
     <button type="button" class="eye-btn" id="eye-btn" aria-label="Optik lens: deklanşörü tetikle">
@@ -285,9 +288,6 @@
           <filter id="f-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
           <clipPath id="c-lens"><circle cx="120" cy="120" r="46"/></clipPath>
           <clipPath id="c-pupil"><circle cx="120" cy="120" r="13"/></clipPath>
-          <pattern id="p-scan" width="4" height="4" patternUnits="userSpaceOnUse">
-            <path d="M0 2H4" class="e-stroke" stroke-width=".6" opacity=".55"/>
-          </pattern>
         </defs>
 
         <!-- Stator gövdesi -->
@@ -297,21 +297,18 @@
         <polygon points="232,120 176,217 64,217 8,120 64,23 176,23" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
         <g id="eye-ticks"></g>
 
-        <!-- Nişangah kilitleri (+) ve X / Y eksen etiketleri -->
+        <!-- Nişangah kilitleri (+) -->
         <g class="e-stroke" stroke-width="1.4" fill="none" opacity=".9">
           <path d="M120 19v10M115 24h10"/>
           <path d="M120 211v10M115 216h10"/>
           <path d="M19 120h10M24 115v10"/>
           <path d="M211 120h10M216 115v10"/>
         </g>
-        <text x="120" y="12" class="e-fill eye-axis" text-anchor="middle">Y</text>
-        <text x="233" y="123" class="e-fill eye-axis" text-anchor="middle">X</text>
-
+                
         <!-- Ters dönen telemetri halkaları (ritimle birlikte nabız atar) -->
         <g id="eye-rings">
           <g class="ring-cw"><circle cx="120" cy="120" r="88" fill="none" class="e-stroke" stroke-width="1.2" stroke-dasharray="2 7" opacity=".9"/></g>
           <g class="ring-ccw"><circle cx="120" cy="120" r="79" fill="none" class="e-stroke" stroke-width="1.4" stroke-dasharray="14 5 3 5" opacity=".7"/></g>
-          <circle cx="120" cy="120" r="70" fill="none" class="e-stroke" stroke-width=".8" opacity=".3"/>
         </g>
 
         <!-- Optik çekirdek -->
@@ -321,9 +318,7 @@
           <g id="iris">
             <circle cx="120" cy="120" r="32" fill="url(#g-iris)" class="e-stroke" stroke-width="2" filter="url(#f-glow)"/>
             <g id="iris-fibers"></g>
-            <circle cx="120" cy="120" r="32" fill="url(#p-scan)" opacity=".5"/>
             <g class="ring-ccw"><circle cx="120" cy="120" r="24" fill="none" class="e-stroke" stroke-width="1" stroke-dasharray="3 5" opacity=".9"/></g>
-            <circle cx="120" cy="120" r="18" fill="none" class="e-stroke" stroke-width=".9" opacity=".7"/>
             <g id="pupil">
               <circle cx="120" cy="120" r="14" fill="#010a0d" class="e-stroke" stroke-width="1" stroke-opacity=".7"/>
               <g clip-path="url(#c-pupil)" class="eye-code"><g id="pupil-code" class="eye-code-in"></g></g>
@@ -344,27 +339,7 @@
       </svg>
     </button>
 
-    <div class="eye-hud eye-hud-bot">X:<b id="hud-x">0000</b> Y:<b id="hud-y">0000</b></div>
-
-    <div class="snd-bar" role="group" aria-label="Müzik kontrolü">
-      <div class="snd-row">
-        <button type="button" class="snd-btn" id="snd-prev" aria-label="Önceki parça">&#9664;&#9664;</button>
-        <button type="button" class="snd-btn snd-play" id="snd-play" aria-label="Oynat">&#9654;</button>
-        <button type="button" class="snd-btn" id="snd-next" aria-label="Sonraki parça">&#9654;&#9654;</button>
-        <button type="button" class="snd-btn" id="mute-btn" aria-pressed="false" aria-label="Sesi kapat">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H3v6h3l5 4z"/>
-            <path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
-            <path class="off" d="M16 9l5 6M21 9l-5 6"/>
-          </svg>
-        </button>
-        <input type="range" class="vol" id="vol" min="0" max="100" value="70" aria-label="Ses seviyesi">
-      </div>
-      <div class="snd-meta">
-        <span class="snd-label" id="snd-track">TRACK 1/3 · HAZIR</span>
-        <div class="spectrum" id="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
+    
   </aside>
 
   <!-- Komut paleti (Ctrl+K) -->
