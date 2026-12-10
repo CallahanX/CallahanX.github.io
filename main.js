@@ -274,7 +274,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     const M = 14, HEAD = 74;
     const SLOTS = ['br', 'tr', 'bl', 'tl', 'mr', 'ml'];
     const TEXT_SEL = 'h1,h2,h3,h4,p,li,label,input,textarea,pre,.btn,.term-body,.proj-idx,.hero-meta,.badge,.status-badge,.sec-head';
-    let cur = 'br', lastMove = 0, timer = 0;
+    let cur = 'br', lastMove = 0, timer = 0, fleeCount = 0, lastFlee = 0, holdUntil = 0;
 
     function coords(slot, w, h) {
       const vw = window.innerWidth, vh = window.innerHeight;
@@ -345,12 +345,19 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     window.addEventListener('pointermove', e => {
       if (e.pointerType === 'touch' || document.body.classList.contains('game-open')) return;
       const now = performance.now();
-      if (now - lastMove < 900) return;
+      if (now - lastMove < 900 || now < holdUntil) return;
       const [x, y] = [parseFloat(dock.style.left) || 0, parseFloat(dock.style.top) || 0];
       const w = dock.offsetWidth, h = dock.offsetHeight, P = 34;
       if (e.clientX > x - P && e.clientX < x + w + P && e.clientY > y - P && e.clientY < y + h + P) {
         const b = best(cur, { x: e.clientX, y: e.clientY });
-        if (b.slot) { lastMove = now; place(b.slot); }
+        if (b.slot) {
+          lastMove = now;
+          place(b.slot);
+          // Art arda 2 kaçıştan sonra ~4 sn sabit kal: kullanıcı üstüne tıklayabilsin
+          if (now - lastFlee > 6000) fleeCount = 0;
+          lastFlee = now;
+          if (++fleeCount >= 2) { holdUntil = now + 4500; fleeCount = 0; }
+        }
       }
     }, { passive: true });
   }
@@ -472,6 +479,13 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     ctx: null, master: null, analyser: null, freq: null,
     el: null, hasSource: false,
     current: 0, playing: false, muted: false, sfxOn: false, silent: 0, volume: 0.7,
+    noFiles: false,      // mp3 bulunamadıysa true: Web Audio synth kullanılır
+    synth: { on: false, paused: false, timer: 0, step: 0, next: 0, t0: 0, pos: 0, bus: null, noise: null, cfg: null },
+    SYNTH: [
+      { name: 'Neon Drift', root: 57, bpm: 84, prog: [[0, 0], [-4, 1], [3, 1], [-2, 1]] },
+      { name: 'Dead Signal', root: 50, bpm: 72, prog: [[0, 0], [-4, 1], [3, 1], [-2, 1]] },
+      { name: 'Black ICE', root: 52, bpm: 96, prog: [[0, 0], [-4, 1], [-2, 1], [-5, 0]] }
+    ],
     say() {},            // terminal, mesaj yazdırmak için üzerine yazar
     _lv: { bass: 0, bars: new Array(8).fill(0) },
 
@@ -522,18 +536,22 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       const a = new Audio();
       a.preload = 'auto';
       a.addEventListener('playing', () => { this.playing = true; this.say(`[Çalıyor]: Track ${this.current + 1}`, 'ok'); Eye.refreshStatus(); });
-      a.addEventListener('pause', () => { this.playing = false; Eye.refreshStatus(); });
+      a.addEventListener('pause', () => { if (this.synth.on) return; this.playing = false; Eye.refreshStatus(); });
       a.addEventListener('ended', () => { this.playing = false; this.say(`[Bitti]: Track ${this.current + 1}`, 'dim'); this.play((this.current + 1) % this.TRACKS.length); });
       a.addEventListener('error', () => {
-        this.playing = false;
-        this.say(`Ses dosyası bulunamadı (${this.TRACKS[this.current]} kontrol edin)`, 'err');
-        Eye.refreshStatus();
+        if (this.synth.on) return;
+        // mp3 yok / çözülemedi: hata vermek yerine Web Audio ambient synth devreye girer
+        this.noFiles = true;
+        this.say(`${this.TRACKS[this.current]} bulunamadı → Web Audio cyber-ambient synth çalıyor.`, 'info');
+        this.startSynth(this.current);
       });
       this.el = a;
     },
     play(i) {
       this.ensure();
       this.resume();
+      if (this.synth.on) this.stopSynth();
+      if (this.noFiles) { this.startSynth(i); return; }
       this._wire();
       // file:// altında medya kaynağı "cross-origin" sayılır ve sessize düşer; bu yüzden bağlanmaz.
       if (this.ctx && !this.hasSource && location.protocol !== 'file:') {
@@ -555,23 +573,178 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       }
     },
     resumeOrPlay() {
+      if (this.synth.on) {
+        if (this.synth.paused) this.resumeSynth();
+        else if (!this.playing) this.startSynth(this.current);
+        return;
+      }
       if (this.el && this.el.src && this.el.paused) { this.resume(); this.el.play().catch(() => {}); }
       else this.play(this.current);
     },
     togglePlay() {
+      if (this.synth.on) { if (this.playing) this.pause(); else this.resumeOrPlay(); return; }
       if (this.el && this.el.src && !this.el.paused) this.pause();
       else this.resumeOrPlay();
     },
     next() { this.play((this.current + 1) % this.TRACKS.length); },
     prev() { this.play((this.current - 1 + this.TRACKS.length) % this.TRACKS.length); },
-    pause() { if (this.el && !this.el.paused) { this.el.pause(); return true; } return false; },
+    pause() {
+      if (this.synth.on) { if (!this.playing) return false; this.pauseSynth(); return true; }
+      if (this.el && !this.el.paused) { this.el.pause(); return true; }
+      return false;
+    },
     stop() {
+      if (this.synth.on) { this.stopSynth(); return true; }
       if (!this.el || (!this.playing && this.el.paused && this.el.currentTime === 0)) return false;
       this.el.pause();
       this.el.currentTime = 0;
       this.playing = false;
       Eye.refreshStatus();
       return true;
+    },
+
+    /* ---- mp3 yoksa: üretken cyber-ambient synth (Web Audio) ---- */
+    status() {
+      const s = this.synth;
+      if (s.on) {
+        const cfg = s.cfg, loop = 64 * 15 / cfg.bpm;
+        const cur = this.playing && this.ctx ? Math.max(0, (this.ctx.currentTime - s.t0) % loop) : s.pos;
+        return { synth: true, playing: this.playing, started: true, cur, dur: loop };
+      }
+      const el = this.el;
+      return {
+        synth: false,
+        playing: !!(el && this.playing && !el.paused),
+        started: !!(el && el.src && el.currentTime > 0 && !el.ended),
+        cur: el ? el.currentTime : 0,
+        dur: el ? el.duration : NaN
+      };
+    },
+    label() { return this.synth.on ? `synth: ${this.synth.cfg.name}` : this.TRACKS[this.current]; },
+    startSynth(i) {
+      if (!this.ensure()) { this.say('Web Audio kullanılamıyor.', 'err'); return; }
+      this.resume();
+      const s = this.synth;
+      if (this.el) { try { this.el.pause(); } catch (e) { /* yoksay */ } }
+      if (s.timer) clearInterval(s.timer);
+      this.current = i;
+      s.cfg = this.SYNTH[i % this.SYNTH.length];
+      s.on = true; s.paused = false; s.step = 0; s.pos = 0;
+      if (!s.noise) {
+        const len = this.ctx.sampleRate * 0.2;
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let k = 0; k < len; k++) d[k] = Math.random() * 2 - 1;
+        s.noise = buf;
+      }
+      s.bus = this.ctx.createGain();
+      s.bus.gain.value = 0.55;
+      s.bus.connect(this.analyser);
+      s.next = s.t0 = this.ctx.currentTime + 0.08;
+      s.timer = setInterval(() => this._synthTick(), 50);
+      this.playing = true;
+      Eye.refreshStatus();
+    },
+    _synthTick() {
+      const s = this.synth, stepDur = 15 / s.cfg.bpm;
+      while (s.next < this.ctx.currentTime + 0.25) {
+        this._synthStep(s.step, s.next, stepDur);
+        s.next += stepDur;
+        s.step++;
+      }
+    },
+    _note(type, midi, t, dur, gain, opts = {}) {
+      const ctx = this.ctx, bus = this.synth.bus;
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = type;
+      o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      if (opts.detune) o.detune.value = opts.detune;
+      f.type = 'lowpass';
+      f.frequency.value = opts.cutoff || 900;
+      const a = opts.attack || 0.01, r = opts.release || 0.2;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gain, t + a);
+      g.gain.setValueAtTime(gain, t + Math.max(a, dur - r));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(f); f.connect(g); g.connect(bus);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    },
+    _synthStep(step, t, stepDur) {
+      const s = this.synth, cfg = s.cfg, ctx = this.ctx;
+      const b = step % 16, chord = cfg.prog[Math.floor(step / 16) % cfg.prog.length];
+      const base = cfg.root + chord[0];
+      const iv = chord[1] ? [0, 4, 7] : [0, 3, 7];
+      if (b === 0) {   // pad: yavaş açılan, hafif detune'lu akor
+        const dur = stepDur * 16;
+        iv.forEach((n, k) => {
+          this._note('sawtooth', base + 12 + n, t, dur, 0.018, { attack: 1.4, release: 1.6, cutoff: 650, detune: k * 5 - 5 });
+          this._note('triangle', base + n, t, dur, 0.03, { attack: 1.0, release: 1.4, cutoff: 500 });
+        });
+      }
+      if (b % 4 === 0) {   // yumuşak kick (göz bas nabzı için)
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(130, t);
+        o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+        g.gain.setValueAtTime(0.22, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        o.connect(g); g.connect(s.bus);
+        o.start(t); o.stop(t + 0.3);
+      }
+      if (b % 8 === 0 || b === 6 || b === 14) this._note('triangle', base - 12, t, stepDur * 3, 0.12, { cutoff: 380, release: 0.12 });
+      if (b % 4 === 2) {   // hi-hat
+        const n = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+        n.buffer = s.noise;
+        f.type = 'highpass'; f.frequency.value = 7000;
+        g.gain.setValueAtTime(0.025, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+        n.connect(f); f.connect(g); g.connect(s.bus);
+        n.start(t); n.stop(t + 0.06);
+      }
+      if (b % 2 === 0 && (step * 7) % 5 !== 0) {   // arp: pentatonik pluck
+        const seq = [0, 1, 2, 1, 2, 1, 0, 2];
+        const n = iv[seq[(b / 2) % 8] % 3] + (b % 8 === 4 ? 24 : 12);
+        this._note('triangle', base + n, t, stepDur * 2.6, 0.045, { cutoff: 2200, release: 0.3 });
+      }
+    },
+    pauseSynth() {
+      const s = this.synth;
+      if (!s.on || !this.playing) return;
+      clearInterval(s.timer); s.timer = 0;
+      s.pos = Math.max(0, (this.ctx.currentTime - s.t0) % (64 * 15 / s.cfg.bpm));
+      s.bus.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.05);
+      s.paused = true;
+      this.playing = false;
+      Eye.refreshStatus();
+    },
+    resumeSynth() {
+      const s = this.synth;
+      if (!s.on || !s.paused) return;
+      this.resume();
+      const now = this.ctx.currentTime, stepDur = 15 / s.cfg.bpm;
+      s.bus.gain.cancelScheduledValues(now);
+      s.bus.gain.setTargetAtTime(0.55, now, 0.05);
+      s.t0 = now - s.pos;
+      s.step = Math.round(s.pos / stepDur);
+      s.next = now + 0.06;
+      s.timer = setInterval(() => this._synthTick(), 50);
+      s.paused = false;
+      this.playing = true;
+      Eye.refreshStatus();
+    },
+    stopSynth() {
+      const s = this.synth;
+      if (!s.on) return;
+      clearInterval(s.timer); s.timer = 0;
+      const bus = s.bus;
+      if (bus && this.ctx) {
+        bus.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
+        setTimeout(() => { try { bus.disconnect(); } catch (e) { /* yoksay */ } }, 600);
+      }
+      s.on = false; s.paused = false; s.pos = 0; s.bus = null;
+      this.playing = false;
+      Eye.refreshStatus();
     },
 
     /* ---- Analiz: bas enerjisi + 8 bantlık spektrum ---- */
@@ -586,7 +759,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
       let real = false;
       let bass = 0;
       const bars = out.bars;
-      if (this.analyser && this.hasSource) {
+      if (this.analyser && (this.hasSource || this.synth.on)) {
         this.analyser.getByteFrequencyData(this.freq);
         let sum = 0;
         for (let i = 0; i < this.freq.length; i++) sum += this.freq[i];
@@ -599,11 +772,11 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
           for (let i = 0; i < 8; i++) {
             let s = 0;
             for (let j = 0; j < 8; j++) s += this.freq[i * 8 + j];
-            bars[i] += (s / 8 / 255 - bars[i]) * 0.5;
+            bars[i] += (Math.min(1, s / 8 / 255 * (this.synth.on ? 3.4 : 1)) - bars[i]) * 0.5;
           }
         } else this.silent++;
       }
-      if (!real && (!this.hasSource || this.silent > 45)) {
+      if (!real && ((!this.hasSource && !this.synth.on) || this.silent > 45)) {
         // Yedek: analiz erişilemiyorsa (ör. file://) sentetik nabız
         const t = now / 1000;
         const phase = (t * 2) % 1;
@@ -1176,15 +1349,12 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     };
     const mmss = s => (isFinite(s) && s >= 0) ? `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '--:--';
     function npState() {
-      const el = Sound.el;
-      const isPlaying = !!(el && Sound.playing && !el.paused);
-      const started = !!(el && el.src && el.currentTime > 0 && !el.ended);
-      return { el, isPlaying, state: isPlaying ? '▶ Çalıyor' : (started ? '❚❚ Duraklatıldı' : '■ Durdu') };
+      const st = Sound.status();
+      return { st, isPlaying: st.playing, state: st.playing ? '▶ Çalıyor' : (st.started ? '❚❚ Duraklatıldı' : '■ Durdu') };
     }
     function npTime() {
-      const { el } = npState();
-      const cur = el ? el.currentTime : 0, dur = el ? el.duration : NaN;
-      return `  Süre    : ${mmss(cur)} / ${mmss(dur)}  [${meter(isFinite(dur) && dur > 0 ? cur / dur : 0, 20)}]`;
+      const { st } = npState();
+      return `  Süre    : ${mmss(st.cur)} / ${mmss(st.dur)}${st.synth ? ' ⟳' : ''}  [${meter(isFinite(st.dur) && st.dur > 0 ? st.cur / st.dur : 0, 20)}]`;
     }
     function npEq() {
       const lv = Sound.sample(performance.now());
@@ -1197,7 +1367,7 @@ const FIREBASE_DB_URL = "https://calllahan-default-rtdb.europe-west1.firebasedat
     function nowPlaying() {
       const { isPlaying, state } = npState();
       print('♪ NOW PLAYING', 'info');
-      print(`  Parça   : Track ${Sound.current + 1}/${Sound.TRACKS.length}  (${Sound.TRACKS[Sound.current]})`);
+      print(`  Parça   : Track ${Sound.current + 1}/${Sound.TRACKS.length}  (${Sound.label()})`);
       print(`  Durum   : ${state}`, isPlaying ? 'ok' : 'dim');
       const vl = print(volLine());
       const tl = print(npTime(), 'info');
