@@ -70,7 +70,7 @@
       ],
       // Site içi canlı önizleme sayfası (proje: /projects/amiral-defence/)
       liveUrl: 'amiral.html',
-      sourceUrl: 'https://github.com/CallahanX'
+      sourceUrl: 'https://github.com/CallahanX/callahanx.github.io/tree/main/projects/amiral-defence'
     }
   };
 })();

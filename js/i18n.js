@@ -253,7 +253,12 @@
     'edu.c5.t': 'Turkic World Young Tourism Ambassadors and Cultural Diplomacy Academy',
     'edu.c5.d': 'Applied programme of 100+ hours on cultural diplomacy and communication.',
     'edu.cta': 'See all certificates and verification details on my LinkedIn profile.',
-    'edu.ctaBtn': 'LinkedIn Certificates'
+    'edu.ctaBtn': 'LinkedIn Certificates',
+    'cal.ask': 'Ask CAL', 'cal.eyeAria': 'Open the CAL assistant', 'cal.vacant': 'CAL in panel',
+    'cal.settings': 'Voice settings', 'cal.close': 'Close the CAL panel', 'cal.speed': 'Reading speed',
+    'cal.slow': 'Slow', 'cal.normal': 'Normal', 'cal.fast': 'Fast',
+    'cal.privacy': 'Your questions are not stored and are not sent anywhere.',
+    'cal.inputLbl': 'Ask CAL a question', 'cal.ph': 'Type a question…', 'cal.send': 'Send'
   };
 
   /* ---------- JS tarafından üretilen metinler ---------- */
@@ -281,6 +286,11 @@
       'amiral.shot': 'Ekran görüntüsü',
 
       'sensor.lock': 'KİLİT', 'sensor.scan': 'TARAMA',
+      'sensor.listen': 'DİNLİYOR', 'sensor.analyze': 'ANALİZ', 'sensor.respond': 'YANIT', 'sensor.unknown': 'BİLMİYORUM',
+      'cal.ask': "CAL'a sor", 'cal.evidence': 'Kanıtı göster', 'cal.contact': 'İletişim', 'cal.prev': 'Geri', 'cal.next': 'İleri', 'cal.finish': 'Bitir',
+      'cal.listen': 'Dinle', 'cal.stop': 'Durdur', 'cal.listenAria': 'Bu cevabı sesli dinle', 'cal.stopAria': 'Sesli okumayı durdur',
+      'cal.voiceOn': 'Sesli okumayı aç', 'cal.voiceOff': 'Sesli okumayı kapat', 'cal.noVoice': 'Bu cihazda Türkçe ses yok.',
+      'cal.voiceTest': 'Ses açık. Ben CAL.', 'cal.tourDone': 'Tur bitti. Başka bir şey sormak ister misin?',
 
       'form.err.nameReq': 'Ad soyad zorunludur.',
       'form.err.nameLen': 'Ad soyad 2–60 karakter olmalıdır.',
@@ -329,6 +339,11 @@
       'amiral.shot': 'Screenshot',
 
       'sensor.lock': 'LOCK', 'sensor.scan': 'SCAN',
+      'sensor.listen': 'LISTENING', 'sensor.analyze': 'ANALYSING', 'sensor.respond': 'RESPONDING', 'sensor.unknown': 'UNKNOWN',
+      'cal.ask': 'Ask CAL', 'cal.evidence': 'Show evidence', 'cal.contact': 'Contact', 'cal.prev': 'Back', 'cal.next': 'Next', 'cal.finish': 'Finish',
+      'cal.listen': 'Listen', 'cal.stop': 'Stop', 'cal.listenAria': 'Listen to this answer', 'cal.stopAria': 'Stop reading aloud',
+      'cal.voiceOn': 'Turn voice on', 'cal.voiceOff': 'Turn voice off', 'cal.noVoice': 'No English voice on this device.',
+      'cal.voiceTest': "Voice on. I'm CAL.", 'cal.tourDone': 'Tour finished. Anything else you want to ask?',
 
       'form.err.nameReq': 'Full name is required.',
       'form.err.nameLen': 'Full name must be 2–60 characters.',

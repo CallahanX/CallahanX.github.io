@@ -73,6 +73,15 @@
     var state = '';
     var lastRO = 0;
 
+    /* ---- CAL arayüzü durumu ---- */
+    var mode = null;          // null → otomatik (scan/lock); aksi halde CAL'ın verdiği mod
+    var look = null;          // { x, y } ekran noktası: göz oraya bakar (imleç yerine)
+    var pupilScale = 1, pupilTarget = 1;
+    var slotEl = null;        // CAL panelindeki yuva: doluysa göz oraya uçar
+    var contactSeen = false;  // mobilde iletişim formu görünürken küçük göz gizlenir
+    var MODES = { scan: 1, lock: 1, listen: 1, analyze: 1, respond: 1, unknown: 1 };
+    var PUPIL = { listen: 1.35, analyze: 0.68 };
+
     /* ---- Sayfayla gezen yerleşim (hero yuvası ↔ köşe HUD) ----
        Sensör position:fixed'tir. Yuvası (#sensor-anchor) ekrandayken
        onun üzerine büyük biçimde oturur; yuva ekran dışına çıkınca
@@ -85,16 +94,30 @@
     var LERP_PLACE = 0.14;
     var DOCK_SIZE = 132;      // köşe/kenar HUD boyutu (px)
     var DOCK_MIN_VW = 1100;   // bu genişliğin altında kenar HUD metni kapatır → gizlenir
+    var MOBILE_SIZE = 58;     // 1100px altında sağ altta duran küçük göz düğmesi
+    function formFocused() {
+      var a = document.activeElement;
+      return !!(a && a.closest && a.closest('#contact-form'));
+    }
     function placeTarget() {
       if (!anchor) return null;
-      var r = anchor.getBoundingClientRect();
       var vh = window.innerHeight, vw = window.innerWidth;
+      // 1) CAL paneli açıksa göz panel başlığındaki yuvaya yerleşir
+      if (slotEl && slotEl.offsetParent !== null) {
+        var q = slotEl.getBoundingClientRect();
+        if (q.width) return { x: q.left, y: q.top, s: q.width, dock: true, where: 'slot', hide: false };
+      }
+      var r = anchor.getBoundingClientRect();
       var headerH = 64;
       var inSlot = r.width > 0 && r.bottom > headerH + r.height * 0.45 && r.top < vh - r.height * 0.45;
-      if (inSlot) return { x: r.left, y: r.top, s: r.width, dock: false, hide: false };
-      // Sol orta merkez: left 24px, dikeyde ortalı (header payı düşülür)
+      if (inSlot) return { x: r.left, y: r.top, s: r.width, dock: false, where: 'hero', hide: false };
+      // 2) Mobil / dar ekran: sağ altta küçük düğme; form alanının üstünü kapatmaz
+      if (vw < DOCK_MIN_VW) {
+        return { x: vw - MOBILE_SIZE - 14, y: vh - MOBILE_SIZE - 14, s: MOBILE_SIZE, dock: true, where: 'mobile', hide: contactSeen || formFocused() };
+      }
+      // 3) Masaüstü: sol orta merkez (left 24px, dikeyde ortalı)
       var y = headerH + (vh - headerH - DOCK_SIZE) / 2;
-      return { x: 24, y: y, s: DOCK_SIZE, dock: true, hide: vw < DOCK_MIN_VW };
+      return { x: 24, y: y, s: DOCK_SIZE, dock: true, where: 'side', hide: false };
     }
     function applyPlace(snap) {
       var t = placeTarget();
@@ -102,11 +125,15 @@
       if (!place.init || snap) { place.x = t.x; place.y = t.y; place.s = t.s; place.init = true; }
       else {
         // Yuvadayken sayfa kaydırmasını gecikmesiz izle; geçişlerde yumuşat
-        var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : LERP_PLACE);
+        var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : (t.where === 'slot' && docked ? 0.2 : LERP_PLACE));
         place.x += (t.x - place.x) * k; place.y += (t.y - place.y) * k; place.s += (t.s - place.s) * k;
       }
       if (docked !== t.dock) { docked = t.dock; wrap.classList.toggle('docked', docked); }
       wrap.classList.toggle('dock-hidden', !!t.hide);
+      if (wrap.getAttribute('data-where') !== t.where) {
+        wrap.setAttribute('data-where', t.where);
+        if (anchor) anchor.classList.toggle('vacant', t.where === 'slot');
+      }
       // Keskinlik: SVG ölçeklenmez, gerçek width/height değişir; konum ve boyut tam piksele
       // yuvarlanır (alt-piksel konumlandırma ince çizgileri bulanıklaştırır).
       var size = Math.round(place.s);
@@ -142,20 +169,33 @@
       if (s === state) return;
       state = s;
       wrap.setAttribute('data-state', s);
-      if (roState) { roState.textContent = CX.t(s === 'lock' ? 'sensor.lock' : 'sensor.scan'); roState.className = s; }
+      pupilTarget = PUPIL[s] || 1;
+      if (roState) { roState.textContent = CX.t('sensor.' + s); roState.className = s; }
+    }
+    function aimAt(x, y) {
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+      var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      var reach = Math.min(dist / (Math.max(window.innerWidth, window.innerHeight) * 0.45), 1);
+      var eased = 1 - Math.pow(1 - reach, 2);
+      target.x = (dx / dist) * eased * MAX_IRIS;
+      target.y = (dy / dist) * eased * MAX_IRIS;
     }
 
     function frame(now) {
       rafId = 0;
       if (!running) return;
       var idle = !pointer.has || now - lastMove > IDLE_MS;
-      if (idle) {
+      if (look) { aimAt(look.x, look.y); idle = false; }
+      else if (idle) {
         // Lissajous tarama deseni: sakin, mekanik
         var t = now / 1000;
         target.x = Math.sin(t * 0.7) * MAX_IRIS * 0.55;
         target.y = Math.sin(t * 1.1 + 1.2) * MAX_IRIS * 0.35;
       }
-      setState(idle ? 'scan' : 'lock');
+      setState(mode || (idle ? 'scan' : 'lock'));
+      pupilScale += (pupilTarget - pupilScale) * (CX.reduced ? 1 : 0.12);
       applyPlace(false);
 
       irisPos.x += (target.x - irisPos.x) * LERP_IRIS;
@@ -165,7 +205,8 @@
 
       iris.setAttribute('transform', 'translate(' + irisPos.x.toFixed(2) + ' ' + irisPos.y.toFixed(2) + ')');
       // Göz bebeği irisin biraz daha önünde: derinlik / paralaks hissi
-      pupil.setAttribute('transform', 'translate(' + (irisPos.x * 0.22).toFixed(2) + ' ' + (irisPos.y * 0.22).toFixed(2) + ')');
+      pupil.setAttribute('transform', 'translate(' + (irisPos.x * 0.22).toFixed(2) + ' ' + (irisPos.y * 0.22).toFixed(2) + ')' +
+        (Math.abs(pupilScale - 1) > 0.005 ? ' translate(200 200) scale(' + pupilScale.toFixed(3) + ') translate(-200 -200)' : ''));
       lock.setAttribute('transform', 'translate(' + lockPos.x.toFixed(2) + ' ' + lockPos.y.toFixed(2) + ')');
 
       // Okumaları ~10 Hz güncelle (gereksiz DOM yazımı yok)
@@ -197,6 +238,57 @@
       // Hareket azaltma tercihi: takip anlık ama yumuşatmasız, tarama yok
       LERP_IRIS = 1; LERP_LOCK = 1;
     }
+
+    /* ---- Göz kırpma ve nabız ---- */
+    var blinkTimer = 0, unknownTimer = 0;
+    function blink() {
+      if (CX.reduced) return;
+      wrap.classList.remove('blink'); void wrap.getBoundingClientRect(); wrap.classList.add('blink');
+      setTimeout(function () { wrap.classList.remove('blink'); }, 260);
+    }
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      if (CX.reduced) return;
+      blinkTimer = setTimeout(function () {
+        if (CX.pageVisible && (state === 'scan' || state === 'lock')) blink();
+        scheduleBlink();
+      }, 6000 + Math.random() * 4000);
+    }
+    var pulseRing = CX.$('#sensor-pulse');
+    function pulse() {
+      if (CX.reduced || !pulseRing) return;
+      pulseRing.classList.remove('go'); void pulseRing.getBoundingClientRect(); pulseRing.classList.add('go');
+    }
+
+    /* ---- Mobilde iletişim formu görünürken küçük göz gizlenir ---- */
+    var contact = CX.$('#iletisim');
+    if (contact && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { contactSeen = en[0].isIntersecting; }, { threshold: 0.05 }).observe(contact);
+    }
+
+    /* ---- CAL için dış arayüz ---- */
+    CX.sensor = {
+      /** mod: scan | lock | listen | analyze | respond | unknown | null (otomatik) */
+      setMode: function (m) {
+        clearTimeout(unknownTimer);
+        mode = MODES[m] ? m : null;
+        if (mode === 'unknown') unknownTimer = setTimeout(function () { mode = null; start(); }, 900);
+        start();
+      },
+      getMode: function () { return state; },
+      /** Ekran koordinatına bak; null → imleç takibine dön */
+      lookAt: function (x, y) { look = (typeof x === 'number' && typeof y === 'number') ? { x: x, y: y } : null; start(); },
+      lookAtEl: function (el) {
+        if (!el || !el.getBoundingClientRect) { look = null; return; }
+        var r = el.getBoundingClientRect();
+        look = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; start();
+      },
+      blink: blink,
+      pulse: pulse,
+      /** CAL panel yuvası: eleman verilirse göz oraya uçar, null → yerine döner */
+      dockTo: function (el) { slotEl = el || null; start(); }
+    };
+    scheduleBlink();
     setState('scan');
     applyPlace(true);
     wrap.classList.add('ready');

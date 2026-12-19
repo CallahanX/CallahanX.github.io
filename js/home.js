@@ -158,6 +158,7 @@
       return CX.$$(FOCUSABLE, drawer).filter(function (n) { return n.offsetParent !== null; });
     }
     function open() {
+      document.dispatchEvent(new CustomEvent('cx:overlay'));
       clearTimeout(hideTimer);
       lastFocus = document.activeElement;
       drawer.hidden = false; scrim.hidden = false;

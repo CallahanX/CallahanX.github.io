@@ -27,7 +27,7 @@
       out: function () {
         var lines = [[L({ tr: 'Kullanılabilir komutlar:', en: 'Available commands:' }), 'head']];
         ORDER.forEach(function (k) {
-          var name = k === 'aws' ? 'aws s3 ls' : k;
+          var name = k === 'aws' ? 'aws s3 ls' : k === 'cal' ? 'cal <soru>' : k;
           var pad = name; while (pad.length < 12) pad += ' ';
           lines.push(['  ' + pad + L(CMDS[k].desc), '']);
         });
@@ -194,6 +194,15 @@
         ];
       }
     },
+    cal: {
+      desc: { tr: "CAL'a soru sor (örn. cal stajların neler)", en: 'ask CAL (e.g. cal what internships)' },
+      out: function (args) {
+        var q = args.join(' ').trim();
+        if (!q) return [[L({ tr: 'kullanım: cal <soru>   örn. cal stajların neler', en: 'usage: cal <question>   e.g. cal where did you study' }), 'warn']];
+        var hit = CX.cal && CX.cal.match ? CX.cal.match(q) : null;
+        return [['CAL › ' + (CX.cal ? CX.cal.answer(q) : '…'), hit ? 'info' : 'warn']];
+      }
+    },
     hiz: {
       desc: { tr: 'güvenlik komutları yazma hızı testi', en: 'security command typing speed test' },
       out: null // özel mod
@@ -203,7 +212,7 @@
       out: null
     }
   };
-  var ORDER = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
   var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws s3 ls', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
   var HIZ_POOL = [
