@@ -171,6 +171,8 @@
         { label: t('pal.term'), group: t('pal.g.nav'), run: go('terminal') },
         { label: t('pal.contact'), group: t('pal.g.nav'), run: go('iletisim') },
         { label: t('pal.edu'), group: t('pal.g.page'), run: function () { location.href = 'egitim.html'; } },
+        { label: t('pal.article'), group: t('pal.g.page'), run: function () { location.href = 'makale.html'; } },
+        { label: t('pal.amiral'), group: t('pal.g.page'), run: function () { location.href = 'amiral.html'; } },
         { label: t('pal.lang'), group: t('pal.g.pref'), run: function () { if (CX.i18n) CX.i18n.toggle(); } },
         { label: 'GitHub', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.github, '_blank', 'noopener,noreferrer'); } },
         { label: 'LinkedIn', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.linkedin, '_blank', 'noopener,noreferrer'); } }

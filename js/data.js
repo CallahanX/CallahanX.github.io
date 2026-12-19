@@ -19,6 +19,7 @@
       // LinkedIn sertifikalar sayfası (tüm sertifika butonlarının varsayılan hedefi)
       linkedinCerts: LINKEDIN + '/details/certifications/',
       // "Kablodan Koda" makalesi: makalenin kendi URL'si varsa buraya yapıştırın
+      // "Kablodan Koda" makalesinin LinkedIn adresi (makale.html sonundaki buton)
       article: LINKEDIN + '/recent-activity/articles/',
       // Sertifika bazlı doğrudan bağlantılar (boş bırakılırsa linkedinCerts kullanılır)
       certSiberVatan: '',
@@ -47,25 +48,28 @@
     amiral: {
       title: 'Amiral Defence',
       kicker: { tr: 'Ana Vitrin · Web Mimarisi', en: 'Flagship · Web Architecture' },
-      status: { tr: 'Geliştiriliyor', en: 'In Development' },
-      statusKind: 'dev', // 'dev' | 'live' | 'rd'
+      status: { tr: 'Canlı Sandbox', en: 'Live Sandbox' },
+      statusKind: 'live', // 'dev' | 'live' | 'rd'
       summary: {
-        tr: '[Projenin bir-iki cümlelik özeti: ne çözdüğü, kimin için yapıldığı ve sizin rolünüz.]',
-        en: '[One or two sentence summary: what it solves, who it is for and your role.]'
+        tr: 'Kurgusal bir savunma ve havacılık şirketi (KALKAN) için geliştirilmiş, teknik ve kurumsal bir web sitesi konsepti. Kaydırdıkça katmanlarına ayrılan elektro-optik hedefleme podu ve etkileşimli mühendislik modülleri içerir.',
+        en: 'A technical, corporate website concept for a fictional defence and aerospace company (KALKAN). Features an electro-optical targeting pod that separates into layers on scroll and interactive engineering modules.'
       },
       architecture: [
-        { tr: '[Mimari yaklaşım 1, örn. sayfa ve bileşen yapısı]', en: '[Architecture point 1, e.g. page and component structure]' },
-        { tr: '[Mimari yaklaşım 2, örn. barındırma ve dağıtım]', en: '[Architecture point 2, e.g. hosting and deployment]' },
-        { tr: '[Mimari yaklaşım 3, örn. güvenlik / performans kararları]', en: '[Architecture point 3, e.g. security / performance decisions]' }
+        { tr: 'Framework\'süz, tek sayfa Vanilla JS mimarisi (ES modülleri)', en: 'Framework-free single-page Vanilla JS architecture (ES modules)' },
+        { tr: 'Three.js dinamik import ile yüklenir; erişilemezse 2D görünüme düşer', en: 'Three.js loaded via dynamic import, with a 2D fallback if unavailable' },
+        { tr: 'TR / EN dil desteği ve erişilebilir ARIA etiketleri', en: 'TR / EN language support and accessible ARIA labels' }
       ],
       design: [
-        { tr: '[Tasarım detayı 1, örn. tipografi ve renk sistemi]', en: '[Design detail 1, e.g. typography and colour system]' },
-        { tr: '[Tasarım detayı 2, örn. özel etkileşimler]', en: '[Design detail 2, e.g. custom interactions]' },
-        { tr: '[Tasarım detayı 3, örn. mobil uyum]', en: '[Design detail 3, e.g. responsive behaviour]' }
+        { tr: 'Kaydırmaya bağlı exploded view: beş malzeme katmanı', en: 'Scroll-driven exploded view: five material layers' },
+        { tr: 'Termal kamera HUD önizlemesi ve malzeme mikro-yapı laboratuvarı', en: 'Thermal camera HUD preview and material micro-structure lab' },
+        { tr: 'Filtrelenebilir ürün kataloğu, menzil simülatörü, tedarik formu', en: 'Filterable product catalogue, range simulator, procurement form' }
       ],
-      tech: ['HTML5', 'CSS3', 'JavaScript'],
-      screenshots: [],
-      liveUrl: '',
+      tech: ['JavaScript (ES Modules)', 'Three.js', 'HTML5', 'CSS3', 'i18n TR/EN'],
+      screenshots: [
+        { src: 'img/amiral-1.jpg', alt: { tr: 'Amiral Defence ana ekranı', en: 'Amiral Defence hero screen' } }
+      ],
+      // Site içi canlı önizleme sayfası (proje: /projects/amiral-defence/)
+      liveUrl: 'amiral.html',
       sourceUrl: 'https://github.com/CallahanX'
     }
   };

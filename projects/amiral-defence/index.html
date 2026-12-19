@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALKAN Savunma & Aerospace — K-900 Atmaca-Gözü</title>
+<meta name="claude:search" content="Kurgusal bir savunma ve havacılık şirketi için koyu ve açık bölümlü, teknik kurumsal web sitesi konsepti. Kaydırdıkça beş malzeme katmanına ayrılan elektro-optik hedefleme podu, termal kamera HUD önizlemesi, malzeme mikro-yapı laboratuvarı, filtrelenebilir ürün kataloğu, menzil simülatörü ve tedarik başvuru formu içerir. Türkçe ve İngilizce dil desteklidir; Apple tarzı exploded view ürün sayfasına benzer.">
+<meta name="description" content="KALKAN Savunma & Aerospace Sistemleri A.Ş. — çok spektrumlu elektro-optik sistemler, otonom sürü zekası ve radyasyona dayanıklı elektronik harp mimarileri.">
+<meta name="theme-color" content="#07090E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307090E'/%3E%3Cpath d='M32 6 54 14v18c0 13-9 22-22 27C19 54 10 45 10 32V14z' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Cpath d='M25 20v24M25 32l12-12M28 30l10 14' stroke='%23F59E0B' stroke-width='4' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Three.js (ES module) — app.js içinden dinamik import() ile yüklenir. Erişilemezse 2D görünüm devrede kalır. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SVG SYMBOLS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgShield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#38BDF8"/><stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M32 3 57 12v19.5C57 46 47 56 32 61 17 56 7 46 7 31.5V12z" fill="none" stroke="url(#lgShield)" stroke-width="2.6"/>
+    <path d="M32 9.5 51 16.4v15.1C51 42.6 43.6 50.4 32 54.6 20.4 50.4 13 42.6 13 31.5V16.4z" fill="rgba(56,189,248,.08)" stroke="rgba(56,189,248,.35)" stroke-width="1"/>
+    <path d="M24 19v26" stroke="#E6EDF5" stroke-width="4" stroke-linecap="square"/>
+    <path d="M26 32 39 19M29.5 29.5 40 45" stroke="#F59E0B" stroke-width="4" stroke-linecap="square" fill="none"/>
+    <circle cx="32" cy="9.5" r="1.6" fill="#F59E0B"/>
+    <path d="M7 31.5h4M53 31.5h4" stroke="#38BDF8" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><path d="M4 20a10 10 0 0 1 0-14M8 16a5 5 0 0 1 0-6M13 4l7 7-3 3-7-7zM10 10l-2 2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path d="M3 8h18M5 12h14M3 16h18M7 20h10" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-jam" viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-tank" viewBox="0 0 32 24"><path d="M4 16h24l-2 4H6zM8 16V12h14l4 4M12 12V9h8v3M20 10h9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-drone" viewBox="0 0 32 24"><path d="M16 9v6M6 12h20M6 12l-3-3M26 12l3-3M6 12l-3 3M26 12l3 3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 32 24"><path d="M3 15h26l-4 5H7zM8 15v-4h12v4M12 11V6h4v5M20 13h5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<!-- ============ 1. STATUS STRIP ============ -->
+<div class="strip" role="region" aria-label="Sistem durumu" data-i18n-aria="a.strip">
+  <div class="strip-track" id="stripTrack">
+    <span data-i18n="strip.loc">ANKARA TEKNOKENT &amp; SİNCAN HAVACILIK OSB</span>
+    <span data-i18n="strip.cert">MIL-STD-810H / AS9100D SERTİFİKALI</span>
+    <span><i class="dot"></i><span data-i18n="strip.status">SİSTEM DURUMU:</span> <b class="ok" data-i18n="strip.op">OPERASYONEL</b></span>
+    <span>UTC <b class="js-utc">--:--:--</b></span>
+    <span>LAT <b>39.9208° N</b> · LON <b>32.8541° E</b></span>
+    <span data-i18n="strip.link">VERİ BAĞI: AES-256 ● AKTİF</span>
+    <span>SAT-LINK <b class="js-sat">-71.4 dBm</b></span>
+    <span data-i18n="strip.uptime">ÇALIŞMA SÜRESİ: 99.998%</span>
+  </div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="KALKAN Defense">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-t"><b>KALKAN</b><small>DEFENSE &amp; AEROSPACE</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Ana menü" data-i18n-aria="a.main">
+      <a href="#systems" data-i18n="nav.systems">Sistemler</a>
+      <a href="#k900" data-i18n="nav.k900">K-900 Kesit Analizi</a>
+      <a href="#materials" data-i18n="nav.materials">Malzeme Bilimi</a>
+      <a href="#simulation" data-i18n="nav.sim">Simülasyon &amp; Test</a>
+      <a href="#rnd" data-i18n="nav.rnd">Ar-Ge &amp; Kariyer</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" class="on" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-p" href="#contact" data-i18n="nav.cta">Taktik Brifing Talebi</a>
+      <button class="burger" id="burger" type="button" aria-label="Menü" data-i18n-aria="a.menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 2. HERO ============ -->
+<section id="hero">
+  <canvas id="heroBg" aria-hidden="true"></canvas>
+  <div class="wrap hero-g">
+    <div>
+      <div class="hero-meta">
+        <span><i></i><span data-i18n="hero.meta1">TIER-1 SAVUNMA &amp; HAVACILIK</span></span>
+        <span class="js-coord">39°55'15"N 32°51'15"E</span>
+      </div>
+      <h1 class="h1"><span data-i18n="hero.t1">GÖRÜNMEYENİ TESPİT ET.</span><span class="hl" data-i18n="hero.t2">HAKİMİYETİ KUR.</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Hava, kara ve uzay platformları için yeni nesil çok spektrumlu elektro-optik sistemler, otonom sürü zekası ve radyasyona dayanıklı elektronik harp mimarileri.</p>
+      <div class="hero-cta">
+        <a class="btn btn-p" href="#k900"><span data-i18n="hero.cta1">K-900 Kesit Analizini Başlat</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-g" href="#systems" data-i18n="hero.cta2">Sistem Kataloğu</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>140 TOPS</b><small data-i18n="hero.s1">Uçta yapay zeka</small></div>
+        <div><b>45 km</b><small data-i18n="hero.s2">Teşhis menzili</small></div>
+        <div><b>&lt;1.5 µrad</b><small data-i18n="hero.s3">Stabilizasyon</small></div>
+        <div><b>−55/+85°C</b><small data-i18n="hero.s4">Çalışma aralığı</small></div>
+      </div>
+    </div>
+
+    <div class="hud" role="group" aria-label="Canlı Hedefleme HUD Önizlemesi" data-i18n-aria="a.hud">
+      <div class="hud-top">
+        <span><b>K-900</b> · <span data-i18n="hud.title">CANLI HEDEFLEME ÖNİZLEMESİ</span></span>
+        <span class="rec">REC</span>
+      </div>
+      <div class="hud-screen"><canvas id="hudCanvas" role="img" aria-label="Hedefleme görüntüsü — tıklayarak hedefe kilitlenin" data-i18n-aria="a.hudcv"></canvas></div>
+      <div class="hud-ctrl">
+        <div class="seg" role="group" aria-label="Sensör modu" data-i18n-aria="a.sensor">
+          <button type="button" data-mode="eo" class="on">EO</button>
+          <button type="button" data-mode="ir">IR</button>
+          <button type="button" data-mode="nv" data-i18n="hud.nv">GECE</button>
+        </div>
+        <div class="zoom">
+          <label for="zoom" data-i18n="hud.zoom">ZOOM</label>
+          <input type="range" id="zoom" min="1" max="24" step="0.1" value="4">
+          <output id="zoomOut" for="zoom">4.0×</output>
+        </div>
+        <button type="button" class="lock-btn" id="lockBtn" aria-pressed="false">HEDEFE KİLİTLEN</button>
+      </div>
+      <div class="hud-foot">
+        <span><span data-i18n="hud.status">DURUM</span>: <b id="hudState">TARANIYOR</b></span>
+        <span>RNG <b id="hudRng">12.48 km</b></span>
+        <span>AZ <b id="hudAz">214.6°</b> EL <b id="hudEl">-12.3°</b></span>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#k900" aria-label="Aşağı kaydır" data-i18n-aria="a.scroll"><span data-i18n="hero.scroll">KAYDIR</span><i></i></a>
+</section>
+
+<!-- ============ 3. K-900 EXPLODED VIEW ============ -->
+<section id="k900" aria-labelledby="k900Title">
+  <div class="wrap k-intro">
+    <div class="sec-head">
+      <div>
+        <span class="tag" data-i18n="k.tag">Amiral Gemisi Ürün · K-900</span>
+        <h2 class="h2" id="k900Title" data-i18n="k.title">ATMACA-GÖZÜ Elektro-Optik Hedefleme Podu</h2>
+      </div>
+      <p class="lead" data-i18n="k.lead">Sayfayı kaydırdıkça K-900 beş iç malzeme katmanına ayrılır. Her katmanın malzeme bileşimi, termal/mekanik dayanımı ve mühendislik notu sağ panelde canlı güncellenir. Dilerseniz doğrudan katman butonlarıyla odaklanın.</p>
+    </div>
+  </div>
+
+  <div class="k-track" id="kTrack">
+    <div class="k-stage" id="kStage">
+      <!-- step list -->
+      <div class="k-steps" id="kSteps">
+        <h3 data-i18n="k.layers">KATMAN İNDEKSİ</h3>
+        <!-- filled by JS -->
+        <div class="k-prog">
+          <div class="bar"><i id="kProgBar"></i></div>
+          <div class="lbl"><span data-i18n="k.explode">AYRIŞMA</span><span id="kProgTxt">0%</span></div>
+        </div>
+      </div>
+
+      <!-- viewer -->
+      <div class="k-view">
+        <div class="k-hud tl">K-900 / ATMACA-GÖZÜ<br><span data-i18n="k.hud1">PATLATILMIŞ GÖRÜNÜM</span> · <b id="kHudL">L1/05</b></div>
+        <div class="k-hud tr">SCALE 1:4.2<br>Δ EXPLODE <b id="kHudE">0.000</b></div>
+        <div class="k-hud bl">DWG KLK-K900-ASM-001 REV.F<br><span data-i18n="k.hud2">BİRİM: MİLİMETRE</span></div>
+        <div class="k-hud br">SCROLL <b id="kHudS">0.0%</b><br>FPS <b id="kHudF">60</b></div>
+
+        <!-- Three.js PBR sahnesi (WebGL yoksa aşağıdaki #podSvg yedek olarak görünür) -->
+        <canvas id="pod3dCanvas" role="img" aria-label="K-900 elektro-optik pod 3D patlatılmış görünüm" data-i18n-aria="a.pod3d"></canvas>
+        <div class="k3d-labels" id="k3dLabels" aria-hidden="true"></div>
+        <div class="k3d-hint" data-i18n="k.drag">SÜRÜKLEYEREK DÖNDÜRÜN</div>
+
+        <svg id="podSvg" viewBox="0 0 1000 620" role="img" aria-label="K-900 elektro-optik pod patlatılmış görünüm çizimi" data-i18n-aria="a.pod">
+          <defs>
+            <!-- titanium shell -->
+            <linearGradient id="tiTop" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="310">
+              <stop offset="0" stop-color="#3b4350"/>
+              <stop offset=".12" stop-color="#7d8896"/>
+              <stop offset=".34" stop-color="#e9eef3"/>
+              <stop offset=".52" stop-color="#c3ccd6"/>
+              <stop offset=".8" stop-color="#9aa6b4"/>
+              <stop offset="1" stop-color="#8994a3"/>
+            </linearGradient>
+            <linearGradient id="tiBot" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="310">
+              <stop offset="0" stop-color="#1f252e"/>
+              <stop offset=".25" stop-color="#4b5462"/>
+              <stop offset=".7" stop-color="#717d8c"/>
+              <stop offset="1" stop-color="#848fa0"/>
+            </linearGradient>
+            <linearGradient id="tiInner" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1e2530"/><stop offset="1" stop-color="#3a4452"/>
+            </linearGradient>
+            <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4b5563"/><stop offset=".3" stop-color="#d7dde4"/><stop offset=".55" stop-color="#9aa3ae"/><stop offset="1" stop-color="#394150"/>
+            </linearGradient>
+            <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4b5563"/><stop offset=".35" stop-color="#e2e8f0"/><stop offset=".6" stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7c2d12"/><stop offset=".3" stop-color="#f59e0b"/><stop offset=".45" stop-color="#fde3b5"/><stop offset=".7" stop-color="#c2610c"/><stop offset="1" stop-color="#5a230b"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>
+            </linearGradient>
+            <linearGradient id="aln" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ece9df"/><stop offset=".55" stop-color="#cfcabb"/><stop offset="1" stop-color="#a39e8c"/>
+            </linearGradient>
+            <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2b3341"/><stop offset="1" stop-color="#0b0f16"/>
+            </linearGradient>
+            <linearGradient id="dewar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#334155"/><stop offset=".25" stop-color="#cbd5e1"/><stop offset=".45" stop-color="#f8fafc"/><stop offset=".7" stop-color="#94a3b8"/><stop offset="1" stop-color="#1e293b"/>
+            </linearGradient>
+            <linearGradient id="laser" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#450a0a"/><stop offset=".35" stop-color="#b91c1c"/><stop offset=".5" stop-color="#fca5a5"/><stop offset=".7" stop-color="#991b1b"/><stop offset="1" stop-color="#2a0505"/>
+            </linearGradient>
+            <linearGradient id="lensG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0c4a6e" stop-opacity=".9"/><stop offset=".5" stop-color="#7dd3fc" stop-opacity=".75"/><stop offset="1" stop-color="#075985" stop-opacity=".9"/>
+            </linearGradient>
+            <radialGradient id="sapph" cx=".36" cy=".32" r=".75">
+              <stop offset="0" stop-color="#f0fbff" stop-opacity=".95"/>
+              <stop offset=".18" stop-color="#9be1ff" stop-opacity=".85"/>
+              <stop offset=".5" stop-color="#1798d6" stop-opacity=".72"/>
+              <stop offset=".85" stop-color="#0b3f62" stop-opacity=".88"/>
+              <stop offset="1" stop-color="#05253b" stop-opacity=".95"/>
+            </radialGradient>
+            <linearGradient id="dlc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+            <radialGradient id="fogG" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#0f172a"/><stop offset=".7" stop-color="#1e293b"/><stop offset="1" stop-color="#475569"/>
+            </radialGradient>
+            <pattern id="hex" width="14" height="24.25" patternUnits="userSpaceOnUse" patternTransform="scale(.7)">
+              <path d="M7 0 14 4.04v8.08L7 16.17 0 12.12V4.04zM7 16.17v8.08M0 4.04-7 0M14 4.04 21 0" fill="none" stroke="#0f172a" stroke-opacity=".16" stroke-width=".8"/>
+            </pattern>
+            <pattern id="fpa" width="3" height="3" patternUnits="userSpaceOnUse">
+              <rect width="3" height="3" fill="#1e1b4b"/><rect width="2.2" height="2.2" fill="#6d28d9"/>
+            </pattern>
+            <pattern id="vent" width="6" height="6" patternUnits="userSpaceOnUse">
+              <rect width="6" height="6" fill="#2a313c"/><rect x="1" width="3" height="6" fill="#0d1117"/>
+            </pattern>
+            <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#0f172a" flood-opacity=".28"/>
+            </filter>
+            <filter id="glowR" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="boardClip"><rect x="0" y="0" width="210" height="88" rx="4"/></clipPath>
+            <path id="shellPath" d="M306 222 L792 222 C834 223 866 240 888 272 L896 310 L306 310 Z"/>
+            <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#475569"/></marker>
+          </defs>
+
+          <!-- axis & ground -->
+          <g id="axis" stroke="#64748b" stroke-opacity=".5">
+            <line x1="10" y1="310" x2="990" y2="310" stroke-dasharray="18 6 3 6" stroke-width="1"/>
+            <g id="axisTicks"></g>
+          </g>
+          <ellipse cx="560" cy="560" rx="380" ry="16" fill="#0f172a" opacity=".07" id="groundShadow"/>
+
+          <!-- scanning line -->
+          <g opacity=".5" pointer-events="none"><rect class="scanline" x="-40" y="40" width="2" height="540" fill="#F59E0B" opacity=".35"/></g>
+
+          <!-- ========== LAYER 5 : AI / EW BOARD ========== -->
+          <g class="part" id="pBoard" data-l="4">
+            <g transform="translate(598 262)">
+              <!-- heat sink fins (below board, visible when exploded) -->
+              <g transform="translate(-8 92) skewX(-24)" opacity=".95">
+                <rect x="0" y="0" width="210" height="14" fill="url(#steelH)"/>
+                <g id="finLines" stroke="#334155" stroke-width="1.2"></g>
+              </g>
+              <g transform="skewX(-24)">
+                <rect x="0" y="0" width="210" height="88" rx="4" fill="url(#aln)" stroke="#a16207" stroke-width="1.2"/>
+                <g clip-path="url(#boardClip)">
+                  <g id="traces" fill="none" stroke="url(#gold)" stroke-width="1.1" opacity=".9"></g>
+                  <g id="tracesFlow" fill="none" stroke="#38BDF8" stroke-width="1.3" class="flow" opacity="0"></g>
+                </g>
+                <!-- FPGA -->
+                <rect x="70" y="18" width="52" height="52" rx="3" fill="url(#chip)" stroke="#f59e0b" stroke-width=".8"/>
+                <rect x="78" y="26" width="36" height="36" rx="2" fill="none" stroke="#475569" stroke-width=".6"/>
+                <text x="96" y="42" font-size="6.5" fill="#cbd5e1" text-anchor="middle">KC-FPGA</text>
+                <text x="96" y="51" font-size="5" fill="#64748b" text-anchor="middle">RT-7K · RAD</text>
+                <!-- NPU -->
+                <rect x="132" y="14" width="40" height="40" rx="3" fill="url(#chip)" stroke="#38BDF8" stroke-width=".8"/>
+                <text x="152" y="36" font-size="6.5" fill="#7dd3fc" text-anchor="middle">NPU</text>
+                <text x="152" y="44" font-size="4.6" fill="#64748b" text-anchor="middle">140 TOPS</text>
+                <!-- memory -->
+                <g fill="url(#chip)" stroke="#334155" stroke-width=".5">
+                  <rect x="18" y="12" width="14" height="22" rx="1"/><rect x="36" y="12" width="14" height="22" rx="1"/>
+                  <rect x="18" y="52" width="14" height="22" rx="1"/><rect x="36" y="52" width="14" height="22" rx="1"/>
+                  <rect x="132" y="60" width="18" height="14" rx="1"/><rect x="154" y="60" width="18" height="14" rx="1"/>
+                </g>
+                <!-- crypto module -->
+                <rect x="180" y="20" width="22" height="30" rx="2" fill="#1e293b" stroke="#22c55e" stroke-width=".7"/>
+                <text x="191" y="38" font-size="4.6" fill="#86efac" text-anchor="middle">AES</text>
+                <!-- LEDs -->
+                <circle class="led" cx="186" cy="62" r="2" fill="#22c55e"/>
+                <circle class="led" cx="194" cy="62" r="2" fill="#f59e0b"/>
+                <circle class="led" cx="186" cy="70" r="2" fill="#38BDF8"/>
+                <!-- edge connector -->
+                <rect x="-6" y="24" width="8" height="40" fill="url(#gold)"/>
+              </g>
+              <!-- MIL-DTL-38999 circular connectors -->
+              <g transform="translate(212 10)">
+                <rect x="-4" y="0" width="22" height="70" rx="3" fill="url(#steelH)"/>
+                <circle cx="7" cy="18" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="7" cy="18" r="3" fill="#f59e0b"/>
+                <circle cx="7" cy="48" r="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                <circle cx="7" cy="48" r="3" fill="#38BDF8"/>
+              </g>
+            </g>
+            <!-- callout -->
+            <g class="callout" data-c="4">
+              <line x1="700" y1="352" x2="700" y2="452" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="700" cy="352" r="4" fill="#F59E0B" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="560" y="452" width="280" height="54" rx="6" fill="#0B1220"/>
+              <text x="576" y="474" font-size="12" fill="#38BDF8" font-weight="600">L5 · AlN / RAD-FPGA</text>
+              <text x="576" y="494" font-size="12.5" fill="#fff" class="cl-t" data-k="4">KalkanCore YZ &amp; EH Kartı</text>
+            </g>
+          </g>
+
+          <!-- ========== LAYER 4 : THERMAL CORE + LASER ========== -->
+          <g class="part" id="pCore" data-l="3">
+            <!-- laser beam -->
+            <line class="beam" id="laserBeam" x1="336" y1="368" x2="-60" y2="368" stroke="#ef4444" stroke-width="2.4" filter="url(#glowR)"/>
+            <!-- telescope barrel -->
+            <rect x="330" y="266" width="76" height="88" rx="6" fill="url(#steel)" stroke="#334155" stroke-width="1"/>
+            <g stroke="#334155" stroke-width=".8" opacity=".7">
+              <line x1="348" y1="266" x2="348" y2="354"/><line x1="368" y1="266" x2="368" y2="354"/><line x1="388" y1="266" x2="388" y2="354"/>
+            </g>
+            <!-- lens stack -->
+            <ellipse cx="334" cy="310" rx="7" ry="40" fill="url(#lensG)" stroke="#0c4a6e"/>
+            <ellipse cx="350" cy="310" rx="5" ry="34" fill="url(#lensG)" stroke="#0c4a6e" opacity=".9"/>
+            <ellipse cx="364" cy="310" rx="4" ry="28" fill="url(#lensG)" stroke="#0c4a6e" opacity=".85"/>
+            <!-- dewar -->
+            <rect x="410" y="258" width="74" height="104" rx="12" fill="url(#dewar)" stroke="#1e293b" stroke-width="1"/>
+            <rect x="416" y="292" width="14" height="36" rx="2" fill="#0b1220"/>
+            <rect x="418" y="296" width="10" height="28" fill="url(#fpa)"/>
+            <text x="456" y="286" font-size="9" fill="#0f172a" text-anchor="middle" font-weight="700">77 K</text>
+            <text x="456" y="298" font-size="6" fill="#334155" text-anchor="middle">MCT FPA</text>
+            <text x="456" y="306" font-size="6" fill="#334155" text-anchor="middle">1280×1024</text>
+            <g stroke="#1e293b" stroke-width=".7" opacity=".6">
+              <line x1="440" y1="318" x2="474" y2="318"/><line x1="440" y1="324" x2="474" y2="324"/><line x1="440" y1="330" x2="474" y2="330"/>
+            </g>
+            <!-- stirling cooler -->
+            <rect x="488" y="276" width="50" height="68" rx="9" fill="url(#steel)" stroke="#1e293b"/>
+            <g id="stirFins" stroke="#1e293b" stroke-width="1.6"></g>
+            <rect x="538" y="298" width="12" height="24" rx="3" fill="url(#copper)"/>
+            <!-- laser designator tube -->
+            <rect x="336" y="360" width="190" height="17" rx="8.5" fill="url(#laser)" stroke="#450a0a" stroke-width=".8"/>
+            <rect x="500" y="356" width="34" height="25" rx="4" fill="url(#steel)"/>
+            <text x="420" y="372" font-size="7" fill="#fee2e2" font-weight="600">Nd:YAG 1064nm</text>
+            <!-- callout -->
+            <g class="callout" data-c="3">
+              <line x1="456" y1="258" x2="476" y2="150" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="456" cy="258" r="4" fill="#F59E0B" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="356" y="96" width="300" height="54" rx="6" fill="#0B1220"/>
+              <text x="372" y="118" font-size="12" fill="#38BDF8" font-weight="600">L4 · HgCdTe + Nd:YAG</text>
+              <text x="372" y="138" font-size="12.5" fill="#fff" class="cl-t" data-k="3">Kriyojenik MWIR Çekirdek</text>
+            </g>
+          </g>
+
+          <!-- ========== LAYER 3 : GIMBAL ========== -->
+          <g class="part" id="pGimbal" data-l="2">
+            <!-- base plate -->
+            <rect x="296" y="232" width="18" height="156" rx="4" fill="url(#steelH)" stroke="#334155"/>
+            <!-- yoke ring -->
+            <ellipse cx="262" cy="310" rx="36" ry="76" fill="none" stroke="url(#copper)" stroke-width="10"/>
+            <ellipse cx="262" cy="310" rx="36" ry="76" fill="none" stroke="#5a230b" stroke-width="1" opacity=".6"/>
+            <!-- rotating elevation ring -->
+            <g class="wob"><ellipse cx="262" cy="310" rx="64" ry="20" fill="none" stroke="url(#steel)" stroke-width="7"/><ellipse cx="262" cy="310" rx="64" ry="20" fill="none" stroke="#1e293b" stroke-width=".8"/></g>
+            <!-- FOG coil -->
+            <circle cx="262" cy="310" r="32" fill="url(#fogG)" stroke="#0f172a"/>
+            <g id="fogRings" fill="none" stroke="#38BDF8" class="spin"></g>
+            <circle cx="262" cy="310" r="9" fill="#0b1220" stroke="#f59e0b" stroke-width="1.5"/>
+            <circle cx="262" cy="310" r="3" fill="#F59E0B"/>
+            <!-- torque motors -->
+            <g fill="url(#copper)" stroke="#5a230b" stroke-width=".8">
+              <rect x="248" y="224" width="28" height="18" rx="3"/>
+              <rect x="248" y="378" width="28" height="18" rx="3"/>
+              <rect x="214" y="300" width="14" height="20" rx="2"/>
+              <rect x="296" y="300" width="14" height="20" rx="2"/>
+            </g>
+            <g stroke="#3b1505" stroke-width=".7"><line x1="254" y1="228" x2="254" y2="238"/><line x1="262" y1="228" x2="262" y2="238"/><line x1="270" y1="228" x2="270" y2="238"/><line x1="254" y1="382" x2="254" y2="392"/><line x1="262" y1="382" x2="262" y2="392"/><line x1="270" y1="382" x2="270" y2="392"/></g>
+            <!-- callout -->
+            <g class="callout" data-c="2">
+              <line x1="262" y1="396" x2="262" y2="470" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="262" cy="396" r="4" fill="#F59E0B" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="112" y="470" width="300" height="54" rx="6" fill="#0B1220"/>
+              <text x="128" y="492" font-size="12" fill="#38BDF8" font-weight="600">L3 · CuBe2 + FOG</text>
+              <text x="128" y="512" font-size="12.5" fill="#fff" class="cl-t" data-k="2">4 Eksenli Jiroskopik Gimbal</text>
+            </g>
+          </g>
+
+          <!-- ========== LAYER 1 : SHELL (two halves) ========== -->
+          <g class="part" id="pShellBot" data-l="0">
+            <g transform="matrix(1 0 0 -1 0 620)">
+              <use href="#shellPath" fill="url(#tiBot)"/>
+              <use href="#shellPath" fill="url(#hex)"/>
+              <!-- ventral fin -->
+              <path d="M806 224 L846 182 L872 182 L866 262 Z" fill="url(#tiBot)" stroke="#1f252e" stroke-width="1"/>
+              <!-- chin sensor fairing -->
+              <path d="M520 222 L540 206 L640 206 L660 222 Z" fill="#3b4350" stroke="#1f252e"/>
+              <rect x="560" y="210" width="40" height="8" rx="2" fill="#0b1220"/>
+              <g stroke="#0f172a" stroke-opacity=".35" stroke-width="1"><line x1="430" y1="222" x2="430" y2="310"/><line x1="570" y1="222" x2="570" y2="310"/><line x1="710" y1="222" x2="710" y2="310"/></g>
+              <rect x="300" y="222" width="14" height="88" fill="#2b313b"/>
+              <g class="rivets" data-y="230"></g>
+            </g>
+            <!-- inner face line -->
+            <line x1="306" y1="310" x2="896" y2="310" stroke="#0b1220" stroke-width="2"/>
+            <!-- callout (alt kabuğa taşındı: üst kabukla birlikte -128px yukarı kayınca viewBox dışına taşıyordu) -->
+            <g class="callout" data-c="0">
+              <line x1="720" y1="402" x2="720" y2="466" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="720" cy="400" r="4" fill="#F59E0B" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="560" y="466" width="300" height="54" rx="6" fill="#0B1220"/>
+              <text x="576" y="488" font-size="12" fill="#38BDF8" font-weight="600">L1 · Ti-6Al-4V + RAM</text>
+              <text x="576" y="508" font-size="12.5" fill="#fff" class="cl-t" data-k="0">Bütünleşik Sistem &amp; Dış Kabuk</text>
+            </g>
+          </g>
+
+          <g class="part" id="pShellTop" data-l="0">
+            <use href="#shellPath" fill="url(#tiTop)"/>
+            <use href="#shellPath" fill="url(#hex)"/>
+            <!-- pylon & lugs -->
+            <path d="M468 222 L492 186 L688 186 L712 222 Z" fill="url(#tiTop)" stroke="#3b4350" stroke-width="1"/>
+            <rect x="500" y="170" width="26" height="18" rx="3" fill="url(#steel)" stroke="#334155"/>
+            <circle cx="513" cy="178" r="4" fill="#0f172a"/>
+            <rect x="654" y="170" width="26" height="18" rx="3" fill="url(#steel)" stroke="#334155"/>
+            <circle cx="667" cy="178" r="4" fill="#0f172a"/>
+            <text x="590" y="206" font-size="8" fill="#334155" text-anchor="middle">NATO 14" LUG · MIL-A-8591</text>
+            <!-- tail fin -->
+            <path d="M806 224 L846 168 L874 168 L866 262 Z" fill="url(#tiTop)" stroke="#3b4350" stroke-width="1"/>
+            <!-- front flange -->
+            <rect x="300" y="222" width="14" height="88" fill="#4b5563"/>
+            <rect x="300" y="222" width="3" height="88" fill="#e2e8f0" opacity=".7"/>
+            <!-- panel lines -->
+            <g stroke="#0f172a" stroke-opacity=".35" stroke-width="1">
+              <line x1="430" y1="222" x2="430" y2="310"/><line x1="570" y1="222" x2="570" y2="310"/><line x1="710" y1="222" x2="710" y2="310"/>
+            </g>
+            <!-- access hatch -->
+            <rect x="590" y="240" width="92" height="44" rx="5" fill="none" stroke="#0f172a" stroke-opacity=".4"/>
+            <g fill="#0f172a" fill-opacity=".45"><circle cx="596" cy="246" r="1.6"/><circle cx="676" cy="246" r="1.6"/><circle cx="596" cy="278" r="1.6"/><circle cx="676" cy="278" r="1.6"/></g>
+            <!-- vents -->
+            <rect x="726" y="248" width="46" height="34" rx="3" fill="url(#vent)" opacity=".85"/>
+            <!-- stencil -->
+            <text x="448" y="272" font-size="13" fill="#0f172a" fill-opacity=".55" font-weight="700" letter-spacing="2">KALKAN K-900</text>
+            <text x="448" y="288" font-size="8" fill="#0f172a" fill-opacity=".45" letter-spacing="1.5">ATMACA-GÖZÜ · S/N 0417-TR</text>
+            <g class="rivets" data-y="230"></g>
+          </g>
+
+          <!-- ========== LAYER 2 : SAPPHIRE DOME ========== -->
+          <g class="part" id="pDome" data-l="1">
+            <ellipse cx="300" cy="310" rx="12" ry="90" fill="url(#steelH)" stroke="#334155"/>
+            <circle cx="266" cy="310" r="90" fill="url(#sapph)" stroke="#0b3f62" stroke-width="1.5"/>
+            <circle cx="266" cy="310" r="86" fill="none" stroke="url(#dlc)" stroke-width="2.5" opacity=".55"/>
+            <!-- sensor window -->
+            <rect x="206" y="276" width="56" height="64" rx="10" fill="#03263d" fill-opacity=".72" stroke="#7dd3fc" stroke-opacity=".7"/>
+            <rect x="214" y="284" width="40" height="48" rx="6" fill="none" stroke="#38BDF8" stroke-opacity=".35"/>
+            <circle cx="234" cy="364" r="11" fill="#2a0505" fill-opacity=".8" stroke="#fca5a5" stroke-opacity=".6"/>
+            <circle cx="234" cy="364" r="4" fill="#ef4444" opacity=".8"/>
+            <!-- highlights -->
+            <ellipse cx="236" cy="262" rx="36" ry="17" fill="#fff" opacity=".5" transform="rotate(-28 236 262)"/>
+            <path d="M200 350 A70 70 0 0 0 268 392" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+            <path d="M330 270 A80 80 0 0 1 340 340" fill="none" stroke="#e0f2fe" stroke-opacity=".3" stroke-width="2"/>
+            <!-- callout -->
+            <g class="callout" data-c="1">
+              <line x1="236" y1="228" x2="236" y2="150" stroke="#0f172a" stroke-width="1.2"/>
+              <circle cx="236" cy="228" r="4" fill="#F59E0B" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="186" y="96" width="300" height="54" rx="6" fill="#0B1220"/>
+              <text x="202" y="118" font-size="12" fill="#38BDF8" font-weight="600">L2 · Al₂O₃ + DLC</text>
+              <text x="202" y="138" font-size="12.5" fill="#fff" class="cl-t" data-k="1">Monokristal Safir Optik Küre</text>
+            </g>
+          </g>
+
+          <!-- active bracket -->
+          <g id="bracket" fill="none" stroke="#F59E0B" stroke-width="2.2" opacity="0" style="transition:opacity .4s">
+            <path id="brTL"/><path id="brTR"/><path id="brBL"/><path id="brBR"/>
+          </g>
+
+          <!-- dimensions -->
+          <g id="dims" font-size="11" fill="#475569" style="transition:opacity .5s">
+            <line x1="176" y1="560" x2="896" y2="560" stroke="#475569" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <line x1="176" y1="420" x2="176" y2="572" stroke="#94a3b8" stroke-dasharray="3 3"/>
+            <line x1="896" y1="420" x2="896" y2="572" stroke="#94a3b8" stroke-dasharray="3 3"/>
+            <rect x="476" y="550" width="120" height="20" fill="#F8FAFC"/>
+            <text x="536" y="564" text-anchor="middle" font-weight="600">L = 2 240 mm</text>
+            <line x1="950" y1="222" x2="950" y2="398" stroke="#475569" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <line x1="900" y1="222" x2="962" y2="222" stroke="#94a3b8" stroke-dasharray="3 3"/>
+            <line x1="900" y1="398" x2="962" y2="398" stroke="#94a3b8" stroke-dasharray="3 3"/>
+            <text x="966" y="314" font-weight="600" transform="rotate(90 966 314)" text-anchor="middle">Ø 380</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- technical panel -->
+      <aside class="k-panel" id="kPanel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. MATERIALS LAB ============ -->
+<section id="materials" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="tag" data-i18n="m.tag">İleri Malzeme Laboratuvarı</span>
+        <h2 class="h2" data-i18n="m.title">Malzeme Bilimi &amp; Mikro-Yapı Analizi</h2>
+      </div>
+      <p class="lead" data-i18n="m.lead">K-900 ve diğer platformlarda kullanılan dört kritik ileri malzemeyi atomik ölçekten makro dayanıma kadar karşılaştırın. Tüm değerler, referans 4340 alaşımlı çelik ile normalize edilmiştir.</p>
+    </div>
+    <div class="m-tabs rv" id="mTabs" role="tablist"></div>
+    <div class="m-body rv">
+      <div class="m-card m-micro">
+        <canvas id="microCanvas" width="640" height="640" role="img" aria-label="Mikro-yapı görüntüsü" data-i18n-aria="a.micro"></canvas>
+        <canvas id="mat3dCanvas" role="img" aria-label="3D PBR malzeme test küresi" data-i18n-aria="a.mat3d"></canvas>
+        <div class="m-ov"><div class="x"></div><span class="a" id="mOvA">SEM · 2500×</span><span class="c" id="mOvC">α+β</span><span class="b"><i></i><span id="mOvB">10 µm</span></span></div>
+      </div>
+      <div class="m-card" id="mInfo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SYSTEMS CATALOG ============ -->
+<section id="systems" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="tag" data-i18n="s.tag">Savunma Platformu Çözümleri</span>
+        <h2 class="h2" data-i18n="s.title">Çok Alanlı Sistem Kataloğu</h2>
+      </div>
+      <p class="lead" data-i18n="s.lead">Hava, kara ve elektromanyetik spektrumda görev yapan entegre platformlar. Her sistemin teknik şartnamesi; boyut çizimi, arayüz protokolleri ve uyumluluk matrisiyle birlikte görüntülenebilir.</p>
+    </div>
+    <div class="filters rv" id="filters" role="group" aria-label="Kategori filtresi" data-i18n-aria="a.filter"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ 6. SIMULATOR ============ -->
+<section id="simulation" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="tag" data-i18n="sim.tag">Saha Performansı</span>
+        <h2 class="h2" data-i18n="sim.title">K-900 Menzil Simülatörü</h2>
+      </div>
+      <p class="lead" data-i18n="sim.lead">Hava koşulunu, hedef tipini ve platform irtifasını seçin. Johnson kriterleri ve atmosferik sönümleme modeline göre tespit, teşhis ve tanımlama menzilleri anlık hesaplanır.</p>
+    </div>
+    <div class="sim rv">
+      <form class="sim-ctrl" id="simForm" onsubmit="return false">
+        <div class="fld">
+          <div class="l" data-i18n="sim.weather">HAVA KOŞULU</div>
+          <div class="opts c2" id="optWeather"></div>
+        </div>
+        <div class="fld">
+          <div class="l" data-i18n="sim.target">HEDEF TİPİ</div>
+          <div class="opts c3" id="optTarget"></div>
+        </div>
+        <div class="fld">
+          <label for="alt"><span data-i18n="sim.alt">PLATFORM İRTİFASI</span><output id="altOut">20.000 ft</output></label>
+          <input type="range" id="alt" min="5000" max="40000" step="500" value="20000">
+          <div class="sim-alt"><span data-i18n="sim.min">5.000 ft</span><span data-i18n="sim.max">40.000 ft</span></div>
+        </div>
+        <div class="sim-note" id="simNote"></div>
+      </form>
+      <div class="sim-main">
+        <div class="radar">
+          <canvas id="radarCanvas" width="640" height="640" role="img" aria-label="Menzil grafiği" data-i18n-aria="a.radar"></canvas>
+          <div class="rh">K-900 · <span data-i18n="sim.plot">MENZİL KONİSİ</span><br>MAX <b>100 km</b></div>
+        </div>
+        <div class="sim-out">
+          <div class="ro det"><small><span><i class="sw" style="background:#38BDF8"></i><span data-i18n="sim.det">TESPİT MENZİLİ</span></span><span>DRI-D</span></small><b><span id="oDet">0</span><em>km</em></b><div class="tr"><i id="bDet"></i></div></div>
+          <div class="ro rec"><small><span><i class="sw" style="background:#F59E0B"></i><span data-i18n="sim.rec">TEŞHİS MENZİLİ</span></span><span>DRI-R</span></small><b><span id="oRec">0</span><em>km</em></b><div class="tr"><i id="bRec"></i></div></div>
+          <div class="ro idn"><small><span><i class="sw" style="background:#e2e8f0"></i><span data-i18n="sim.idn">TANIMLAMA MENZİLİ</span></span><span>DRI-I</span></small><b><span id="oIdn">0</span><em>km</em></b><div class="tr"><i id="bIdn"></i></div></div>
+          <div class="ro snr" id="snrBox"><small><span data-i18n="sim.snr">SİNYAL-GÜRÜLTÜ ORANI</span><span>SNR</span></small><b><span id="oSnr">0</span><em>dB</em></b><div class="tr"><i id="bSnr"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7a. TEST INFRASTRUCTURE ============ -->
+<section id="tests" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="tag" data-i18n="t.tag">Çevresel Test Altyapısı</span>
+        <h2 class="h2" data-i18n="t.title">Her Sistem, Sahadan Önce Laboratuvarda Savaşır.</h2>
+      </div>
+      <p class="lead" data-i18n="t.lead">Sincan Havacılık OSB yerleşkesindeki 12.000 m² akredite test merkezimizde her ürün MIL-STD-810H ve MIL-STD-461G prosedürlerine göre nitelendirilir.</p>
+    </div>
+    <div class="labs" id="labs"></div>
+    <div class="certs rv">
+      <div><b>AS9100D</b><small>Rev. D · 2016</small></div>
+      <div><b>AQAP-2110</b><small>NATO Ed. D</small></div>
+      <div><b>ISO 9001:2015</b><small>QMS</small></div>
+      <div><b>ISO/IEC 27001</b><small data-i18n="t.c4">Bilgi Güvenliği</small></div>
+      <div><b>MIL-STD-810H</b><small data-i18n="t.c5">Çevresel Uygunluk</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ R&D & CAREERS ============ -->
+<section id="rnd" class="sec">
+  <div class="wrap rnd-g">
+    <div class="rv">
+      <span class="tag" data-i18n="r.tag">Ar-Ge &amp; Kariyer</span>
+      <h2 class="h2" data-i18n="r.title">Geleceğin Sensörlerini Birlikte Tasarlayalım.</h2>
+      <p class="lead" data-i18n="r.lead">Fotonik, kriyojenik sensörler, gömülü yapay zeka ve radyasyona dayanıklı elektronik alanlarında çalışan mühendislik ekiplerimize katılın.</p>
+      <div class="rnd-stats">
+        <div><b data-count="1240">0</b><small data-i18n="r.s1">Ar-Ge mühendisi</small></div>
+        <div><b><span data-count="18">0</span>%</b><small data-i18n="r.s2">Cirodan Ar-Ge payı</small></div>
+        <div><b data-count="312">0</b><small data-i18n="r.s3">Tescilli patent &amp; faydalı model</small></div>
+        <div><b data-count="46">0</b><small data-i18n="r.s4">Üniversite iş birliği projesi</small></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="jobs" id="jobs"></div>
+      <div class="job-msg" id="jobMsg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7b. SECURE CONTACT ============ -->
+<section id="contact" class="sec grid-bg">
+  <div class="wrap ct-g">
+    <div class="rv">
+      <span class="tag" data-i18n="c.tag">Güvenli İletişim Portalı</span>
+      <h2 class="h2" data-i18n="c.title">Kurumsal &amp; Askeri Tedarik Başvurusu</h2>
+      <p class="lead" data-i18n="c.lead">Talebiniz uçtan uca şifrelenir ve yalnızca yetkili program yöneticileri tarafından görüntülenir. Taktik brifing talepleri 48 saat içinde yanıtlanır.</p>
+      <div class="ct-info">
+        <div><svg><use href="#i-lock"/></svg><span><b data-i18n="c.i1">Uçtan Uca Şifreleme</b><small data-i18n="c.i1s">AES-256-GCM · TLS 1.3 · Kurumsal PKI imzalı oturum</small></span></div>
+        <div><svg><use href="#i-pin"/></svg><span><b data-i18n="c.i2">Ankara Merkez Kampüs</b><small data-i18n="c.i2s">Teknokent Yerleşkesi, Çankaya / Ankara</small></span></div>
+        <div><svg><use href="#i-sat"/></svg><span><b data-i18n="c.i3">Program Yönetim Ofisi</b><small>+90 312 000 00 00 · brifing@kalkan-defense.example</small></span></div>
+      </div>
+    </div>
+
+    <form class="form rv" id="procForm" novalidate>
+      <div class="form-h"><span data-i18n="c.fh">TALEP FORMU · KLK-PRC-01</span><span class="lk"><svg width="12" height="12"><use href="#i-lock"/></svg>SECURE</span></div>
+      <div class="fg">
+        <div class="in full"><label for="fOrg" data-i18n="c.org">KURUM / BAKANLIK / FİRMA ADI</label><input id="fOrg" name="org" autocomplete="organization" required><span class="e" data-i18n="c.req">Bu alan zorunludur</span></div>
+        <div class="in"><label for="fName" data-i18n="c.name">YETKİLİ AD SOYAD</label><input id="fName" name="name" autocomplete="name" required><span class="e" data-i18n="c.req">Bu alan zorunludur</span></div>
+        <div class="in"><label for="fMail" data-i18n="c.mail">KURUMSAL E-POSTA</label><input id="fMail" name="mail" type="email" autocomplete="email" required><span class="e" data-i18n="c.mailerr">Geçerli bir e-posta girin</span></div>
+        <div class="in"><label for="fType" data-i18n="c.type">KURUM TİPİ</label>
+          <select id="fType" name="type" required>
+            <option value="" data-i18n="c.sel">Seçiniz…</option>
+            <option value="mod" data-i18n="c.t1">Bakanlık / Kuvvet Komutanlığı</option>
+            <option value="gov" data-i18n="c.t2">Kamu Kurumu / Ajans</option>
+            <option value="ind" data-i18n="c.t3">Savunma Sanayii Firması</option>
+            <option value="int" data-i18n="c.t4">Uluslararası Müttefik Kurum</option>
+          </select><span class="e" data-i18n="c.selerr">Lütfen seçim yapın</span></div>
+        <div class="in"><label for="fClr" data-i18n="c.clr">GÜVENLİK KLERANSI</label>
+          <select id="fClr" name="clr" required>
+            <option value="" data-i18n="c.sel">Seçiniz…</option>
+            <option value="HO" data-i18n="c.l1">Hizmete Özel</option>
+            <option value="G" data-i18n="c.l2">Gizli</option>
+            <option value="CG" data-i18n="c.l3">Çok Gizli</option>
+            <option value="NS">NATO SECRET</option>
+          </select><span class="e" data-i18n="c.selerr">Lütfen seçim yapın</span></div>
+        <div class="in full"><label data-i18n="c.scope">PROJE KAPSAMI</label>
+          <div class="chips" id="scopeChips" role="group" aria-label="Proje kapsamı"></div>
+          <span class="e" data-i18n="c.scopeerr">En az bir kapsam seçin</span>
+        </div>
+        <div class="in full"><label for="fMsg" data-i18n="c.msg">ŞİFRELİ TALEP ÖZETİ</label>
+          <textarea id="fMsg" name="msg" required data-i18n-ph="c.msgph" placeholder="Operasyonel ihtiyaç, platform entegrasyonu ve tahmini adet bilgisini yazın…"></textarea>
+          <span class="e" data-i18n="c.msgerr">En az 20 karakter girin</span>
+          <div class="cipher" id="cipher"><b>CIPHERTEXT ▸ </b><span id="cipherTxt">—</span></div>
+        </div>
+      </div>
+      <div class="form-f">
+        <small data-i18n="c.note">Gönderim, 5201 sayılı Kanun ve ilgili güvenlik mevzuatı kapsamında kayıt altına alınır.</small>
+        <button class="btn btn-p" type="submit"><span data-i18n="c.send">Şifrele &amp; Gönder</span><svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="enc" id="enc"><div id="encTxt">AES-256-GCM</div><div class="bar"><i id="encBar"></i></div><pre id="encPre"></pre></div>
+      <div class="done" id="done" role="status">
+        <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="33" fill="none" stroke="#22c55e" stroke-width="2"/><path d="M22 37l9 9 19-20" fill="none" stroke="#22c55e" stroke-width="3"/></svg>
+        <h3 data-i18n="c.ok">Talebiniz Güvenli Kanaldan Alındı</h3>
+        <div class="code" id="trackCode">KLK-2026-0000</div>
+        <p data-i18n="c.okp">Bu takip kodunu saklayın. Program Yönetim Ofisimiz 48 saat içinde kurumsal kanal üzerinden sizinle iletişime geçecektir.</p>
+        <div class="log" id="doneLog"></div>
+        <button class="btn btn-g" type="button" id="newReq" data-i18n="c.new">Yeni Talep Oluştur</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <a class="brand" href="#hero"><svg aria-hidden="true"><use href="#logo"/></svg><span class="brand-t"><b>KALKAN</b><small>DEFENSE &amp; AEROSPACE</small></span></a>
+        <p style="margin-top:18px" data-i18n="f.about">KALKAN Savunma &amp; Aerospace Sistemleri A.Ş.; elektro-optik, elektronik harp ve otonom sistemler alanında Tier-1 entegratör.</p>
+      </div>
+      <div>
+        <h4 data-i18n="f.h1">MERKEZ KAMPÜS</h4>
+        <p data-i18n="f.a1">Teknokent Yerleşkesi, Ar-Ge Blok C<br>Çankaya / ANKARA</p>
+        <h4 style="margin-top:20px" data-i18n="f.h2">ÜRETİM &amp; TEST</h4>
+        <p data-i18n="f.a2">Sincan Havacılık OSB, 4. Cadde No: 12<br>Sincan / ANKARA</p>
+      </div>
+      <div>
+        <h4 data-i18n="f.h3">SİSTEMLER</h4>
+        <ul>
+          <li><a href="#k900">K-900 Atmaca-Gözü</a></li>
+          <li><a href="#systems">BORA-EW</a></li>
+          <li><a href="#systems">PARS-X UGV</a></li>
+          <li><a href="#systems">GÖKKUBBE C2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="f.h4">KURUMSAL</h4>
+        <ul>
+          <li><a href="#tests" data-i18n="f.l1">Test Altyapısı</a></li>
+          <li><a href="#rnd" data-i18n="f.l2">Ar-Ge &amp; Kariyer</a></li>
+          <li><a href="#contact" data-i18n="f.l3">Tedarik Başvurusu</a></li>
+          <li><a href="#materials" data-i18n="f.l4">Malzeme Bilimi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-certs">
+      <div><b>AS9100D</b>No: KLK-AS-2026-0417</div>
+      <div><b>AQAP-2110</b>No: MSB-AQAP-26-1188</div>
+      <div><b>ISO 9001:2015</b>No: TR-QMS-2026-3301</div>
+      <div><b>ISO/IEC 27001</b>No: TR-ISMS-2026-0912</div>
+    </div>
+    <div class="ft-bot">
+      <span>© <span class="js-year">2026</span> KALKAN SAVUNMA &amp; AEROSPACE SİSTEMLERİ A.Ş.</span>
+      <span data-i18n="f.concept">Konsept tasarım — şirket, ürün verileri ve sertifika numaraları temsilidir.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Datasheet modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dsTitle" tabindex="-1">
+  <div class="ds" id="ds"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

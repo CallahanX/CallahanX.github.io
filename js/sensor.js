@@ -3,8 +3,8 @@
    İç iris, fare imlecini lerp (doğrusal yumuşatma) ile takip eder;
    kilit braketleri daha geç gelerek "odaklanma" hissi verir.
    İmleç bir süre hareket etmezse sensör yavaş bir tarama
-   desenine geçer. Sekme gizlendiğinde veya sensör ekran dışına
-   çıktığında requestAnimationFrame döngüsü tamamen durur.
+   desenine geçer. Sensör sayfayla birlikte gezer (hero yuvası ↔ köşe HUD).
+   Sekme gizlendiğinde requestAnimationFrame döngüsü tamamen durur.
    ========================================================== */
 (function () {
   'use strict';
@@ -69,6 +69,44 @@
     var state = '';
     var lastRO = 0;
 
+    /* ---- Sayfayla gezen yerleşim (hero yuvası ↔ köşe HUD) ----
+       Sensör position:fixed'tir. Yuvası (#sensor-anchor) ekrandayken
+       onun üzerine büyük biçimde oturur; yuva ekran dışına çıkınca
+       sağ alt köşeye küçük bir HUD lens olarak süzülür. Konum ve
+       boyut da lerp ile yumuşatılır; lens hiçbir zaman tıklamayı
+       engellemez (pointer-events: none). */
+    var anchor = CX.$('#sensor-anchor');
+    var place = { x: 0, y: 0, s: 0, init: false };
+    var docked = null;
+    var LERP_PLACE = 0.14;
+    function placeTarget() {
+      if (!anchor) return null;
+      var r = anchor.getBoundingClientRect();
+      var vh = window.innerHeight, vw = window.innerWidth;
+      var headerH = 64;
+      var inSlot = r.width > 0 && r.bottom > headerH + r.height * 0.45 && r.top < vh - r.height * 0.45;
+      if (inSlot) return { x: r.left, y: r.top, s: r.width, dock: false };
+      var ds = vw < 640 ? 78 : 118;
+      var m = vw < 640 ? 14 : 24;
+      return { x: vw - ds - m, y: vh - ds - m, s: ds, dock: true };
+    }
+    function applyPlace(snap) {
+      var t = placeTarget();
+      if (!t) return;
+      if (!place.init || snap) { place.x = t.x; place.y = t.y; place.s = t.s; place.init = true; }
+      else {
+        // Yuvadayken sayfa kaydırmasını gecikmesiz izle; geçişlerde yumuşat
+        var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : LERP_PLACE);
+        place.x += (t.x - place.x) * k; place.y += (t.y - place.y) * k; place.s += (t.s - place.s) * k;
+      }
+      if (docked !== t.dock) { docked = t.dock; wrap.classList.toggle('docked', docked); }
+      wrap.style.width = place.s.toFixed(1) + 'px';
+      wrap.style.height = place.s.toFixed(1) + 'px';
+      wrap.style.transform = 'translate3d(' + place.x.toFixed(1) + 'px,' + place.y.toFixed(1) + 'px,0)';
+    }
+    window.addEventListener('resize', function () { applyPlace(true); start(); });
+    window.addEventListener('scroll', function () { start(); }, { passive: true });
+
     function pad(n) { var s = String(Math.abs(Math.round(n))); while (s.length < 4) s = '0' + s; return (n < 0 ? '-' : '+') + s; }
 
     function onPointer(x, y) {
@@ -108,6 +146,7 @@
         target.y = Math.sin(t * 1.1 + 1.2) * MAX_IRIS * 0.35;
       }
       setState(idle ? 'scan' : 'lock');
+      applyPlace(false);
 
       irisPos.x += (target.x - irisPos.x) * LERP_IRIS;
       irisPos.y += (target.y - irisPos.y) * LERP_IRIS;
@@ -142,11 +181,6 @@
     }
 
     document.addEventListener('cx:visibility', function (e) { e.detail ? start() : stop(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        en.forEach(function (x) { inView = x.isIntersecting; inView ? start() : stop(); });
-      }).observe(wrap);
-    }
     document.addEventListener('cx:lang', function () { var s = state; state = ''; setState(s || 'scan'); });
 
     if (CX.reduced) {
@@ -154,6 +188,8 @@
       LERP_IRIS = 1; LERP_LOCK = 1;
     }
     setState('scan');
+    applyPlace(true);
+    wrap.classList.add('ready');
     start();
   });
 })();

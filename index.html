@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <canvas id="code-rain" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
 
   <!-- ================= ÜST BAR ================= -->
@@ -49,7 +50,15 @@
       <div class="wrap hero-grid">
         <div class="hero-main reveal">
           <span class="hero-status"><i aria-hidden="true"></i><span data-i18n="hero.status">Staj ve Ar-Ge iş birliğine açık · Ankara</span></span>
-          <h1 id="hero-title">Doğukan Özkan<span class="alias">aka <b>callahan.exe</b></span></h1>
+          <h1 id="hero-title">Doğukan Özkan</h1>
+          <button type="button" class="exe-btn" id="exe-btn" aria-haspopup="dialog" aria-controls="about-drawer" aria-expanded="false" data-text="// callahan.exe">
+            <span class="exe-txt">// callahan.exe</span>
+            <svg class="exe-arc" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+              <polyline class="arc a1" points="4,30 22,14 34,24 52,6 66,20 84,10 98,26 118,8 134,22 150,12 168,26 196,10"/>
+              <polyline class="arc a2" points="6,12 20,26 40,16 56,30 74,14 92,28 110,12 128,30 146,16 164,28 182,14 196,24"/>
+            </svg>
+            <span class="exe-hint" data-i18n="about.hint">Hakkımda</span>
+          </button>
           <p class="hero-role" data-i18n="hero.role">Elektrik-Elektronik ve Savunma Sanayii Altyapılı Bilgisayar Programcılığı Öğrencisi</p>
           <p class="hero-desc" data-i18n="hero.desc">Kablo demetinden ağ paketine kadar sistemleri katman katman çözümlüyorum. IPC standartlarında üretim disiplinini yazılım, bulut ve siber güvenlik çalışmalarına taşıyorum.</p>
 
@@ -69,29 +78,8 @@
           </div>
         </div>
 
-        <aside class="brief reveal" aria-labelledby="brief-title">
-          <div class="brief-head"><span id="brief-title" data-i18n="brief.title">Hızlı Profil</span><b>// 10s</b></div>
-          <dl>
-            <div><dt data-i18n="brief.k1">Eğitim</dt><dd data-i18n="brief.v1">OSTİM Teknik Üniversitesi · Bilgisayar Programcılığı</dd></div>
-            <div><dt data-i18n="brief.k2">Altyapı</dt><dd data-i18n="brief.v2">Elektrik-Elektronik ve Haberleşme · Ustalık Belgesi</dd></div>
-            <div><dt data-i18n="brief.k3">Saha</dt><dd data-i18n="brief.v3">UDEA Elektronik · CS Savunma ve Havacılık</dd></div>
-            <div><dt data-i18n="brief.k4">Odak</dt><dd data-i18n="brief.v4">Ağ güvenliği, Linux, AWS, gömülü sistemler</dd></div>
-            <div><dt data-i18n="brief.k5">Konum</dt><dd data-i18n="brief.v5">Ankara, Türkiye</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================= MERKEZ OPTİK SENSÖR ================= -->
-    <section class="sensor-sec" id="sensor" aria-label="Optik sensör" data-i18n-attr="aria-label:sensor.label">
-      <div class="wrap">
-        <div class="sensor-stage">
-          <div class="sensor-readout left" aria-hidden="true">
-            <div class="ro"><span data-i18n="sensor.state">Durum</span><b id="ro-state" class="scan">SCAN</b></div>
-            <div class="ro"><span>X / Y</span><b id="ro-xy">+0000 / +0000</b></div>
-            <div class="ro"><span data-i18n="sensor.dist">Mesafe</span><b id="ro-dist">0000 px</b></div>
-          </div>
-
+        <div class="hero-sensor" aria-label="Optik sensör" data-i18n-attr="aria-label:sensor.label">
+          <div class="sensor-anchor" id="sensor-anchor">
           <div class="sensor-wrap" id="sensor-wrap" data-state="scan">
             <svg class="sensor-svg" id="sensor-svg" viewBox="0 0 400 400" role="img" aria-label="İmleci takip eden optik odak sensörü" data-i18n-attr="aria-label:sensor.aria">
               <defs>
@@ -149,14 +137,31 @@
               </g>
             </svg>
           </div>
+          </div>
 
-          <div class="sensor-readout right" aria-hidden="true">
+          <div class="sensor-readout" aria-hidden="true">
+            <div class="ro"><span data-i18n="sensor.state">Durum</span><b id="ro-state" class="scan">SCAN</b></div>
+            <div class="ro"><span>X / Y</span><b id="ro-xy">+0000 / +0000</b></div>
+            <div class="ro"><span data-i18n="sensor.dist">Mesafe</span><b id="ro-dist">0000 px</b></div>
             <div class="ro"><span data-i18n="sensor.focus">Odak</span><b id="ro-focus">0.00</b></div>
-            <div class="ro"><span data-i18n="sensor.lerp">Yumuşatma</span><b>LERP 0.12</b></div>
-            <div class="ro"><span data-i18n="sensor.mode">Mod</span><b data-i18n="sensor.modeV">Görüntü İşleme</b></div>
           </div>
         </div>
-        <p class="sensor-caption" data-i18n="sensor.caption">Optik odak sensörü · imleci gerçek zamanlı takip eder</p>
+      </div>
+    </section>
+
+    <!-- ================= HIZLI PROFİL (İK / CEO 10 sn) ================= -->
+    <section class="brief-sec" aria-labelledby="brief-title">
+      <div class="wrap">
+        <aside class="brief brief-strip reveal" aria-labelledby="brief-title">
+          <div class="brief-head"><span id="brief-title" data-i18n="brief.title">Hızlı Profil</span><b>// 10s</b></div>
+          <dl>
+            <div><dt data-i18n="brief.k1">Eğitim</dt><dd data-i18n="brief.v1">OSTİM Teknik Üniversitesi · Bilgisayar Programcılığı</dd></div>
+            <div><dt data-i18n="brief.k2">Altyapı</dt><dd data-i18n="brief.v2">Elektrik-Elektronik ve Haberleşme · Ustalık Belgesi</dd></div>
+            <div><dt data-i18n="brief.k3">Saha</dt><dd data-i18n="brief.v3">UDEA Elektronik · CS Savunma ve Havacılık</dd></div>
+            <div><dt data-i18n="brief.k4">Odak</dt><dd data-i18n="brief.v4">Ağ güvenliği, Linux, AWS, gömülü sistemler</dd></div>
+            <div><dt data-i18n="brief.k5">Konum</dt><dd data-i18n="brief.v5">Ankara, Türkiye</dd></div>
+          </dl>
+        </aside>
       </div>
     </section>
 
@@ -257,10 +262,10 @@
         </div>
 
         <!-- LinkedIn makale kartı -->
-        <a class="article-card reveal" data-link="article" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/recent-activity/articles/" target="_blank" rel="noopener noreferrer">
+        <a class="article-card reveal" href="makale.html">
           <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>
           <span>
-            <span class="eyebrow" data-i18n="article.eyebrow">LinkedIn Makalesi</span>
+            <span class="eyebrow" data-i18n="article.eyebrow">Makale</span>
             <h3 data-i18n="article.title">Kablodan Koda: Elektrik-Elektronik Altyapısının Yazılım Gücü</h3>
             <p data-i18n="article.desc">Elektronik üretimden yazılım ve siber güvenliğe geçişte donanım bilgisinin sağladığı avantajlar üzerine.</p>
           </span>
@@ -281,9 +286,10 @@
         <!-- Amiral Defence: içerik js/data.js içinden doldurulur -->
         <article class="showcase reveal" id="amiral" aria-labelledby="amiral-title">
           <div class="showcase-media">
-            <div class="shot-main" id="amiral-shot">
-              <div class="shot-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg><span data-i18n="proj.shotPh">Ekran görüntüsü eklenecek · js/data.js</span></div>
-            </div>
+            <a class="shot-main" id="amiral-shot" href="amiral.html" aria-label="Amiral Defence canlı önizleme" data-i18n-attr="aria-label:proj.liveAria">
+              <div class="shot-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg><span data-i18n="proj.shotPh">Canlı önizlemeyi aç</span></div>
+              <span class="shot-play" aria-hidden="true">▶ LIVE SANDBOX</span>
+            </a>
             <div class="shot-thumbs" id="amiral-thumbs"></div>
           </div>
           <div class="showcase-body">
@@ -297,7 +303,7 @@
             </div>
             <div class="tag-row" id="amiral-tech"></div>
             <div class="showcase-actions">
-              <a class="btn btn-sm" id="amiral-live" href="#" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="proj.live">Canlı İncele</span></a>
+              <a class="btn btn-sm" id="amiral-live" href="amiral.html"><span data-i18n="proj.live">Canlı İncele</span></a>
               <a class="btn btn-ghost btn-sm" id="amiral-src" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.src">Kaynak Kodu</span></a>
             </div>
           </div>
@@ -485,6 +491,46 @@
     </div>
   </footer>
 
+
+  <!-- ================= HAKKIMDA ÇEKMECESİ ================= -->
+  <div class="drawer-scrim" id="about-scrim" hidden></div>
+  <aside class="drawer" id="about-drawer" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <header class="drawer-head">
+      <span class="eyebrow">callahan.exe // about</span>
+      <button type="button" class="drawer-close" id="about-close" aria-label="Kapat" data-i18n-attr="aria-label:about.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="drawer-body">
+      <h2 id="about-title" data-i18n="about.title">Hakkımda</h2>
+      <p class="drawer-lead" data-i18n="about.lead">Ben Doğukan Özkan. Elektrik-elektronik eğitimiyle başlayan, savunma sanayii üretim hatlarında pekişen bir mühendislik disiplinini şimdi yazılım ve siber güvenliğe taşıyorum.</p>
+      <p data-i18n="about.p1">Meslek lisesinde Elektrik-Elektronik ve Haberleşme Teknolojisi okudum ve Ustalık Belgesi ile mezun oldum. UDEA Elektronik ve CS Savunma ve Havacılık stajlarında IPC standartlarında kablaj, lehimleme, test ve otomasyon süreçlerinde çalıştım.</p>
+      <p data-i18n="about.p2">Bugün OSTİM Teknik Üniversitesi'nde Bilgisayar Programcılığı okuyorum ve Türkiye Siber Vatan 2027 programındayım. Linux, AWS, ağ trafiği analizi ve web geliştirme üzerinde çalışıyor; TÜBİTAK 2209-A kapsamında görme engelliler için akıllı baston geliştiriyorum.</p>
+      <p data-i18n="about.p3">Bir arızayı tahminle değil ölçerek bulmayı sahada öğrendim. Aynı yaklaşımı bir ağdaki zafiyeti ararken de kullanıyorum.</p>
+      <dl class="drawer-facts">
+        <div><dt data-i18n="brief.k1">Eğitim</dt><dd data-i18n="brief.v1">OSTİM Teknik Üniversitesi · Bilgisayar Programcılığı</dd></div>
+        <div><dt data-i18n="brief.k3">Saha</dt><dd data-i18n="brief.v3">UDEA Elektronik · CS Savunma ve Havacılık</dd></div>
+        <div><dt data-i18n="brief.k4">Odak</dt><dd data-i18n="brief.v4">Ağ güvenliği, Linux, AWS, gömülü sistemler</dd></div>
+      </dl>
+
+      <!-- =========================================================
+           CV ALANI (İLERİDE KULLANILACAK)
+           CV eklemek için:
+             1) PDF dosyasını /docs/ klasörüne koyun (örn. docs/cv-dogukan-ozkan.pdf)
+             2) Aşağıdaki <section> etiketindeki "hidden" özniteliğini kaldırın
+             3) Bağlantının href değerini dosya yoluyla güncelleyin
+           ========================================================= -->
+      <section class="drawer-cv" id="about-cv" hidden>
+        <h3 data-i18n="about.cvTitle">Özgeçmiş</h3>
+        <a class="btn btn-ghost btn-sm" href="docs/cv.pdf" download data-i18n="about.cvBtn">CV'yi indir (PDF)</a>
+      </section>
+      <!-- ================= /CV ALANI ================= -->
+
+      <div class="drawer-actions">
+        <a class="btn btn-sm" href="#iletisim" data-close-drawer data-i18n="hero.cta2">İletişime Geç</a>
+        <a class="btn btn-ghost btn-sm" href="makale.html" data-i18n="about.article">Kablodan Koda makalesi</a>
+      </div>
+    </div>
+  </aside>
+
   <!-- Komut paleti -->
   <div class="palette" id="palette" hidden>
     <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
@@ -497,6 +543,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/core.js" defer></script>
+  <script src="js/rain.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/home.js" defer></script>

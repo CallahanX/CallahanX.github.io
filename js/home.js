@@ -34,6 +34,7 @@
       var img = CX.el('img', { src: s.src, alt: CX.pick(s.alt) || (d.title + ' · ' + CX.t('amiral.shot')), loading: 'lazy', decoding: 'async' });
       img.addEventListener('error', function () { main.textContent = ''; main.appendChild(CX.el('div', { class: 'shot-ph', text: CX.t('amiral.noShot') })); });
       main.appendChild(img);
+      main.appendChild(CX.el('span', { class: 'shot-play', 'aria-hidden': 'true', text: '▶ LIVE SANDBOX' }));
       thumbs.textContent = '';
       if (shots.length > 1) {
         shots.forEach(function (sh, k) {
@@ -61,7 +62,16 @@
         (d.tech || []).forEach(function (t, i) { tech.appendChild(CX.el('span', { class: 'tag' + (i === 0 ? ' r' : ''), text: t })); });
       }
       var live = CX.$('#amiral-live'); var liveUrl = CX.safeUrl(d.liveUrl);
-      if (live) { if (liveUrl) { live.href = liveUrl; live.hidden = false; } else live.hidden = true; }
+      if (live) {
+        if (liveUrl) {
+          live.href = liveUrl; live.hidden = false;
+          // Site içi sayfa aynı sekmede açılır; dış bağlantı yeni sekmede
+          if (new URL(liveUrl).origin === location.origin) { live.removeAttribute('target'); live.removeAttribute('rel'); }
+          else { live.target = '_blank'; live.rel = 'noopener noreferrer'; }
+        } else live.hidden = true;
+      }
+      var media = CX.$('#amiral-shot');
+      if (media && liveUrl) media.href = liveUrl;
       var src = CX.$('#amiral-src'); var srcUrl = CX.safeUrl(d.sourceUrl);
       if (src) { if (srcUrl) { src.href = srcUrl; src.hidden = false; } else src.hidden = true; }
       showShot(shotIdx);
@@ -131,5 +141,53 @@
     nodes.forEach(function (n, k) { n.addEventListener('click', function () { show(k); }); });
     show(0);
     document.addEventListener('cx:lang', function () { show(cur); });
+  });
+
+  /* ---------- callahan.exe → Hakkımda çekmecesi ---------- */
+  CX.register('about', function () {
+    var btn = CX.$('#exe-btn');
+    var drawer = CX.$('#about-drawer');
+    var scrim = CX.$('#about-scrim');
+    var closeBtn = CX.$('#about-close');
+    if (!btn || !drawer || !scrim) return;
+    var lastFocus = null;
+    var hideTimer = 0;
+    var FOCUSABLE = 'a[href]:not([hidden]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    function visibleFocusables() {
+      return CX.$$(FOCUSABLE, drawer).filter(function (n) { return n.offsetParent !== null; });
+    }
+    function open() {
+      clearTimeout(hideTimer);
+      lastFocus = document.activeElement;
+      drawer.hidden = false; scrim.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add('open'); scrim.classList.add('open');
+      document.documentElement.classList.add('drawer-lock');
+      btn.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 30);
+    }
+    function close() {
+      if (drawer.hidden) return;
+      drawer.classList.remove('open'); scrim.classList.remove('open');
+      document.documentElement.classList.remove('drawer-lock');
+      btn.setAttribute('aria-expanded', 'false');
+      hideTimer = setTimeout(function () { drawer.hidden = true; scrim.hidden = true; }, CX.reduced ? 0 : 320);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    btn.addEventListener('click', open);
+    scrim.addEventListener('click', close);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    CX.$$('[data-close-drawer]', drawer).forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) {
+      if (drawer.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { // odak çekmecenin içinde kalır
+        var f = visibleFocusables(); if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
   });
 })();

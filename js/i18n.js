@@ -182,6 +182,39 @@
     'form.doneText': 'Thank you, I will get back to you soon.',
     'form.again': 'Write a new message',
 
+    'about.hint': 'About me',
+    'about.close': 'Close',
+    'about.title': 'About Me',
+    'about.lead': 'I am Doğukan Özkan. I am carrying an engineering discipline that began with electrical-electronics training and matured on defence industry production lines into software and cyber security.',
+    'about.p1': 'I studied Electrical-Electronics and Communication Technology at a vocational high school and graduated with a Master Craftsman Certificate. During my internships at UDEA Electronics and CS Defence & Aerospace I worked on harnessing, soldering, testing and automation processes to IPC standards.',
+    'about.p2': 'Today I study Computer Programming at OSTİM Technical University and take part in the Türkiye Cyber Homeland 2027 programme. I work on Linux, AWS, network traffic analysis and web development, and I am developing a smart cane for visually impaired people under TÜBİTAK 2209-A.',
+    'about.p3': 'In the field I learned to find a fault by measuring, not guessing. I use the same approach when hunting for a vulnerability in a network.',
+    'about.cvTitle': 'Résumé',
+    'about.cvBtn': 'Download CV (PDF)',
+    'about.article': 'From Cable to Code article',
+    'proj.liveAria': 'Amiral Defence live preview',
+
+    /* amiral.html */
+    'sb.docTitle': 'Amiral Defence · Live Sandbox · callahan.exe',
+    'sb.desc': 'In-site live preview of the Amiral Defence project.',
+    'sb.back': 'Back to Portfolio',
+    'sb.title': 'Live Sandbox',
+    'sb.desktop': 'Desktop',
+    'sb.mobile': 'Mobile',
+    'sb.reload': 'Reload',
+    'sb.full': 'Full Screen',
+    'sb.view': 'Preview size',
+    'sb.note': 'The project runs in an isolated iframe; its CSS and JS never mix with the portfolio. KALKAN is a fictional company concept.',
+    'sb.frame': 'Amiral Defence project preview',
+    'sb.missing': 'Project files not found. Copy the source code into projects/amiral-defence/.',
+
+    /* makale.html */
+    'art.eyebrow': 'Article',
+    'art.meta': 'Doğukan Özkan · ~6 min read',
+    'art.back': '← Back to home',
+    'art.li': 'View on LinkedIn',
+    'art.endNote': 'This article was first published on LinkedIn.',
+
     'pal.aria': 'Command palette',
     'pal.ph': 'Search sections or commands…',
     'pal.f1': '↑↓ navigate',
@@ -227,7 +260,7 @@
   var STR = {
     tr: {
       'pal.home': 'Ana Sayfa', 'pal.exp': 'Deneyim & Stajlar', 'pal.proj': 'Projeler', 'pal.skills': 'Yetkinlik Matrisi',
-      'pal.term': 'Terminal', 'pal.contact': 'İletişim', 'pal.edu': 'Eğitim & Sertifikalar', 'pal.lang': 'Dili değiştir: English',
+      'pal.term': 'Terminal', 'pal.contact': 'İletişim', 'pal.edu': 'Eğitim & Sertifikalar', 'pal.article': 'Makale: Kablodan Koda', 'pal.amiral': 'Amiral Defence canlı önizleme', 'pal.lang': 'Dili değiştir: English',
       'pal.empty': 'Sonuç bulunamadı', 'pal.g.nav': 'bölüm', 'pal.g.page': 'sayfa', 'pal.g.pref': 'ayar', 'pal.g.ext': 'bağlantı',
       'lang.switched': 'Dil: Türkçe',
 
@@ -275,7 +308,7 @@
     },
     en: {
       'pal.home': 'Home', 'pal.exp': 'Experience & Internships', 'pal.proj': 'Projects', 'pal.skills': 'Skills Matrix',
-      'pal.term': 'Terminal', 'pal.contact': 'Contact', 'pal.edu': 'Education & Certificates', 'pal.lang': 'Switch language: Türkçe',
+      'pal.term': 'Terminal', 'pal.contact': 'Contact', 'pal.edu': 'Education & Certificates', 'pal.article': 'Article: From Cable to Code', 'pal.amiral': 'Amiral Defence live preview', 'pal.lang': 'Switch language: Türkçe',
       'pal.empty': 'No results', 'pal.g.nav': 'section', 'pal.g.page': 'page', 'pal.g.pref': 'setting', 'pal.g.ext': 'link',
       'lang.switched': 'Language: English',
 
@@ -346,12 +379,19 @@
     return obj[lang] || obj.tr || '';
   };
 
+  /** EN karşılığı: ana sözlük, ardından sayfaya özel ek sözlük (örn. js/article.js → CX.EN_EXTRA). */
+  function enFor(key) {
+    if (EN[key] !== undefined) return EN[key];
+    var extra = CX.EN_EXTRA;
+    return extra && extra[key] !== undefined ? extra[key] : undefined;
+  }
+
   function applyDom() {
     document.documentElement.lang = lang;
     CX.$$('[data-i18n]').forEach(function (el) {
       if (el.__trText === undefined) el.__trText = el.textContent;
       var key = el.getAttribute('data-i18n');
-      var val = lang === 'en' ? EN[key] : el.__trText;
+      var val = lang === 'en' ? enFor(key) : el.__trText;
       if (val === undefined) { if (window.console) console.warn('[i18n] eksik EN anahtarı:', key); val = el.__trText; }
       if (el.textContent !== val) el.textContent = val;
     });
@@ -362,7 +402,8 @@
         var attr = (parts[0] || '').trim(); var key = (parts[1] || '').trim();
         if (!attr || !key) return;
         if (el.__trAttr[attr] === undefined) el.__trAttr[attr] = el.getAttribute(attr) || '';
-        var val = lang === 'en' ? (EN[key] !== undefined ? EN[key] : el.__trAttr[attr]) : el.__trAttr[attr];
+        var en = enFor(key);
+        var val = lang === 'en' ? (en !== undefined ? en : el.__trAttr[attr]) : el.__trAttr[attr];
         el.setAttribute(attr, val);
       });
     });

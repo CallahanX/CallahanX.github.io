@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://calllahan-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Kablodan Koda: Elektrik-elektronik altyapısının yazılım ve siber güvenliğe kattıkları üzerine bir makale." data-i18n-attr="content:art.desc">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Doğukan Özkan // callahan.exe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e5233a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="art.docTitle">Kablodan Koda · Doğukan Özkan // callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="code-rain" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+    <header class="article-hero">
+      <div class="prose-wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <span data-i18n="art.eyebrow">Makale</span></nav>
+        <h1 id="art-title" data-i18n="art.title">Kablodan Koda: Elektrik-Elektronik Altyapısının Yazılım Gücü</h1>
+        <p class="article-meta" data-i18n="art.meta">Doğukan Özkan · ~6 dk okuma</p>
+      </div>
+    </header>
+    <article class="prose" id="article-body" aria-labelledby="art-title">
+      <p class="lede" data-i18n="art.p1">Donanım ve yazılım genellikle birbirinden tamamen ayrı iki alan gibi görülür. Sahada işler böyle yürümüyor. Özellikle savunma sanayii ve kritik sistemlerde yazdığınız kodun sorunsuz çalışması, üzerinde koştuğu devrenin sağlamlığına bağlıdır. Kart üzerindeki sinyal yollarını, parazit ihtimalini veya lehim kalitesini bilmeden yazılan kod, masada çalışsa bile sahada mutlaka bir yerde tıkanır.</p>
+      <p data-i18n="art.p2">Benim teknik geçmişim tam olarak bu fiziksel tarafın üzerinde oluştu. Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi Elektrik-Elektronik Haberleşme Teknolojileri bölümünde aldığım eğitimi, şu an OSTİM Teknik Üniversitesi Bilgisayar Programcılığı ve Türkiye Siber Vatan Programı kapsamındaki siber güvenlik çalışmalarıyla birleştiriyorum. Bir kablonun içindeki akımı takip etmekle ağdaki veri paketlerini incelemek aslında aynı mantığa dayanıyor.</p>
+      <h2 data-i18n="art.h1">Üretim Sahasında Standartların Öğrettikleri</h2>
+      <p data-i18n="art.p3">Okulda öğrenilen devre bilgisi, üretim bandına indiğinizde çok daha farklı bir hal alıyor. Lise dönemimde savunma ve elektronik sektöründe çalışan iki farklı firmada yaptığım stajlar, sistemlere tek bir parçadan değil bütün olarak bakmamı sağladı.</p>
+      <p data-i18n="art.p4">UDEA Elektronik bünyesindeki stajımda büyük bir üretim hattının nasıl işlediğini ve otomasyonun kart üretimindeki yerini gördüm. Kolaboratif robot kolları ve görüntü işleme kameralarıyla çalışan otomatik PCB test hatlarında bulundum. Çoklu panel halindeki kartların el değmeden test istasyonlarına taşınması ve sağlam-hatalı ayrımının yapılması sadece mekanik bir iş değil, arkasında ciddi bir kontrol yazılımı var. Kurumsal işleyişi, teknik doküman okumayı ve ekip içinde sorumluluk almayı ilk olarak burada tecrübe ettim.</p>
+      <p data-i18n="art.p5">CS Savunma ve Havacılık tarafındaki stajım ise savunma sanayiinin hata kabul etmeyen çalışma düzeniyle tanıştığım yer oldu. Savunma sistemlerinde kullanılan her parça zorlu koşullara dayanmak zorundadır. Bu süreçte IPC/WHMA-A-620 standartlarına göre kablo ağaçlarının, birim ve sistemler arası veri, güç, fiber ve RF kablolarının üretiminde yer aldım. ESD korumalı alanlarda hassas bileşenlerin el dizgiciliği ile kart üzerine yerleştirilmesi ve lehimlenmesi işlerinde IPC-A-610 kriterlerine göre çalıştım. Tam otomatik kablo uç açma ve kesme makineleri, DMC sıkma aletleri, mikroskop altında lehim kontrolleri, çekme test cihazları ve yüksek gerilim izolasyon (Hipot) testlerinin sistem güvenilirliği için neden şart olduğunu sahada gördüm.</p>
+      <p data-i18n="art.p6">Bana verilen çalışma alanında işlerin vaktinde bitirilmesi, teknik resimlerin doğru okunması ve yapılan işlerin sonraya bırakılmadan raporlanması çalışma alışkanlıklarımı belirledi. Bugün kod yazarken gösterdiğim dikkatin temelinde, mikroskop altında bakılan tek bir lehim hatasının bile bütün sistemi durdurabileceğini görmüş olmam yatıyor.</p>
+      <h2 data-i18n="art.h2">Arduino İle Başlayan Yazılım Süreci</h2>
+      <p data-i18n="art.p7">Elektriğe ve donanıma olan ilgim hiç azalmadı. Beni yazılıma çeken asıl şey, yaptığımız devrelere kendi başına karar verebilme özelliği kazandırma isteğiydi. Lise yıllarında arkadaşlarımla Arduino kullanarak yaptığımız akıllı ev sistemleri, robot kollar ve robot arabalar bu geçişin ilk adımları oldu.</p>
+      <p data-i18n="art.p8">İlk başlarda kod yazmak ve geliştirme ortamını kullanmak gözümü korkutmuştu. Ama yazdığım birkaç satır kodun sensörden veri okuyup bir motoru hareket ettirdiğini gördüğüm an bakış açım değişti. Bu süreçte lise öğretmenim Mustafa Karakaş’ın beni yazılıma yönlendirmesi ve destek olması benim için çok önemliydi. Arduino gibi temel bir kartla bile fiziksel bir sistemi yönetebiliyorsak, bilgisayar bilimleri ve yazılım tarafında çok daha büyük işler yapabileceğimi o zaman anladım. Üniversitede Bilgisayar Programcılığı seçmemin arkasındaki en net sebep buydu.</p>
+      <h2 data-i18n="art.h3">Siber Güvenlik ve Adım Adım Zafiyet Analizi</h2>
+      <p data-i18n="art.p9">Yazılım tarafında ilerledikçe, bir sistemi sadece kurmanın yetmediğini, o sistemin dışarıdan nasıl göründüğünü ve nerelerden açık verebileceğini bilmenin şart olduğunu fark ettim. Türkiye Siber Vatan Programı kapsamında aldığım eğitimler ve kendi yaptığım pratikler, bu alandaki çalışmalarımı düzenli bir hale getirdi.</p>
+      <p data-i18n="art.p10">Siber güvenlikte beni en çok içine çeken şey, bir sistemin nasıl açık verdiğini adım adım bulmak. Hazır araçları ezbere çalıştırmak yerine sistemin çalışma mantığını anlamaya çalışırım. Hedefin dışarıya açık servislerini, ağ yapısını ve çalışan teknolojileri tespit ederek işe başlarım. Linux terminali üzerinden ağ trafiğini izleyerek paketlerin nasıl aktığını, nerede şifreleme eksiği veya protokol hatası olduğunu incelerim. Bulunan bir yapılandırma hatasını ya da yazılım açığını doğruladıktan sonra da bu açığın sistem seviyesinde nasıl kapatılacağı üzerine çalışırım.</p>
+      <p data-i18n="art.p11">Elektronik altyapısının faydası tam olarak burada ortaya çıkıyor. Geçmişte karmaşık bir kablo demetinde veya çok katmanlı bir devrede kısa devre ya da sinyal kaybı ararken izlediğim yol neyse, bugün bir ağ yapısında güvenlik açığı ararken izlediğim yol da aynı. Sistemi parçalarına ayır, veri akışını takip et ve sorunun olduğu yeri bul. OSI katmanlarının en altındaki fiziksel yapıyı sahada görmüş olmak, üst katmandaki ağ güvenliği ve sistem yönetimi konularını çok daha hızlı anlamamı sağlıyor.</p>
+      <h2 data-i18n="art.h4">Çok Yönlü Gelişim ve Savunma Sanayii Hedefi</h2>
+      <p data-i18n="art.p12">Kendimi tek bir alana veya dar bir kalıba sokmak çalışma anlayışıma uymuyor. Günümüzde donanımın fiziksel sınırlarını bilen, üretim standartlarına hakim ve aynı zamanda güvenli yazılım geliştirebilen insanlara duyulan ihtiyaç artıyor.</p>
+      <p data-i18n="art.p13">Gerek staj dönemlerimde gerekse üniversitede arkadaşlarımla yaptığımız proje çalışmalarında, teknik bilginin yanında ekip içi iletişimin, doğru görev dağılımının ve süreci yönetmenin işi nasıl ayakta tuttuğunu yaşayarak öğrendim. Her yeni projeyi ve her yeni eğitimi kendime farklı bir yetkinlik ekleme fırsatı olarak görüyorum.</p>
+      <p data-i18n="art.p14">Meslek lisesinden aldığım saha tecrübesini, üniversitedeki yazılım eğitimim ve siber güvenlik birikimimle birleştirerek ülkemizin savunma sanayiine katkı sağlayacak projelerde yer almak istiyorum. Kablodan koda uzanan bu altyapıyı her gün üzerine yeni bir şeyler ekleyerek geliştirmeye devam edeceğim.</p>
+    </article>
+    <footer class="article-foot">
+      <p data-i18n="art.endNote">Bu makale ilk olarak LinkedIn'de yayımlandı.</p>
+      <span class="tag-row">
+        <a class="btn btn-ghost btn-sm" href="index.html#deneyim" data-i18n="art.back">← Ana sayfaya dön</a>
+        <a class="btn btn-sm" data-link="article" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/recent-activity/articles/" target="_blank" rel="noopener noreferrer"><span data-i18n="art.li">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      </span>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/rain.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/article.js" defer></script>
+</body>
+</html>
