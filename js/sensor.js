@@ -38,7 +38,7 @@
         ln.setAttribute('y1', (C + Math.sin(a) * r1).toFixed(2));
         ln.setAttribute('x2', (C + Math.cos(a) * r2).toFixed(2));
         ln.setAttribute('y2', (C + Math.sin(a) * r2).toFixed(2));
-        ln.setAttribute('class', major && i % 30 === 0 ? 's-red' : 's-line');
+        ln.setAttribute('class', (major && i % 30 === 0 ? 's-red' : 's-line') + (major ? ' tk-major' : ' tk-minor'));
         ln.setAttribute('stroke-width', major ? '1.4' : '1');
         ticks.appendChild(ln);
       }
@@ -55,6 +55,10 @@
         fibers.appendChild(p);
       }
     }
+
+    // Tüm çizgiler ekran pikselinde sabit kalınlıkta: küçülünce incelip çamurlaşmaz
+    // (vector-effect kalıtılmaz; her şekle ayrı ayrı verilir)
+    CX.$$('circle, line, path, polyline', svg).forEach(function (n) { n.setAttribute('vector-effect', 'non-scaling-stroke'); });
 
     var roState = CX.$('#ro-state'), roXY = CX.$('#ro-xy'), roDist = CX.$('#ro-dist'), roFocus = CX.$('#ro-focus');
 
@@ -79,16 +83,18 @@
     var place = { x: 0, y: 0, s: 0, init: false };
     var docked = null;
     var LERP_PLACE = 0.14;
+    var DOCK_SIZE = 132;      // köşe/kenar HUD boyutu (px)
+    var DOCK_MIN_VW = 1100;   // bu genişliğin altında kenar HUD metni kapatır → gizlenir
     function placeTarget() {
       if (!anchor) return null;
       var r = anchor.getBoundingClientRect();
       var vh = window.innerHeight, vw = window.innerWidth;
       var headerH = 64;
       var inSlot = r.width > 0 && r.bottom > headerH + r.height * 0.45 && r.top < vh - r.height * 0.45;
-      if (inSlot) return { x: r.left, y: r.top, s: r.width, dock: false };
-      var ds = vw < 640 ? 78 : 118;
-      var m = vw < 640 ? 14 : 24;
-      return { x: vw - ds - m, y: vh - ds - m, s: ds, dock: true };
+      if (inSlot) return { x: r.left, y: r.top, s: r.width, dock: false, hide: false };
+      // Sol orta merkez: left 24px, dikeyde ortalı (header payı düşülür)
+      var y = headerH + (vh - headerH - DOCK_SIZE) / 2;
+      return { x: 24, y: y, s: DOCK_SIZE, dock: true, hide: vw < DOCK_MIN_VW };
     }
     function applyPlace(snap) {
       var t = placeTarget();
@@ -100,9 +106,13 @@
         place.x += (t.x - place.x) * k; place.y += (t.y - place.y) * k; place.s += (t.s - place.s) * k;
       }
       if (docked !== t.dock) { docked = t.dock; wrap.classList.toggle('docked', docked); }
-      wrap.style.width = place.s.toFixed(1) + 'px';
-      wrap.style.height = place.s.toFixed(1) + 'px';
-      wrap.style.transform = 'translate3d(' + place.x.toFixed(1) + 'px,' + place.y.toFixed(1) + 'px,0)';
+      wrap.classList.toggle('dock-hidden', !!t.hide);
+      // Keskinlik: SVG ölçeklenmez, gerçek width/height değişir; konum ve boyut tam piksele
+      // yuvarlanır (alt-piksel konumlandırma ince çizgileri bulanıklaştırır).
+      var size = Math.round(place.s);
+      wrap.style.width = size + 'px';
+      wrap.style.height = size + 'px';
+      wrap.style.transform = 'translate(' + Math.round(place.x) + 'px,' + Math.round(place.y) + 'px)';
     }
     window.addEventListener('resize', function () { applyPlace(true); start(); });
     window.addEventListener('scroll', function () { start(); }, { passive: true });
