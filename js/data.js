@@ -1,0 +1,76 @@
+/* ==========================================================
+   CALLAHAN // data.js
+   İçerik ve bağlantıların TEK kaynağı. Linkleri, form servisini
+   ve Amiral Defence vitrin içeriğini buradan düzenleyin.
+   Çift dilli alanlar { tr: '...', en: '...' } biçimindedir.
+   ========================================================== */
+(function () {
+  'use strict';
+  var CX = window.CX = window.CX || {};
+
+  var LINKEDIN = 'https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336';
+
+  CX.data = {
+    /* ---------- Bağlantılar (HTML'de data-link="anahtar" ile kullanılır) ---------- */
+    links: {
+      github: 'https://github.com/CallahanX',
+      linkedin: LINKEDIN,
+      email: 'mailto:dknozkn@gmail.com',
+      // LinkedIn sertifikalar sayfası (tüm sertifika butonlarının varsayılan hedefi)
+      linkedinCerts: LINKEDIN + '/details/certifications/',
+      // "Kablodan Koda" makalesi: makalenin kendi URL'si varsa buraya yapıştırın
+      // "Kablodan Koda" makalesinin LinkedIn adresi (makale.html sonundaki buton)
+      article: LINKEDIN + '/recent-activity/articles/',
+      // Sertifika bazlı doğrudan bağlantılar (boş bırakılırsa linkedinCerts kullanılır)
+      certSiberVatan: '',
+      certBtkGit: '',
+      certBtkRisk: '',
+      certKosgeb: '',
+      certTurizm: ''
+    },
+
+    /* ---------- İletişim formu servisi ----------
+       provider: 'firebase'  → mevcut Firebase Realtime DB (/messages.json)
+       provider: 'web3forms' → web3formsKey alanına erişim anahtarınızı girin
+       Servis değiştirirken index.html içindeki CSP connect-src satırını da güncelleyin. */
+    form: {
+      provider: 'firebase',
+      firebaseUrl: 'https://calllahan-default-rtdb.europe-west1.firebasedatabase.app',
+      web3formsUrl: 'https://api.web3forms.com/submit',
+      web3formsKey: '',
+      timeoutMs: 9000
+    },
+
+    /* ---------- Amiral Defence: ana vitrin ----------
+       Ekran görüntülerini /img klasörüne koyup screenshots dizisine ekleyin:
+       { src: 'img/amiral-1.webp', alt: { tr: '...', en: '...' } }
+       Köşeli parantezli metinler yer tutucudur, gerçek bilgilerle değiştirin. */
+    amiral: {
+      title: 'Amiral Defence',
+      kicker: { tr: 'Ana Vitrin · Web Mimarisi', en: 'Flagship · Web Architecture' },
+      status: { tr: 'Canlı Sandbox', en: 'Live Sandbox' },
+      statusKind: 'live', // 'dev' | 'live' | 'rd'
+      summary: {
+        tr: 'Kurgusal bir savunma ve havacılık şirketi (KALKAN) için geliştirilmiş, teknik ve kurumsal bir web sitesi konsepti. Kaydırdıkça katmanlarına ayrılan elektro-optik hedefleme podu ve etkileşimli mühendislik modülleri içerir.',
+        en: 'A technical, corporate website concept for a fictional defence and aerospace company (KALKAN). Features an electro-optical targeting pod that separates into layers on scroll and interactive engineering modules.'
+      },
+      architecture: [
+        { tr: 'Framework\'süz, tek sayfa Vanilla JS mimarisi (ES modülleri)', en: 'Framework-free single-page Vanilla JS architecture (ES modules)' },
+        { tr: 'Three.js dinamik import ile yüklenir; erişilemezse 2D görünüme düşer', en: 'Three.js loaded via dynamic import, with a 2D fallback if unavailable' },
+        { tr: 'TR / EN dil desteği ve erişilebilir ARIA etiketleri', en: 'TR / EN language support and accessible ARIA labels' }
+      ],
+      design: [
+        { tr: 'Kaydırmaya bağlı exploded view: beş malzeme katmanı', en: 'Scroll-driven exploded view: five material layers' },
+        { tr: 'Termal kamera HUD önizlemesi ve malzeme mikro-yapı laboratuvarı', en: 'Thermal camera HUD preview and material micro-structure lab' },
+        { tr: 'Filtrelenebilir ürün kataloğu, menzil simülatörü, tedarik formu', en: 'Filterable product catalogue, range simulator, procurement form' }
+      ],
+      tech: ['JavaScript (ES Modules)', 'Three.js', 'HTML5', 'CSS3', 'i18n TR/EN'],
+      screenshots: [
+        { src: 'img/amiral-1.jpg', alt: { tr: 'Amiral Defence ana ekranı', en: 'Amiral Defence hero screen' } }
+      ],
+      // Site içi canlı önizleme sayfası (proje: /projects/amiral-defence/)
+      liveUrl: 'amiral.html',
+      sourceUrl: 'https://github.com/CallahanX'
+    }
+  };
+})();

@@ -1,0 +1,518 @@
+/* ==========================================================
+   CALLAHAN // terminal.js — CallahanOS mini terminal
+   - Güvenlik: tüm girdi/çıktı textContent ile basılır, innerHTML
+     hiçbir yerde kullanılmaz. Girdi uzunluğu ve karakter seti
+     sınırlandırılır.
+   - Çıktılar daktilo efektiyle yazılır; tıklama veya tuşa basma
+     yazımı anında tamamlar.
+   - clear: tarama (sweep) + solma animasyonuyla temizler.
+   - hiz: güvenlik / ağ / Linux komutları yazma hızı testi
+     (WPM + doğruluk).
+   - Dil değişince tüm geçmiş seçili dilde yeniden çizilir.
+   ========================================================== */
+(function () {
+  'use strict';
+  var CX = window.CX;
+  if (!CX || !CX.register) return;
+
+  var L = function (o) { return CX.pick(o); };
+  var SIM = function () { return [CX.t('term.sim'), 'dim']; };
+
+  /* ---------- Komut tanımları ----------
+     Her komut, seçili dile göre [metin, sınıf] satırları üreten
+     bir fonksiyon döndürür. */
+  var CMDS = {
+    help: {
+      desc: { tr: 'komut listesini gösterir', en: 'lists available commands' },
+      out: function () {
+        var lines = [[L({ tr: 'Kullanılabilir komutlar:', en: 'Available commands:' }), 'head']];
+        ORDER.forEach(function (k) {
+          var name = k === 'aws' ? 'aws s3 ls' : k;
+          var pad = name; while (pad.length < 12) pad += ' ';
+          lines.push(['  ' + pad + L(CMDS[k].desc), '']);
+        });
+        lines.push(['', '']);
+        lines.push([L({ tr: 'İpucu: Tab ile tamamla, ↑/↓ ile geçmişte gezin.', en: 'Tip: Tab to complete, ↑/↓ to browse history.' }), 'dim']);
+        return lines;
+      }
+    },
+    whoami: {
+      desc: { tr: 'kısa profil', en: 'short profile' },
+      out: function () {
+        return [
+          ['Doğukan Özkan (callahan)', 'head'],
+          [L({ tr: 'Rol      : Bilgisayar Programcılığı Öğrencisi · OSTİM Teknik Üniversitesi', en: 'Role     : Computer Programming Student · OSTİM Technical University' }), ''],
+          [L({ tr: 'Altyapı  : Elektrik-Elektronik ve Haberleşme · Ustalık Belgesi', en: 'Base     : Electrical-Electronics & Communication · Master Craftsman Cert.' }), ''],
+          [L({ tr: 'Saha     : 2x savunma sanayii stajı (UDEA Elektronik, CS Savunma)', en: 'Field    : 2x defence industry internships (UDEA Electronics, CS Defence)' }), ''],
+          [L({ tr: 'Program  : Türkiye Siber Vatan 2027', en: 'Programme: Türkiye Cyber Homeland 2027' }), ''],
+          [L({ tr: 'Odak     : ağ güvenliği, Linux, AWS, gömülü sistemler', en: 'Focus    : network security, Linux, AWS, embedded systems' }), ''],
+          [L({ tr: 'Konum    : Ankara, TR', en: 'Location : Ankara, TR' }), '']
+        ];
+      }
+    },
+    udea: {
+      desc: { tr: 'UDEA Elektronik stajı', en: 'UDEA Electronics internship' },
+      out: function () {
+        return [
+          ['[ UDEA ELEKTRONİK ]', 'head'],
+          [L({ tr: '› Kolaboratif robot (cobot) kollu üretim hücreleri', en: '› Production cells with collaborative robot (cobot) arms' }), ''],
+          [L({ tr: '› Görüntü işleme kameralı otomatik PCB test ve taşıma hatları', en: '› Automated PCB test and handling lines with machine vision' }), ''],
+          [L({ tr: '› Kurumsal iş akışı, teknik doküman okuma, ekip sorumluluğu', en: '› Corporate workflow, technical documentation, team responsibility' }), ''],
+          [L({ tr: 'Kazanım: otomasyon ve makine görüşü sistemlerinin üretimdeki kurgusu.', en: 'Takeaway: how automation and machine vision are designed into production.' }), 'info']
+        ];
+      }
+    },
+    cssavunma: {
+      desc: { tr: 'CS Savunma ve Havacılık stajı', en: 'CS Defence & Aerospace internship' },
+      out: function () {
+        return [
+          ['[ CS SAVUNMA VE HAVACILIK ]', 'head'],
+          [L({ tr: '› IPC/WHMA-A-620: veri, güç, fiber ve RF kablo ağaçları', en: '› IPC/WHMA-A-620: data, power, fibre and RF wire harnesses' }), ''],
+          [L({ tr: '› IPC-A-610: ESD korumalı alanda el dizgiciliği ve lehimleme', en: '› IPC-A-610: hand assembly and soldering in an ESD-protected area' }), ''],
+          [L({ tr: '› Otomatik kablo kesme/uç açma, DMC sıkma, mikroskop altında lehim kontrolü', en: '› Automatic wire cut/strip, DMC crimping, microscope solder inspection' }), ''],
+          [L({ tr: '› Çekme testi ve yüksek gerilim izolasyon (DC/AC Hipot) testleri', en: '› Pull testing and high-voltage insulation (DC/AC Hipot) testing' }), ''],
+          [L({ tr: 'Kazanım: sıfır hata toleransı, ölçerek doğrulama, kök neden analizi.', en: 'Takeaway: zero-defect tolerance, verification by measurement, root cause analysis.' }), 'info']
+        ];
+      }
+    },
+    arduino: {
+      desc: { tr: 'gömülü sistem geçmişi', en: 'embedded systems background' },
+      out: function () {
+        return [
+          ['[ ARDUINO & EMBEDDED ]', 'head'],
+          [L({ tr: '01 Akıllı ev otomasyonu   sensör tabanlı aydınlatma/cihaz kontrolü', en: '01 Smart home automation  sensor-based lighting/appliance control' }), ''],
+          [L({ tr: '02 Robot kol              servo ile çok eksenli konum kontrolü', en: '02 Robot arm              multi-axis position control with servos' }), ''],
+          [L({ tr: '03 Otonom araç            mesafe sensörüyle engel algılama', en: '03 Autonomous vehicle     obstacle detection with a distance sensor' }), '']
+        ];
+      }
+    },
+    sibervatan: {
+      desc: { tr: 'Siber Vatan 2027 programı', en: 'Cyber Homeland 2027 programme' },
+      out: function () {
+        return [
+          ['[ TÜRKİYE SİBER VATAN 2027 ]', 'head'],
+          [L({ tr: 'Kurum : Ankara Kalkınma Ajansı', en: 'Body  : Ankara Development Agency' }), ''],
+          [L({ tr: 'Odak  : siber güvenlik eğitimi ve yetkinlik gelişimi', en: 'Focus : cyber security training and skills development' }), ''],
+          [L({ tr: "Detay : 'Eğitim & Sertifikalar' sayfası", en: "More  : 'Education & Certificates' page" }), 'info']
+        ];
+      }
+    },
+    amiral: {
+      desc: { tr: 'Amiral Defence vitrin projesi', en: 'Amiral Defence flagship project' },
+      out: function () {
+        var d = (CX.data && CX.data.amiral) || {};
+        var lines = [['[ ' + String(d.title || 'AMIRAL DEFENCE').toUpperCase() + ' ]', 'head'],
+          [L({ tr: 'Durum : ', en: 'Status: ' }) + L(d.status), 'warn'],
+          [L(d.summary), '']];
+        (d.architecture || []).forEach(function (a) { lines.push(['› ' + L(a), '']); });
+        if (d.tech && d.tech.length) lines.push(['Stack : ' + d.tech.join(' · '), 'info']);
+        return lines;
+      }
+    },
+    baston: {
+      desc: { tr: 'TÜBİTAK 2209-A Akıllı Baston', en: 'TÜBİTAK 2209-A Smart Cane' },
+      out: function () {
+        return [
+          ['[ TÜBİTAK 2209-A · ' + L({ tr: 'AKILLI BASTON', en: 'SMART CANE' }) + ' ]', 'head'],
+          [L({ tr: 'Durum : Ar-Ge / Tasarım Aşamasında', en: 'Status: R&D / Design Stage' }), 'warn'],
+          [L({ tr: 'Rol   : Proje ve yazılım geliştirme', en: 'Role  : Project and software development' }), ''],
+          [L({ tr: 'Akış  : [Ultrasonik Sensör] -> [Mikrodenetleyici] -> [Bluetooth Sesli Uyarı]', en: 'Flow  : [Ultrasonic Sensor] -> [Microcontroller] -> [Bluetooth Voice Alert]' }), 'info']
+        ];
+      }
+    },
+    aws: {
+      desc: { tr: 'S3 kovalarını listeler (simülasyon)', en: 'lists S3 buckets (simulation)' },
+      out: function (args) {
+        if (args.join(' ') !== 's3 ls') {
+          return [[L({ tr: "kullanım: aws s3 ls  ·  sanal sunucular için 'ec2'", en: "usage: aws s3 ls  ·  use 'ec2' for instances" }), 'warn']];
+        }
+        return [
+          ['2025-09-14 21:04:11  callahan-portfolio-static', ''],
+          ['2025-10-02 10:22:47  callahan-lab-backups', ''],
+          ['2025-11-18 16:40:03  callahan-access-logs', ''],
+          [L({ tr: 'Tüm kovalar: Block Public Access = açık · SSE-S3 şifreleme · versiyonlama', en: 'All buckets: Block Public Access = on · SSE-S3 encryption · versioning' }), 'ok'],
+          SIM()
+        ];
+      }
+    },
+    ec2: {
+      desc: { tr: 'EC2 örneklerini gösterir (simülasyon)', en: 'shows EC2 instances (simulation)' },
+      out: function () {
+        return [
+          ['INSTANCE-ID            TYPE       STATE     AZ             ', 'head'],
+          ['i-0c4f1a9e7b2d36a15    t2.micro   running   eu-central-1a  ', ''],
+          ['i-07be52d0a91f4c8e2    t3.micro   stopped   eu-central-1b  ', 'dim'],
+          [L({ tr: 'Güvenlik grubu: 22/tcp yalnızca yönetici IP · 443/tcp açık · IMDSv2 zorunlu', en: 'Security group: 22/tcp admin IP only · 443/tcp open · IMDSv2 enforced' }), 'ok'],
+          SIM()
+        ];
+      }
+    },
+    nmap: {
+      desc: { tr: 'lab ağında servis taraması (simülasyon)', en: 'service scan on a lab network (simulation)' },
+      out: function () {
+        return [
+          ['Starting Nmap 7.95 · target: lab-host (192.168.56.10)', 'info'],
+          ['PORT     STATE    SERVICE  VERSION', 'head'],
+          ['22/tcp   open     ssh      OpenSSH 9.6p1 Ubuntu', ''],
+          ['80/tcp   closed   http', 'dim'],
+          ['443/tcp  open     https    nginx 1.24.0', ''],
+          ['3306/tcp filtered mysql', 'warn'],
+          [L({ tr: 'Not: Tarama yalnızca izinli/kendi laboratuvar ortamında yapılır.', en: 'Note: scans are run only on authorised / own lab environments.' }), 'dim'],
+          SIM()
+        ];
+      }
+    },
+    traceroute: {
+      desc: { tr: 'ağ yolu izleme (simülasyon)', en: 'network path trace (simulation)' },
+      out: function () {
+        return [
+          ['traceroute to aws.amazon.com, 30 hops max', 'info'],
+          [' 1  gateway (192.168.1.1)        1.12 ms', ''],
+          [' 2  10.24.0.1                    6.48 ms', ''],
+          [' 3  isp-core.ank.tr              9.87 ms', ''],
+          [' 4  ix.ist.tr                   14.32 ms', ''],
+          [' 5  * * *', 'dim'],
+          [' 6  fra-edge.amazon.com         41.06 ms', ''],
+          [' 7  aws.amazon.com              43.71 ms', 'ok'],
+          SIM()
+        ];
+      }
+    },
+    htop: {
+      desc: { tr: 'portföy süreçleri anlık görüntüsü', en: 'snapshot of portfolio processes' },
+      out: function () {
+        var mem = (performance && performance.memory) ? (performance.memory.usedJSHeapSize / 1048576).toFixed(1) + ' MB' : 'n/a';
+        return [
+          ['Tasks: 6 · Load: 0.12 0.08 0.05 · JS heap: ' + mem, 'info'],
+          ['  PID  NAME            STATE    NOTE', 'head'],
+          ['  101  core.js         running  ' + L({ tr: 'modül başlatıcı', en: 'module bootstrap' }), ''],
+          ['  102  i18n.js         running  ' + L({ tr: 'dil: ', en: 'lang: ' }) + CX.i18n.lang.toUpperCase(), ''],
+          ['  103  sensor.js       ' + (document.hidden ? 'paused ' : 'running') + '  rAF + lerp', ''],
+          ['  104  terminal.js     running  ' + L({ tr: 'bu oturum', en: 'this session' }), ''],
+          ['  105  form.js         idle     honeypot · rate-limit', ''],
+          ['  106  home.js         idle     ' + L({ tr: 'metodoloji, vitrin', en: 'methodology, showcase' }), '']
+        ];
+      }
+    },
+    hiz: {
+      desc: { tr: 'güvenlik komutları yazma hızı testi', en: 'security command typing speed test' },
+      out: null // özel mod
+    },
+    clear: {
+      desc: { tr: 'ekranı temizler', en: 'clears the screen' },
+      out: null
+    }
+  };
+  var ORDER = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws s3 ls', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+
+  var HIZ_POOL = [
+    'nmap -sV -p 22,80,443 10.0.0.5',
+    'sudo ufw allow 443/tcp',
+    'tshark -i eth0 -f "tcp port 443"',
+    'chmod 600 ~/.ssh/id_ed25519',
+    'aws s3 sync ./site s3://callahan-static --delete',
+    'grep -i "failed password" /var/log/auth.log',
+    'ss -tulpn | grep LISTEN',
+    'openssl s_client -connect example.com:443',
+    'sudo systemctl restart nginx',
+    'traceroute -n 8.8.8.8',
+    'sudo iptables -A INPUT -p tcp --dport 23 -j DROP',
+    'ssh -i key.pem ubuntu@10.0.1.24',
+    'dig +short example.com MX',
+    'curl -I https://example.com',
+    'sudo tail -f /var/log/syslog',
+    'sha256sum firmware.bin'
+  ];
+  var HIZ_ROUNDS = 5;
+  var HIZ_KEY = 'cx_hiz_best';
+
+  /** Levenshtein mesafesi: doğruluk hesabı için */
+  function lev(a, b) {
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur = [i];
+      for (j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  /** Kontrol karakterlerini atar, uzunluğu sınırlar. */
+  function cleanInput(s) {
+    return String(s || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e]/g, '').slice(0, 120);
+  }
+
+  CX.register('terminal', function () {
+    var body = CX.$('#term-body');
+    var out = CX.$('#term-out');
+    var input = CX.$('#term-input');
+    var sweep = CX.$('#term-sweep');
+    var chips = CX.$('#term-chips');
+    var mode = CX.$('#term-mode');
+    if (!body || !out || !input) return;
+
+    var entries = [];       // { kind: 'cmd'|'out', text?, fn? }
+    var queue = [];         // yazılmayı bekleyen satırlar
+    var typing = null;      // { node, text, i }
+    var typeTimer = 0;
+    var history = [];
+    var hIdx = -1;
+    var clearing = false;
+    var hiz = null;
+    var started = false;
+
+    /* ---- Çizim ---- */
+    function scrollEnd() { body.scrollTop = body.scrollHeight; }
+    function cmdLine(text) {
+      return CX.el('div', { class: 'ln cmd' }, [CX.el('span', { class: 'ps', text: 'callahan@callahanos:~$ ' }), document.createTextNode(text)]);
+    }
+    function lineNode(cls) { return CX.el('div', { class: 'ln' + (cls ? ' ' + cls : '') }); }
+
+    function pump() {
+      typeTimer = 0;
+      if (!typing) {
+        var next = queue.shift();
+        if (!next) return;
+        var node = lineNode(next[1]);
+        out.appendChild(node);
+        typing = { node: node, text: String(next[0]), i: 0 };
+      }
+      var step = Math.max(2, Math.ceil(typing.text.length / 28));
+      typing.i = Math.min(typing.text.length, typing.i + step);
+      typing.node.textContent = typing.text.slice(0, typing.i);
+      if (typing.i >= typing.text.length) typing = null;
+      scrollEnd();
+      typeTimer = setTimeout(pump, typing ? 14 : 30);
+    }
+    function finishTyping() {
+      clearTimeout(typeTimer); typeTimer = 0;
+      if (typing) { typing.node.textContent = typing.text; typing = null; }
+      while (queue.length) { var l = queue.shift(); var n = lineNode(l[1]); n.textContent = String(l[0]); out.appendChild(n); }
+      scrollEnd();
+    }
+    function isTyping() { return !!typing || queue.length > 0; }
+
+    function emit(lines, instant) {
+      if (CX.reduced || instant) {
+        lines.forEach(function (l) { var n = lineNode(l[1]); n.textContent = String(l[0]); out.appendChild(n); });
+        scrollEnd();
+        return;
+      }
+      Array.prototype.push.apply(queue, lines);
+      if (!typeTimer && !typing) pump();
+    }
+
+    function addOut(fn, instant) {
+      var entry = { kind: 'out', fn: fn };
+      entries.push(entry);
+      var lines = [];
+      try { lines = fn() || []; } catch (e) { lines = [['error: ' + (e && e.message ? e.message : 'unknown'), 'err']]; }
+      emit(lines, instant);
+    }
+    function addCmd(text) {
+      finishTyping();
+      entries.push({ kind: 'cmd', text: text });
+      out.appendChild(cmdLine(text));
+      scrollEnd();
+    }
+    function rerenderAll() {
+      finishTyping();
+      out.textContent = '';
+      entries.forEach(function (e) {
+        if (e.kind === 'cmd') out.appendChild(cmdLine(e.text));
+        else {
+          var lines = [];
+          try { lines = e.fn() || []; } catch (er) { lines = []; }
+          lines.forEach(function (l) { var n = lineNode(l[1]); n.textContent = String(l[0]); out.appendChild(n); });
+        }
+      });
+      scrollEnd();
+    }
+
+    /* ---- clear: tarama animasyonu ---- */
+    function doClear() {
+      if (clearing) return;
+      finishTyping();
+      clearing = true;
+      var done = function () {
+        out.textContent = '';
+        out.classList.remove('fading');
+        entries = [];
+        if (sweep) sweep.classList.remove('run');
+        clearing = false;
+        input.focus({ preventScroll: true });
+      };
+      if (CX.reduced || !sweep) { done(); return; }
+      out.classList.add('fading');
+      sweep.classList.remove('run'); void sweep.offsetWidth; sweep.classList.add('run');
+      setTimeout(done, 440);
+    }
+
+    /* ---- hiz: yazma hızı testi ---- */
+    function setMode(text, on) { if (mode) { mode.textContent = text; mode.classList.toggle('on', !!on); } }
+    function hizStart() {
+      var pool = HIZ_POOL.slice();
+      for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      hiz = { list: pool.slice(0, HIZ_ROUNDS), round: 0, t0: 0, results: [] };
+      addOut(function () {
+        return [
+          [L({ tr: '[ HIZ TESTİ · güvenlik / ağ / Linux komutları ]', en: '[ SPEED TEST · security / network / Linux commands ]' }), 'head'],
+          [L({ tr: HIZ_ROUNDS + ' komut gelecek. Gösterilen komutu birebir yazıp Enter\'a basın. Süre ilk tuşta başlar.', en: HIZ_ROUNDS + ' commands are coming. Type each one exactly and press Enter. Timing starts on the first key.' }), ''],
+          [L({ tr: "Çıkmak için Esc veya 'q'.", en: "Press Esc or type 'q' to quit." }), 'dim']
+        ];
+      });
+      hizNext();
+    }
+    function hizNext() {
+      var r = hiz.round;
+      var target = hiz.list[r];
+      setMode(L({ tr: 'HIZ TESTİ ', en: 'SPEED TEST ' }) + (r + 1) + '/' + HIZ_ROUNDS, true);
+      hiz.t0 = 0;
+      addOut(function () { return [['[' + (r + 1) + '/' + HIZ_ROUNDS + '] ' + target, 'target']]; });
+    }
+    function hizSubmit(typed) {
+      var target = hiz.list[hiz.round];
+      var ms = hiz.t0 ? Math.max(performance.now() - hiz.t0, 300) : 0;
+      var dist = lev(typed, target);
+      var acc = Math.max(0, 1 - dist / Math.max(target.length, typed.length, 1));
+      var wpm = ms ? (typed.length / 5) / (ms / 60000) : 0;
+      var res = { wpm: wpm, acc: acc, ms: ms };
+      hiz.results.push(res);
+      addCmd(typed || ' ');
+      addOut(function () {
+        return [[(res.acc === 1 ? '✓ ' : '✗ ') + Math.round(res.wpm) + ' WPM · ' + L({ tr: 'doğruluk', en: 'accuracy' }) + ' ' + Math.round(res.acc * 100) + '% · ' + (res.ms / 1000).toFixed(2) + ' s', res.acc === 1 ? 'ok' : 'warn']];
+      }, true);
+      hiz.round++;
+      if (hiz.round < HIZ_ROUNDS) hizNext();
+      else hizEnd(false);
+    }
+    function hizEnd(aborted) {
+      var rs = hiz ? hiz.results : [];
+      hiz = null;
+      setMode('bash', false);
+      if (aborted || !rs.length) {
+        addOut(function () { return [[L({ tr: 'Test iptal edildi.', en: 'Test cancelled.' }), 'dim']]; });
+        return;
+      }
+      var avgW = rs.reduce(function (s, r) { return s + r.wpm; }, 0) / rs.length;
+      var avgA = rs.reduce(function (s, r) { return s + r.acc; }, 0) / rs.length;
+      var score = Math.round(avgW * avgA);
+      var best = 0;
+      try { best = Number(localStorage.getItem(HIZ_KEY) || 0) || 0; } catch (e) { /* yoksay */ }
+      var isBest = score > best;
+      if (isBest) { try { localStorage.setItem(HIZ_KEY, String(score)); } catch (e) { /* yoksay */ } }
+      var prevBest = best;
+      addOut(function () {
+        return [
+          ['────────────────────────────────', 'dim'],
+          [L({ tr: 'Ortalama hız   : ', en: 'Average speed  : ' }) + Math.round(avgW) + ' WPM', 'head'],
+          [L({ tr: 'Ortalama doğr. : ', en: 'Avg. accuracy  : ' }) + Math.round(avgA * 100) + '%', 'head'],
+          [L({ tr: 'Skor (WPM×doğr): ', en: 'Score (WPM×acc): ' }) + score + (isBest ? L({ tr: '  · yeni kişisel rekor', en: '  · new personal best' }) : L({ tr: '  · rekor: ', en: '  · best: ' }) + prevBest), isBest ? 'ok' : 'info']
+        ];
+      });
+    }
+
+    /* ---- Komut çalıştırma ---- */
+    function run(raw, opts) {
+      var text = cleanInput(raw).trim();
+      if (clearing) return;
+      if (hiz) { // test modunda girdi doğrudan değerlendirilir
+        if (text.toLowerCase() === 'q' || text.toLowerCase() === 'exit') { addCmd(text); hizEnd(true); return; }
+        hizSubmit(cleanInput(raw).replace(/^\s+|\s+$/g, ''));
+        return;
+      }
+      if (!text) { addCmd(''); return; }
+      if (!opts || !opts.noHistory) { history.push(text); if (history.length > 50) history.shift(); }
+      hIdx = -1;
+      var parts = text.split(/\s+/);
+      var name = parts[0].toLowerCase();
+      var args = parts.slice(1);
+      if (name === 'clear' || name === 'cls') { doClear(); return; }
+      addCmd(text);
+      if (name === 'hiz' || name === 'hız') { hizStart(); return; }
+      var cmd = Object.prototype.hasOwnProperty.call(CMDS, name) ? CMDS[name] : null;
+      if (!cmd || !cmd.out) {
+        addOut(function () { return [[CX.t('term.notFound', { cmd: name.slice(0, 40) }), 'err']]; });
+        return;
+      }
+      addOut(function () { return cmd.out(args); });
+    }
+
+    function complete() {
+      var v = input.value.toLowerCase();
+      if (!v) return;
+      var names = CHIPS.filter(function (c) { return c.indexOf(v) === 0; });
+      if (names.length === 1) input.value = names[0];
+      else if (names.length > 1) {
+        addCmd(input.value);
+        addOut(function () { return [[names.join('   '), 'dim']]; }, true);
+      }
+    }
+
+    /* ---- Olaylar ---- */
+    input.addEventListener('keydown', CX.safe('term-key', function (e) {
+      if (isTyping() && e.key !== 'Enter' && e.key.length === 1) finishTyping(); // tuşla tamamla, harf yine yazılır
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (isTyping()) finishTyping();
+        var v = input.value; input.value = '';
+        run(v);
+      } else if (e.key === 'Escape') {
+        if (hiz) { e.preventDefault(); addCmd('^C'); hizEnd(true); }
+        else if (isTyping()) finishTyping();
+      } else if (e.key === 'ArrowUp' && !hiz) {
+        if (!history.length) return;
+        e.preventDefault();
+        hIdx = hIdx < 0 ? history.length - 1 : Math.max(0, hIdx - 1);
+        input.value = history[hIdx];
+      } else if (e.key === 'ArrowDown' && !hiz) {
+        if (hIdx < 0) return;
+        e.preventDefault();
+        hIdx = hIdx + 1;
+        if (hIdx >= history.length) { hIdx = -1; input.value = ''; } else input.value = history[hIdx];
+      } else if (e.key === 'Tab' && !hiz) {
+        e.preventDefault(); complete();
+      } else if (e.key.toLowerCase() === 'l' && e.ctrlKey) {
+        e.preventDefault(); doClear();
+      }
+    }));
+    input.addEventListener('input', function () {
+      if (hiz && !hiz.t0 && input.value.length) hiz.t0 = performance.now();
+    });
+    body.addEventListener('click', function () {
+      if (isTyping()) finishTyping();
+      var sel = window.getSelection && window.getSelection();
+      if (!sel || String(sel) === '') input.focus({ preventScroll: true });
+    });
+
+    if (chips) {
+      CHIPS.forEach(function (c) {
+        var b = CX.el('button', { type: 'button', class: c === 'hiz' ? 'hl' : '', text: c });
+        b.addEventListener('click', CX.safe('term-chip', function () {
+          if (hiz && c !== 'clear') { hizEnd(true); }
+          run(c);
+          input.focus({ preventScroll: true });
+        }));
+        chips.appendChild(b);
+      });
+    }
+
+    function welcome() {
+      if (started) return;
+      started = true;
+      addOut(function () { return [[CX.t('term.welcome1'), 'head'], [CX.t('term.welcome2'), 'dim'], ['', '']]; });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0] && en[0].isIntersecting) { welcome(); io.disconnect(); } }, { threshold: 0.3 });
+      io.observe(body);
+    } else welcome();
+
+    document.addEventListener('cx:lang', CX.safe('term-lang', function () {
+      rerenderAll();
+      if (hiz) setMode(L({ tr: 'HIZ TESTİ ', en: 'SPEED TEST ' }) + (hiz.round + 1) + '/' + HIZ_ROUNDS, true);
+    }));
+
+    CX.terminal = { run: function (c) { welcome(); run(c); } };
+  });
+})();

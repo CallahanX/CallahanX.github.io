@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://calllahan-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Doğukan Özkan (Callahan) eğitim geçmişi ve sertifikaları." data-i18n-attr="content:meta.descEdu">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Doğukan Özkan // callahan.exe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e5233a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="meta.titleEdu">Eğitim &amp; Sertifikalar · Doğukan Özkan // callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="code-rain" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" class="active" aria-current="page" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="edu-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <span data-i18n="nav.edu">Eğitim &amp; Sertifikalar</span></nav>
+        <h1 id="edu-title" data-i18n="edu.title">Eğitim &amp; Sertifikalar</h1>
+        <p data-i18n="edu.lead">Örgün eğitim, programlar ve sertifikalar. Her sertifika LinkedIn üzerinden doğrulanabilir.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="egitim" aria-labelledby="edu-sec-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">01</span>
+          <h2 class="sec-title" id="edu-sec-title" data-i18n="edu.secEdu">Eğitim</h2>
+          <p class="sec-lead" data-i18n="edu.secEduLead">Elektrik-elektronik temelinin üzerine bilgisayar programcılığı.</p>
+        </header>
+        <div class="edu-list">
+          <article class="card card-corner edu-item reveal">
+            <div class="edu-when"><span data-i18n="edu.u.when">Ön Lisans</span><small data-i18n="edu.u.whenS">1. Sınıf · Devam ediyor</small></div>
+            <div>
+              <h3 data-i18n="edu.u.name">OSTİM Teknik Üniversitesi</h3>
+              <p class="deg" data-i18n="edu.u.deg">Bilgisayar Programcılığı (Ön Lisans)</p>
+              <p class="muted" data-i18n="edu.u.d">Programlama temelleri, web teknolojileri, veri tabanı ve sistem dersleri.</p>
+            </div>
+          </article>
+          <article class="card edu-item reveal">
+            <div class="edu-when"><span data-i18n="edu.h.when">Meslek Lisesi</span><small data-i18n="edu.h.whenS">Temmuz 2024 Mezunu</small></div>
+            <div>
+              <h3 data-i18n="edu.h.name">Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi</h3>
+              <p class="deg" data-i18n="edu.h.deg">Elektrik-Elektronik ve Haberleşme Teknolojisi</p>
+              <p class="muted" data-i18n="edu.h.d">Elektronik devreler, haberleşme sistemleri ve atölye uygulamaları. Ustalık Belgesi ile mezun.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sertifikalar" aria-labelledby="cert-title">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">02</span>
+          <h2 class="sec-title" id="cert-title" data-i18n="edu.secCert">Programlar &amp; Sertifikalar</h2>
+          <p class="sec-lead" data-i18n="edu.secCertLead">Siber güvenlik, yazılım araçları ve girişimcilik alanlarındaki programlar.</p>
+        </header>
+        <div class="cert-grid">
+          <article class="card cert reveal">
+            <span class="issuer" data-i18n="edu.c1.i">Ankara Kalkınma Ajansı</span>
+            <h3 data-i18n="edu.c1.t">Türkiye Siber Vatan 2027</h3>
+            <p data-i18n="edu.c1.d">Siber güvenlik odaklı eğitim ve yetkinlik geliştirme programı.</p>
+            <a class="btn btn-ghost btn-sm" data-link="certSiberVatan" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          </article>
+          <article class="card cert reveal">
+            <span class="issuer">BTK Akademi</span>
+            <h3 data-i18n="edu.c2.t">Git ve GitHub</h3>
+            <p data-i18n="edu.c2.d">Sürüm kontrolü, dal yönetimi ve GitHub üzerinde iş birliği.</p>
+            <a class="btn btn-ghost btn-sm" data-link="certBtkGit" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          </article>
+          <article class="card cert reveal">
+            <span class="issuer">BTK Akademi</span>
+            <h3 data-i18n="edu.c3.t">Siber Risk Yönetimi</h3>
+            <p data-i18n="edu.c3.d">Siber risklerin belirlenmesi, değerlendirilmesi ve yönetimi.</p>
+            <a class="btn btn-ghost btn-sm" data-link="certBtkRisk" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          </article>
+          <article class="card cert reveal">
+            <span class="issuer">KOSGEB</span>
+            <h3 data-i18n="edu.c4.t">Geleneksel ve İleri Girişimci Eğitimleri</h3>
+            <p data-i18n="edu.c4.d">İş planı, girişimcilik süreçleri ve destek mekanizmaları.</p>
+            <a class="btn btn-ghost btn-sm" data-link="certKosgeb" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          </article>
+          <article class="card cert reveal">
+            <span class="issuer" data-i18n="edu.c5.i">Akademi · +100 Saat</span>
+            <h3 data-i18n="edu.c5.t">Türk Dünyası Genç Turizm Elçileri ve Kültürel Diplomasi Akademisi</h3>
+            <p data-i18n="edu.c5.d">Kültürel diplomasi ve iletişim üzerine 100 saati aşkın uygulamalı program.</p>
+            <a class="btn btn-ghost btn-sm" data-link="certTurizm" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+          </article>
+        </div>
+        <div class="li-cta reveal">
+          <p data-i18n="edu.cta">Tüm sertifikaları ve doğrulama bilgilerini LinkedIn profilimde görebilirsiniz.</p>
+          <a class="btn" data-link="linkedinCerts" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer" data-i18n="edu.ctaBtn">LinkedIn Sertifikaları</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/rain.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+</body>
+</html>

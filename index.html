@@ -1,258 +1,484 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Doğukan Özkan (Callahan) - Bilgisayar Programcılığı Öğrencisi, Web & Bulut (AWS) Geliştirici Adayı kişisel portföyü.">
-  <meta name="theme-color" content="#050505">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FF1E38' font-family='monospace' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
-  <title>Callahan | Doğukan Özkan - Geliştirici Portföyü</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://calllahan-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Doğukan Özkan (Callahan): Elektrik-elektronik ve savunma sanayii altyapılı bilgisayar programcılığı öğrencisi. Saha deneyimi, projeler ve yetkinlikler." data-i18n-attr="content:meta.desc">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Doğukan Özkan // callahan.exe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e5233a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="meta.title">Doğukan Özkan // callahan.exe · Mühendislik Portföyü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">İçeriğe geç</a>
   <canvas id="code-rain" aria-hidden="true"></canvas>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="alert-overlay" id="alert-overlay" aria-hidden="true"><b>⚠ SECURITY BREACH ⚠</b></div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
 
-  <!-- Navigasyon -->
+  <!-- ================= ÜST BAR ================= -->
   <header class="site-header">
-    <nav class="nav" aria-label="Ana menü">
-      <a href="#hero" class="brand">CALL<b>A</b>HAN</a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="#hero" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
       <div class="nav-links" id="nav-links">
-        <a href="#hero" class="active">Giriş</a>
-        <a href="#now">Şu An</a>
-        <a href="#projeler">Projeler</a>
-        <a href="#yetenekler">Yetenekler</a>
-        <a href="#egitim">Eğitim</a>
-        <a href="#terminal">Terminal</a>
-        <a href="#iletisim">İletişim</a>
-        <button type="button" class="kbd-btn" id="open-palette" aria-label="Komut paletini aç (Ctrl K)"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <a href="#hero" class="active" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="#projeler" data-i18n="nav.proj">Projeler</a>
+        <a href="#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
       </div>
     </nav>
   </header>
 
   <main id="main">
 
-    <!-- 00 · GİRİŞ + ŞU AN (telemetri şeridi) -->
+    <!-- ================= HERO (Executive Summary) ================= -->
     <section class="sec hero" id="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-main reveal">
-          <div class="coord">+ // 00 · SYSTEM.ONLINE</div>
-          <div class="hero-top">
-            <span class="badge-live"><i aria-hidden="true"></i>Staj &amp; Ar-Ge İş Birliğine Açık</span>
-            <span class="chip-clock" title="Ankara yerel saati">ANKARA · OSTİM <b id="clock">--:--:--</b> <small>UTC+3</small></span>
-          </div>
-          <h1 id="hero-title">Doğukan <span class="accent glitch">Özkan</span><span class="aka">aka <b>Callahan</b></span></h1>
-          <div class="typing-line" aria-live="off">
-            <span class="prompt">$</span> <span id="typing-text"></span><span class="caret" aria-hidden="true"></span>
-          </div>
-          <p class="hero-desc">Teoride kalmayan, ellerini kodla kirleten bir geliştirici. HTML, CSS ve JavaScript ile arayüzler kuruyor; AWS ve Linux üzerinde bulut altyapısı deniyor; fikirleri erken aşamada üretime dönüştürüyorum.</p>
+          <span class="hero-status"><i aria-hidden="true"></i><span data-i18n="hero.status">Staj ve Ar-Ge iş birliğine açık · Ankara</span></span>
+          <h1 id="hero-title">Doğukan Özkan</h1>
+          <button type="button" class="exe-btn" id="exe-btn" aria-haspopup="dialog" aria-controls="about-drawer" aria-expanded="false" data-text="// callahan.exe">
+            <span class="exe-txt">// callahan.exe</span>
+            <svg class="exe-arc" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+              <polyline class="arc a1" points="4,30 22,14 34,24 52,6 66,20 84,10 98,26 118,8 134,22 150,12 168,26 196,10"/>
+              <polyline class="arc a2" points="6,12 20,26 40,16 56,30 74,14 92,28 110,12 128,30 146,16 164,28 182,14 196,24"/>
+            </svg>
+            <span class="exe-hint" data-i18n="about.hint">Hakkımda</span>
+          </button>
+          <p class="hero-role" data-i18n="hero.role">Elektrik-Elektronik ve Savunma Sanayii Altyapılı Bilgisayar Programcılığı Öğrencisi</p>
+          <p class="hero-desc" data-i18n="hero.desc">Kablo demetinden ağ paketine kadar sistemleri katman katman çözümlüyorum. IPC standartlarında üretim disiplinini yazılım, bulut ve siber güvenlik çalışmalarına taşıyorum.</p>
+
+          <ul class="badges" aria-label="Öne çıkan yeterlilikler" data-i18n-attr="aria-label:hero.badges">
+            <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg><span data-i18n="hero.b1">2x Savunma Sanayii Stajı</span></li>
+            <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span data-i18n="hero.b2">E-E Ustalık Belgesi</span></li>
+            <li class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="hero.b3">Siber Vatan 2027</span></li>
+          </ul>
+
           <div class="hero-cta">
-            <a class="btn" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
-            <a class="btn btn-line" href="#terminal">&gt;_ Terminali Aç</a>
-          </div>
-          <div class="hero-meta">
-            <span>OSTİM Teknik Üniversitesi</span>
-            <span>Bilgisayar Programcılığı</span>
-            <span>AWS · Linux · Web</span>
+            <a class="btn" href="#projeler"><span data-i18n="hero.cta1">Projeleri İncele</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-ghost" href="#iletisim" data-i18n="hero.cta2">İletişime Geç</a>
+            <span class="icon-links">
+              <a class="icon-link" data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+              <a class="icon-link" data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            </span>
           </div>
         </div>
 
-        <aside class="telemetry reveal" id="now" aria-labelledby="now-title">
-          <div class="coord">+ // ŞU AN</div>
-          <h2 class="tele-title" id="now-title" data-scramble>Telemetri</h2>
-          <ol class="tele-list">
-            <li><span class="tele-idx">01</span><div><strong>AWS EC2 &amp; S3</strong><p>Bulut pratikleri: sunucu ayağa kaldırma, SSH, depolama ve statik dosya senkronu.</p></div></li>
-            <li><span class="tele-idx">02</span><div><strong>2027 Siber Vatan Programı</strong><p>Siber güvenlik odaklı program hazırlığı.</p></div></li>
-            <li><span class="tele-idx">03</span><div><strong>Web &amp; Sistem Geliştirme</strong><p>Vanilla JS arayüzleri, C ile sistem pratiği, Linux CLI.</p></div></li>
-          </ol>
-          <div class="tele-foot"><span><i class="dot-ok" aria-hidden="true"></i>STATUS: ONLINE</span><span>LOC: ANKARA / OSTİM</span></div>
+        <div class="hero-sensor" aria-label="Optik sensör" data-i18n-attr="aria-label:sensor.label">
+          <div class="sensor-anchor" id="sensor-anchor">
+          <div class="sensor-wrap" id="sensor-wrap" data-state="scan">
+            <svg class="sensor-svg" id="sensor-svg" viewBox="0 0 400 400" role="img" aria-label="İmleci takip eden optik odak sensörü" data-i18n-attr="aria-label:sensor.aria">
+              <defs>
+                <radialGradient id="g-lens" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#0b1216"/>
+                  <stop offset=".75" stop-color="#06090b"/>
+                  <stop offset="1" stop-color="#020304"/>
+                </radialGradient>
+                <radialGradient id="g-iris" cx="50%" cy="50%" r="50%">
+                  <stop offset=".35" stop-color="#22d3ee" stop-opacity="0"/>
+                  <stop offset=".85" stop-color="#22d3ee" stop-opacity=".16"/>
+                  <stop offset="1" stop-color="#22d3ee" stop-opacity=".32"/>
+                </radialGradient>
+                <clipPath id="c-lens"><circle cx="200" cy="200" r="112"/></clipPath>
+              </defs>
+
+              <circle cx="200" cy="200" r="194" fill="none" class="s-line" stroke-width="1"/>
+              <g id="sensor-ticks"></g>
+              <g class="sensor-rot"><circle cx="200" cy="200" r="168" fill="none" class="s-cyan" stroke-width="1" stroke-dasharray="2 8" opacity=".75"/></g>
+              <g class="sensor-rot rev"><circle cx="200" cy="200" r="152" fill="none" class="s-red" stroke-width="1.2" stroke-dasharray="60 18 6 18" opacity=".6"/></g>
+
+              <g class="s-line" stroke-width="1">
+                <path d="M6 200H74M326 200H394M200 6V74M200 326V394"/>
+              </g>
+              <g class="s-red" stroke-width="1.5" fill="none">
+                <path d="M200 30v14M200 356v14M30 200h14M356 200h14"/>
+              </g>
+              <text x="206" y="26">N 000</text>
+              <text x="364" y="194">E 090</text>
+              <text x="206" y="384">S 180</text>
+              <text x="14" y="194">W 270</text>
+
+              <circle cx="200" cy="200" r="122" fill="none" class="s-line" stroke-width="1"/>
+              <circle cx="200" cy="200" r="112" fill="url(#g-lens)" class="s-line" stroke-width="1"/>
+
+              <g clip-path="url(#c-lens)">
+                <g id="sensor-grid" class="s-line" stroke-width=".6" opacity=".5">
+                  <path d="M88 160H312M88 200H312M88 240H312M160 88V312M200 88V312M240 88V312"/>
+                </g>
+                <g id="sensor-iris">
+                  <circle cx="200" cy="200" r="60" fill="url(#g-iris)" class="s-cyan" stroke-width="1.4"/>
+                  <g id="iris-fibers" class="s-cyan" stroke-width=".7" opacity=".45"></g>
+                  <circle cx="200" cy="200" r="44" fill="none" class="s-red" stroke-width="1" stroke-dasharray="3 5"/>
+                  <g id="sensor-pupil">
+                    <circle cx="200" cy="200" r="20" fill="#010203" class="s-red" stroke-width="1.6"/>
+                    <path d="M188 200h8M204 200h8M200 188v8M200 204v8" class="s-cyan" stroke-width="1"/>
+                    <circle cx="200" cy="200" r="2.6" class="f-red"/>
+                  </g>
+                </g>
+                <ellipse cx="170" cy="160" rx="22" ry="8" transform="rotate(-35 170 160)" fill="#fff" opacity=".06"/>
+              </g>
+
+              <g id="sensor-lock" class="sensor-lock" fill="none" stroke-width="1.6">
+                <path class="lock-b" d="M168 178v-10h10M222 168h10v10M232 222v10h-10M178 232h-10v-10"/>
+              </g>
+            </svg>
+          </div>
+          </div>
+
+          <div class="sensor-readout" aria-hidden="true">
+            <div class="ro"><span data-i18n="sensor.state">Durum</span><b id="ro-state" class="scan">SCAN</b></div>
+            <div class="ro"><span>X / Y</span><b id="ro-xy">+0000 / +0000</b></div>
+            <div class="ro"><span data-i18n="sensor.dist">Mesafe</span><b id="ro-dist">0000 px</b></div>
+            <div class="ro"><span data-i18n="sensor.focus">Odak</span><b id="ro-focus">0.00</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HIZLI PROFİL (İK / CEO 10 sn) ================= -->
+    <section class="brief-sec" aria-labelledby="brief-title">
+      <div class="wrap">
+        <aside class="brief brief-strip reveal" aria-labelledby="brief-title">
+          <div class="brief-head"><span id="brief-title" data-i18n="brief.title">Hızlı Profil</span><b>// 10s</b></div>
+          <dl>
+            <div><dt data-i18n="brief.k1">Eğitim</dt><dd data-i18n="brief.v1">OSTİM Teknik Üniversitesi · Bilgisayar Programcılığı</dd></div>
+            <div><dt data-i18n="brief.k2">Altyapı</dt><dd data-i18n="brief.v2">Elektrik-Elektronik ve Haberleşme · Ustalık Belgesi</dd></div>
+            <div><dt data-i18n="brief.k3">Saha</dt><dd data-i18n="brief.v3">UDEA Elektronik · CS Savunma ve Havacılık</dd></div>
+            <div><dt data-i18n="brief.k4">Odak</dt><dd data-i18n="brief.v4">Ağ güvenliği, Linux, AWS, gömülü sistemler</dd></div>
+            <div><dt data-i18n="brief.k5">Konum</dt><dd data-i18n="brief.v5">Ankara, Türkiye</dd></div>
+          </dl>
         </aside>
       </div>
-      <a class="scroll-hint" href="#projeler" aria-label="Projelere in">↓ SCROLL</a>
     </section>
 
-    <!-- 01 · PROJELER -->
-    <section class="sec" id="projeler" aria-labelledby="projeler-title">
+    <!-- ================= KABLODAN KODA & STAJLAR ================= -->
+    <section class="sec" id="deneyim" aria-labelledby="exp-title">
       <div class="wrap">
-        <header class="sec-head reveal"><span class="coord">+ // 01</span><h2 class="sec-title" id="projeler-title" data-scramble>Projeler</h2><span class="sec-line" aria-hidden="true"></span></header>
+        <header class="sec-head reveal">
+          <span class="sec-idx">01</span>
+          <h2 class="sec-title" id="exp-title" data-i18n="exp.title">Kablodan Koda: Saha Deneyimi</h2>
+          <p class="sec-lead" data-i18n="exp.lead">Savunma sanayii üretim hatlarında edindiğim standart, test ve hata ayıklama disiplini yazılım ve güvenlik yaklaşımımın temelini oluşturuyor.</p>
+        </header>
 
-        <article class="proj reveal" aria-labelledby="stick-title">
-          <span class="proj-idx" aria-hidden="true">01</span>
-          <div class="proj-body">
-            <div class="project-meta"><span class="project-cat">Ar-Ge · Gömülü Sistem</span><span class="status-badge">Geliştirme Aşamasında</span></div>
-            <h3 id="stick-title">Görme Engelliler İçin Akıllı Baston</h3>
-            <div class="project-sub">TÜBİTAK 2209-A Projesi</div>
-            <p>Mesafe sensörlü, Bluetooth sesli yönlendirmeli baston. ESP32, lazer mesafe sensörü ve Bluetooth ses modülü tabanlı donanım ve gömülü yazılım çözümü.</p>
-          </div>
-          <div class="proj-side"><div class="tag-row"><span class="tag cyan">ESP32</span><span class="tag cyan">Lazer Mesafe Sensörü</span><span class="tag cyan">Bluetooth Ses</span><span class="tag red">Gömülü Yazılım</span></div></div>
-        </article>
+        <div class="exp-grid">
+          <article class="card card-corner exp-card reveal" aria-labelledby="udea-title">
+            <div class="exp-top">
+              <div>
+                <span class="eyebrow" data-i18n="exp.field">Saha Deneyimi · Staj</span>
+                <h3 id="udea-title">UDEA Elektronik</h3>
+                <span class="exp-org" data-i18n="exp.udea.org">Elektronik üretim ve otomasyon</span>
+              </div>
+              <span class="exp-num" aria-hidden="true">01</span>
+            </div>
+            <div class="exp-block">
+              <h4 data-i18n="exp.tasks">Görev</h4>
+              <ul>
+                <li data-i18n="exp.udea.t1">Kolaboratif robot (cobot) kollarıyla çalışan üretim hücrelerinde görev aldım.</li>
+                <li data-i18n="exp.udea.t2">Görüntü işleme kameralı otomatik PCB test ve taşıma hatlarının işleyişini takip ettim.</li>
+                <li data-i18n="exp.udea.t3">Kurumsal iş akışına uygun çalıştım, teknik doküman okudum ve ekip içi sorumluluk üstlendim.</li>
+              </ul>
+            </div>
+            <div class="exp-block">
+              <h4 data-i18n="exp.equip">Ekipman &amp; Standart</h4>
+              <div class="tag-row">
+                <span class="tag c">Cobot</span>
+                <span class="tag c" data-i18n="exp.udea.g2">Görüntü İşleme</span>
+                <span class="tag c" data-i18n="exp.udea.g3">Otomatik PCB Test</span>
+                <span class="tag" data-i18n="exp.udea.g4">Teknik Doküman</span>
+                <span class="tag" data-i18n="exp.udea.g5">Kurumsal İş Akışı</span>
+              </div>
+            </div>
+            <p class="exp-gain"><b data-i18n="exp.gain">Kazanım</b><span data-i18n="exp.udea.gain">Otomasyon ve makine görüşü sistemlerinin üretimde nasıl kurgulandığını, kurumsal disiplin içinde sorumluluk almayı öğrendim.</span></p>
+          </article>
 
-        <article class="proj s2 reveal" id="callahanos" aria-labelledby="os-title">
-          <span class="proj-idx" aria-hidden="true">02</span>
-          <div class="proj-body">
-            <div class="project-meta"><span class="project-cat">Web · Interaktif</span><span class="status-badge live">Canlı</span></div>
-            <h3 id="os-title">CallahanOS Interactive Web &amp; Terminal</h3>
-            <p>Vanilla JS, Canvas kod yağmuru, Web Audio API ve Firebase Realtime DB liderlik tablosu ile geliştirilen etkileşimli terminal ve portföy mimarisi.</p>
-          </div>
-          <div class="proj-side">
-            <div class="tag-row"><span class="tag">Vanilla JS</span><span class="tag">Canvas</span><span class="tag">Web Audio</span><span class="tag">Firebase</span></div>
-            <div class="project-links"><a href="#terminal">Canlı demo &darr;</a><a href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">Kaynak (GitHub) &rarr;</a></div>
-          </div>
-        </article>
+          <article class="card card-corner exp-card reveal" aria-labelledby="cs-title">
+            <div class="exp-top">
+              <div>
+                <span class="eyebrow" data-i18n="exp.field">Saha Deneyimi · Staj</span>
+                <h3 id="cs-title" data-i18n="exp.cs.name">CS Savunma ve Havacılık</h3>
+                <span class="exp-org" data-i18n="exp.cs.org">Savunma sanayii kablaj ve elektronik montaj</span>
+              </div>
+              <span class="exp-num" aria-hidden="true">02</span>
+            </div>
+            <div class="exp-block">
+              <h4 data-i18n="exp.tasks">Görev</h4>
+              <ul>
+                <li data-i18n="exp.cs.t1">IPC/WHMA-A-620 standardında veri, güç, fiber ve RF kablo ağaçları üzerinde çalıştım.</li>
+                <li data-i18n="exp.cs.t2">IPC-A-610 kapsamında ESD korumalı alanda el dizgiciliği ve lehimleme yaptım, lehimleri mikroskop altında kontrol ettim.</li>
+                <li data-i18n="exp.cs.t3">Tam otomatik kablo kesme/uç açma makineleri ve DMC sıkma aletleri kullandım.</li>
+                <li data-i18n="exp.cs.t4">Çekme test cihazları ve yüksek gerilim izolasyon (DC/AC Hipot) testleriyle kalite doğrulamasına katıldım.</li>
+              </ul>
+            </div>
+            <div class="exp-block">
+              <h4 data-i18n="exp.equip">Ekipman &amp; Standart</h4>
+              <div class="tag-row">
+                <span class="tag r">IPC/WHMA-A-620</span>
+                <span class="tag r">IPC-A-610</span>
+                <span class="tag">ESD</span>
+                <span class="tag" data-i18n="exp.cs.g4">DMC Sıkma</span>
+                <span class="tag" data-i18n="exp.cs.g5">Mikroskop Kontrolü</span>
+                <span class="tag" data-i18n="exp.cs.g6">Çekme Testi</span>
+                <span class="tag">DC/AC Hipot</span>
+              </div>
+            </div>
+            <p class="exp-gain"><b data-i18n="exp.gain">Kazanım</b><span data-i18n="exp.cs.gain">Sıfır hata toleranslı üretimde standarda bağlı çalışmayı, ölçerek doğrulamayı ve hatanın kök nedenine inmeyi öğrendim.</span></p>
+          </article>
+        </div>
 
-        <article class="proj s3 reveal" id="lab" aria-labelledby="lab-title">
-          <span class="proj-idx" aria-hidden="true">03</span>
-          <div class="proj-body">
-            <div class="project-meta"><span class="project-cat">Lab · Pratik</span></div>
-            <h3 id="lab-title">Sistem, C &amp; Bulut Lab</h3>
-            <p>C algoritmaları, Ubuntu CLI bash scriptleri ve AWS (EC2, S3) altyapı pratikleri.</p>
+        <!-- 4 adımlı metodoloji -->
+        <div class="method reveal" id="metodoloji">
+          <div class="method-head">
+            <div>
+              <span class="eyebrow" data-i18n="method.eyebrow">Metodoloji</span>
+              <h3 data-i18n="method.title">Kısa devre aramakla güvenlik açığı aramak aynı mantığa dayanır</h3>
+              <p data-i18n="method.lead">Bir kablo demetinde arıza ararken izlediğim adımlar, bir ağ yapısında zafiyet ararken izlediğim adımlarla birebir örtüşüyor.</p>
+            </div>
           </div>
-          <div class="proj-side"><div class="tag-row"><span class="tag red">C</span><span class="tag cyan">Bash</span><span class="tag cyan">AWS</span></div></div>
-        </article>
+          <div class="method-steps" role="tablist" aria-label="Metodoloji adımları" data-i18n-attr="aria-label:method.aria">
+            <button type="button" class="method-step" role="tab" id="ms-1" aria-controls="method-panel" aria-selected="true" data-step="0"><span class="n">01</span><span class="t" data-i18n="method.s1">Keşif ve Bilgi Toplama</span><span class="s">Reconnaissance</span></button>
+            <button type="button" class="method-step" role="tab" id="ms-2" aria-controls="method-panel" aria-selected="false" tabindex="-1" data-step="1"><span class="n">02</span><span class="t" data-i18n="method.s2">Ağ Trafiği ve Protokol Analizi</span><span class="s">Traffic Analysis</span></button>
+            <button type="button" class="method-step" role="tab" id="ms-3" aria-controls="method-panel" aria-selected="false" tabindex="-1" data-step="2"><span class="n">03</span><span class="t" data-i18n="method.s3">Zafiyet Tespiti ve Doğrulama</span><span class="s">Verification</span></button>
+            <button type="button" class="method-step" role="tab" id="ms-4" aria-controls="method-panel" aria-selected="false" tabindex="-1" data-step="3"><span class="n">04</span><span class="t" data-i18n="method.s4">Kök Neden Analizi ve Sıkılaştırma</span><span class="s">Root Cause &amp; Hardening</span></button>
+          </div>
+          <div class="method-panel" id="method-panel" role="tabpanel" aria-labelledby="ms-1" aria-live="polite">
+            <div class="side hw"><h5 data-i18n="method.hw">Donanım / Kablaj</h5><p id="method-hw">Kablo şemasını, pin-out tablolarını ve teknik dokümanı okuyarak demetin nereden geçtiğini ve hangi noktaların kritik olduğunu haritalarım.</p></div>
+            <div class="bridge" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 24h36M34 16l8 8-8 8M14 32l-8-8 8-8"/></svg></div>
+            <div class="side net"><h5 data-i18n="method.net">Ağ / Güvenlik</h5><p id="method-net">Kapsamı tanımlar, açık servisleri ve varlıkları Nmap gibi araçlarla envanterleyerek saldırı yüzeyini çıkarırım.</p></div>
+          </div>
+        </div>
+
+        <!-- LinkedIn makale kartı -->
+        <a class="article-card reveal" href="makale.html">
+          <span class="article-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span>
+          <span>
+            <span class="eyebrow" data-i18n="article.eyebrow">Makale</span>
+            <h3 data-i18n="article.title">Kablodan Koda: Elektrik-Elektronik Altyapısının Yazılım Gücü</h3>
+            <p data-i18n="article.desc">Elektronik üretimden yazılım ve siber güvenliğe geçişte donanım bilgisinin sağladığı avantajlar üzerine.</p>
+          </span>
+          <span class="article-go" data-i18n="article.go">Makaleyi oku →</span>
+        </a>
       </div>
     </section>
 
-    <!-- 02 · YETENEKLER -->
-    <section class="sec" id="yetenekler" aria-labelledby="skills-title">
+    <!-- ================= VİTRİN PROJELER ================= -->
+    <section class="sec" id="projeler" aria-labelledby="proj-title">
       <div class="wrap">
-        <header class="sec-head reveal"><span class="coord">+ // 02</span><h2 class="sec-title" id="skills-title" data-scramble>Yüzde Yerine Kanıt</h2><span class="sec-line" aria-hidden="true"></span></header>
-        <ul class="proof-grid">
-          <li class="proof reveal"><div class="proof-head"><span class="proof-name">C</span><span class="tag red">Sistem</span></div><p><em>Nerede, nasıl?</em> Algoritma alıştırmaları ve konsol uygulamaları; gömülü sistem projelerinin dil temeli.</p></li>
-          <li class="proof reveal"><div class="proof-head"><span class="proof-name">HTML5 · CSS3 · JavaScript</span><span class="tag red">Web</span></div><p><em>Nerede, nasıl?</em> Bu portföy: framework kullanmadan Canvas kod yağmuru, SVG optik lens, terminal oyunları ve Firebase bağlantılı form.</p></li>
-          <li class="proof reveal"><div class="proof-head"><span class="proof-name">Linux (Ubuntu CLI)</span><span class="tag cyan">Sistem</span></div><p><em>Nerede, nasıl?</em> Paket yönetimi, SSH, dosya izinleri (chmod) ve bash scriptleri; EC2 üzerinde komut satırı ile çalışma.</p></li>
-          <li class="proof reveal"><div class="proof-head"><span class="proof-name">AWS (EC2, S3)</span><span class="tag cyan">Bulut</span></div><p><em>Nerede, nasıl?</em> EC2 örneği üzerinde sunucu pratiği, S3 ile statik dosya depolama ve senkronizasyon.</p></li>
-          <li class="proof reveal"><div class="proof-head"><span class="proof-name">Git &amp; GitHub</span><span class="tag cyan">Araç</span></div><p><em>Nerede, nasıl?</em> Projelerin sürüm kontrolü ve yayını (<a href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">CallahanX</a>).</p></li>
-        </ul>
+        <header class="sec-head reveal">
+          <span class="sec-idx">02</span>
+          <h2 class="sec-title" id="proj-title" data-i18n="proj.title">Öne Çıkan Projeler</h2>
+          <p class="sec-lead" data-i18n="proj.lead">Web mimarisinden gömülü sistemlere, tasarım aşamasından canlı yayına kadar üzerinde çalıştığım işler.</p>
+        </header>
+
+        <!-- Amiral Defence: içerik js/data.js içinden doldurulur -->
+        <article class="showcase reveal" id="amiral" aria-labelledby="amiral-title">
+          <div class="showcase-media">
+            <a class="shot-main" id="amiral-shot" href="amiral.html" aria-label="Amiral Defence canlı önizleme" data-i18n-attr="aria-label:proj.liveAria">
+              <div class="shot-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.5"/></svg><span data-i18n="proj.shotPh">Canlı önizlemeyi aç</span></div>
+              <span class="shot-play" aria-hidden="true">▶ LIVE SANDBOX</span>
+            </a>
+            <div class="shot-thumbs" id="amiral-thumbs"></div>
+          </div>
+          <div class="showcase-body">
+            <span class="flag-ribbon" id="amiral-kicker">Ana Vitrin · Web Mimarisi</span>
+            <h3 id="amiral-title">Amiral Defence</h3>
+            <div class="showcase-meta"><span class="status dev" id="amiral-status">Geliştiriliyor</span></div>
+            <p class="showcase-sum" id="amiral-sum"></p>
+            <div class="showcase-cols">
+              <div><h4 data-i18n="proj.arch">Mimari Yaklaşım</h4><ul id="amiral-arch"></ul></div>
+              <div><h4 data-i18n="proj.design">Tasarım Detayları</h4><ul id="amiral-design"></ul></div>
+            </div>
+            <div class="tag-row" id="amiral-tech"></div>
+            <div class="showcase-actions">
+              <a class="btn btn-sm" id="amiral-live" href="amiral.html"><span data-i18n="proj.live">Canlı İncele</span></a>
+              <a class="btn btn-ghost btn-sm" id="amiral-src" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.src">Kaynak Kodu</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="proj-grid">
+          <!-- TÜBİTAK 2209-A Akıllı Baston -->
+          <article class="card card-corner proj-card reveal" id="baston" aria-labelledby="baston-title">
+            <span class="status rd" data-i18n="proj.baston.status">Ar-Ge / Tasarım Aşamasında</span>
+            <h3 id="baston-title" data-i18n="proj.baston.title">Akıllı Baston</h3>
+            <span class="sub" data-i18n="proj.baston.sub">TÜBİTAK 2209-A · Görme engelli bireyler için yardımcı teknoloji</span>
+            <p class="role-line"><b data-i18n="proj.role">Rol</b><span data-i18n="proj.baston.role">Proje ve yazılım geliştirme</span></p>
+            <div class="flow" role="group" aria-label="Sistem blok şeması" data-i18n-attr="aria-label:proj.baston.flow">
+              <button type="button" class="flow-node" data-node="0" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12a7 7 0 0114 0M8 12a4 4 0 018 0"/><circle cx="12" cy="12" r="1.4"/><path d="M12 14v6"/></svg>
+                <span class="k" data-i18n="proj.baston.n1k">Girdi</span><span class="v" data-i18n="proj.baston.n1">Ultrasonik Sensör</span>
+              </button>
+              <span class="flow-link" aria-hidden="true"></span>
+              <button type="button" class="flow-node" data-node="1" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+                <span class="k" data-i18n="proj.baston.n2k">İşleme</span><span class="v" data-i18n="proj.baston.n2">Mikrodenetleyici</span>
+              </button>
+              <span class="flow-link l2" aria-hidden="true"></span>
+              <button type="button" class="flow-node" data-node="2" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+                <span class="k" data-i18n="proj.baston.n3k">Çıktı</span><span class="v" data-i18n="proj.baston.n3">Bluetooth Sesli Uyarı</span>
+              </button>
+            </div>
+            <p class="flow-detail" id="flow-detail" aria-live="polite"></p>
+            <div class="tag-row"><span class="tag c" data-i18n="proj.baston.tg1">Ultrasonik Sensör</span><span class="tag c">Bluetooth</span><span class="tag" data-i18n="proj.baston.tg3">Gömülü Yazılım</span><span class="tag r">TÜBİTAK 2209-A</span></div>
+          </article>
+
+          <!-- Arduino & gömülü geçmiş -->
+          <article class="card proj-card reveal" id="arduino" aria-labelledby="ard-title">
+            <span class="status live" data-i18n="proj.ard.status">Tamamlanan Çalışmalar</span>
+            <h3 id="ard-title" data-i18n="proj.ard.title">Arduino &amp; Gömülü Sistem Geçmişi</h3>
+            <span class="sub" data-i18n="proj.ard.sub">Elektrik-elektronik eğitimi boyunca geliştirilen prototipler</span>
+            <ol class="mini-list">
+              <li><span class="ix">01</span><div><strong data-i18n="proj.ard.i1">Akıllı Ev Otomasyonu</strong><span data-i18n="proj.ard.i1d">Sensör tabanlı aydınlatma ve cihaz kontrolü senaryoları.</span></div></li>
+              <li><span class="ix">02</span><div><strong data-i18n="proj.ard.i2">Robot Kol</strong><span data-i18n="proj.ard.i2d">Servo motorlarla çok eksenli hareket ve konum kontrolü.</span></div></li>
+              <li><span class="ix">03</span><div><strong data-i18n="proj.ard.i3">Otonom Araç</strong><span data-i18n="proj.ard.i3d">Mesafe sensörüyle engel algılama ve yön kararları.</span></div></li>
+            </ol>
+            <div class="tag-row"><span class="tag">Arduino</span><span class="tag">C / C++</span><span class="tag" data-i18n="proj.ard.tg3">Sensörler</span><span class="tag" data-i18n="proj.ard.tg4">Motor Sürücü</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- 03 · EĞİTİM -->
-    <section class="sec" id="egitim" aria-labelledby="time-title">
+    <!-- ================= YETKİNLİK MATRİSİ ================= -->
+    <section class="sec" id="yetkinlik" aria-labelledby="skills-title">
       <div class="wrap">
-        <header class="sec-head reveal"><span class="coord">+ // 03</span><h2 class="sec-title" id="time-title" data-scramble>Eğitim, Programlar &amp; Başarılar</h2><span class="sec-line" aria-hidden="true"></span></header>
-        <ol class="timeline">
-          <li class="reveal"><span class="tl-date">ÜNİVERSİTE · 1. SINIF</span><h3>OSTİM Teknik Üniversitesi</h3><p>Bilgisayar Programcılığı, Bilişim Teknolojileri MYO.</p></li>
-          <li class="reveal"><span class="tl-date">LİSE</span><h3>OSTİM Şehit Alper Zor MTAL</h3><p>Elektrik-Elektronik / Haberleşme Teknolojisi.</p></li>
-          <li class="reveal"><span class="tl-date">PROGRAM · 2027</span><h3>Türkiye Siber Vatan Programı</h3><p>Ankara Kalkınma Ajansı katılımcısı, siber güvenlik odaklı.</p></li>
-          <li class="reveal"><span class="tl-date">PROGRAM · 100 SAAT</span><h3>Türk Dünyası Genç Turizm Elçileri ve Kültürel Diplomasi Akademisi</h3><p>100 saatlik uygulamalı eğitim programı.</p></li>
-          <li class="reveal"><span class="tl-date">SERTİFİKA</span><h3>KOSGEB Geleneksel &amp; İleri Girişimcilik</h3><p>Girişimcilik eğitimleri sertifikaları.</p></li>
-        </ol>
+        <header class="sec-head reveal">
+          <span class="sec-idx">03</span>
+          <h2 class="sec-title" id="skills-title" data-i18n="skills.title">Yetkinlik Matrisi</h2>
+          <p class="sec-lead" data-i18n="skills.lead">Yüzde veya yıldız yok: her yetkinlik sahada, eğitimde ya da projede kullanıldığı yerle birlikte listelenir.</p>
+        </header>
+        <div class="matrix reveal">
+          <div class="matrix-col">
+            <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><h3 data-i18n="skills.c1">Donanım, Üretim &amp; Standartlar</h3></header>
+            <div class="tag-row">
+              <span class="tag r">IPC-A-610</span><span class="tag r">IPC/WHMA-A-620</span><span class="tag">ESD</span>
+              <span class="tag" data-i18n="skills.c1t4">Lehimleme &amp; Kablaj</span><span class="tag" data-i18n="skills.c1t5">Hipot &amp; Çekme Testi</span>
+              <span class="tag" data-i18n="skills.c1t6">DMC Sıkma</span><span class="tag">Arduino</span>
+            </div>
+            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c1p">CS Savunma ve UDEA stajları · E-E Ustalık Belgesi · gömülü prototipler</span></p>
+          </div>
+          <div class="matrix-col">
+            <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3 data-i18n="skills.c2">Yazılım &amp; Web</h3></header>
+            <div class="tag-row">
+              <span class="tag c">C</span><span class="tag c">Python</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+              <span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">WordPress</span><span class="tag">Git &amp; GitHub</span>
+            </div>
+            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c2p">Bu portföy (framework'süz, modüler JS) · Amiral Defence · BTK Akademi Git eğitimi</span></p>
+          </div>
+          <div class="matrix-col">
+            <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><h3 data-i18n="skills.c3">Sistem, Bulut &amp; Güvenlik</h3></header>
+            <div class="tag-row">
+              <span class="tag">Linux (Ubuntu)</span><span class="tag c">AWS (EC2, S3)</span><span class="tag">Wireshark / tshark</span>
+              <span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag" data-i18n="skills.c3t6">Ağ &amp; Trafik Analizi</span><span class="tag r" data-i18n="skills.c3t7">Risk Yönetimi</span>
+            </div>
+            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c3p">Siber Vatan 2027 · BTK Siber Risk Yönetimi · EC2/S3 laboratuvar pratikleri</span></p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 04 · TERMİNAL -->
+    <!-- ================= MİNİ TERMİNAL ================= -->
     <section class="sec" id="terminal" aria-labelledby="term-title">
       <div class="wrap">
-        <header class="sec-head reveal"><span class="coord">+ // 04</span><h2 class="sec-title" id="term-title" data-scramble>Mini Terminal</h2><span class="sec-line" aria-hidden="true"></span></header>
-        <div class="terminal reveal" id="terminal-box">
+        <header class="sec-head reveal">
+          <span class="sec-idx">04</span>
+          <h2 class="sec-title" id="term-title" data-i18n="term.title">CallahanOS Terminal</h2>
+          <p class="sec-lead" data-i18n="term.lead">Profilimi komut satırından keşfedin. Ağ ve bulut komutları simülasyondur; gerçek bir sisteme bağlanmaz.</p>
+        </header>
+        <div class="terminal reveal">
           <div class="term-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="term-title">callahan@portfolio: ~</span>
+            <span class="d"></span><span class="d"></span><span class="d"></span>
+            <span class="term-title">callahan@callahanos: ~</span>
+            <span class="term-mode" id="term-mode">bash</span>
           </div>
           <div class="term-body" id="term-body">
-            <div id="term-output" aria-live="polite"></div>
-            <div class="term-input-row">
-              <span class="ps1">callahan<b>@portfolio</b>:~$</span>
-              <input type="text" id="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal komut satırı">
+            <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+            <div class="term-in">
+              <label class="ps" for="term-input">callahan<b>@callahanos</b>:~$</label>
+              <input type="text" id="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-label="Terminal komut satırı" data-i18n-attr="aria-label:term.inputAria">
             </div>
+            <div class="term-sweep" id="term-sweep" aria-hidden="true"></div>
           </div>
         </div>
-        <div class="term-hints reveal">
-          Dene:
-          <button type="button" data-cmd="help">help</button>
-          <button type="button" data-cmd="aws s3 ls">aws s3 ls</button>
-          <button type="button" data-cmd="aws ec2 describe-instances">ec2</button>
-          <button type="button" data-cmd="aws status">aws status</button>
-          <button type="button" data-cmd="nmap -sV callahan.dev">nmap</button>
-          <button type="button" data-cmd="github">github</button>
-          <button type="button" data-cmd="htop">htop</button>
-          <button type="button" data-cmd="hash callahan">hash</button>
-          <button type="button" data-cmd="traceroute aws.amazon.com">traceroute</button>
-          <button type="button" data-cmd="play 1">play 1</button>
-          <button type="button" data-cmd="stop">stop</button>
-          <button type="button" data-cmd="nowplaying">nowplaying</button>
-          <button type="button" data-cmd="vol 40">vol 40</button>
-          <button type="button" data-cmd="mute">mute</button>
-          <button type="button" data-cmd="snake">snake</button>
-          <button type="button" data-cmd="invaders">invaders</button>
-          <button type="button" data-cmd="hiz">hiz</button>
-          <button type="button" data-cmd="skorlar">skorlar</button>
-          <button type="button" data-cmd="matrix">matrix</button>
-          <button type="button" data-cmd="hack">hack</button>
-          <button type="button" data-cmd="neofetch">neofetch</button>
-          <button type="button" data-cmd="clear">clear</button>
-          <br>İpucu: <kbd>Ctrl</kbd>+<kbd>K</kbd> komut paleti · <b>F12</b> konsol
+        <div class="chips reveal" id="term-chips">
+          <span class="lbl" data-i18n="term.try">Dene:</span>
         </div>
+        <p class="term-note" data-i18n="term.note">İpucu: Çıktı yazılırken tıklayın veya bir tuşa basın, anında tamamlansın. ↑/↓ geçmiş, Tab tamamlama, Ctrl+K komut paleti.</p>
       </div>
     </section>
 
-    <!-- 05 · İLETİŞİM -->
+    <!-- ================= İLETİŞİM ================= -->
     <section class="sec" id="iletisim" aria-labelledby="contact-title">
       <div class="wrap">
-        <header class="sec-head reveal"><span class="coord">+ // 05</span><h2 class="sec-title" id="contact-title" data-scramble>Bana Ulaş</h2><span class="sec-line" aria-hidden="true"></span></header>
+        <header class="sec-head reveal">
+          <span class="sec-idx">05</span>
+          <h2 class="sec-title" id="contact-title" data-i18n="contact.title">Bana Ulaş</h2>
+          <p class="sec-lead" data-i18n="contact.lead">Staj, Ar-Ge iş birliği veya proje görüşmesi için mesaj bırakın; en kısa sürede dönüş yaparım.</p>
+        </header>
         <div class="contact-grid">
-          <form id="contact-form" class="reveal" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Ad Soyad</label>
-                <input type="text" id="name" name="name" autocomplete="name" placeholder="Adınız Soyadınız">
-                <span class="field-msg"></span>
+          <div class="form-shell reveal">
+            <form class="sling-form" id="contact-form" novalidate>
+              <div class="field" data-field="name">
+                <label for="f-name"><span data-i18n="form.name">Ad Soyad</span><span class="cnt" id="cnt-name">0 / 60</span></label>
+                <input type="text" id="f-name" name="name" autocomplete="name" maxlength="60" placeholder="Adınız Soyadınız" data-i18n-attr="placeholder:form.namePh" required>
+                <svg class="string" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 4 400 4"/></svg>
+                <span class="msg" id="msg-name" aria-live="polite"></span>
               </div>
-              <div class="form-group">
-                <label for="email">E-posta</label>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="ornek@mail.com">
-                <span class="field-msg"></span>
+              <div class="field" data-field="email">
+                <label for="f-email"><span data-i18n="form.email">E-posta</span><span class="cnt" id="cnt-email">0 / 120</span></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" placeholder="ornek@alanadi.com" data-i18n-attr="placeholder:form.emailPh" required>
+                <svg class="string" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 4 400 4"/></svg>
+                <span class="msg" id="msg-email" aria-live="polite"></span>
+              </div>
+              <div class="field" data-field="message">
+                <label for="f-message"><span data-i18n="form.message">Mesaj</span><span class="cnt" id="cnt-message">0 / 1000</span></label>
+                <textarea id="f-message" name="message" maxlength="1000" rows="5" placeholder="Mesajınızı yazın..." data-i18n-attr="placeholder:form.messagePh" required></textarea>
+                <svg class="string" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 4 400 4"/></svg>
+                <span class="msg" id="msg-message" aria-live="polite"></span>
+              </div>
+              <!-- Honeypot: insanlar görmez, botlar doldurur -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="f-company-fax">Company fax</label>
+                <input type="text" id="f-company-fax" name="company_fax" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn" id="send-btn"><span data-i18n="form.send">Mesajı Gönder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+              </div>
+              <div class="sec-shield" aria-hidden="true"><span data-i18n="form.s1">Honeypot</span><span data-i18n="form.s2">Zaman kilidi</span><span data-i18n="form.s3">60 sn bekleme</span><span data-i18n="form.s4">Girdi temizleme</span></div>
+            </form>
+            <div class="form-done" id="form-done" aria-live="polite">
+              <div>
+                <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                <h3 id="done-title" data-i18n="form.doneTitle">Mesajın iletildi</h3>
+                <p id="done-text">Teşekkürler, en kısa sürede dönüş yapacağım.</p>
+                <button type="button" class="btn btn-ghost btn-sm" id="form-again" data-i18n="form.again">Yeni mesaj yaz</button>
               </div>
             </div>
-            <div class="form-group">
-              <label for="subject">Konu</label>
-              <select id="subject" name="subject">
-                <option value="">Konu seçin...</option>
-                <option value="proje">Proje / İş Birliği</option>
-                <option value="staj">Staj / İş Fırsatı</option>
-                <option value="soru">Soru</option>
-                <option value="diger">Diğer</option>
-              </select>
-              <span class="field-msg"></span>
-            </div>
-            <div class="form-group">
-              <label for="message">Mesaj <span class="char-count" id="char-count">0 / 500</span></label>
-              <textarea id="message" name="message" maxlength="500" placeholder="Mesajınızı yazın..."></textarea>
-              <span class="field-msg"></span>
-            </div>
-            <div class="hp" aria-hidden="true"><label for="website">Web sitesi</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-            <button type="submit" class="btn" id="send-btn">Mesajı Gönder &rarr;</button>
-            <div class="form-status" id="form-status" role="status"></div>
-          </form>
-
-          <div class="links-col reveal" id="baglantilar">
-            <p class="links-lead">Bir proje fikrin, iş birliği teklifin ya da sorun varsa formu doldur ya da doğrudan ulaş.</p>
-            <ul class="social-list">
-              <li class="social-row">
-                <a class="social-link" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer"><span class="si">in</span><span class="sl">LinkedIn</span><span class="sa">&rarr;</span></a>
-                <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" aria-label="LinkedIn bağlantısını kopyala">Kopyala</button>
-              </li>
-              <li class="social-row">
-                <a class="social-link" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer"><span class="si">&lt;/&gt;</span><span class="sl">github.com/CallahanX</span><span class="sa">&rarr;</span></a>
-                <button type="button" class="copy-btn" data-copy="https://github.com/CallahanX" aria-label="GitHub bağlantısını kopyala">Kopyala</button>
-              </li>
-              <li class="social-row">
-                <a class="social-link" href="mailto:dknozkn@gmail.com"><span class="si">@</span><span class="sl">dknozkn@gmail.com</span><span class="sa">&rarr;</span></a>
-                <button type="button" class="copy-btn" data-copy="dknozkn@gmail.com" aria-label="E-posta adresini kopyala">Kopyala</button>
-              </li>
-            </ul>
-            <ul class="info-list">
-              <li><span class="k">Kurum</span><span class="v">OSTİM Teknik Üniversitesi</span></li>
-              <li><span class="k">Alan</span><span class="v">Web &amp; Bulut (AWS)</span></li>
-            </ul>
           </div>
+
+          <aside class="contact-side reveal">
+            <h3 data-i18n="contact.direct">Doğrudan bağlantılar</h3>
+            <p data-i18n="contact.directLead">Form yerine doğrudan ulaşmayı tercih ederseniz:</p>
+            <ul class="c-links">
+              <li><a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span>LinkedIn</span><span class="go">→</span></a></li>
+              <li><a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg><span>github.com/CallahanX</span><span class="go">→</span></a></li>
+              <li><a data-link="email" href="mailto:dknozkn@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>dknozkn@gmail.com</span><span class="go">→</span></a></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
@@ -260,116 +486,69 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <b>&lt;/&gt;</b> Doğukan Özkan <span class="sep">|</span> Callahan <span class="sep">|</span> © <span id="year">2026</span>
-      <span class="sep">|</span> OSTİM Teknik Üniversitesi
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
     </div>
   </footer>
 
-  <!-- Yüzer optik sensör (sayfa düzenine göre boş köşelere süzülür) -->
-  <aside class="eye-dock" id="optik" aria-label="Optik sensör">
-    <div class="eye-hud eye-hud-top"><span class="hud-name">OPTICAL_SENSOR // v2.6 · </span>STATUS: <b id="eye-status">TRACKING</b></div>
 
-    <button type="button" class="eye-btn" id="eye-btn" aria-label="Optik lens: deklanşörü tetikle">
-      <svg class="eye-svg" id="cyber-eye" viewBox="0 0 240 240" role="img" aria-label="İmleci takip eden biyometrik siber optik lens">
-        <defs>
-          <radialGradient id="g-iris" cx="50%" cy="50%" r="50%">
-            <stop offset="0" class="s-eye" stop-opacity=".02"/>
-            <stop offset=".65" class="s-eye" stop-opacity=".18"/>
-            <stop offset="1" class="s-eye" stop-opacity=".6"/>
-          </radialGradient>
-          <radialGradient id="g-depth" cx="50%" cy="50%" r="50%">
-            <stop offset=".74" stop-color="#000" stop-opacity="0"/>
-            <stop offset="1" stop-color="#000" stop-opacity=".9"/>
-          </radialGradient>
-          <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.2" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <filter id="f-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
-          <clipPath id="c-lens"><circle cx="120" cy="120" r="46"/></clipPath>
-          <clipPath id="c-pupil"><circle cx="120" cy="120" r="13"/></clipPath>
-        </defs>
+  <!-- ================= HAKKIMDA ÇEKMECESİ ================= -->
+  <div class="drawer-scrim" id="about-scrim" hidden></div>
+  <aside class="drawer" id="about-drawer" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <header class="drawer-head">
+      <span class="eyebrow">callahan.exe // about</span>
+      <button type="button" class="drawer-close" id="about-close" aria-label="Kapat" data-i18n-attr="aria-label:about.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="drawer-body">
+      <h2 id="about-title" data-i18n="about.title">Hakkımda</h2>
+      <p class="drawer-lead" data-i18n="about.lead">Ben Doğukan Özkan. Elektrik-elektronik eğitimiyle başlayan, savunma sanayii üretim hatlarında pekişen bir mühendislik disiplinini şimdi yazılım ve siber güvenliğe taşıyorum.</p>
+      <p data-i18n="about.p1">Meslek lisesinde Elektrik-Elektronik ve Haberleşme Teknolojisi okudum ve Ustalık Belgesi ile mezun oldum. UDEA Elektronik ve CS Savunma ve Havacılık stajlarında IPC standartlarında kablaj, lehimleme, test ve otomasyon süreçlerinde çalıştım.</p>
+      <p data-i18n="about.p2">Bugün OSTİM Teknik Üniversitesi'nde Bilgisayar Programcılığı okuyorum ve Türkiye Siber Vatan 2027 programındayım. Linux, AWS, ağ trafiği analizi ve web geliştirme üzerinde çalışıyor; TÜBİTAK 2209-A kapsamında görme engelliler için akıllı baston geliştiriyorum.</p>
+      <p data-i18n="about.p3">Bir arızayı tahminle değil ölçerek bulmayı sahada öğrendim. Aynı yaklaşımı bir ağdaki zafiyeti ararken de kullanıyorum.</p>
+      <dl class="drawer-facts">
+        <div><dt data-i18n="brief.k1">Eğitim</dt><dd data-i18n="brief.v1">OSTİM Teknik Üniversitesi · Bilgisayar Programcılığı</dd></div>
+        <div><dt data-i18n="brief.k3">Saha</dt><dd data-i18n="brief.v3">UDEA Elektronik · CS Savunma ve Havacılık</dd></div>
+        <div><dt data-i18n="brief.k4">Odak</dt><dd data-i18n="brief.v4">Ağ güvenliği, Linux, AWS, gömülü sistemler</dd></div>
+      </dl>
 
-        <!-- Stator gövdesi -->
-        <circle cx="120" cy="120" r="116" fill="#07080b" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
-        <circle cx="120" cy="120" r="112" fill="none" stroke="#ff1e38" stroke-opacity=".35" stroke-width="1"/>
-        <circle cx="120" cy="120" r="112" fill="url(#g-depth)"/>
-        <polygon points="232,120 176,217 64,217 8,120 64,23 176,23" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-        <g id="eye-ticks"></g>
+      <!-- =========================================================
+           CV ALANI (İLERİDE KULLANILACAK)
+           CV eklemek için:
+             1) PDF dosyasını /docs/ klasörüne koyun (örn. docs/cv-dogukan-ozkan.pdf)
+             2) Aşağıdaki <section> etiketindeki "hidden" özniteliğini kaldırın
+             3) Bağlantının href değerini dosya yoluyla güncelleyin
+           ========================================================= -->
+      <section class="drawer-cv" id="about-cv" hidden>
+        <h3 data-i18n="about.cvTitle">Özgeçmiş</h3>
+        <a class="btn btn-ghost btn-sm" href="docs/cv.pdf" download data-i18n="about.cvBtn">CV'yi indir (PDF)</a>
+      </section>
+      <!-- ================= /CV ALANI ================= -->
 
-        <!-- Nişangah kilitleri (+) -->
-        <g class="e-stroke" stroke-width="1.4" fill="none" opacity=".9">
-          <path d="M120 19v10M115 24h10"/>
-          <path d="M120 211v10M115 216h10"/>
-          <path d="M19 120h10M24 115v10"/>
-          <path d="M211 120h10M216 115v10"/>
-        </g>
-                
-        <!-- Ters dönen telemetri halkaları (ritimle birlikte nabız atar) -->
-        <g id="eye-rings">
-          <g class="ring-cw"><circle cx="120" cy="120" r="88" fill="none" class="e-stroke" stroke-width="1.2" stroke-dasharray="2 7" opacity=".9"/></g>
-          <g class="ring-ccw"><circle cx="120" cy="120" r="79" fill="none" class="e-stroke" stroke-width="1.4" stroke-dasharray="14 5 3 5" opacity=".7"/></g>
-        </g>
-
-        <!-- Optik çekirdek -->
-        <g clip-path="url(#c-lens)">
-          <circle cx="120" cy="120" r="46" fill="#02090b"/>
-          <circle id="iris-halo" cx="120" cy="120" r="34" class="e-fill" opacity=".15" filter="url(#f-blur)"/>
-          <g id="iris">
-            <circle cx="120" cy="120" r="32" fill="url(#g-iris)" class="e-stroke" stroke-width="2" filter="url(#f-glow)"/>
-            <g id="iris-fibers"></g>
-            <g class="ring-ccw"><circle cx="120" cy="120" r="24" fill="none" class="e-stroke" stroke-width="1" stroke-dasharray="3 5" opacity=".9"/></g>
-            <g id="pupil">
-              <circle cx="120" cy="120" r="14" fill="#010a0d" class="e-stroke" stroke-width="1" stroke-opacity=".7"/>
-              <g clip-path="url(#c-pupil)" class="eye-code"><g id="pupil-code" class="eye-code-in"></g></g>
-              <circle cx="120" cy="120" r="4" class="e-fill" opacity=".85" filter="url(#f-glow)"/>
-            </g>
-          </g>
-          <rect class="eye-scan e-fill" x="74" y="74" width="92" height="1.4" opacity=".5"/>
-          <!-- Cam kırılması / specular -->
-          <ellipse cx="103" cy="101" rx="10" ry="4.5" transform="rotate(-38 103 101)" fill="#fff" opacity=".3"/>
-          <circle cx="137" cy="139" r="2.4" fill="#fff" opacity=".3"/>
-          <path d="M88 98A36 36 0 0 1 110 84" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round"/>
-          <circle cx="120" cy="120" r="46" fill="url(#g-depth)"/>
-        </g>
-
-        <!-- Mekanik diyafram kanatçıkları -->
-        <g id="eye-blades"></g>
-        <circle cx="120" cy="120" r="46" fill="none" class="e-stroke" stroke-width="1.2"/>
-      </svg>
-    </button>
-
-    
+      <div class="drawer-actions">
+        <a class="btn btn-sm" href="#iletisim" data-close-drawer data-i18n="hero.cta2">İletişime Geç</a>
+        <a class="btn btn-ghost btn-sm" href="makale.html" data-i18n="about.article">Kablodan Koda makalesi</a>
+      </div>
+    </div>
   </aside>
 
-  <!-- Komut paleti (Ctrl+K) -->
+  <!-- Komut paleti -->
   <div class="palette" id="palette" hidden>
-    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti">
-      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Komut veya bölüm ara…" autocomplete="off" spellcheck="false">
-      <ul id="palette-list" role="listbox" aria-label="Komutlar"></ul>
-      <div class="palette-foot"><span>↑↓ gezin</span><span>Enter çalıştır</span><span>Esc kapat</span></div>
-    </div>
-  </div>
-
-  <!-- Oyun modalı (snake / invaders) -->
-  <div class="game-modal" id="game-modal" hidden>
-    <div class="game-panel" role="dialog" aria-modal="true" aria-label="Arcade oyunu">
-      <div class="game-bar">
-        <span class="game-title" id="g-title">CYBER SNAKE</span>
-        <span class="g-stat">SKOR <b id="g-score">0</b></span>
-        <span class="g-stat"><span id="g-lvl-label">SEVİYE</span> <b id="g-level">1</b></span>
-        <span class="g-stat">REKOR <b id="g-high">0</b></span>
-        <span class="g-stat g-extra" id="g-extra"></span>
-        <button type="button" class="g-close" id="g-close" aria-label="Oyunu kapat">✕</button>
-      </div>
-      <canvas id="game-canvas" width="640" height="420" tabindex="-1" aria-label="Oyun alanı"></canvas>
-      <div class="game-help" id="g-help"></div>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="arcade.js"></script>
-  <script src="main.js"></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/rain.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/sensor.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/form.js" defer></script>
 </body>
 </html>
