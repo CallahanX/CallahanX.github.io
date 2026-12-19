@@ -705,3 +705,13 @@ html.cal-lock, html.cal-lock body { overflow: hidden; }
   .cal-panel { transition: none; }
   .sensor-wrap[data-state="analyze"] .sensor-rot { animation: none; }
 }
+
+/* CAL Karanlık ses tarzı: konuşurken camgöbeği vurgu koyu kırmızıya kayar (yumuşak geçiş, parlama yok) */
+.sensor-svg .s-cyan, .sensor-svg .f-cyan, .sensor-svg .lock-b { transition: stroke .6s var(--ease), fill .6s var(--ease); }
+.sensor-wrap.tone-dark .sensor-svg .s-cyan,
+.sensor-wrap.tone-dark[data-state="respond"] .lock-b,
+.sensor-wrap.tone-dark[data-state="respond"] #sensor-pupil .s-red { stroke: #8f1424; }
+.sensor-wrap.tone-dark .sensor-svg .f-cyan { fill: #8f1424; }
+.sensor-wrap.tone-dark .sensor-rot { animation-duration: 90s; }
+.sensor-wrap.tone-dark .sensor-rot.rev { animation-duration: 120s; }
+.sensor-wrap.blink.slow .lid { transition-duration: .12s; transition-timing-function: ease-in-out; }

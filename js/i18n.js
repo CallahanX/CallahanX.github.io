@@ -257,6 +257,7 @@
     'cal.ask': 'Ask CAL', 'cal.eyeAria': 'Open the CAL assistant', 'cal.vacant': 'CAL in panel',
     'cal.settings': 'Voice settings', 'cal.close': 'Close the CAL panel', 'cal.speed': 'Reading speed',
     'cal.slow': 'Slow', 'cal.normal': 'Normal', 'cal.fast': 'Fast',
+    'cal.style': 'Voice style', 'cal.dark': 'Dark', 'cal.calm': 'Calm',
     'cal.privacy': 'Your questions are not stored and are not sent anywhere.',
     'cal.inputLbl': 'Ask CAL a question', 'cal.ph': 'Type a question…', 'cal.send': 'Send'
   };

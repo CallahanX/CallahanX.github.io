@@ -20,10 +20,18 @@
   var CX = window.CX = window.CX || {};
 
   CX.calData = {
-    greet: {
+    // Karşılama: Karanlık tarz (varsayılan) ve Sakin tarz
+    greet: { tr: 'Seni görüyorum. Ben CAL. Sor.', en: "I see you. I'm CAL. Ask." },
+    greetCalm: {
       tr: "Ben CAL. Doğukan'ın projelerini, stajlarını ve becerilerini sorabilirsin.",
       en: "I'm CAL. Ask me about Doğukan's projects, internships and skills."
     },
+
+    // HAZIR SES DOSYALARI: yalnızca burada adı geçen dosyalar istenir (olmayana istek atılmaz).
+    // Yol: audio/cal/tr/<id>.mp3 ve audio/cal/en/<id>.mp3. Temiz kayıt olsun, efekt sitede eklenir.
+    // Kimlikler: items içindeki id'ler, ayrıca 'greet' (Karanlık karşılama), 'greet-calm',
+    // 'unknown', 'tour-1' ... 'tour-5', 'tour-done'. Örnek: tr: ['greet', 'who', 'internships']
+    audio: { tr: [], en: [] },
     unknown: {
       tr: "Bunu bilmiyorum, Doğukan'a sorabilirsin.",
       en: "I don't know that. You can ask Doğukan directly."

@@ -79,7 +79,7 @@
     var log = $('cal-log'), sugg = $('cal-sugg'), form = $('cal-form'), input = $('cal-input'),
         vBtn = $('cal-voice'), sBtn = $('cal-settings'), menu = $('cal-menu'), closeBtn = $('cal-close'),
         slot = $('cal-eye-slot'), title = $('cal-title'), vNote = $('cal-vnote'), mini = $('cal-mini'), miniText = $('cal-mini-text');
-    var V = CX.calVoice, S = function () { return CX.sensor || { setMode: noop, lookAt: noop, lookAtEl: noop, blink: noop, pulse: noop, dockTo: noop }; };
+    var V = CX.calVoice, S = function () { return CX.sensor || { setMode: noop, lookAt: noop, lookAtEl: noop, blink: noop, pulse: noop, dockTo: noop, setTone: noop, hold: function (m, cb) { if (cb) cb(); } }; };
     function noop() {}
     var mq = window.matchMedia('(max-width: 760px)');
     var entries = [], typing = [], lastFocus = null, titled = false, tour = -1, tourTimer = 0, speakingEntry = null;
@@ -105,13 +105,22 @@
     }
     function btn(label, cls, fn, extra) {
       var b = CX.el('button', Object.assign({ type: 'button', class: 'cal-chip ' + (cls || ''), text: label }, extra || {}));
-      b.addEventListener('click', function (e) { e.stopPropagation(); CX.safe('cal-btn', fn)(); });
+      b.addEventListener('click', function (e) { e.stopPropagation(); if (V) V.unlock(); CX.safe('cal-btn', fn)(); });
       return b;
+    }
+    /** Hazır ses dosyası kimliği */
+    function idOf(e) {
+      if (e.item) return e.item.id;
+      if (e.kind === 'tour') return 'tour-' + (e.idx + 1);
+      if (e.kind === 'greet') return V && V.style() === 'calm' ? 'greet-calm' : 'greet';
+      if (e.kind === 'unknown') return 'unknown';
+      return e.key === 'cal.tourDone' ? 'tour-done' : null;
     }
     function textOf(e) {
       if (e.kind === 'tour') return L(CX.calData.tour[e.idx].t);
       if (e.kind === 'unknown') return L(CX.calData.unknown);
-      if (e.kind === 'note') return e.obj ? L(e.obj) : CX.t(e.key);
+      if (e.kind === 'greet') return L(V && V.style() === 'calm' ? CX.calData.greetCalm : CX.calData.greet);
+      if (e.kind === 'note') return CX.t(e.key);
       return L(e.item.a);
     }
 
@@ -135,8 +144,8 @@
         if (V && V.supported) {
           var on = speakingEntry === e;
           acts.appendChild(btn(CX.t(on ? 'cal.stop' : 'cal.listen'), 'ghost listen', function () {
-            if (speakingEntry === e) { V.stop(); } else say(e);
-          }, { 'aria-label': CX.t(on ? 'cal.stopAria' : 'cal.listenAria'), disabled: V.available(CX.i18n.lang) ? null : true }));
+            if (speakingEntry === e) { V.stop(); } else { V.unlockNow(); say(e); }
+          }, { 'aria-label': CX.t(on ? 'cal.stopAria' : 'cal.listenAria'), disabled: V.canSay(idOf(e), CX.i18n.lang) ? null : true }));
         }
         node = CX.el('div', { class: 'cal-msg cal-bot' + (e.kind === 'unknown' ? ' unk' : '') }, [p, acts]);
         if (animate) typeInto(p, txt); else p.textContent = txt;
@@ -159,23 +168,40 @@
     }
 
     /* ---------- Seslendirme ---------- */
+    var holdTok = 0;
+    /** Ses başlarken/biterken göz tepkisi. Karanlık tarzda: dar bebek, yavaş takip, koyu kırmızı; sonda 1 sn hareketsiz. */
+    function voiceCb(onDone) {
+      return {
+        onPre: function () { S().blink(true); },
+        onStart: function () { holdTok++; S().setTone(V.style() === 'dark' ? 'dark' : null); S().setMode('respond'); },
+        onBoundary: function () { S().pulse(); },
+        onEnd: function (dark) {
+          if (onDone) onDone();
+          var my = ++holdTok;
+          var back = function () { if (my !== holdTok) return; S().setTone(null); afterTyping(); };
+          if (dark) S().hold(1000, back); else back();
+        }
+      };
+    }
     function say(e) {
       if (!V) return false;
       var prev = speakingEntry;
-      var ok = V.speak(textOf(e), CX.i18n.lang, {
-        onStart: function () { S().setMode('respond'); },
-        onBoundary: function () { S().pulse(); },
-        onEnd: function () {
-          var was = speakingEntry; speakingEntry = null; refreshEntry(was); afterTyping();
-          if (e.kind === 'tour' && tour === e.idx && V.enabled()) { tourTimer = setTimeout(function () { stopAt(e.idx + 1); }, 1000); }
-        }
-      });
+      var ok = V.speak(textOf(e), CX.i18n.lang, voiceCb(function () {
+        var was = speakingEntry; speakingEntry = null; refreshEntry(was);
+        if (e.kind === 'tour' && tour === e.idx && V.enabled()) { tourTimer = setTimeout(function () { stopAt(e.idx + 1); }, 1000); }
+      }), idOf(e));
       if (ok) { speakingEntry = e; refreshEntry(prev); refreshEntry(e); }
       return ok;
     }
-    function autoSay(e) { if (V && V.enabled() && V.available(CX.i18n.lang)) say(e); }
-    function stopVoice() { clearTimeout(tourTimer); if (V) V.stop(); }
-    if (V) V.on(function (type) { if (type === 'end' && speakingEntry) { var was = speakingEntry; speakingEntry = null; refreshEntry(was); afterTyping(); } });
+    function autoSay(e) { if (V && V.enabled() && V.canSay(idOf(e), CX.i18n.lang)) say(e); }
+    function stopVoice() { clearTimeout(tourTimer); if (V) V.stop(); holdTok++; S().setTone(null); S().hold(0); }
+    // Durdur / kesinti: ses ve göz tepkisi hemen normale döner
+    if (V) V.on(function (type) {
+      if (type !== 'end') return;
+      holdTok++; S().setTone(null);
+      if (speakingEntry) { var was = speakingEntry; speakingEntry = null; refreshEntry(was); }
+      afterTyping();
+    });
 
     function syncVoiceUi() {
       if (!vBtn) return;
@@ -185,6 +211,7 @@
       vBtn.setAttribute('aria-label', CX.t(on ? 'cal.voiceOff' : 'cal.voiceOn'));
       if (vNote) { vNote.textContent = avail ? '' : CX.t('cal.noVoice'); vNote.hidden = !!avail; }
       CX.$$('[data-rate]', menu).forEach(function (b) { b.setAttribute('aria-pressed', V && V.rate() === b.getAttribute('data-rate') ? 'true' : 'false'); });
+      CX.$$('[data-style]', menu).forEach(function (b) { b.setAttribute('aria-pressed', V && V.style() === b.getAttribute('data-style') ? 'true' : 'false'); });
     }
 
     /* ---------- Soru akışı ---------- */
@@ -307,7 +334,7 @@
       CX.$$('[aria-controls="cal-panel"]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
       S().dockTo(slot);
       animateTitle();
-      if (!entries.length) { push({ kind: 'note', obj: CX.calData.greet }, true); chips(CX.calData.start); }
+      if (!entries.length) { push({ kind: 'greet' }, true); chips(CX.calData.start); }
       syncVoiceUi(); viewport();
       setTimeout(function () { input.focus({ preventScroll: true }); }, CX.reduced ? 0 : 120);
     }
@@ -338,7 +365,7 @@
     /* ---------- Olaylar ---------- */
     CX.$$('#sensor-btn, #cal-ask').forEach(function (b) { b.addEventListener('click', function () { isOpen() ? close() : open(); }); });
     if (closeBtn) closeBtn.addEventListener('click', function () { close(); });
-    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (V) V.unlock(); var v = input.value; input.value = ''; ask(v); });
     input.addEventListener('focus', function () { if (!typing.length) { S().setMode('listen'); S().lookAtEl(input); } });
     input.addEventListener('input', function () { if (!typing.length && !(V && V.speaking())) { S().setMode('listen'); S().lookAtEl(input); } });
     input.addEventListener('blur', function () { if (S().getMode && S().getMode() === 'listen') { S().setMode(null); S().lookAt(null); } });
@@ -348,11 +375,12 @@
       if (!V) return;
       var on = !V.enabled();
       V.setEnabled(on); syncVoiceUi();
-      if (on) V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, { onStart: function () { S().setMode('respond'); }, onBoundary: function () { S().pulse(); }, onEnd: afterTyping });
-      else S().setMode(null);
+      if (on) { V.unlockNow(); V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, voiceCb()); }
+      else { S().setTone(null); S().setMode(null); }
     });
     if (sBtn && menu) sBtn.addEventListener('click', function () { menu.hidden = !menu.hidden; sBtn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
     CX.$$('[data-rate]', menu).forEach(function (b) { b.addEventListener('click', function () { V && V.setRate(b.getAttribute('data-rate')); syncVoiceUi(); }); });
+    CX.$$('[data-style]', menu).forEach(function (b) { b.addEventListener('click', function () { if (!V) return; V.setStyle(b.getAttribute('data-style')); syncVoiceUi(); rerender(); }); });
 
     document.addEventListener('keydown', function (e) {
       if (!isOpen()) return;

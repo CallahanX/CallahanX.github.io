@@ -81,6 +81,9 @@
     var contactSeen = false;  // mobilde iletişim formu görünürken küçük göz gizlenir
     var MODES = { scan: 1, lock: 1, listen: 1, analyze: 1, respond: 1, unknown: 1 };
     var PUPIL = { listen: 1.35, analyze: 0.68 };
+    var tone = null;          // 'dark' → Karanlık ses tarzında konuşurken: dar göz bebeği, yavaş takip, koyu kırmızı
+    var frozenUntil = 0;      // konuşma bitince göz kısa süre hareketsiz kalır
+    var lastPulse = 0;
 
     /* ---- Sayfayla gezen yerleşim (hero yuvası ↔ köşe HUD) ----
        Sensör position:fixed'tir. Yuvası (#sensor-anchor) ekrandayken
@@ -169,7 +172,6 @@
       if (s === state) return;
       state = s;
       wrap.setAttribute('data-state', s);
-      pupilTarget = PUPIL[s] || 1;
       if (roState) { roState.textContent = CX.t('sensor.' + s); roState.className = s; }
     }
     function aimAt(x, y) {
@@ -195,11 +197,14 @@
         target.y = Math.sin(t * 1.1 + 1.2) * MAX_IRIS * 0.35;
       }
       setState(mode || (idle ? 'scan' : 'lock'));
+      pupilTarget = tone && state === 'respond' ? 0.58 : (PUPIL[state] || 1);
       pupilScale += (pupilTarget - pupilScale) * (CX.reduced ? 1 : 0.12);
       applyPlace(false);
+      if (now < frozenUntil) { rafId = requestAnimationFrame(frame); return; }
 
-      irisPos.x += (target.x - irisPos.x) * LERP_IRIS;
-      irisPos.y += (target.y - irisPos.y) * LERP_IRIS;
+      var slow = tone ? 0.3 : 1;  // Karanlık tarzda takip yavaşlar
+      irisPos.x += (target.x - irisPos.x) * LERP_IRIS * slow;
+      irisPos.y += (target.y - irisPos.y) * LERP_IRIS * slow;
       lockPos.x += (target.x * 1.05 - lockPos.x) * LERP_LOCK;
       lockPos.y += (target.y * 1.05 - lockPos.y) * LERP_LOCK;
 
@@ -241,10 +246,11 @@
 
     /* ---- Göz kırpma ve nabız ---- */
     var blinkTimer = 0, unknownTimer = 0;
-    function blink() {
+    function blink(slow) {
       if (CX.reduced) return;
-      wrap.classList.remove('blink'); void wrap.getBoundingClientRect(); wrap.classList.add('blink');
-      setTimeout(function () { wrap.classList.remove('blink'); }, 260);
+      wrap.classList.remove('blink', 'slow'); void wrap.getBoundingClientRect();
+      wrap.classList.add('blink'); if (slow === true) wrap.classList.add('slow');
+      setTimeout(function () { wrap.classList.remove('blink', 'slow'); }, slow === true ? 240 : 260);
     }
     function scheduleBlink() {
       clearTimeout(blinkTimer);
@@ -256,7 +262,10 @@
     }
     var pulseRing = CX.$('#sensor-pulse');
     function pulse() {
-      if (CX.reduced || !pulseRing) return;
+      // saniyede 3'ten fazla parlama olmasın
+      var t = performance.now();
+      if (CX.reduced || !pulseRing || t - lastPulse < 360) return;
+      lastPulse = t;
       pulseRing.classList.remove('go'); void pulseRing.getBoundingClientRect(); pulseRing.classList.add('go');
     }
 
@@ -285,6 +294,14 @@
       },
       blink: blink,
       pulse: pulse,
+      /** 'dark' → Karanlık tarz göz tepkisi; null → normal. Hareket azaltmada kapalı. */
+      setTone: function (t) { tone = t === 'dark' && !CX.reduced ? 'dark' : null; wrap.classList.toggle('tone-dark', !!tone); start(); },
+      /** Göz ms boyunca hareketsiz durur, sonra cb çağrılır */
+      hold: function (ms, cb) {
+        if (CX.reduced) { if (cb) cb(); return; }
+        frozenUntil = performance.now() + ms;
+        setTimeout(function () { if (cb) cb(); }, ms);
+      },
       /** CAL panel yuvası: eleman verilirse göz oraya uçar, null → yerine döner */
       dockTo: function (el) { slotEl = el || null; start(); }
     };

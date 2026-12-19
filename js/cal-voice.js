@@ -1,7 +1,9 @@
 /* ==========================================================
    CALLAHAN // cal-voice.js — CAL seslendirme
-   Yalnızca tarayıcının kendi sesi (window.speechSynthesis).
-   Dış servis, anahtar, kütüphane yok. Varsayılan KAPALI.
+   İki kaynak: (A) audio/cal/<dil>/<id>.mp3 varsa Web Audio efektiyle
+   (js/cal-fx.js), (B) yoksa tarayıcının kendi sesi (speechSynthesis).
+   İki tarz: Karanlık (varsayılan) ve Sakin. Varsayılan olarak ses KAPALI.
+   Dış servis, anahtar, kütüphane yok.
    - Ses sitenin diliyle aynı olmalı; o dilde ses yoksa okunmaz.
    - Uzun metin cümlelere bölünüp sırayla okunur.
    - Okunuş sözlüğü yalnızca okunan metni değiştirir.
@@ -11,8 +13,11 @@
   'use strict';
   var CX = window.CX = window.CX || {};
   var synth = window.speechSynthesis;
-  var KEY_ON = 'cx_cal_voice', KEY_RATE = 'cx_cal_rate';
-  var RATES = { slow: 0.85, normal: 1, fast: 1.2 };
+  var KEY_ON = 'cx_cal_voice', KEY_RATE = 'cx_cal_rate', KEY_STYLE = 'cx_cal_style';
+  var RATES = { slow: 0.85, normal: 1, fast: 1.2 };   // tarzın hızıyla çarpılır
+  // Karanlık: yavaş ve derin, cümleler arasında sessizlik. Bazı sesler pitch'i yok sayar; bu hata değildir.
+  var STYLES = { dark: { rate: 0.82, pitch: 0.4, gap: 450 }, calm: { rate: 1, pitch: 0.9, gap: 350 } };
+  var MALE = /\b(male|erkek|ahmet|tolga|cem|emre|david|guy|mark|daniel|george|ryan|christopher|eric|james|thomas|fred|alex|aaron|arthur|oliver)\b/i;
   var voices = [];
   var token = 0;          // her okuma/iptalde artar; eski geri çağrılar yok sayılır
   var speaking = false;
@@ -29,14 +34,24 @@
   function read(key, def) { try { return localStorage.getItem(key) || def; } catch (e) { return def; } }
   function write(key, v) { try { localStorage.setItem(key, v); } catch (e) { /* yoksay */ } }
 
-  /** Dile uygun ses: önce Natural/Online/Google adlılar, sonra o dildeki ilk ses. Yoksa null. */
-  function pick(lang) {
+  function style() { var v = read(KEY_STYLE, 'dark'); return STYLES[v] ? v : 'dark'; }
+  /** Dile uygun ses: (Karanlık tarzda varsa erkek ses) Natural/Online/Google adlılar önce. Yoksa null. */
+  function pick(lang, male) {
     var want = lang === 'en' ? /^en[-_](us|gb)/i : /^tr/i;
     var list = voices.filter(function (v) { return want.test(v.lang || ''); });
     if (!list.length && lang === 'en') list = voices.filter(function (v) { return /^en/i.test(v.lang || ''); });
     if (!list.length) return null;
-    var best = list.filter(function (v) { return /natural|online|google/i.test(v.name || ''); });
-    return best[0] || list[0];
+    function sc(v) {
+      var n = v.name || '';
+      return (male && MALE.test(n) && !/female|kadın/i.test(n) ? 2 : 0) + (/natural|online|google/i.test(n) ? 1 : 0);
+    }
+    return list.slice().sort(function (a, b) { return sc(b) - sc(a); })[0];
+  }
+  function hasFile(id, lang) {
+    var A = CX.calData && CX.calData.audio;
+    return !!(id && A && A[lang] && A[lang].indexOf(id) > -1);
+  }
+  function fileUrl(id, lang) { return 'audio/cal/' + (lang === 'en' ? 'en' : 'tr') + '/' + encodeURIComponent(id) + '.mp3';
   }
 
   /** Okunuş sözlüğü + sembol/URL temizliği (ekrandaki metne dokunmaz) */
@@ -69,57 +84,87 @@
     var was = speaking;
     speaking = false;
     try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch (e) { /* yoksay */ }
+    if (CX.calFx) CX.calFx.stopAll();   // dosya sesi ve arka plan birlikte susar
     if (was) emit('end');
   }
 
   /**
-   * Metni okur. cb: { onStart, onBoundary, onEnd }. Ses yoksa false döner.
-   * onBoundary olayı gelmeyen tarayıcılarda sabit, sakin bir nabız üretilir.
+   * Metni okur. cb: { onPre, onStart, onBoundary, onEnd(dark) }. id: cevap kimliği (hazır dosya için).
+   * Çalınacak kaynak yoksa false döner. Sınır olayı gelmezse sabit, sakin bir nabız üretilir.
    */
-  function speak(text, lang, cb) {
+  function speak(text, lang, cb, id) {
     cb = cb || {};
     stop();
-    var voice = pick(lang);
-    if (!synth || !voice) return false;
+    var Fx = CX.calFx, dark = style() === 'dark', st = STYLES[style()];
+    var useFile = hasFile(id, lang) && Fx && Fx.ready();
+    var voice = pick(lang, dark);
     var parts = sentences(pronounce(text, lang));
-    if (!parts.length) return false;
+    if (!useFile && (!synth || !voice || !parts.length)) return false;
     var my = ++token;
-    var i = 0, gotBoundary = false, pulseTimer = 0;
+    var i = 0, gotBoundary = false, pulseTimer = 0, fallback = 0;
     speaking = true;
     emit('start');
-    if (cb.onStart) cb.onStart();
-    var fallback = setTimeout(function () {
-      if (my !== token || gotBoundary || !cb.onBoundary) return;
-      pulseTimer = setInterval(function () { if (my !== token) { clearInterval(pulseTimer); return; } cb.onBoundary(); }, 420);
-    }, 700);
+    // Karanlık: önce göz yavaşça kırpar, uğultu girer, 250 ms sonra ses gelir
+    if (dark && cb.onPre) cb.onPre();
+    if (dark && Fx && Fx.ready()) Fx.droneOn();
+    setTimeout(begin, dark ? 250 : 60);   // (cancel() ardından hemen speak() bazı Chrome'larda yutulur)
+
+    function startPulse(delay) {
+      fallback = setTimeout(function () {
+        if (my !== token || gotBoundary || !cb.onBoundary) return;
+        pulseTimer = setInterval(function () { if (my !== token) { clearInterval(pulseTimer); return; } cb.onBoundary(); }, 420);
+      }, delay);
+    }
+    function begin() {
+      if (my !== token) return;
+      if (cb.onStart) cb.onStart();
+      if (useFile) {
+        startPulse(0);
+        Fx.playFile(fileUrl(id, lang), dark, {
+          onEnd: finish,
+          onError: function () {   // dosya açılamadı: tarayıcı sesine geç
+            if (my !== token) return;
+            if (synth && voice && parts.length) { clearTimeout(fallback); clearInterval(pulseTimer); startPulse(700); next(); }
+            else finish();
+          }
+        });
+      } else { startPulse(700); next(); }
+    }
     function finish() {
       clearTimeout(fallback); clearInterval(pulseTimer);
       if (my !== token) return;
       speaking = false;
-      emit('end');
-      if (cb.onEnd) cb.onEnd();
+      if (Fx) Fx.droneOff(900);
+      if (cb.onEnd) cb.onEnd(dark);
+      emit('done');   // doğal bitiş ('end' yalnızca kesintide: Durdur, yeni soru, dil...)
     }
     function next() {
       if (my !== token) return;
       if (i >= parts.length) { finish(); return; }
       var u = new SpeechSynthesisUtterance(parts[i++]);
-      u.voice = voice; u.lang = voice.lang; u.rate = RATES[read(KEY_RATE, 'normal')] || 1; u.pitch = 0.9;
+      u.voice = voice; u.lang = voice.lang;
+      u.rate = st.rate * (RATES[read(KEY_RATE, 'normal')] || 1); u.pitch = st.pitch;
       u.onboundary = function (e) {
         if (my !== token) return;
         if (!e || e.name === undefined || e.name === 'word') { gotBoundary = true; clearInterval(pulseTimer); if (cb.onBoundary) cb.onBoundary(); }
       };
-      u.onend = next;
+      u.onend = function () { setTimeout(next, i < parts.length ? st.gap : 0); };   // cümleler arası sessizlik
       u.onerror = function (e) { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; next(); };
       synth.speak(u);
     }
-    // cancel() hemen ardından speak() bazı Chrome sürümlerinde yutulur: kısa bir gecikme
-    setTimeout(next, 60);
     return true;
   }
 
   CX.calVoice = {
     supported: !!synth,
     available: function (lang) { return !!pick(lang); },
+    /** Bu cevap okunabilir mi? (tarayıcı sesi ya da hazır dosya) */
+    canSay: function (id, lang) { return !!pick(lang) || (hasFile(id, lang) && !!(CX.calFx && CX.calFx.supported)); },
+    /** Yalnızca kullanıcı tıklaması içinden: Web Audio bağlamını açar */
+    unlock: function () { if (CX.calFx && read(KEY_ON, '0') === '1') CX.calFx.unlock(); },
+    unlockNow: function () { if (CX.calFx) CX.calFx.unlock(); },
+    style: style,
+    setStyle: function (v) { if (STYLES[v]) { write(KEY_STYLE, v); stop(); emit('state'); } },
     enabled: function () { return read(KEY_ON, '0') === '1'; },
     setEnabled: function (on) { write(KEY_ON, on ? '1' : '0'); if (!on) stop(); emit('state'); },
     rate: function () { return read(KEY_RATE, 'normal'); },
