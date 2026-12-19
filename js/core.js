@@ -173,6 +173,7 @@
         { label: t('pal.edu'), group: t('pal.g.page'), run: function () { location.href = 'egitim.html'; } },
         { label: t('pal.article'), group: t('pal.g.page'), run: function () { location.href = 'makale.html'; } },
         { label: t('pal.amiral'), group: t('pal.g.page'), run: function () { location.href = 'amiral.html'; } },
+        { label: t('cal.ask'), group: 'CAL', run: function () { if (onHome && CX.cal && CX.cal.open) setTimeout(CX.cal.open, 30); else location.href = 'index.html#hero'; } },
         { label: t('pal.lang'), group: t('pal.g.pref'), run: function () { if (CX.i18n) CX.i18n.toggle(); } },
         { label: 'GitHub', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.github, '_blank', 'noopener,noreferrer'); } },
         { label: 'LinkedIn', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.linkedin, '_blank', 'noopener,noreferrer'); } }
@@ -209,6 +210,7 @@
     }
     function exec(i) { var it = current[i]; close(); if (it) CX.safe('palette-run', it.run)(); }
     function open() {
+      document.dispatchEvent(new CustomEvent('cx:overlay'));
       lastFocus = document.activeElement;
       root.hidden = false; input.value = ''; sel = 0; render();
       setTimeout(function () { input.focus(); }, 0);

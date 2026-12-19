@@ -79,7 +79,7 @@
         </div>
 
         <div class="hero-sensor" aria-label="Optik sensör" data-i18n-attr="aria-label:sensor.label">
-          <div class="sensor-anchor" id="sensor-anchor">
+          <div class="sensor-anchor" id="sensor-anchor" data-label="CAL panelde" data-i18n-attr="data-label:cal.vacant">
           <div class="sensor-wrap" id="sensor-wrap" data-state="scan">
             <svg class="sensor-svg" id="sensor-svg" viewBox="0 0 400 400" role="img" aria-label="İmleci takip eden optik odak sensörü" data-i18n-attr="aria-label:sensor.aria">
               <defs>
@@ -130,14 +130,20 @@
                   </g>
                 </g>
                 <ellipse cx="170" cy="160" rx="22" ry="8" transform="rotate(-35 170 160)" fill="#fff" opacity=".06"/>
+                <!-- Göz kapakları (kırpma) -->
+                <rect class="lid lid-top" x="80" y="-40" width="240" height="128" fill="#050608"/>
+                <rect class="lid lid-bot" x="80" y="312" width="240" height="128" fill="#050608"/>
               </g>
+              <circle id="sensor-pulse" cx="200" cy="200" r="126" fill="none" class="s-cyan" stroke-width="2"/>
 
               <g id="sensor-lock" class="sensor-lock" fill="none" stroke-width="1.6">
                 <path class="lock-b" d="M168 178v-10h10M222 168h10v10M232 222v10h-10M178 232h-10v-10"/>
               </g>
             </svg>
+            <button type="button" class="sensor-btn" id="sensor-btn" aria-haspopup="dialog" aria-controls="cal-panel" aria-label="CAL'a sor: asistan panelini aç" data-i18n-attr="aria-label:cal.eyeAria"></button>
           </div>
           </div>
+          <button type="button" class="btn btn-ghost btn-sm cal-ask" id="cal-ask" aria-haspopup="dialog" aria-controls="cal-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="cal.ask">CAL'a sor</span></button>
 
           <div class="sensor-readout" aria-hidden="true">
             <div class="ro"><span data-i18n="sensor.state">Durum</span><b id="ro-state" class="scan">SCAN</b></div>
@@ -531,6 +537,43 @@
     </div>
   </aside>
 
+  <!-- ================= CAL PANELİ ================= -->
+  <section class="cal-panel" id="cal-panel" role="dialog" aria-modal="false" aria-labelledby="cal-title" hidden>
+    <header class="cal-head">
+      <div class="cal-eye-slot" id="cal-eye-slot" aria-hidden="true"></div>
+      <div class="cal-id">
+        <h2 class="cal-title" id="cal-title">CAL</h2>
+        <span class="cal-sub">Callahan Autonomous Logic</span>
+      </div>
+      <div class="cal-tools">
+        <button type="button" class="cal-ic" id="cal-voice" aria-pressed="false" aria-label="Sesli okumayı aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+        <button type="button" class="cal-ic" id="cal-settings" aria-expanded="false" aria-controls="cal-menu" aria-label="Ses ayarları" data-i18n-attr="aria-label:cal.settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+        <button type="button" class="cal-ic" id="cal-close" aria-label="CAL panelini kapat" data-i18n-attr="aria-label:cal.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </header>
+    <div class="cal-menu" id="cal-menu" hidden>
+      <span class="cal-menu-lbl" data-i18n="cal.speed">Okuma hızı</span>
+      <div class="cal-seg" role="group" aria-label="Okuma hızı" data-i18n-attr="aria-label:cal.speed">
+        <button type="button" data-rate="slow" aria-pressed="false" data-i18n="cal.slow">Yavaş</button>
+        <button type="button" data-rate="normal" aria-pressed="true" data-i18n="cal.normal">Normal</button>
+        <button type="button" data-rate="fast" aria-pressed="false" data-i18n="cal.fast">Hızlı</button>
+      </div>
+      <p class="cal-vnote" id="cal-vnote" hidden></p>
+      <p class="cal-priv" data-i18n="cal.privacy">Soruların kaydedilmez ve hiçbir yere gönderilmez.</p>
+    </div>
+    <div class="cal-mini" id="cal-mini" hidden>
+      <span class="cal-mini-text" id="cal-mini-text"></span>
+      <span class="cal-mini-nav" id="cal-mini-nav"></span>
+    </div>
+    <div class="cal-log" id="cal-log" role="log" aria-live="polite"></div>
+    <div class="cal-sugg" id="cal-sugg"></div>
+    <form class="cal-form" id="cal-form" autocomplete="off">
+      <label class="sr-only" for="cal-input" data-i18n="cal.inputLbl">CAL'a soru sor</label>
+      <input type="text" id="cal-input" maxlength="160" enterkeyhint="send" placeholder="Bir soru yaz…" data-i18n-attr="placeholder:cal.ph" spellcheck="false">
+      <button type="submit" class="cal-send" aria-label="Gönder" data-i18n-attr="aria-label:cal.send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </section>
+
   <!-- Komut paleti -->
   <div class="palette" id="palette" hidden>
     <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
@@ -548,6 +591,9 @@
   <script src="js/data.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/sensor.js" defer></script>
+  <script src="js/cal-data.js" defer></script>
+  <script src="js/cal-voice.js" defer></script>
+  <script src="js/cal.js" defer></script>
   <script src="js/terminal.js" defer></script>
   <script src="js/form.js" defer></script>
 </body>

@@ -1,0 +1,378 @@
+/* ==========================================================
+   CALLAHAN // cal.js — CAL (Callahan Autonomous Logic)
+   Optik gözün içinde yaşayan mini asistan. Yapay zekâ servisi
+   yok: cevaplar js/cal-data.js içinden, anahtar kelime ile seçilir.
+   Gizlilik: sorular kaydedilmez, hiçbir yere gönderilmez.
+   Güvenlik: tüm metin textContent / CX.el ile basılır.
+   ========================================================== */
+(function () {
+  'use strict';
+  var CX = window.CX;
+  if (!CX || !CX.register) return;
+
+  /* ---------- Eşleştirme ---------- */
+  var TRMAP = { 'ı': 'i', 'İ': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u' };
+  function norm(s) {
+    return String(s || '').toLocaleLowerCase('tr').replace(/[ıİşğüöçâîû]/g, function (c) { return TRMAP[c] || c; })
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    var p = [], c, i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      c = [i];
+      for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[b.length];
+  }
+  /** Tek anahtar kelime bir belirteçle eşleşiyor mu? (ön ek + 1 harf hata toleransı) */
+  function hit(tok, kw) {
+    var pre = kw.charAt(kw.length - 1) === '*';
+    if (pre) kw = kw.slice(0, -1);
+    if (tok === kw) return true;
+    if ((pre || kw.length >= 4) && tok.indexOf(kw) === 0) return true;
+    if (kw.length >= 5) return lev(tok, kw) <= 1 || (tok.length > kw.length && lev(tok.slice(0, kw.length), kw) <= 1);
+    return false;
+  }
+  function score(text, toks, kws) {
+    var sc = 0;
+    kws.forEach(function (raw) {
+      var weak = raw.charAt(0) === '~';
+      var kw = norm(weak ? raw.slice(1) : raw) + (raw.slice(-1) === '*' ? '*' : '');
+      if (kw.indexOf(' ') > -1) { if ((' ' + text + ' ').indexOf(' ' + kw + ' ') > -1 || text.indexOf(kw) > -1) sc += 3; return; }
+      for (var i = 0; i < toks.length; i++) if (hit(toks[i], kw)) { sc += weak ? 1 : 2; return; }
+    });
+    return sc;
+  }
+  function blocked(text, toks, list) {
+    return list.some(function (b) {
+      if (b.indexOf(' ') > -1) return text.indexOf(b) > -1;
+      var pre = b.slice(-1) === '*', w = pre ? b.slice(0, -1) : b;
+      return toks.some(function (t) { return pre ? t.indexOf(w) === 0 : t === w; });
+    });
+  }
+  /** Soruya en uygun kaydı döndürür; emin değilse null (uydurmaz). */
+  function match(q) {
+    var D = CX.calData, text = norm(q), toks = text.split(' ').filter(Boolean);
+    if (!D || !toks.length || blocked(text, toks, D.blockers)) return null;
+    var best = null, bestSc = 0;
+    D.items.forEach(function (it) {
+      var sc = score(text, toks, (it.k.tr || []).concat(it.k.en || []));
+      if (sc > bestSc) { bestSc = sc; best = it; }
+    });
+    return bestSc >= 2 ? best : null;
+  }
+  function byId(id) { var D = CX.calData; for (var i = 0; i < D.items.length; i++) if (D.items[i].id === id) return D.items[i]; return null; }
+
+  CX.cal = {
+    /** Terminal için düz metin cevap */
+    answer: function (q) { var it = match(q); return it ? CX.pick(it.a) : CX.pick(CX.calData.unknown); },
+    match: match
+  };
+
+  CX.register('cal', function () {
+    var panel = CX.$('#cal-panel');
+    if (!panel || !CX.calData) return;
+    var $ = function (id) { return CX.$('#' + id); };
+    var log = $('cal-log'), sugg = $('cal-sugg'), form = $('cal-form'), input = $('cal-input'),
+        vBtn = $('cal-voice'), sBtn = $('cal-settings'), menu = $('cal-menu'), closeBtn = $('cal-close'),
+        slot = $('cal-eye-slot'), title = $('cal-title'), vNote = $('cal-vnote'), mini = $('cal-mini'), miniText = $('cal-mini-text');
+    var V = CX.calVoice, S = function () { return CX.sensor || { setMode: noop, lookAt: noop, lookAtEl: noop, blink: noop, pulse: noop, dockTo: noop }; };
+    function noop() {}
+    var mq = window.matchMedia('(max-width: 760px)');
+    var entries = [], typing = [], lastFocus = null, titled = false, tour = -1, tourTimer = 0, speakingEntry = null;
+
+    /* ---------- Yardımcılar ---------- */
+    function L(o) { return CX.pick(o); }
+    function scrollEnd() { log.scrollTop = log.scrollHeight; }
+    function finishTyping() {
+      typing.forEach(function (t) { clearInterval(t.timer); t.node.textContent = t.text; });
+      typing = []; scrollEnd(); afterTyping();
+    }
+    function afterTyping() { if (!typing.length && !(V && V.speaking())) S().setMode(document.activeElement === input ? 'listen' : null); }
+    function typeInto(node, text) {
+      if (CX.reduced) { node.textContent = text; return; }
+      var t = { node: node, text: text, i: 0 };
+      t.timer = setInterval(function () {
+        t.i = Math.min(text.length, t.i + Math.max(2, Math.ceil(text.length / 60)));
+        node.textContent = text.slice(0, t.i);
+        if (t.i >= text.length) { clearInterval(t.timer); typing.splice(typing.indexOf(t), 1); afterTyping(); }
+        scrollEnd();
+      }, 18);
+      typing.push(t);
+    }
+    function btn(label, cls, fn, extra) {
+      var b = CX.el('button', Object.assign({ type: 'button', class: 'cal-chip ' + (cls || ''), text: label }, extra || {}));
+      b.addEventListener('click', function (e) { e.stopPropagation(); CX.safe('cal-btn', fn)(); });
+      return b;
+    }
+    function textOf(e) {
+      if (e.kind === 'tour') return L(CX.calData.tour[e.idx].t);
+      if (e.kind === 'unknown') return L(CX.calData.unknown);
+      if (e.kind === 'note') return e.obj ? L(e.obj) : CX.t(e.key);
+      return L(e.item.a);
+    }
+
+    /* ---------- Mesaj çizimi ---------- */
+    function renderEntry(e, animate) {
+      var node;
+      if (e.kind === 'user') {
+        node = CX.el('div', { class: 'cal-msg cal-user' }, [CX.el('p', { text: e.text })]);
+      } else {
+        var p = CX.el('p'), txt = textOf(e);
+        var acts = CX.el('div', { class: 'cal-acts' });
+        var ev = e.item && e.item.ev;
+        if (e.kind === 'tour') ev = CX.calData.tour[e.idx].sel;
+        if (ev && e.kind !== 'tour') acts.appendChild(btn(CX.t('cal.evidence'), '', function () { evidence(ev); }));
+        if (e.kind === 'unknown' || (e.item && e.item.act === 'contact')) acts.appendChild(btn(CX.t('cal.contact'), 'pri', goContact));
+        if (e.kind === 'tour' && e === entries[entries.length - 1] && tour === e.idx) {
+          if (e.idx > 0) acts.appendChild(btn(CX.t('cal.prev'), '', function () { stopAt(e.idx - 1); }));
+          acts.appendChild(btn(CX.t(e.idx < CX.calData.tour.length - 1 ? 'cal.next' : 'cal.finish'), 'pri', function () { stopAt(e.idx + 1); }));
+          if (e.idx < CX.calData.tour.length - 1) acts.appendChild(btn(CX.t('cal.finish'), '', endTour));
+        }
+        if (V && V.supported) {
+          var on = speakingEntry === e;
+          acts.appendChild(btn(CX.t(on ? 'cal.stop' : 'cal.listen'), 'ghost listen', function () {
+            if (speakingEntry === e) { V.stop(); } else say(e);
+          }, { 'aria-label': CX.t(on ? 'cal.stopAria' : 'cal.listenAria'), disabled: V.available(CX.i18n.lang) ? null : true }));
+        }
+        node = CX.el('div', { class: 'cal-msg cal-bot' + (e.kind === 'unknown' ? ' unk' : '') }, [p, acts]);
+        if (animate) typeInto(p, txt); else p.textContent = txt;
+        if (miniText) miniText.textContent = txt.replace(/\n/g, ' ');
+      }
+      e.node = node;
+      return node;
+    }
+    function rerender() {
+      finishTyping();
+      log.textContent = '';
+      entries.forEach(function (e) { log.appendChild(renderEntry(e, false)); });
+      scrollEnd();
+    }
+    function refreshEntry(e) { if (e && e.node && e.node.parentNode) { var n = e.node; n.parentNode.replaceChild(renderEntry(e, false), n); } }
+    function push(e, animate) { entries.push(e); if (entries.length > 40) { entries.shift(); if (log.firstChild) log.removeChild(log.firstChild); } log.appendChild(renderEntry(e, animate)); scrollEnd(); return e; }
+    function chips(ids) {
+      sugg.textContent = '';
+      (ids || []).forEach(function (id) { var it = byId(id); if (it) sugg.appendChild(btn(L(it.q), 'sugg', function () { ask(L(it.q), it); })); });
+    }
+
+    /* ---------- Seslendirme ---------- */
+    function say(e) {
+      if (!V) return false;
+      var prev = speakingEntry;
+      var ok = V.speak(textOf(e), CX.i18n.lang, {
+        onStart: function () { S().setMode('respond'); },
+        onBoundary: function () { S().pulse(); },
+        onEnd: function () {
+          var was = speakingEntry; speakingEntry = null; refreshEntry(was); afterTyping();
+          if (e.kind === 'tour' && tour === e.idx && V.enabled()) { tourTimer = setTimeout(function () { stopAt(e.idx + 1); }, 1000); }
+        }
+      });
+      if (ok) { speakingEntry = e; refreshEntry(prev); refreshEntry(e); }
+      return ok;
+    }
+    function autoSay(e) { if (V && V.enabled() && V.available(CX.i18n.lang)) say(e); }
+    function stopVoice() { clearTimeout(tourTimer); if (V) V.stop(); }
+    if (V) V.on(function (type) { if (type === 'end' && speakingEntry) { var was = speakingEntry; speakingEntry = null; refreshEntry(was); afterTyping(); } });
+
+    function syncVoiceUi() {
+      if (!vBtn) return;
+      var avail = V && V.available(CX.i18n.lang), on = V && V.enabled();
+      vBtn.setAttribute('aria-pressed', on && avail ? 'true' : 'false');
+      vBtn.disabled = !avail;
+      vBtn.setAttribute('aria-label', CX.t(on ? 'cal.voiceOff' : 'cal.voiceOn'));
+      if (vNote) { vNote.textContent = avail ? '' : CX.t('cal.noVoice'); vNote.hidden = !!avail; }
+      CX.$$('[data-rate]', menu).forEach(function (b) { b.setAttribute('aria-pressed', V && V.rate() === b.getAttribute('data-rate') ? 'true' : 'false'); });
+    }
+
+    /* ---------- Soru akışı ---------- */
+    function ask(q, forced) {
+      q = String(q || '').replace(/[\u0000-\u001f]/g, '').slice(0, 160).trim();
+      if (!q) return;
+      stopVoice(); finishTyping();
+      if (tour > -1) endTour(true);
+      push({ kind: 'user', text: q });
+      var it = forced || match(q);
+      S().lookAt(null);
+      S().setMode('analyze');
+      var delay = CX.reduced ? 0 : 420;
+      setTimeout(function () {
+        if (!it) {
+          S().setMode('unknown');
+          var u = push({ kind: 'unknown' }, true);
+          chips(['contact', 'about', 'tldr']);
+          autoSay(u);
+          return;
+        }
+        S().setMode('respond');
+        var e = push({ kind: 'bot', item: it }, true);
+        chips(it.next && it.next.length ? it.next : CX.calData.start);
+        if (it.act === 'blink') S().blink();
+        if (it.act === 'tour') { setTimeout(function () { stopAt(0); }, CX.reduced ? 0 : 600); return; }
+        if (it.act === 'message') { setTimeout(leaveMessage, CX.reduced ? 0 : 700); }
+        autoSay(e);
+      }, delay);
+    }
+
+    /* ---------- Kanıt, iletişim, mesaj ---------- */
+    function highlight(el) {
+      var card = el.closest('.card, .showcase, .matrix, .brief, .terminal, .form-shell, .method, .hero-grid') || el;
+      card.classList.remove('cal-hl'); void card.offsetWidth; card.classList.add('cal-hl');
+      setTimeout(function () { card.classList.remove('cal-hl'); }, 2000);
+    }
+    function evidence(ev) {
+      if (ev.charAt(0) !== '#') { location.href = ev; return; }
+      var el = CX.$(ev);
+      if (!el) return;
+      if (mq.matches) setMini(true);
+      el.scrollIntoView({ behavior: CX.reduced ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(function () { highlight(el); S().lookAtEl(el); setTimeout(function () { S().lookAt(null); }, 2000); }, CX.reduced ? 0 : 450);
+    }
+    function goContact() { evidence('#iletisim'); }
+    function leaveMessage() {
+      var f = CX.$('#f-name'), sec = CX.$('#iletisim');
+      if (mq.matches) close(true);
+      if (sec) sec.scrollIntoView({ behavior: CX.reduced ? 'auto' : 'smooth', block: 'start' });
+      if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, CX.reduced ? 0 : 500);
+    }
+
+    /* ---------- Tur ---------- */
+    function stopAt(i) {
+      clearTimeout(tourTimer); stopVoice();
+      var stops = CX.calData.tour;
+      if (i >= stops.length) { endTour(); return; }
+      if (i < 0) i = 0;
+      var prev = entries[entries.length - 1];
+      tour = i;
+      if (prev && prev.kind === 'tour') refreshEntry(prev);
+      var el = CX.$(stops[i].sel);
+      if (mq.matches) setMini(true);
+      if (el) {
+        el.scrollIntoView({ behavior: CX.reduced ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(function () { S().lookAtEl(el); highlight(el); }, CX.reduced ? 0 : 450);
+      }
+      S().setMode('respond');
+      var e = push({ kind: 'tour', idx: i }, true);
+      chips([]);
+      renderMiniNav();
+      autoSay(e);
+    }
+    function endTour(silent) {
+      clearTimeout(tourTimer);
+      var last = entries[entries.length - 1];
+      tour = -1;
+      if (last && last.kind === 'tour') refreshEntry(last);
+      S().lookAt(null);
+      renderMiniNav();
+      if (!silent) { push({ kind: 'note', key: 'cal.tourDone' }, true); chips(['contact', 'tldr', 'why']); setMini(false); }
+    }
+    function renderMiniNav() {
+      var nav = $('cal-mini-nav');
+      if (!nav) return;
+      nav.textContent = '';
+      if (tour < 0) return;
+      var n = CX.calData.tour.length;
+      if (tour > 0) nav.appendChild(btn('‹', 'ic', function () { stopAt(tour - 1); }, { 'aria-label': CX.t('cal.prev') }));
+      nav.appendChild(btn('›', 'ic pri', function () { stopAt(tour + 1); }, { 'aria-label': CX.t(tour < n - 1 ? 'cal.next' : 'cal.finish') }));
+      nav.appendChild(btn('■', 'ic', function () { endTour(); }, { 'aria-label': CX.t('cal.finish') }));
+    }
+
+    /* ---------- Panel aç / kapa / küçült ---------- */
+    function isOpen() { return !panel.hidden; }
+    function setMini(on) {
+      panel.classList.toggle('mini', !!on);
+      if (mini) mini.hidden = !on;
+      trapState();
+    }
+    function trapState() { document.documentElement.classList.toggle('cal-lock', isOpen() && mq.matches && !panel.classList.contains('mini')); }
+    function animateTitle() {
+      if (titled || CX.reduced || !title) return;
+      titled = true;
+      var seq = 'C.A.L.', i = 0;
+      title.textContent = '';
+      var t = setInterval(function () {
+        i++; title.textContent = seq.slice(0, i);
+        if (i >= seq.length) { clearInterval(t); setTimeout(function () { title.textContent = 'CAL'; }, 520); }
+      }, 110);
+    }
+    function open() {
+      if (isOpen()) { input.focus(); return; }
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      void panel.offsetWidth;
+      panel.classList.add('open');
+      setMini(false);
+      CX.$$('[aria-controls="cal-panel"]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+      S().dockTo(slot);
+      animateTitle();
+      if (!entries.length) { push({ kind: 'note', obj: CX.calData.greet }, true); chips(CX.calData.start); }
+      syncVoiceUi(); viewport();
+      setTimeout(function () { input.focus({ preventScroll: true }); }, CX.reduced ? 0 : 120);
+    }
+    function close(keepFocus) {
+      if (!isOpen()) return;
+      stopVoice(); finishTyping();
+      if (tour > -1) endTour(true);
+      panel.classList.remove('open');
+      if (menu) { menu.hidden = true; sBtn.setAttribute('aria-expanded', 'false'); }
+      S().dockTo(null); S().setMode(null); S().lookAt(null);
+      CX.$$('[aria-controls="cal-panel"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      setTimeout(function () { panel.hidden = true; panel.classList.remove('mini'); trapState(); }, CX.reduced ? 0 : 220);
+      document.documentElement.classList.remove('cal-lock');
+      if (!keepFocus && lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+    }
+    CX.cal.open = open; CX.cal.close = close; CX.cal.ask = function (q) { open(); ask(q); };
+
+    /* ---------- Mobil klavye: yazı kutusu görünür kalsın ---------- */
+    function viewport() {
+      var vv = window.visualViewport;
+      if (!vv || !mq.matches || !isOpen()) { panel.style.bottom = ''; panel.style.maxHeight = ''; return; }
+      var hidden = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      panel.style.bottom = hidden + 'px';
+      panel.style.maxHeight = Math.round(vv.height * 0.75) + 'px';
+    }
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', viewport); window.visualViewport.addEventListener('scroll', viewport); }
+
+    /* ---------- Olaylar ---------- */
+    CX.$$('#sensor-btn, #cal-ask').forEach(function (b) { b.addEventListener('click', function () { isOpen() ? close() : open(); }); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { close(); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; ask(v); });
+    input.addEventListener('focus', function () { if (!typing.length) { S().setMode('listen'); S().lookAtEl(input); } });
+    input.addEventListener('input', function () { if (!typing.length && !(V && V.speaking())) { S().setMode('listen'); S().lookAtEl(input); } });
+    input.addEventListener('blur', function () { if (S().getMode && S().getMode() === 'listen') { S().setMode(null); S().lookAt(null); } });
+    log.addEventListener('click', function () { if (typing.length) finishTyping(); });
+    if (mini) mini.addEventListener('click', function (e) { if (!e.target.closest('button')) setMini(false); });
+    if (vBtn) vBtn.addEventListener('click', function () {
+      if (!V) return;
+      var on = !V.enabled();
+      V.setEnabled(on); syncVoiceUi();
+      if (on) V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, { onStart: function () { S().setMode('respond'); }, onBoundary: function () { S().pulse(); }, onEnd: afterTyping });
+      else S().setMode(null);
+    });
+    if (sBtn && menu) sBtn.addEventListener('click', function () { menu.hidden = !menu.hidden; sBtn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
+    CX.$$('[data-rate]', menu).forEach(function (b) { b.addEventListener('click', function () { V && V.setRate(b.getAttribute('data-rate')); syncVoiceUi(); }); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        if (menu && !menu.hidden) { menu.hidden = true; sBtn.setAttribute('aria-expanded', 'false'); sBtn.focus(); return; }
+        e.preventDefault(); close(); return;
+      }
+      // Odak hapsi yalnızca mobildeki tam açık panelde
+      if (e.key === 'Tab' && mq.matches && !panel.classList.contains('mini')) {
+        var f = CX.$$('button:not([disabled]), input, [tabindex="0"]', panel).filter(function (n) { return n.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    // Hakkımda çekmecesi veya komut paleti açılınca CAL kapanır
+    document.addEventListener('cx:overlay', function () { close(true); });
+    document.addEventListener('cx:visibility', function (e) { if (!e.detail) stopVoice(); });
+    document.addEventListener('cx:lang', function () { speakingEntry = null; rerender(); syncVoiceUi(); renderMiniNav(); if (sugg.firstChild) { var last = entries.filter(function (x) { return x.item; }).pop(); chips(last && last.item.next && last.item.next.length ? last.item.next : CX.calData.start); } });
+    if (V) V.on(function (t) { if (t === 'voices') syncVoiceUi(); });
+    if (mq.addEventListener) mq.addEventListener('change', function () { trapState(); viewport(); });
+  });
+})();
