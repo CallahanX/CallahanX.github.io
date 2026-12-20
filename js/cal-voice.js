@@ -16,7 +16,9 @@
   var KEY_ON = 'cx_cal_voice', KEY_RATE = 'cx_cal_rate', KEY_STYLE = 'cx_cal_style';
   var RATES = { slow: 0.85, normal: 1, fast: 1.2 };   // tarzın hızıyla çarpılır
   // Karanlık: yavaş ve derin, cümleler arasında sessizlik. Bazı sesler pitch'i yok sayar; bu hata değildir.
-  var STYLES = { dark: { rate: 0.82, pitch: 0.4, gap: 450 }, calm: { rate: 1, pitch: 0.9, gap: 350 } };
+  // Not: pitch 0.7'nin altına inince Android'deki Google sesi ve bazı Windows sesleri
+  // sinyal işlemeyle bozulur (hışırtılı, robotik). Derinlik pitch'ten değil yavaşlık ve sessizlikten gelir.
+  var STYLES = { dark: { rate: 0.93, pitch: 0.85, gap: 420 }, calm: { rate: 1, pitch: 1, gap: 300 } };
   var MALE = /\b(male|erkek|ahmet|tolga|cem|emre|david|guy|mark|daniel|george|ryan|christopher|eric|james|thomas|fred|alex|aaron|arthur|oliver)\b/i;
   var voices = [];
   var token = 0;          // her okuma/iptalde artar; eski geri çağrılar yok sayılır
@@ -43,7 +45,9 @@
     if (!list.length) return null;
     function sc(v) {
       var n = v.name || '';
-      return (male && MALE.test(n) && !/female|kadın/i.test(n) ? 2 : 0) + (/natural|online|google/i.test(n) ? 1 : 0);
+      // Kaliteli (bulut/nöral) sesler önce: Natural/Online/Google adlılar ve localService=false olanlar
+      return (/natural|online|neural|enhanced|premium|google/i.test(n) ? 3 : 0) + (v.localService === false ? 1 : 0) +
+        (male && MALE.test(n) && !/female|kadın/i.test(n) ? 2 : 0);
     }
     return list.slice().sort(function (a, b) { return sc(b) - sc(a); })[0];
   }
@@ -104,9 +108,8 @@
     var i = 0, gotBoundary = false, pulseTimer = 0, fallback = 0;
     speaking = true;
     emit('start');
-    // Karanlık: önce göz yavaşça kırpar, uğultu girer, 250 ms sonra ses gelir
+    // Karanlık: önce göz yavaşça kırpar, 250 ms sonra ses gelir
     if (dark && cb.onPre) cb.onPre();
-    if (dark && Fx && Fx.ready()) Fx.droneOn();
     setTimeout(begin, dark ? 250 : 60);   // (cancel() ardından hemen speak() bazı Chrome'larda yutulur)
 
     function startPulse(delay) {
@@ -134,7 +137,6 @@
       clearTimeout(fallback); clearInterval(pulseTimer);
       if (my !== token) return;
       speaking = false;
-      if (Fx) Fx.droneOff(900);
       if (cb.onEnd) cb.onEnd(dark);
       emit('done');   // doğal bitiş ('end' yalnızca kesintide: Durdur, yeni soru, dil...)
     }
