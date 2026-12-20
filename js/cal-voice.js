@@ -65,11 +65,11 @@
     if (lang === 'tr') {
       t = t.replace(/IPC\/WHMA-A-620/g, 'I P C altı yüz yirmi standardı')
            .replace(/IPC-A-610/g, 'I P C A altı yüz on standardı')
-           .replace(/\bCAL\b/g, 'Kal');
+           .replace(/MiniCAL/g, 'Mini Kal').replace(/\bCAL\b/g, 'Kal').replace(/\bv0\.(\d)/g, 'sürüm sıfır nokta $1');
     } else {
       t = t.replace(/IPC\/WHMA-A-620/g, 'I P C W H M A A six twenty')
            .replace(/IPC-A-610/g, 'I P C A six ten')
-           .replace(/\bCAL\b/g, 'Cal');
+           .replace(/MiniCAL/g, 'Mini Cal').replace(/\bCAL\b/g, 'Cal').replace(/\bv0\.(\d)/g, 'version zero point $1');
     }
     t = t.replace(/\bUDEA\b/g, 'Udea')
          .replace(/\bAWS\b/g, 'A W S').replace(/\bEC2\b/g, 'E C 2').replace(/\bS3\b/g, 'S 3')

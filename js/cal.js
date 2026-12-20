@@ -324,11 +324,11 @@
     function animateTitle() {
       if (titled || CX.reduced || !title) return;
       titled = true;
-      var seq = 'C.A.L.', i = 0;
+      var seq = 'C.A.L.', i = 0;   // önce açılım, sonra sürüm adı
       title.textContent = '';
       var t = setInterval(function () {
         i++; title.textContent = seq.slice(0, i);
-        if (i >= seq.length) { clearInterval(t); setTimeout(function () { title.textContent = 'CAL'; }, 520); }
+        if (i >= seq.length) { clearInterval(t); setTimeout(function () { title.textContent = 'MiniCAL'; }, 520); }
       }, 110);
     }
     function open() {

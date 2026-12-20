@@ -29,10 +29,10 @@
     // Kadran çentikleri ve iris lifleri (bir kez çizilir)
     var ticks = CX.$('#sensor-ticks');
     if (ticks) {
-      for (var i = 0; i < 120; i++) {
+      for (var i = 0; i < 120; i += 5) {   // sade: yalnızca seyrek çentikler
         var a = (i / 120) * Math.PI * 2;
         var major = i % 10 === 0;
-        var r1 = 184, r2 = major ? 172 : 179;
+        var r1 = 150, r2 = major ? 144 : 147;
         var ln = document.createElementNS(NS, 'line');
         ln.setAttribute('x1', (C + Math.cos(a) * r1).toFixed(2));
         ln.setAttribute('y1', (C + Math.sin(a) * r1).toFixed(2));
