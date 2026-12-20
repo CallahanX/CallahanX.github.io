@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/warp.js"></script>
 </head>
 <body>
   <canvas id="code-rain" aria-hidden="true"></canvas>
@@ -83,57 +84,66 @@
           <div class="sensor-wrap" id="sensor-wrap" data-state="scan">
             <svg class="sensor-svg" id="sensor-svg" viewBox="0 0 400 400" role="img" aria-label="İmleci takip eden optik odak sensörü" data-i18n-attr="aria-label:sensor.aria">
               <defs>
+                <radialGradient id="g-shell" cx="50%" cy="42%" r="60%">
+                  <stop offset="0" stop-color="#1b2129"/>
+                  <stop offset=".7" stop-color="#0c0f13"/>
+                  <stop offset="1" stop-color="#050608"/>
+                </radialGradient>
                 <radialGradient id="g-lens" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#0b1216"/>
-                  <stop offset=".75" stop-color="#06090b"/>
-                  <stop offset="1" stop-color="#020304"/>
+                  <stop offset="0" stop-color="#16060a"/>
+                  <stop offset=".55" stop-color="#070305"/>
+                  <stop offset="1" stop-color="#010101"/>
                 </radialGradient>
-                <radialGradient id="g-iris" cx="50%" cy="50%" r="50%">
-                  <stop offset=".35" stop-color="#22d3ee" stop-opacity="0"/>
-                  <stop offset=".85" stop-color="#22d3ee" stop-opacity=".16"/>
-                  <stop offset="1" stop-color="#22d3ee" stop-opacity=".32"/>
+                <radialGradient id="g-halo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ff2a3d" stop-opacity=".55"/>
+                  <stop offset=".45" stop-color="#e5233a" stop-opacity=".22"/>
+                  <stop offset="1" stop-color="#e5233a" stop-opacity="0"/>
                 </radialGradient>
+                <radialGradient id="g-core" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#fff4f5"/>
+                  <stop offset=".18" stop-color="#ffb4bb"/>
+                  <stop offset=".45" stop-color="#ff2a3d"/>
+                  <stop offset=".8" stop-color="#8e0c1a"/>
+                  <stop offset="1" stop-color="#3a0208"/>
+                </radialGradient>
+                <filter id="f-glow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="7" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
                 <clipPath id="c-lens"><circle cx="200" cy="200" r="112"/></clipPath>
               </defs>
 
-              <circle cx="200" cy="200" r="194" fill="none" class="s-line" stroke-width="1"/>
+              <!-- Gövde: koyu metal kabuk ve altı zırh plakası -->
+              <circle cx="200" cy="200" r="192" fill="url(#g-shell)"/>
+              <circle cx="200" cy="200" r="191" fill="none" class="s-line" stroke-width="1"/>
+              <circle cx="200" cy="200" r="166" fill="none" stroke="#0a0d11" stroke-width="40" stroke-dasharray="165.9 8"/>
+              <circle cx="200" cy="200" r="185" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1" stroke-dasharray="165.9 8"/>
               <g id="sensor-ticks"></g>
-              <g class="sensor-rot"><circle cx="200" cy="200" r="168" fill="none" class="s-cyan" stroke-width="1" stroke-dasharray="2 8" opacity=".75"/></g>
-              <g class="sensor-rot rev"><circle cx="200" cy="200" r="152" fill="none" class="s-red" stroke-width="1.2" stroke-dasharray="60 18 6 18" opacity=".6"/></g>
+              <g class="sensor-rot"><circle cx="200" cy="200" r="140" fill="none" class="s-red" stroke-width="1" stroke-dasharray="1 7" opacity=".6"/></g>
+              <g class="sensor-rot rev"><circle cx="200" cy="200" r="132" fill="none" class="s-cyan" stroke-width="1.2" stroke-dasharray="80 30 4 30" opacity=".45"/></g>
 
-              <g class="s-line" stroke-width="1">
-                <path d="M6 200H74M326 200H394M200 6V74M200 326V394"/>
-              </g>
-              <g class="s-red" stroke-width="1.5" fill="none">
-                <path d="M200 30v14M200 356v14M30 200h14M356 200h14"/>
-              </g>
-              <text x="206" y="26">N 000</text>
-              <text x="364" y="194">E 090</text>
-              <text x="206" y="384">S 180</text>
-              <text x="14" y="194">W 270</text>
-
-              <circle cx="200" cy="200" r="122" fill="none" class="s-line" stroke-width="1"/>
-              <circle cx="200" cy="200" r="112" fill="url(#g-lens)" class="s-line" stroke-width="1"/>
+              <!-- Göz yuvası: derinlik için koyu halka -->
+              <circle cx="200" cy="200" r="124" fill="#020203" stroke="#e5233a" stroke-opacity=".18" stroke-width="1"/>
+              <circle cx="200" cy="200" r="112" fill="url(#g-lens)"/>
 
               <g clip-path="url(#c-lens)">
-                <g id="sensor-grid" class="s-line" stroke-width=".6" opacity=".5">
-                  <path d="M88 160H312M88 200H312M88 240H312M160 88V312M200 88V312M240 88V312"/>
-                </g>
                 <g id="sensor-iris">
-                  <circle cx="200" cy="200" r="60" fill="url(#g-iris)" class="s-cyan" stroke-width="1.4"/>
-                  <g id="iris-fibers" class="s-cyan" stroke-width=".7" opacity=".45"></g>
-                  <circle cx="200" cy="200" r="44" fill="none" class="s-red" stroke-width="1" stroke-dasharray="3 5"/>
+                  <circle cx="200" cy="200" r="96" fill="url(#g-halo)"/>
+                  <circle cx="200" cy="200" r="58" fill="none" class="s-red" stroke-width="1.6" opacity=".85"/>
+                  <g id="iris-fibers" class="s-red" stroke-width=".8" opacity=".32"></g>
+                  <circle cx="200" cy="200" r="42" fill="none" class="s-cyan" stroke-width="1" stroke-dasharray="2 6" opacity=".55"/>
                   <g id="sensor-pupil">
-                    <circle cx="200" cy="200" r="20" fill="#010203" class="s-red" stroke-width="1.6"/>
-                    <path d="M188 200h8M204 200h8M200 188v8M200 204v8" class="s-cyan" stroke-width="1"/>
-                    <circle cx="200" cy="200" r="2.6" class="f-red"/>
+                    <circle class="eye-core" cx="200" cy="200" r="24" fill="url(#g-core)" filter="url(#f-glow)"/>
+                    <circle cx="200" cy="200" r="24" fill="none" class="s-red" stroke-width="1.2"/>
+                    <circle cx="200" cy="200" r="5" fill="#fff6f7" opacity=".9"/>
                   </g>
                 </g>
-                <ellipse cx="170" cy="160" rx="22" ry="8" transform="rotate(-35 170 160)" fill="#fff" opacity=".06"/>
+                <ellipse cx="168" cy="158" rx="26" ry="9" transform="rotate(-35 168 158)" fill="#fff" opacity=".05"/>
                 <!-- Göz kapakları (kırpma) -->
                 <rect class="lid lid-top" x="80" y="-40" width="240" height="128" fill="#050608"/>
                 <rect class="lid lid-bot" x="80" y="312" width="240" height="128" fill="#050608"/>
               </g>
+              <circle cx="200" cy="200" r="112" fill="none" stroke="#000" stroke-opacity=".9" stroke-width="10" class="lens-rim"/>
               <circle id="sensor-pulse" cx="200" cy="200" r="126" fill="none" class="s-cyan" stroke-width="2"/>
 
               <g id="sensor-lock" class="sensor-lock" fill="none" stroke-width="1.6">
@@ -318,7 +328,7 @@
         <div class="proj-grid">
           <!-- TÜBİTAK 2209-A Akıllı Baston -->
           <article class="card card-corner proj-card reveal" id="baston" aria-labelledby="baston-title">
-            <span class="status rd" data-i18n="proj.baston.status">Ar-Ge / Tasarım Aşamasında</span>
+            <span class="status rd" data-i18n="proj.baston.status">Tasarım Aşamasında · Beklemede</span>
             <h3 id="baston-title" data-i18n="proj.baston.title">Akıllı Baston</h3>
             <span class="sub" data-i18n="proj.baston.sub">TÜBİTAK 2209-A · Görme engelli bireyler için yardımcı teknoloji</span>
             <p class="role-line"><b data-i18n="proj.role">Rol</b><span data-i18n="proj.baston.role">Proje ve yazılım geliştirme</span></p>
@@ -339,6 +349,32 @@
               </button>
             </div>
             <p class="flow-detail" id="flow-detail" aria-live="polite"></p>
+            <div class="datasheet">
+              <div class="ds-head"><span>DS-2209A · rev 0.3</span><span data-i18n="ds.kind">Teknik özet · tasarım hedefleri</span></div>
+              <table class="ds-table">
+                <caption class="sr-only" data-i18n="ds.cap">Akıllı Baston tasarım hedefleri</caption>
+                <tbody>
+                  <tr><th scope="row" data-i18n="ds.r1">Algılama</th><td data-i18n="ds.v1">Ultrasonik modül (HC-SR04 sınıfı), ~15° koni</td></tr>
+                  <tr><th scope="row" data-i18n="ds.r2">Menzil hedefi</th><td>0.2 – 4.0 m</td></tr>
+                  <tr><th scope="row" data-i18n="ds.r3">Ölçüm periyodu</th><td>≈ 60 ms</td></tr>
+                  <tr><th scope="row" data-i18n="ds.r4">İşlemci</th><td data-i18n="ds.v4">8-bit mikrodenetleyici (Arduino tabanlı prototip)</td></tr>
+                  <tr><th scope="row" data-i18n="ds.r5">Uyarı</th><td data-i18n="ds.v5">Bluetooth ile sesli uyarı, mesafeye göre hızlanan aralık</td></tr>
+                  <tr><th scope="row" data-i18n="ds.r6">Güç</th><td data-i18n="ds.v6">Şarj edilebilir pil (hedef: bir günlük kullanım)</td></tr>
+                </tbody>
+              </table>
+              <figure class="ds-fig">
+                <svg viewBox="0 0 320 130" role="img" aria-label="Uyarı aralığının mesafeye göre değişimi" data-i18n-attr="aria-label:ds.figAria">
+                  <g class="ds-grid"><path d="M40 10V100H310M40 77.5H310M40 55H310M40 32.5H310M107.5 10V100M175 10V100M242.5 10V100"/></g>
+                  <path class="ds-curve" d="M40 100H73.75V88H107.5V70H175V40H242.5V12H310"/>
+                  <g class="ds-txt">
+                    <text x="40" y="116">0</text><text x="103" y="116">1 m</text><text x="170" y="116">2 m</text><text x="237" y="116">3 m</text><text x="296" y="116">4 m</text>
+                    <text x="4" y="104">0 s</text><text x="4" y="16">1.5 s</text>
+                  </g>
+                </svg>
+                <figcaption data-i18n="ds.fig">Şekil 1 · Engel yaklaştıkça uyarı aralığı kısalır; 0.5 m altında sürekli ton.</figcaption>
+              </figure>
+              <p class="ds-note" data-i18n="ds.note">Değerler ölçüm sonucu değil, tasarım hedefidir. Proje tasarım aşamasında kaldı ve şu anda aktif olarak geliştirilmiyor.</p>
+            </div>
             <div class="tag-row"><span class="tag c" data-i18n="proj.baston.tg1">Ultrasonik Sensör</span><span class="tag c">Bluetooth</span><span class="tag" data-i18n="proj.baston.tg3">Gömülü Yazılım</span><span class="tag r">TÜBİTAK 2209-A</span></div>
           </article>
 
@@ -364,7 +400,7 @@
         <header class="sec-head reveal">
           <span class="sec-idx">03</span>
           <h2 class="sec-title" id="skills-title" data-i18n="skills.title">Yetkinlik Matrisi</h2>
-          <p class="sec-lead" data-i18n="skills.lead">Yüzde veya yıldız yok: her yetkinlik sahada, eğitimde ya da projede kullanıldığı yerle birlikte listelenir.</p>
+          <p class="sec-lead" data-i18n="skills.lead">Üç alanda topladığım beceriler: üretim sahasında edindiğim donanım ve standart bilgisi, yazılım ve web geliştirme araçları, sistem ve güvenlik tarafındaki çalışmalarım. Her sütunun altında, o becerinin nerede kullanıldığını ya da hangi eğitimle desteklendiğini görebilirsiniz.</p>
         </header>
         <div class="matrix reveal">
           <div class="matrix-col">
@@ -382,7 +418,7 @@
               <span class="tag c">C</span><span class="tag c">Python</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
               <span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span><span class="tag">WordPress</span><span class="tag">Git &amp; GitHub</span>
             </div>
-            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c2p">Bu portföy (framework'süz, modüler JS) · Amiral Defence · BTK Akademi Git eğitimi</span></p>
+            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c2p">Bu portföy (framework'süz, modüler JS) · Amiral Defence · BTK Akademi Python ve Git &amp; GitHub sertifikaları</span></p>
           </div>
           <div class="matrix-col">
             <header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><h3 data-i18n="skills.c3">Sistem, Bulut &amp; Güvenlik</h3></header>
@@ -390,7 +426,7 @@
               <span class="tag">Linux (Ubuntu)</span><span class="tag c">AWS (EC2, S3)</span><span class="tag">Wireshark / tshark</span>
               <span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag" data-i18n="skills.c3t6">Ağ &amp; Trafik Analizi</span><span class="tag r" data-i18n="skills.c3t7">Risk Yönetimi</span>
             </div>
-            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c3p">Siber Vatan 2027 · BTK Siber Risk Yönetimi · EC2/S3 laboratuvar pratikleri</span></p>
+            <p class="proof"><b data-i18n="skills.proof">Kanıt</b><span data-i18n="skills.c3p">Siber Vatan 2027 · BTK Siber Güvenlikte Linux ve Siber Risk Yönetimi sertifikaları · EC2/S3 laboratuvar pratikleri</span></p>
           </div>
         </div>
       </div>
@@ -569,7 +605,7 @@
     <header class="cal-head">
       <div class="cal-eye-slot" id="cal-eye-slot" aria-hidden="true"></div>
       <div class="cal-id">
-        <h2 class="cal-title" id="cal-title">CAL</h2>
+        <h2 class="cal-title" id="cal-title">MiniCAL</h2>
         <span class="cal-sub">Callahan Autonomous Logic</span>
       </div>
       <div class="cal-tools">
@@ -578,6 +614,7 @@
         <button type="button" class="cal-ic" id="cal-close" aria-label="CAL panelini kapat" data-i18n-attr="aria-label:cal.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </header>
+    <div class="cal-status"><span class="cal-ver"><span class="cal-ver-n">v0.4</span><span data-i18n="cal.dev">Geliştirme aşamasında</span></span></div>
     <div class="cal-menu" id="cal-menu" hidden>
       <span class="cal-menu-lbl" data-i18n="cal.style">Ses tarzı</span>
       <div class="cal-seg" role="group" aria-label="Ses tarzı" data-i18n-attr="aria-label:cal.style">

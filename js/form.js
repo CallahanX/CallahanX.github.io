@@ -14,6 +14,12 @@
    form satırı içinde sağa sola kaçar (yay geçişli). Klavye ve
    azaltılmış hareket tercihinde kaçma yok: düğme aria-disabled
    olur ve gönderim denemesinde açıklayıcı hata gösterilir.
+   Rehber: Onay verilmiş ama alanlar boş/hatalıyken "Gönder"e
+   tıklanırsa hata yağmuru yerine düğme sırayla ilk boş alanın
+   yanına uçar, göz de gelip kullanıcıyı izler. Alan dolunca bir
+   sonrakine geçer; hepsi dolunca düğme yerine döner. Kullanıcı
+   sayfayı kaydırırsa rehber kendini kapatır (rahat bırakır).
+   Klavye ve azaltılmış hareket tercihinde klasik hata akışı.
    Servis: CX.data.form (firebase | web3forms) ile değiştirilebilir.
    ========================================================== */
 (function () {
@@ -162,13 +168,16 @@
         kick();
         count(f);
         validateOne(f);
-        if (f.touched) paint(f);
+        if (guide && guide.f === f) { guideHint(f); guideTyping(f); }
+        else if (f.touched) paint(f);
       });
       f.el.addEventListener('focus', function () { f.wrap.classList.add('focus'); });
       f.el.addEventListener('blur', function () {
         f.wrap.classList.remove('focus');
+        if (guide && guide.f === f) { if (validateOne(f)) setTimeout(guideAdvance, 0); return; }
         if (f.el.value) { f.touched = true; validateOne(f); paint(f); }
       });
+      f.el.addEventListener('focus', function () { if (guide) guide.quietUntil = Date.now() + 1200; });
       count(f);
     });
 
@@ -232,8 +241,128 @@
       });
     }
     if (consentWrap) consentWrap.addEventListener('animationend', function () { consentWrap.classList.remove('nudge'); });
-    if (consent) consent.addEventListener('change', function () { consentTouched = true; paintConsent(); syncLock(); });
-    window.addEventListener('resize', function () { if (dodgeX) placeBtn(0); });
+    if (consent) consent.addEventListener('change', function () { consentTouched = true; if (guide && !consentOk()) stopGuide(); paintConsent(); syncLock(); });
+    window.addEventListener('resize', function () { if (dodgeX) placeBtn(0); if (guide) { guide.quietUntil = Date.now() + 1200; placeGuideBtn(guide.f); } });
+
+    /* ---------- Rehber: düğme boş alanın yanına gider, göz izler ---------- */
+    var guide = null;          // { f, y0, quietUntil }
+    var lastPtrAt = 0;         // son fare/dokunma ile Gönder basışı (klavyeyi ayırt etmek için)
+    var advTimer = 0, lookTimer = 0;
+    var gx = 0, gy = 0;        // düğmenin rehber kayması (px)
+    function canGuide() { return !CX.reduced && !!sendBtn && Date.now() - lastPtrAt < 1500; }
+    function sensor() { return CX.sensor || null; }
+    function guideHint(f) {
+      var hasText = !!f.el.value.trim();
+      f.wrap.classList.add('guide');
+      f.wrap.classList.remove('valid');
+      f.wrap.classList.toggle('invalid', hasText && !!f.errKey);
+      if (f.msg) f.msg.textContent = !f.errKey ? CX.t('form.ok.' + f.key) : (hasText ? CX.t(f.errKey, f.errVars) : CX.t('form.guide.' + f.key));
+    }
+    function releaseField(f) {
+      f.wrap.classList.remove('guide');
+      f.el.style.paddingRight = '';
+      if (f.el.value) f.touched = true;
+      paint(f);
+    }
+    function placeGuideBtn(f) {
+      if (!sendBtn || !f) return;
+      // Doğal konum: offset değerleri transform'dan etkilenmez (geçiş sürerken de doğru)
+      var ar = actions ? actions.getBoundingClientRect() : { left: 0, top: 0 };
+      var homeL = ar.left + sendBtn.offsetLeft, homeT = ar.top + sendBtn.offsetTop;
+      var w = sendBtn.offsetWidth, h = sendBtn.offsetHeight;
+      var ir = f.el.getBoundingClientRect();
+      var tx = ir.right - w - 4;
+      var ty = f.el.tagName === 'TEXTAREA' ? ir.top + 6 : ir.top + (ir.height - h) / 2;
+      gx = tx - homeL; gy = ty - homeT;
+      sendBtn.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
+      f.el.style.paddingRight = Math.round(w + 12) + 'px';
+    }
+    function eyeSpot() {
+      if (!guide || !guide.f) return null;
+      var f = guide.f;
+      var r = f.wrap.getBoundingClientRect();
+      var ir = f.el.getBoundingClientRect();
+      var big = window.innerWidth >= 1100;
+      var s = big ? 64 : 38;
+      if (big && r.left - s - 22 >= 8) {
+        var cy = f.el.tagName === 'TEXTAREA' ? ir.top + 28 : ir.top + ir.height / 2;
+        return { x: r.left - s - 22, y: cy - s / 2, s: s };
+      }
+      // Dar ekran: etiket satırında, sayacın hemen solunda
+      var lab = CX.$('label', f.wrap);
+      var lr = lab ? lab.getBoundingClientRect() : r;
+      var right = f.cnt ? f.cnt.getBoundingClientRect().left - 10 : r.right;
+      return { x: right - s, y: lr.top + lr.height / 2 - s / 2, s: s };
+    }
+    function lookBriefly(el) {
+      var sn = sensor(); if (!sn) return;
+      sn.lookAtEl(el);
+      clearTimeout(lookTimer);
+      lookTimer = setTimeout(function () { if (guide && sensor()) sensor().lookAt(null); }, 1300);
+    }
+    function moveGuide(f) {
+      if (!guide) return;
+      if (guide.f && guide.f !== f) releaseField(guide.f);
+      guide.f = f;
+      guide.quietUntil = Date.now() + 1400;
+      var r = f.wrap.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight - 20) {
+        f.wrap.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      validateOne(f);
+      guideHint(f);
+      placeGuideBtn(f);
+      try { f.el.focus({ preventScroll: true }); } catch (e) { f.el.focus(); }
+      var sn = sensor();
+      if (sn) { sn.pulse(); sn.blink(); }
+      lookBriefly(f.el);
+    }
+    function startGuide(f) {
+      if (!guide) {
+        guide = { f: null, y0: window.scrollY, quietUntil: 0 };
+        if (sendBtn) sendBtn.classList.add('guiding');
+        form.classList.add('guiding');
+        var sn = sensor();
+        if (sn) { sn.guideTo(eyeSpot); sn.setMode('lock'); }
+        setStatus('form.guide.start', 'wait');
+      }
+      moveGuide(f);
+    }
+    function stopGuide(finished) {
+      if (!guide) return;
+      clearTimeout(advTimer); clearTimeout(lookTimer);
+      var f = guide.f;
+      guide = null;
+      if (f) releaseField(f);
+      gx = 0; gy = 0;
+      if (sendBtn) { sendBtn.style.transform = ''; sendBtn.classList.remove('guiding'); }
+      form.classList.remove('guiding');
+      var sn = sensor();
+      if (sn) { sn.guideTo(null); sn.setMode(null); sn.lookAt(null); if (finished) sn.pulse(); }
+      if (finished) setStatus('form.guide.done', 'ok');
+      else if (statusKey && statusKey.indexOf('form.guide') === 0) setStatus(null, '');
+    }
+    function guideAdvance() {
+      if (!guide) return;
+      var next = null;
+      fields.some(function (f) { if (!validateOne(f)) { next = f; return true; } return false; });
+      if (!next) stopGuide(true);
+      else if (next !== guide.f) moveGuide(next);
+    }
+    function guideTyping(f) {
+      clearTimeout(advTimer);
+      var sn = sensor();
+      if (sn && window.innerWidth < 1100) lookBriefly(f.el); // dokunmatikte imleç yok: göz yazılan yere bakar
+      if (!f.errKey) advTimer = setTimeout(guideAdvance, 1000);
+    }
+    // Kullanıcı sayfayı kaydırırsa rehber çekilir
+    window.addEventListener('scroll', function () {
+      if (!guide) return;
+      if (Date.now() < guide.quietUntil) { guide.y0 = window.scrollY; return; }
+      if (Math.abs(window.scrollY - guide.y0) > 140) stopGuide(false);
+    }, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (guide) { guide.quietUntil = Date.now() + 1200; guide.y0 = window.scrollY; } });
+    if (sendBtn) sendBtn.addEventListener('pointerdown', function () { lastPtrAt = Date.now(); });
     syncLock();
 
     /* ---------- Bekleme süresi (cooldown) ---------- */
@@ -276,6 +405,7 @@
       setTimeout(function () { form.setAttribute('aria-hidden', 'true'); form.style.visibility = 'hidden'; if (again) again.focus({ preventScroll: true }); }, 720);
     }
     function resetForm() {
+      stopGuide(false);
       form.reset();
       form.classList.remove('launch');
       form.hidden = false;
@@ -342,7 +472,10 @@
 
       // 3) Doğrulama
       var firstBad = null;
-      fields.forEach(function (f) { f.touched = true; if (!validateOne(f) && !firstBad) firstBad = f; paint(f); });
+      fields.forEach(function (f) { if (!validateOne(f) && !firstBad) firstBad = f; });
+      if (firstBad && consentOk() && (guide || canGuide())) { startGuide(firstBad); return; }
+      if (guide) stopGuide(false);
+      fields.forEach(function (f) { f.touched = true; paint(f); });
       if (firstBad) { setStatus('form.fix', 'err'); shake(); firstBad.el.focus(); return; }
       // 3b) KVKK açık rıza
       if (!consentOk()) {
@@ -381,7 +514,7 @@
     }));
 
     document.addEventListener('cx:lang', function () {
-      fields.forEach(paint);
+      fields.forEach(function (f) { if (guide && guide.f === f) guideHint(f); else paint(f); });
       paintConsent();
       if (doneText && doneName) doneText.textContent = CX.t('form.doneName', { name: doneName });
       if (statusKey) setStatus(statusKey, statusKind, statusKey === 'form.cooldown' ? { s: Math.ceil(cooldownLeft() / 1000) } : statusVars);

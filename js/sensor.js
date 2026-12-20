@@ -29,10 +29,10 @@
     // Kadran çentikleri ve iris lifleri (bir kez çizilir)
     var ticks = CX.$('#sensor-ticks');
     if (ticks) {
-      for (var i = 0; i < 120; i++) {
+      for (var i = 0; i < 120; i += 5) {   // sade: yalnızca seyrek çentikler
         var a = (i / 120) * Math.PI * 2;
         var major = i % 10 === 0;
-        var r1 = 184, r2 = major ? 172 : 179;
+        var r1 = 150, r2 = major ? 144 : 147;
         var ln = document.createElementNS(NS, 'line');
         ln.setAttribute('x1', (C + Math.cos(a) * r1).toFixed(2));
         ln.setAttribute('y1', (C + Math.sin(a) * r1).toFixed(2));
@@ -78,6 +78,7 @@
     var look = null;          // { x, y } ekran noktası: göz oraya bakar (imleç yerine)
     var pupilScale = 1, pupilTarget = 1;
     var slotEl = null;        // CAL panelindeki yuva: doluysa göz oraya uçar
+    var guideFn = null;       // iletişim formu rehberi: {x,y,s} döndüren fonksiyon; göz oraya gelir
     var contactSeen = false;  // mobilde iletişim formu görünürken küçük göz gizlenir
     var MODES = { scan: 1, lock: 1, listen: 1, analyze: 1, respond: 1, unknown: 1 };
     var PUPIL = { listen: 1.35, analyze: 0.68 };
@@ -110,6 +111,11 @@
         var q = slotEl.getBoundingClientRect();
         if (q.width) return { x: q.left, y: q.top, s: q.width, dock: true, where: 'slot', hide: false };
       }
+      // 2) Form rehberi: boş alanın yanına gelir (mobilde de gizlenmez)
+      if (guideFn) {
+        var g = guideFn();
+        if (g && g.s) return { x: g.x, y: g.y, s: g.s, dock: true, where: 'guide', hide: false };
+      }
       var r = anchor.getBoundingClientRect();
       var headerH = 64;
       var inSlot = r.width > 0 && r.bottom > headerH + r.height * 0.45 && r.top < vh - r.height * 0.45;
@@ -128,7 +134,7 @@
       if (!place.init || snap) { place.x = t.x; place.y = t.y; place.s = t.s; place.init = true; }
       else {
         // Yuvadayken sayfa kaydırmasını gecikmesiz izle; geçişlerde yumuşat
-        var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : (t.where === 'slot' && docked ? 0.2 : LERP_PLACE));
+        var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : ((t.where === 'slot' || t.where === 'guide') && docked ? 0.2 : LERP_PLACE));
         place.x += (t.x - place.x) * k; place.y += (t.y - place.y) * k; place.s += (t.s - place.s) * k;
       }
       if (docked !== t.dock) { docked = t.dock; wrap.classList.toggle('docked', docked); }
@@ -303,7 +309,9 @@
         setTimeout(function () { if (cb) cb(); }, ms);
       },
       /** CAL panel yuvası: eleman verilirse göz oraya uçar, null → yerine döner */
-      dockTo: function (el) { slotEl = el || null; start(); }
+      dockTo: function (el) { slotEl = el || null; start(); },
+      /** Form rehberi: fn ekran konumu {x,y,s} döndürür; null → yerine döner */
+      guideTo: function (fn) { guideFn = typeof fn === 'function' ? fn : null; start(); }
     };
     scheduleBlink();
     setState('scan');
