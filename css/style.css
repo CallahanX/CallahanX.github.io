@@ -916,3 +916,8 @@ html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001;
 .cal-pick .pick-main.pri { border-color: var(--cyan); color: var(--cyan); }
 .cal-pick .cal-pick-row .listen { flex: 0 0 auto; min-width: 72px; text-align: center; font-size: 13px; }
 .cal-pick-note { font-size: 13px; color: var(--dim); margin: 4px 0 0; }
+
+.cal-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cal-pick-btn { min-height: 32px; padding: 4px 12px; border: 1px solid rgba(34,211,238,.45); border-radius: 999px; background: rgba(34,211,238,.08); color: var(--cyan); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+.cal-pick-btn:hover { background: rgba(34,211,238,.16); }
+.cal-pick-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }

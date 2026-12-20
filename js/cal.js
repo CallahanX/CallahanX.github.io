@@ -146,7 +146,7 @@
           acts.appendChild(btn(CX.t(e.idx < CX.calData.tour.length - 1 ? 'cal.next' : 'cal.finish'), 'pri', function () { stopAt(e.idx + 1); }));
           if (e.idx < CX.calData.tour.length - 1) acts.appendChild(btn(CX.t('cal.finish'), '', endTour));
         }
-        if (V && V.supported) {
+        if (V && V.canSay(idOf(e), CX.i18n.lang)) {   // kaydı olmayan cevapta Dinle düğmesi yok
           var on = speakingEntry === e;
           acts.appendChild(btn(CX.t(on ? 'cal.stop' : 'cal.listen'), 'ghost listen', function () {
             if (speakingEntry === e) { V.stop(); } else { V.unlockNow(); say(e); }
@@ -205,13 +205,13 @@
       syncVoiceUi();
       S().pulse();
       if (again) {   // seçim değişti: yeni karşılama yok, kısa bir sesli onay
-        if (v !== 'off') { V.unlockNow(); V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, voiceCb()); }
+        if (v !== 'off') previewPick(e, v);
         else { S().setTone(null); afterTyping(); }
         return;
       }
       var g = push({ kind: 'greet' }, true);
       chips(CX.calData.start);
-      if (v !== 'off') { V.unlockNow(); autoSay(g); }
+      if (v !== 'off') { V.unlockNow(); if (V.canSay(idOf(g), CX.i18n.lang)) autoSay(g); else previewPick(e, v); }
       setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
     }
     // Örnek dinlerken kesinti olursa (Esc, başka ses) kart düğmesi normale döner
@@ -221,6 +221,26 @@
       var pe = entries.filter(function (x) { return x.kind === 'pick'; })[0];
       if (pe) refreshEntry(pe);
     });
+
+    /** Ses seçimi kartını yeniden göster (durum satırındaki "Ses" düğmesi) */
+    function showPick() {
+      var pe = entries.filter(function (x) { return x.kind === 'pick'; })[0];
+      if (!pe) pe = push({ kind: 'pick', chosen: V && V.picked() ? (V.enabled() ? V.style() : 'off') : null }, false);
+      else refreshEntry(pe);
+      if (pe.node && pe.node.scrollIntoView) pe.node.scrollIntoView({ block: 'nearest', behavior: CX.reduced ? 'auto' : 'smooth' });
+      var first = pe.node && CX.$('button', pe.node);
+      if (first) first.focus({ preventScroll: true });
+    }
+    function syncPickBtn() {
+      if (!pickBtn || !V) return;
+      var nm = !V.enabled() ? CX.t('cal.pick.text') : (V.style() === 'dark' ? 'CAL 2.0' : 'MiniCAL');
+      pickBtn.textContent = CX.t('cal.voiceBtn', { v: nm });
+    }
+    var pickBtn = CX.$('#cal-pick-btn');
+    if (pickBtn) pickBtn.addEventListener('click', function () { if (V) V.unlock(); showPick(); });
+    if (V) V.on(function (t) { if (t === 'state') syncPickBtn(); });
+    document.addEventListener('cx:lang', syncPickBtn);
+    syncPickBtn();
 
     function rerender() {
       finishTyping();
@@ -453,7 +473,7 @@
       if (!V) return;
       var on = !V.enabled();
       V.setEnabled(on); syncVoiceUi();
-      if (on) { V.unlockNow(); V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, voiceCb()); }
+      if (on) { V.unlockNow(); V.preview(V.style(), voiceCb()); }
       else { S().setTone(null); S().setMode(null); }
     });
     if (sBtn && menu) sBtn.addEventListener('click', function () { menu.hidden = !menu.hidden; sBtn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
