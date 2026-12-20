@@ -891,3 +891,8 @@ html[lang="tr"] .lb[lang="en"], html[lang="en"] .lb[lang="tr"] { display: none; 
 html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001; background: #020306; pointer-events: none; animation: warp-safe 0s linear 2.5s forwards; }
 @keyframes warp-safe { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .reveal { filter: none; transform: none; } }
+
+.cal-status { padding: 6px 14px 8px; }
+.cal-ver { margin-top: 0; white-space: nowrap; }
+.sensor-wrap[data-where="slot"]::before { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
+@media (max-width: 760px) { .cal-panel.mini .cal-status { display: none !important; } }
