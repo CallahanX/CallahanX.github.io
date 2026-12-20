@@ -339,7 +339,7 @@
       'cal.pick.text': 'Sadece yazı', 'cal.pick.listen': 'Dinle', 'cal.pick.stop': 'Durdur',
       'cal.pick.listenAria': '{v} sesinden örnek dinle', 'cal.pick.choose': 'Bu sesi seç',
       'cal.pick.note': 'Seçimini sonra ayarlar düğmesinden değiştirebilir, sesi üstteki düğmeyle açıp kapatabilirsin.',
-      'cal.pick.done': 'Seçildi: {v}',
+      'cal.pick.done': 'Seçildi: {v}.', 'cal.pick.change': 'İstediğin zaman buradan değiştirebilirsin.',
       'cal.voiceTest': 'Ses açık. Ben CAL.', 'cal.tourDone': 'Tur bitti. Başka bir şey sormak ister misin?',
 
       'form.err.nameReq': 'Ad soyad zorunludur.',
@@ -409,7 +409,7 @@
       'cal.pick.text': 'Text only', 'cal.pick.listen': 'Listen', 'cal.pick.stop': 'Stop',
       'cal.pick.listenAria': 'Listen to a {v} sample', 'cal.pick.choose': 'Choose this voice',
       'cal.pick.note': 'You can change this later in settings, and turn voice on or off with the button above.',
-      'cal.pick.done': 'Selected: {v}',
+      'cal.pick.done': 'Selected: {v}.', 'cal.pick.change': 'You can change it here any time.',
       'cal.voiceTest': "Voice on. I'm CAL.", 'cal.tourDone': 'Tour finished. Anything else you want to ask?',
 
       'form.err.nameReq': 'Full name is required.',

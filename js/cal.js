@@ -167,22 +167,22 @@
       PICKS.forEach(function (o) {
         var sel = e.chosen === o.v, on = previewing === o.v;
         var choose = btn(o.name, 'pick-main' + (sel ? ' pri' : ''), function () { pickVoice(e, o.v); },
-          { 'aria-pressed': sel ? 'true' : 'false', title: CX.t('cal.pick.choose'), disabled: e.chosen ? true : null });
+          { 'aria-pressed': sel ? 'true' : 'false', title: CX.t('cal.pick.choose') });
         choose.insertBefore(CX.el('span', { class: 'pick-n', text: o.n, 'aria-hidden': 'true' }), choose.firstChild);
         var row = CX.el('div', { class: 'cal-pick-row' + (sel ? ' sel' : '') }, [choose]);
-        if (V && CX.calFx && CX.calFx.supported && !e.chosen) {
+        if (V && CX.calFx && CX.calFx.supported) {
           row.appendChild(btn(CX.t(on ? 'cal.pick.stop' : 'cal.pick.listen'), 'ghost listen', function () { previewPick(e, o.v); },
             { 'aria-label': on ? CX.t('cal.pick.stop') : CX.t('cal.pick.listenAria', { v: o.name }) }));
         }
         rows.appendChild(row);
       });
       var txt = btn(CX.t('cal.pick.text'), 'pick-main pick-text' + (e.chosen === 'off' ? ' pri' : ''), function () { pickVoice(e, 'off'); },
-        { 'aria-pressed': e.chosen === 'off' ? 'true' : 'false', disabled: e.chosen ? true : null });
+        { 'aria-pressed': e.chosen === 'off' ? 'true' : 'false' });
       rows.appendChild(CX.el('div', { class: 'cal-pick-row' + (e.chosen === 'off' ? ' sel' : '') }, [txt]));
       var kids = [CX.el('p', { text: CX.t('cal.pick.q') }), rows];
       if (e.chosen) {
         var nm = e.chosen === 'off' ? CX.t('cal.pick.text') : (e.chosen === 'dark' ? 'CAL 2.0' : 'MiniCAL');
-        kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.done', { v: nm }) }));
+        kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.done', { v: nm }) + ' ' + CX.t('cal.pick.change') }));
       } else kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.note') }));
       return CX.el('div', { class: 'cal-msg cal-bot cal-pick' + (e.chosen ? ' done' : '') }, kids);
     }
@@ -198,11 +198,17 @@
     function pickVoice(e, v) {
       if (!V) return;
       previewing = null;
+      var again = !!e.chosen;
       V.choose(v);
       e.chosen = v;
       refreshEntry(e);
       syncVoiceUi();
       S().pulse();
+      if (again) {   // seçim değişti: yeni karşılama yok, kısa bir sesli onay
+        if (v !== 'off') { V.unlockNow(); V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, voiceCb()); }
+        else { S().setTone(null); afterTyping(); }
+        return;
+      }
       var g = push({ kind: 'greet' }, true);
       chips(CX.calData.start);
       if (v !== 'off') { V.unlockNow(); autoSay(g); }
@@ -456,6 +462,7 @@
       if (!V) return;
       var s = b.getAttribute('data-style');
       V.choose(s);
+      entries.forEach(function (x) { if (x.kind === 'pick' && x.chosen) x.chosen = s; });
       if (s !== 'off') { V.unlockNow(); }
       else { S().setTone(null); S().setMode(null); }
       syncVoiceUi(); rerender();
