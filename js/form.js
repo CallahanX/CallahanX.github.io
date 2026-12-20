@@ -9,6 +9,11 @@
         Hız sınırı: başarılı gönderimden sonra 60 sn bekleme (localStorage).
      3) Doğrulama + temizleme: katı uzunluk sınırları, e-posta regex,
         HTML etiketlerini ayıklama ve < > & " ' kaçırma.
+   KVKK: Açık rıza onay kutusu (#f-consent) işaretlenmeden form
+   gönderilmez. Kutu boşken "Gönder" düğmesi imleç yaklaştıkça
+   form satırı içinde sağa sola kaçar (yay geçişli). Klavye ve
+   azaltılmış hareket tercihinde kaçma yok: düğme aria-disabled
+   olur ve gönderim denemesinde açıklayıcı hata gösterilir.
    Servis: CX.data.form (firebase | web3forms) ile değiştirilebilir.
    ========================================================== */
 (function () {
@@ -21,6 +26,7 @@
   var COOLDOWN_MS = 60000;
   var LAST_KEY = 'cx_form_last';
   var LIMITS = { name: [2, 60], email: [6, 120], message: [10, 1000] };
+  var CONSENT_VERSION = 'v1.0 (2026-12-20)'; // yasal.html#acik-riza sürümü
 
   /* ---------- Temizleme yardımcıları ---------- */
   function stripTags(s) { return String(s || '').replace(/<\/?[a-z][^>]*>/gi, '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ''); }
@@ -51,6 +57,11 @@
     var statusVars = null;
     var statusKind = '';
     var doneName = '';
+    var consent = CX.$('#f-consent');
+    var consentWrap = CX.$('#consent-wrap');
+    var consentMsg = CX.$('#msg-consent');
+    var actions = sendBtn ? sendBtn.parentNode : null;
+    var consentTouched = false;
 
     /* ---------- Alanlar ---------- */
     var fields = ['name', 'email', 'message'].map(function (k) {
@@ -161,6 +172,70 @@
       count(f);
     });
 
+    /* ---------- KVKK açık rıza + kaçan düğme ---------- */
+    var dodgeX = 0, dodgeN = 0, dodgeAt = 0;
+    function consentOk() { return !consent || consent.checked; }
+    function paintConsent() {
+      if (!consentWrap) return;
+      var ok = consentOk();
+      consentWrap.classList.toggle('invalid', consentTouched && !ok);
+      consentWrap.classList.toggle('valid', ok && consentTouched);
+      if (consentMsg) consentMsg.textContent = !consentTouched ? '' : (ok ? CX.t('form.ok.consent') : CX.t('form.err.consent'));
+    }
+    function placeBtn(x, tilt) {
+      dodgeX = x;
+      if (sendBtn) sendBtn.style.transform = x ? 'translateX(' + x.toFixed(1) + 'px) rotate(' + (tilt || 0).toFixed(1) + 'deg)' : '';
+    }
+    function syncLock() {
+      var locked = !consentOk();
+      if (sendBtn) sendBtn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+      if (actions) actions.classList.toggle('locked', locked);
+      if (!locked) {
+        placeBtn(0);
+        dodgeN = 0;
+        if (statusKey && (statusKey.indexOf('form.dodge') === 0 || statusKey === 'form.fix')) setStatus(null, '');
+      }
+    }
+    function nudgeConsent() {
+      if (!consentWrap || CX.reduced) return;
+      consentWrap.classList.remove('nudge'); void consentWrap.offsetWidth; consentWrap.classList.add('nudge');
+    }
+    function dodge(clientX) {
+      if (consentOk() || !sendBtn || !actions || CX.reduced || sendBtn.disabled) return;
+      var now = Date.now();
+      if (now - dodgeAt < 140) return; // tek hamlede birden çok olayı birleştir
+      dodgeAt = now;
+      var rowW = actions.clientWidth;
+      var w = sendBtn.offsetWidth;
+      var base = sendBtn.offsetLeft; // .form-actions konumlu: transform'dan bağımsız doğal konum
+      var minX = -base, maxX = Math.max(0, rowW - base - w);
+      var rect = sendBtn.getBoundingClientRect();
+      var fromLeft = clientX === undefined ? Math.random() < 0.5 : clientX < rect.left + rect.width / 2;
+      var step = w * (0.75 + Math.random() * 0.6);
+      var x = dodgeX + (fromLeft ? step : -step);
+      if (x > maxX || x < minX) x = fromLeft ? minX + Math.random() * w * 0.3 : maxX - Math.random() * w * 0.3; // kenara sıkıştı: karşı uca sıçra
+      x = Math.min(maxX, Math.max(minX, x));
+      if (Math.abs(x - dodgeX) < w * 0.5) x = dodgeX > (minX + maxX) / 2 ? minX : maxX;
+      placeBtn(x, (fromLeft ? 1 : -1) * (2 + Math.random() * 3));
+      dodgeN++;
+      setStatus('form.dodge' + (((dodgeN - 1) % 4) + 1), 'wait');
+      nudgeConsent();
+    }
+    if (sendBtn) {
+      sendBtn.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') dodge(e.clientX); });
+      sendBtn.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') dodge(e.clientX); });
+      // Dokunmatik: parmak değdiği anda kaç, tıklamayı yut
+      sendBtn.addEventListener('pointerdown', function (e) {
+        if (consentOk() || CX.reduced) return;
+        e.preventDefault();
+        dodge(e.clientX);
+      });
+    }
+    if (consentWrap) consentWrap.addEventListener('animationend', function () { consentWrap.classList.remove('nudge'); });
+    if (consent) consent.addEventListener('change', function () { consentTouched = true; paintConsent(); syncLock(); });
+    window.addEventListener('resize', function () { if (dodgeX) placeBtn(0); });
+    syncLock();
+
     /* ---------- Bekleme süresi (cooldown) ---------- */
     function cooldownLeft() { return Math.max(0, COOLDOWN_MS - (Date.now() - getLast())); }
     function runCooldown() {
@@ -208,6 +283,7 @@
       form.style.visibility = '';
       if (done) done.classList.remove('show');
       fields.forEach(function (f) { f.touched = false; f.errKey = null; f.rest = 0; f.v = -1.5; count(f); paint(f); });
+      consentTouched = false; paintConsent(); syncLock();
       kick();
       setStatus(null, '');
       if (cooldownLeft() > 0) runCooldown();
@@ -215,7 +291,7 @@
     if (again) again.addEventListener('click', resetForm);
 
     /* ---------- Gönderim ---------- */
-    function send(payload) {
+    function send(payload, consentAt) {
       var cfg = (CX.data && CX.data.form) || {};
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, cfg.timeoutMs || 9000);
@@ -230,6 +306,7 @@
             subject: 'callahan.exe · ' + payload.name,
             from_name: 'callahan.exe portfolio',
             name: payload.name, email: payload.email, message: payload.message,
+            kvkk_acik_riza: consentAt ? 'Evet · ' + CONSENT_VERSION + ' · ' + consentAt : 'Hayır',
             botcheck: ''
           }),
           signal: ctrl ? ctrl.signal : undefined,
@@ -267,6 +344,13 @@
       var firstBad = null;
       fields.forEach(function (f) { f.touched = true; if (!validateOne(f) && !firstBad) firstBad = f; paint(f); });
       if (firstBad) { setStatus('form.fix', 'err'); shake(); firstBad.el.focus(); return; }
+      // 3b) KVKK açık rıza
+      if (!consentOk()) {
+        consentTouched = true; paintConsent();
+        setStatus('form.fix', 'err'); shake(); nudgeConsent();
+        consent.focus();
+        return;
+      }
 
       var name = cleanName(CX.$('#f-name').value);
       var payload = {
@@ -278,10 +362,11 @@
         ts: Date.now()
       };
 
+      var consentAt = new Date().toISOString();
       sending = true;
       if (sendBtn) sendBtn.disabled = true;
       setStatus('form.sending', 'wait');
-      send(payload).then(function () {
+      send(payload, consentAt).then(function () {
         setLast();
         setStatus(null, '');
         launch(name.split(' ')[0]);
@@ -297,6 +382,7 @@
 
     document.addEventListener('cx:lang', function () {
       fields.forEach(paint);
+      paintConsent();
       if (doneText && doneName) doneText.textContent = CX.t('form.doneName', { name: doneName });
       if (statusKey) setStatus(statusKey, statusKind, statusKey === 'form.cooldown' ? { s: Math.ceil(cooldownLeft() / 1000) } : statusVars);
     });

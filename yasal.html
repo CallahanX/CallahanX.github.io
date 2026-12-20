@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Doğukan Özkan (callahan.exe) portföy sitesi KVKK aydınlatma metni, iletişim formu aydınlatma ve açık rıza metni, gizlilik politikası ve çerez politikası." data-i18n-attr="content:legal.desc">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Hukuki Metinler · Doğukan Özkan // callahan.exe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e5233a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="legal.docTitle">Hukuki Metinler · Doğukan Özkan // callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="code-rain" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="article-hero legal-hero">
+      <div class="legal-wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <span data-i18n="legal.crumb">Hukuki Metinler</span></nav>
+        <span class="eyebrow">callahan.exe // legal</span>
+        <h1 id="legal-title" data-i18n="legal.title">Hukuki Metinler</h1>
+        <p class="article-meta"><span data-i18n="legal.meta">Sürüm 1.0 · Yürürlük ve son güncelleme: 20 Aralık 2026</span></p>
+        <aside class="legal-note" role="note">
+          <b data-i18n="legal.noteTitle">Hukuki denetim notu</b>
+          <span data-i18n="legal.noteText">Bu metinler 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili mevzuat esas alınarak otomatik olarak hazırlanmış taslaklardır. Nihai hukuki denetim için bir avukat tarafından kontrol edilmeleri gerekir. Türkçe ve İngilizce metinler arasında farklılık olması hâlinde Türkçe metin esas alınır.</span>
+        </aside>
+      </div>
+    </header>
+
+    <div class="legal-wrap legal-layout">
+      <nav class="legal-toc" aria-labelledby="toc-title">
+        <span class="legal-toc-title" id="toc-title" data-i18n="legal.toc">İçindekiler</span>
+        <ol>
+          <li><a href="#kvkk"><span data-i18n="legal.t1">KVKK Aydınlatma Metni</span></a></li>
+          <li><a href="#iletisim-formu"><span data-i18n="legal.t2">İletişim Formu Aydınlatma Metni</span></a></li>
+          <li><a href="#acik-riza"><span data-i18n="legal.t3">Açık Rıza Metni</span></a></li>
+          <li><a href="#gizlilik"><span data-i18n="legal.t4">Gizlilik Politikası</span></a></li>
+          <li><a href="#cerez"><span data-i18n="legal.t5">Çerez Politikası</span></a></li>
+        </ol>
+      </nav>
+
+      <article class="legal-doc" aria-labelledby="legal-title">
+
+        <!-- =====================================================
+             1 · KVKK GENEL AYDINLATMA METNİ
+             ===================================================== -->
+        <section class="legal-sec" id="kvkk" aria-labelledby="kvkk-h">
+          <div class="lb" lang="tr">
+            <span class="legal-idx">01</span>
+            <h2 id="kvkk-h">KVKK Kapsamında Genel Aydınlatma Metni</h2>
+            <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, <b>callahanx.github.io</b> alan adlı kişisel portföy sitesini ("Site") ziyaret eden kişileri bilgilendirmek amacıyla hazırlanmıştır.</p>
+
+            <h3>1. Veri sorumlusu</h3>
+            <dl class="legal-facts">
+              <div><dt>Veri sorumlusu</dt><dd>Doğukan Özkan (callahan.exe), gerçek kişi</dd></div>
+              <div><dt>E-posta</dt><dd><a href="mailto:dknozkn@gmail.com">dknozkn@gmail.com</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">linkedin.com/in/doğukan-özkan-a53174336</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/CallahanX?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/CallahanX</a></dd></div>
+            </dl>
+            <p>Site ticari amaç taşımayan, kişisel tanıtım amaçlı bir portföy sitesidir. Sitede üyelik, ödeme, reklam veya ziyaretçi takibi bulunmaz.</p>
+
+            <h3>2. İşlenen kişisel veriler, amaçlar ve hukuki sebepler</h3>
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead><tr><th scope="col">Veri kategorisi</th><th scope="col">İşleme amacı</th><th scope="col">Hukuki sebep (KVKK m. 5/2)</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Kimlik:</b> ad soyad<br><b>İletişim:</b> e-posta adresi<br><b>Talep içeriği:</b> mesaj metni</td><td>İletişim formu veya e-posta yoluyla iletilen staj, Ar-Ge iş birliği, proje ve genel iletişim taleplerinin alınması, değerlendirilmesi ve bu taleplere dönüş yapılması</td><td>(c) Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (staj, iş birliği görüşmesi gibi taleplerde) ve (f) ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaati (gelen iletişim taleplerine yanıt verilmesi)</td></tr>
+                  <tr><td><b>İşlem güvenliği:</b> IP adresi, tarayıcı/cihaz bilgisi, erişim zamanı (sunucu ve hizmet sağlayıcı kayıtları)</td><td>Sitenin barındırılması, güvenli şekilde sunulması, kötüye kullanım ve spam gönderimlerinin önlenmesi</td><td>(f) Veri sorumlusunun meşru menfaati</td></tr>
+                  <tr><td><b>Yurt dışına aktarım:</b> yukarıdaki iletişim verileri</td><td>Form gönderiminin yurt dışında bulunan iletim, barındırma ve e-posta altyapısı üzerinden veri sorumlusuna ulaştırılması</td><td>KVKK m. 9/6-(a) uyarınca, olası riskler hakkında bilgilendirilmeniz kaydıyla <a href="#acik-riza">açık rızanız</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Siteye ait tarayıcı depolama kayıtları (dil tercihi gibi) yalnızca cihazınızda tutulur, veri sorumlusuna iletilmez ve kişisel veri niteliği taşımayacak şekilde tasarlanmıştır; ayrıntılar <a href="#cerez">Çerez Politikası</a>'ndadır. Özel nitelikli kişisel veri (sağlık, din, biyometrik vb.) talep edilmez; lütfen mesajlarınızda bu tür verilere yer vermeyiniz.</p>
+
+            <h3>3. Kişisel verilerin toplanma yöntemi</h3>
+            <p>Kişisel verileriniz, Sitedeki iletişim formunu doldurmanız ya da doğrudan e-posta göndermeniz yoluyla <b>kısmen otomatik yollarla, elektronik ortamda</b>; işlem güvenliği verileri ise Sitenin barındırma ve form altyapısı sağlayıcılarının sistemlerinde <b>otomatik yollarla</b> toplanır.</p>
+
+            <h3>4. Kişisel verilerin aktarılması</h3>
+            <p>Kişisel verileriniz ticari amaçla satılmaz, kiralanmaz veya pazarlama amacıyla üçüncü kişilerle paylaşılmaz. Veriler yalnızca yukarıdaki amaçların gerçekleştirilmesi için gerekli olduğu ölçüde, veri sorumlusu adına hizmet veren aşağıdaki teknik hizmet sağlayıcılara aktarılır:</p>
+            <ul>
+              <li><b>Web3Forms</b> (Web3Creative, Hindistan): iletişim formu gönderimlerini alıp e-posta olarak ileten form altyapısı. Hizmet sağlayıcının kendi bildirimine göre altyapısı ABD (AWS us-east), Avrupa Birliği (Hetzner, Almanya/Finlandiya) ve Cloudflare küresel ağı üzerinde çalışır; spam filtrelemesi için IP adresi ve e-posta adresi CleanTalk ve Akismet (ABD) hizmetleriyle paylaşılabilir.</li>
+              <li><b>Google</b> (Google LLC, ABD / Google Ireland Ltd., İrlanda): mesajların ulaştığı Gmail e-posta kutusu ve formun yedek kayıt altyapısı olarak kullanılan Firebase Realtime Database (sunucu bölgesi: europe-west1, Belçika).</li>
+              <li><b>GitHub</b> (GitHub, Inc., ABD): Sitenin barındırıldığı GitHub Pages hizmeti; güvenlik amacıyla ziyaretçi IP adreslerini kaydedebilir.</li>
+              <li><b>Google Fonts</b> (Google LLC, ABD): yazı tiplerinin yüklenmesi sırasında tarayıcınızın IP adresi teknik olarak Google sunucularına iletilir.</li>
+            </ul>
+            <p>Ayrıca, kanunen yetkili kamu kurum ve kuruluşlarına ve adli mercilere, talep edilmesi hâlinde ve KVKK m. 8 ile m. 28 çerçevesinde aktarım yapılabilir.</p>
+
+            <h3>5. Yurt dışına aktarım ve olası riskler</h3>
+            <p>Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (ABD, Avrupa Birliği ve Hindistan dahil) bulunduğundan, iletişim formuyla gönderdiğiniz veriler yurt dışına aktarılır. Bu aktarım, form gönderimi sırasında ayrıca alınan <a href="#acik-riza">açık rızanıza</a> (KVKK m. 9/6-a) dayanır. Aktarımın olası riskleri şunlardır: alıcı ülkelerde Türkiye'deki ile eşdeğer bir veri koruma düzeni bulunmayabilir; bu ülkelerin kamu makamları yerel mevzuat uyarınca verilere erişim talep edebilir; haklarınızı yurt dışındaki bir hizmet sağlayıcıya karşı kullanmanız daha güç olabilir. Açık rıza vermek istemezseniz, form yerine doğrudan e-posta veya LinkedIn üzerinden de iletişim kurabilirsiniz; bu kanalların da kendi hizmet sağlayıcılarının yurt dışı altyapısını kullandığını hatırlatırız.</p>
+
+            <h3>6. Saklama süreleri</h3>
+            <ul>
+              <li><b>İletişim talepleri (form ve e-posta):</b> talebin sonuçlandırılması için gereken süre boyunca ve her hâlükârda son yazışma tarihinden itibaren en fazla <b>2 yıl</b>. Görüşme bir staj, iş veya iş birliği ilişkisine dönüşürse, ilgili ilişkinin gerektirdiği süre ve kanuni zamanaşımı süreleri boyunca.</li>
+              <li><b>Web3Forms kayıtları:</b> hizmet sağlayıcının kendi politikasına göre; veri işleme sözleşmesinde gönderim verileri için en fazla <b>3 yıllık</b> fiziksel saklama süresi, SSS sayfasında ise sunucu kayıtlarının yaklaşık <b>2 ayda bir</b> silindiği belirtilmektedir.</li>
+              <li><b>Barındırma ve güvenlik kayıtları:</b> GitHub ve Google'ın kendi saklama politikalarında belirtilen süreler boyunca.</li>
+            </ul>
+            <p>Süresi dolan veriler, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik uyarınca silinir veya yok edilir.</p>
+
+            <h3>7. KVKK m. 11 kapsamındaki haklarınız</h3>
+            <p>Veri sorumlusuna başvurarak:</p>
+            <ol class="legal-rights">
+              <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme,</li>
+              <li>İşlenmişse buna ilişkin bilgi talep etme,</li>
+              <li>İşlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+              <li>Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme,</li>
+              <li>Eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme,</li>
+              <li>KVKK m. 7'de öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme,</li>
+              <li>Düzeltme, silme ve yok etme işlemlerinin, verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+              <li>İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+              <li>Kanuna aykırı olarak işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme</li>
+            </ol>
+            <p>haklarına sahipsiniz. Verdiğiniz açık rızayı dilediğiniz zaman, ileriye etkili olmak üzere geri alabilirsiniz.</p>
+
+            <h3>8. Başvuru kanalı</h3>
+            <p>Haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca, kimliğinizi tespit etmeye yarayan bilgilerle (ad soyad ve iletişim formunda kullandığınız e-posta adresi) birlikte ve tercihen bu e-posta adresinden <a href="mailto:dknozkn@gmail.com?subject=KVKK%20Ba%C5%9Fvurusu">dknozkn@gmail.com</a> adresine "KVKK Başvurusu" konu başlığıyla iletebilirsiniz. Yazılı (posta yoluyla) başvuru yapmak isterseniz, posta adresi talebiniz üzerine e-posta ile bildirilir. Başvurularınız talebin niteliğine göre en geç <b>30 gün</b> içinde ücretsiz olarak sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kişisel Verileri Koruma Kurulu'nca belirlenen tarife uygulanabilir. Başvurunuzun reddedilmesi, verilen cevabı yetersiz bulmanız veya süresinde cevap verilmemesi hâlinde KVKK m. 14 uyarınca Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.</p>
+          </div>
+
+          <div class="lb" lang="en">
+            <span class="legal-idx">01</span>
+            <h2>General Privacy Notice under the KVKK</h2>
+            <p>This notice is provided under Article 10 of the Turkish Personal Data Protection Law No. 6698 ("KVKK") and the Communiqué on the Procedures and Principles for Fulfilling the Obligation to Inform, to inform visitors of the personal portfolio website at <b>callahanx.github.io</b> (the "Site").</p>
+
+            <h3>1. Data controller</h3>
+            <dl class="legal-facts">
+              <div><dt>Data controller</dt><dd>Doğukan Özkan (callahan.exe), natural person</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:dknozkn@gmail.com">dknozkn@gmail.com</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">linkedin.com/in/doğukan-özkan-a53174336</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/CallahanX?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/CallahanX</a></dd></div>
+            </dl>
+            <p>The Site is a non-commercial personal portfolio. It has no user accounts, payments, advertising or visitor tracking.</p>
+
+            <h3>2. Personal data processed, purposes and legal bases</h3>
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead><tr><th scope="col">Data category</th><th scope="col">Purpose</th><th scope="col">Legal basis (KVKK Art. 5/2)</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Identity:</b> full name<br><b>Contact:</b> email address<br><b>Request content:</b> message text</td><td>Receiving, assessing and replying to internship, R&amp;D collaboration, project and general enquiries sent through the contact form or by email</td><td>(c) Directly related to the establishment or performance of a contract (for internship or collaboration enquiries) and (f) the controller's legitimate interest in replying to enquiries, provided your fundamental rights and freedoms are not harmed</td></tr>
+                  <tr><td><b>Transaction security:</b> IP address, browser/device data, access time (server and service-provider logs)</td><td>Hosting and securely serving the Site, preventing abuse and spam submissions</td><td>(f) The controller's legitimate interest</td></tr>
+                  <tr><td><b>Transfer abroad:</b> the contact data above</td><td>Delivering form submissions to the controller through transmission, hosting and email infrastructure located outside Türkiye</td><td>Your <a href="#acik-riza">explicit consent</a> under KVKK Art. 9/6-(a), given after being informed of the possible risks</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Browser storage entries used by the Site (such as your language preference) stay on your device, are never sent to the controller and are designed not to contain personal data; see the <a href="#cerez">Cookie Policy</a>. Special categories of personal data (health, religion, biometrics, etc.) are not requested; please do not include them in your messages.</p>
+
+            <h3>3. Method of collection</h3>
+            <p>Your personal data is collected <b>partly by automated means, electronically</b>, when you fill in the contact form or send an email, and transaction security data is collected <b>automatically</b> by the systems of the Site's hosting and form providers.</p>
+
+            <h3>4. Transfers of personal data</h3>
+            <p>Your personal data is not sold, rented or shared with third parties for commercial or marketing purposes. It is transferred only as far as necessary for the purposes above to the following technical service providers acting on the controller's behalf:</p>
+            <ul>
+              <li><b>Web3Forms</b> (Web3Creative, India): the form backend that receives contact form submissions and forwards them by email. According to the provider, its infrastructure runs in the United States (AWS us-east), the European Union (Hetzner, Germany/Finland) and on Cloudflare's global network; your IP address and email address may be shared with CleanTalk and Akismet (USA) for spam filtering.</li>
+              <li><b>Google</b> (Google LLC, USA / Google Ireland Ltd., Ireland): the Gmail inbox that receives messages, and Firebase Realtime Database used as the form's fallback storage (server region: europe-west1, Belgium).</li>
+              <li><b>GitHub</b> (GitHub, Inc., USA): the GitHub Pages service that hosts the Site, which may log visitor IP addresses for security purposes.</li>
+              <li><b>Google Fonts</b> (Google LLC, USA): when fonts are loaded, your browser's IP address is technically sent to Google's servers.</li>
+            </ul>
+            <p>Data may also be disclosed to legally authorised public authorities and courts upon request, within the limits of KVKK Articles 8 and 28.</p>
+
+            <h3>5. Transfers abroad and possible risks</h3>
+            <p>Because the servers of the providers above are located outside Türkiye (including the USA, the European Union and India), the data you send through the contact form is transferred abroad. This transfer relies on your <a href="#acik-riza">explicit consent</a>, collected separately when you submit the form (KVKK Art. 9/6-a). The possible risks are: the recipient countries may not offer a level of data protection equivalent to Türkiye's; public authorities in those countries may request access to the data under local law; and exercising your rights against a provider abroad may be more difficult. If you prefer not to give consent, you can contact me directly by email or LinkedIn instead of the form; please note that those channels also rely on their providers' infrastructure abroad.</p>
+
+            <h3>6. Retention periods</h3>
+            <ul>
+              <li><b>Enquiries (form and email):</b> for as long as needed to handle the enquiry and in any case no longer than <b>2 years</b> from the last correspondence. If the conversation leads to an internship, employment or collaboration, for as long as that relationship requires plus statutory limitation periods.</li>
+              <li><b>Web3Forms records:</b> under the provider's own policy; its data processing agreement states a physical retention limit of up to <b>3 years</b> for submission data, while its FAQ states that server logs are deleted roughly <b>every 2 months</b>.</li>
+              <li><b>Hosting and security logs:</b> for the periods set out in GitHub's and Google's own retention policies.</li>
+            </ul>
+            <p>Data whose retention period has expired is erased or destroyed in line with the Regulation on the Erasure, Destruction or Anonymisation of Personal Data.</p>
+
+            <h3>7. Your rights under KVKK Article 11</h3>
+            <p>By applying to the data controller, you have the right to:</p>
+            <ol class="legal-rights">
+              <li>learn whether your personal data is processed,</li>
+              <li>request information if it has been processed,</li>
+              <li>learn the purpose of processing and whether the data is used for that purpose,</li>
+              <li>know the third parties in Türkiye or abroad to whom the data is transferred,</li>
+              <li>request correction of incomplete or inaccurate data,</li>
+              <li>request erasure or destruction of the data under the conditions of KVKK Article 7,</li>
+              <li>request that correction, erasure or destruction be notified to the third parties to whom the data was transferred,</li>
+              <li>object to a result against you arising from analysis of the data exclusively by automated systems,</li>
+              <li>claim compensation if you suffer damage because of unlawful processing.</li>
+            </ol>
+            <p>You may withdraw any explicit consent at any time, with effect for the future.</p>
+
+            <h3>8. How to apply</h3>
+            <p>Under the Communiqué on the Procedures and Principles of Application to the Data Controller, you can send your requests with information that identifies you (your full name and the email address you used in the contact form), preferably from that email address, to <a href="mailto:dknozkn@gmail.com?subject=KVKK%20Application">dknozkn@gmail.com</a> with the subject line "KVKK Application". If you wish to apply in writing by post, a postal address will be provided by email on request. Requests are answered free of charge within <b>30 days</b> at the latest, depending on their nature; if the request involves an additional cost, the fee schedule set by the Personal Data Protection Board may apply. If your request is refused, you find the answer insufficient, or no answer is given in time, you may lodge a complaint with the Personal Data Protection Board under KVKK Article 14.</p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             2 · İLETİŞİM FORMU AYDINLATMA METNİ
+             (index.html'deki modal bu bölümü buradan yükler)
+             ===================================================== -->
+        <section class="legal-sec" id="iletisim-formu" aria-labelledby="form-h">
+          <div class="lb" lang="tr">
+            <span class="legal-idx">02</span>
+            <h2 id="form-h">İletişim Formu Aydınlatma Metni</h2>
+            <p>Veri sorumlusu <b>Doğukan Özkan (callahan.exe)</b> olarak, Sitedeki "Bana Ulaş" iletişim formu aracılığıyla paylaştığınız kişisel verileri KVKK m. 10 uyarınca aşağıdaki şekilde işlediğimi bildiririm.</p>
+            <dl class="legal-facts">
+              <div><dt>İşlenen veriler</dt><dd>Ad soyad, e-posta adresi, mesaj içeriği; spam önleme amacıyla form altyapısı tarafından otomatik kaydedilen IP adresi ve gönderim zamanı</dd></div>
+              <div><dt>Amaç</dt><dd><b>Yalnızca</b> iletişim talebinize dönüş yapmak ve talebinizi (staj, Ar-Ge iş birliği, proje görüşmesi vb.) değerlendirmek. Verileriniz bülten, pazarlama veya profil oluşturma amacıyla kullanılmaz.</dd></div>
+              <div><dt>Hukuki sebep</dt><dd>KVKK m. 5/2-(c) sözleşmenin kurulmasıyla doğrudan ilgili olması ve m. 5/2-(f) meşru menfaat; yurt dışına aktarım için m. 9/6-(a) açık rızanız</dd></div>
+              <div><dt>Toplama yöntemi</dt><dd>Formu doldurup göndermeniz ile kısmen otomatik yollarla, elektronik ortamda</dd></div>
+              <div><dt>Saklama süresi</dt><dd>Talebin sonuçlanmasından ve son yazışmadan itibaren en fazla 2 yıl</dd></div>
+            </dl>
+            <h3>Web3Forms iletim altyapısı</h3>
+            <p>Form, bir sunucuya sahip olmayan statik bir sitede çalıştığı için gönderimler <b>Web3Forms</b> (Web3Creative, Hindistan) form iletim hizmeti üzerinden şifreli bağlantı (HTTPS) ile alınır ve <b>dknozkn@gmail.com</b> adresine e-posta olarak iletilir. Bu sırada verileriniz Web3Forms'un ABD, Avrupa Birliği ve Cloudflare küresel ağındaki altyapısından geçer; spam filtrelemesi için IP ve e-posta adresiniz CleanTalk ve Akismet (ABD) ile paylaşılabilir; mesaj Google'ın Gmail hizmetinde saklanır. Form yapılandırmasına bağlı olarak gönderim, yedek olarak Google Firebase Realtime Database'e (Belçika) de kaydedilebilir.</p>
+            <h3>Üçüncü taraflarla paylaşım</h3>
+            <p>Verileriniz <b>üçüncü taraflarla ticari amaçla paylaşılmaz</b>, satılmaz veya kiralanmaz. Yalnızca yukarıda sayılan ve iletimi teknik olarak mümkün kılan hizmet sağlayıcılara, bu amaçla sınırlı olarak aktarılır.</p>
+            <h3>Haklarınız</h3>
+            <p>KVKK m. 11'deki haklarınızı ve başvuru usulünü <a href="yasal.html#kvkk">KVKK Aydınlatma Metni</a>'nde bulabilirsiniz. Başvurularınızı <a href="mailto:dknozkn@gmail.com?subject=KVKK%20Ba%C5%9Fvurusu">dknozkn@gmail.com</a> adresine iletebilir, açık rızanızı dilediğiniz zaman geri alarak mesajınızın silinmesini talep edebilirsiniz.</p>
+          </div>
+
+          <div class="lb" lang="en">
+            <span class="legal-idx">02</span>
+            <h2>Contact Form Privacy Notice</h2>
+            <p>As data controller, <b>Doğukan Özkan (callahan.exe)</b> informs you under KVKK Article 10 of how the personal data you share through the Site's "Contact" form is processed.</p>
+            <dl class="legal-facts">
+              <div><dt>Data processed</dt><dd>Full name, email address, message content; IP address and submission time recorded automatically by the form backend for spam prevention</dd></div>
+              <div><dt>Purpose</dt><dd><b>Solely</b> to reply to your enquiry and assess it (internship, R&amp;D collaboration, project discussion, etc.). Your data is not used for newsletters, marketing or profiling.</dd></div>
+              <div><dt>Legal basis</dt><dd>KVKK Art. 5/2-(c), directly related to establishing a contract, and Art. 5/2-(f), legitimate interest; your explicit consent under Art. 9/6-(a) for the transfer abroad</dd></div>
+              <div><dt>Method of collection</dt><dd>Partly automated, electronically, when you fill in and submit the form</dd></div>
+              <div><dt>Retention</dt><dd>No longer than 2 years after your enquiry is closed and the last correspondence</dd></div>
+            </dl>
+            <h3>Web3Forms delivery infrastructure</h3>
+            <p>Because the form runs on a static site with no server of its own, submissions are received over an encrypted (HTTPS) connection by the <b>Web3Forms</b> form delivery service (Web3Creative, India) and forwarded by email to <b>dknozkn@gmail.com</b>. Along the way your data passes through Web3Forms' infrastructure in the USA, the European Union and Cloudflare's global network; your IP and email address may be shared with CleanTalk and Akismet (USA) for spam filtering; and the message is stored in Google's Gmail service. Depending on the form configuration, the submission may also be saved as a backup in Google Firebase Realtime Database (Belgium).</p>
+            <h3>Sharing with third parties</h3>
+            <p>Your data is <b>not shared with third parties for commercial purposes</b>, sold or rented. It is transferred only to the providers listed above that make delivery technically possible, and only for that purpose.</p>
+            <h3>Your rights</h3>
+            <p>Your rights under KVKK Article 11 and how to apply are set out in the <a href="yasal.html#kvkk">KVKK Privacy Notice</a>. You can send requests to <a href="mailto:dknozkn@gmail.com?subject=KVKK%20Application">dknozkn@gmail.com</a>, and you may withdraw your consent at any time and ask for your message to be deleted.</p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             3 · AÇIK RIZA METNİ
+             ===================================================== -->
+        <section class="legal-sec" id="acik-riza" aria-labelledby="riza-h">
+          <div class="lb" lang="tr">
+            <span class="legal-idx">03</span>
+            <h2 id="riza-h">İletişim Formu Açık Rıza Metni</h2>
+            <p>İletişim formunu göndermeden önce işaretlenmesi zorunlu onay kutusunun metni aşağıdadır. Bu onay, aydınlatma metninden ayrı tutulmuştur; aydınlatma metnini okumak bir onay gerektirmez.</p>
+            <blockquote class="legal-quote">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, İletişim Formu Aydınlatma Metni'nde belirtilen Web3Forms ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</blockquote>
+            <ul>
+              <li>Onay yalnızca form gönderimiyle ilgili yurt dışı aktarımı kapsar; başka bir amaçla kullanılmaz.</li>
+              <li>Onay vermemeniz hâlinde form gönderilemez; ancak doğrudan <a href="mailto:dknozkn@gmail.com">e-posta</a> veya LinkedIn üzerinden iletişim kurabilirsiniz.</li>
+              <li>Açık rızanızı dilediğiniz zaman <a href="mailto:dknozkn@gmail.com?subject=A%C3%A7%C4%B1k%20R%C4%B1za%20Geri%20Alma">dknozkn@gmail.com</a> adresine yazarak geri alabilirsiniz; geri alma ileriye etkilidir ve mesajınız silinir.</li>
+              <li>Web3Forms ile iletilen gönderimlerde, onayın verildiği an ve onay metninin sürümü ispat amacıyla e-postaya eklenir.</li>
+            </ul>
+          </div>
+          <div class="lb" lang="en">
+            <span class="legal-idx">03</span>
+            <h2>Contact Form Explicit Consent</h2>
+            <p>Below is the text of the checkbox that must be ticked before the contact form can be sent. This consent is kept separate from the privacy notice; reading the notice does not require consent.</p>
+            <blockquote class="legal-quote">So that I can receive a reply, I give my explicit consent, having been informed of the possible risks, to the transfer abroad of my name, email and message through the Web3Forms and Google infrastructure described in the Contact Form Privacy Notice.</blockquote>
+            <ul>
+              <li>The consent covers only the transfer abroad needed to deliver the form; it is not used for any other purpose.</li>
+              <li>If you do not consent, the form cannot be sent, but you can still reach me directly by <a href="mailto:dknozkn@gmail.com">email</a> or LinkedIn.</li>
+              <li>You can withdraw consent at any time by writing to <a href="mailto:dknozkn@gmail.com?subject=Consent%20Withdrawal">dknozkn@gmail.com</a>; withdrawal takes effect for the future and your message will be deleted.</li>
+              <li>For submissions delivered through Web3Forms, the time of consent and the consent text version are added to the email as evidence.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             4 · GİZLİLİK POLİTİKASI
+             ===================================================== -->
+        <section class="legal-sec" id="gizlilik" aria-labelledby="priv-h">
+          <div class="lb" lang="tr">
+            <span class="legal-idx">04</span>
+            <h2 id="priv-h">Gizlilik Politikası</h2>
+            <p>Bu politika, Siteyi kullanırken gizliliğinizin nasıl korunduğunu özetler. Kişisel verilerin işlenmesine ilişkin yasal ayrıntılar <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde yer alır.</p>
+            <h3>1. Temel ilkeler</h3>
+            <ul>
+              <li><b>Veri minimizasyonu:</b> Site yalnızca iletişim formunda sizin girdiğiniz ad soyad, e-posta ve mesaj bilgisini toplar. Hesap, çerez tabanlı takip, analiz aracı, reklam veya sosyal medya takip pikseli yoktur.</li>
+              <li><b>Amaçla sınırlılık:</b> Bilgileriniz yalnızca talebinize dönüş yapmak için kullanılır ve ticari amaçla paylaşılmaz.</li>
+              <li><b>Şeffaflık:</b> Kullanılan tüm üçüncü taraf hizmetleri bu sayfada adıyla listelenir.</li>
+            </ul>
+            <h3>2. Sitenin bölümlerine göre veri işleme</h3>
+            <ul>
+              <li><b>Sayfaları gezinme:</b> Site tarafından sizinle ilgili bir veri toplanmaz. Barındırma sağlayıcısı GitHub ve yazı tipi sağlayıcısı Google, bağlantının kurulabilmesi için IP adresinizi teknik olarak alır.</li>
+              <li><b>CAL asistanı ve terminal:</b> Yazdığınız sorular ve komutlar tarayıcınızda işlenir; kaydedilmez ve hiçbir sunucuya gönderilmez. Sesli okuma özelliği tarayıcınızın yerleşik konuşma motorunu kullanır.</li>
+              <li><b>İletişim formu:</b> Ad soyad, e-posta ve mesaj; açık rızanızla Web3Forms ve Google altyapısı üzerinden iletilir (bkz. <a href="#iletisim-formu">İletişim Formu Aydınlatma Metni</a>).</li>
+              <li><b>Dış bağlantılar:</b> LinkedIn, GitHub ve benzeri bağlantılara tıkladığınızda ilgili platformun kendi gizlilik politikası geçerli olur.</li>
+            </ul>
+            <h3>3. Güvenlik önlemleri</h3>
+            <p>Site yalnızca HTTPS üzerinden sunulur ve katı bir İçerik Güvenliği Politikası (CSP) ile yalnızca listelenen hizmetlere bağlantı kurulmasına izin verir. Form girdileri gönderilmeden önce temizlenir; bot gönderimlerine karşı gizli tuzak alanı (honeypot), zaman kilidi ve gönderim sınırı uygulanır. Gelen mesajlara yalnızca veri sorumlusu, kendi e-posta hesabı üzerinden erişir.</p>
+            <h3>4. Çocukların gizliliği</h3>
+            <p>Site çocuklara yönelik değildir. 18 yaşından küçükseniz, iletişim formunu velinizin veya vasinizin bilgisiyle kullanmanızı rica ederim.</p>
+            <h3>5. Değişiklikler</h3>
+            <p>Bu metinler mevzuat veya Sitedeki hizmetler değiştikçe güncellenebilir. Güncel sürüm ve tarih her zaman bu sayfanın başında yer alır.</p>
+            <h3>6. İletişim</h3>
+            <p>Gizlilikle ilgili tüm sorularınız için: <a href="mailto:dknozkn@gmail.com">dknozkn@gmail.com</a></p>
+          </div>
+          <div class="lb" lang="en">
+            <span class="legal-idx">04</span>
+            <h2>Privacy Policy</h2>
+            <p>This policy summarises how your privacy is protected while you use the Site. The legal details of personal data processing are in the <a href="#kvkk">KVKK Privacy Notice</a>.</p>
+            <h3>1. Core principles</h3>
+            <ul>
+              <li><b>Data minimisation:</b> the Site collects only the name, email and message you enter in the contact form. There are no accounts, cookie-based tracking, analytics tools, advertising or social media tracking pixels.</li>
+              <li><b>Purpose limitation:</b> your information is used only to reply to your enquiry and is not shared for commercial purposes.</li>
+              <li><b>Transparency:</b> every third-party service used is named on this page.</li>
+            </ul>
+            <h3>2. Processing by part of the Site</h3>
+            <ul>
+              <li><b>Browsing pages:</b> the Site itself collects no data about you. The hosting provider GitHub and the font provider Google technically receive your IP address in order to establish the connection.</li>
+              <li><b>CAL assistant and terminal:</b> the questions and commands you type are processed in your browser; they are not stored or sent to any server. The read-aloud feature uses your browser's built-in speech engine.</li>
+              <li><b>Contact form:</b> name, email and message, delivered with your explicit consent through Web3Forms and Google infrastructure (see the <a href="#iletisim-formu">Contact Form Privacy Notice</a>).</li>
+              <li><b>External links:</b> when you follow links to LinkedIn, GitHub and similar platforms, their own privacy policies apply.</li>
+            </ul>
+            <h3>3. Security measures</h3>
+            <p>The Site is served over HTTPS only and enforces a strict Content Security Policy (CSP) that allows connections only to the listed services. Form input is sanitised before sending, and bot submissions are countered with a hidden honeypot field, a time lock and a rate limit. Only the data controller can access incoming messages, through the controller's own email account.</p>
+            <h3>4. Children's privacy</h3>
+            <p>The Site is not directed at children. If you are under 18, please use the contact form with the knowledge of your parent or guardian.</p>
+            <h3>5. Changes</h3>
+            <p>These texts may be updated as legislation or the Site's services change. The current version and date are always shown at the top of this page.</p>
+            <h3>6. Contact</h3>
+            <p>For any privacy question: <a href="mailto:dknozkn@gmail.com">dknozkn@gmail.com</a></p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             5 · ÇEREZ POLİTİKASI
+             ===================================================== -->
+        <section class="legal-sec" id="cerez" aria-labelledby="cookie-h">
+          <div class="lb" lang="tr">
+            <span class="legal-idx">05</span>
+            <h2 id="cookie-h">Çerez Politikası</h2>
+            <p><b>Site, çerez (cookie) kullanmaz.</b> Analiz, reklam, pazarlama veya üçüncü taraf takip çerezi yerleştirilmez; bu nedenle bir çerez onay bannerı gösterilmez. Bazı tercihlerinizi hatırlamak için yalnızca tarayıcınızın <b>yerel depolama (localStorage)</b> alanı kullanılır. Bu kayıtlar cihazınızda kalır, hiçbir sunucuya gönderilmez ve kişisel veri içermez.</p>
+            <h3>1. Zorunlu / işlevsel yerel depolama kayıtları</h3>
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead><tr><th scope="col">Anahtar</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead>
+                <tbody>
+                  <tr><td><code>cx_lang</code></td><td>Seçtiğiniz dil tercihini (TR/EN) hatırlamak</td><td>Siz silene kadar</td></tr>
+                  <tr><td><code>cx_form_last</code></td><td>Spam önleme: son başarılı form gönderiminin zamanı (60 sn bekleme süresi için); ad, e-posta veya mesaj içermez</td><td>Siz silene kadar</td></tr>
+                  <tr><td><code>cx_cal_voice</code>, <code>cx_cal_rate</code>, <code>cx_cal_style</code></td><td>CAL asistanının sesli okuma açık/kapalı, hız ve ses tarzı tercihleri</td><td>Siz silene kadar</td></tr>
+                  <tr><td><code>cx_hiz_best</code></td><td>Terminaldeki hız oyununda en iyi skorunuz</td><td>Siz silene kadar</td></tr>
+                  <tr><td><code>cx_sb_view</code></td><td>Amiral Defence önizlemesinde masaüstü/mobil görünüm tercihi</td><td>Siz silene kadar</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Bu kayıtlar, yalnızca sizin açıkça talep ettiğiniz bir işlevin (dil seçimi, ses ayarı vb.) çalışması veya güvenlik için kesinlikle gerekli olduğundan, Kişisel Verileri Koruma Kurumu'nun Çerez Uygulamaları Hakkında Rehberi'ndeki yaklaşımla uyumlu olarak açık rızaya tabi tutulmamıştır.</p>
+            <h3>2. Üçüncü taraf hizmetler</h3>
+            <ul>
+              <li><b>Google Fonts:</b> Yazı tipleri Google sunucularından yüklenir. Google bu sırada IP adresinizi teknik olarak alır; Site, Google Fonts üzerinden çerez yerleştirmez.</li>
+              <li><b>GitHub Pages:</b> Sitenin barındırma hizmetidir. GitHub'ın kendi altyapısında uyguladığı teknik kayıtlar Site sahibinin kontrolünde değildir.</li>
+              <li><b>Web3Forms ve Firebase:</b> Yalnızca formu gönderdiğinizde bağlantı kurulur; Site bu hizmetler aracılığıyla çerez yerleştirmez.</li>
+            </ul>
+            <p>Analiz (ör. Google Analytics) veya başka bir izleme aracı eklenmesi hâlinde, bu politika güncellenecek ve araç yalnızca açık rızanız alındıktan sonra çalıştırılacaktır.</p>
+            <h3>3. Tercihlerinizi yönetme</h3>
+            <ul>
+              <li>Dil tercihinizi üst menüdeki <b>TR / EN</b> düğmeleriyle istediğiniz zaman değiştirebilirsiniz.</li>
+              <li>Tüm kayıtları tarayıcı ayarlarınızdan bu siteye ait "site verilerini" temizleyerek silebilirsiniz (Chrome: Ayarlar › Gizlilik ve güvenlik › Site verileri; Firefox: Ayarlar › Gizlilik ve Güvenlik › Çerezler ve site verileri; Safari: Ayarlar › Gizlilik › Web sitesi verilerini yönet).</li>
+              <li>Gizli/özel pencerede gezinirseniz kayıtlar pencere kapandığında otomatik olarak silinir.</li>
+              <li>Yerel depolamayı engellerseniz Site çalışmaya devam eder; yalnızca tercihleriniz hatırlanmaz.</li>
+            </ul>
+          </div>
+          <div class="lb" lang="en">
+            <span class="legal-idx">05</span>
+            <h2>Cookie Policy</h2>
+            <p><b>The Site does not use cookies.</b> No analytics, advertising, marketing or third-party tracking cookies are set, which is why no cookie banner is shown. Only your browser's <b>local storage (localStorage)</b> is used to remember a few preferences. These entries stay on your device, are never sent to any server and contain no personal data.</p>
+            <h3>1. Strictly necessary / functional local storage entries</h3>
+            <div class="legal-table-wrap">
+              <table class="legal-table">
+                <thead><tr><th scope="col">Key</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
+                <tbody>
+                  <tr><td><code>cx_lang</code></td><td>Remembers your language choice (TR/EN)</td><td>Until you delete it</td></tr>
+                  <tr><td><code>cx_form_last</code></td><td>Spam prevention: time of the last successful form submission (for the 60 s cooldown); contains no name, email or message</td><td>Until you delete it</td></tr>
+                  <tr><td><code>cx_cal_voice</code>, <code>cx_cal_rate</code>, <code>cx_cal_style</code></td><td>CAL assistant read-aloud on/off, speed and voice style preferences</td><td>Until you delete it</td></tr>
+                  <tr><td><code>cx_hiz_best</code></td><td>Your best score in the terminal speed game</td><td>Until you delete it</td></tr>
+                  <tr><td><code>cx_sb_view</code></td><td>Desktop/mobile view preference in the Amiral Defence preview</td><td>Until you delete it</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Because these entries are strictly necessary for a function you explicitly request (choosing a language, a voice setting, etc.) or for security, they are not made subject to explicit consent, in line with the approach of the Turkish Personal Data Protection Authority's Guide on Cookie Practices.</p>
+            <h3>2. Third-party services</h3>
+            <ul>
+              <li><b>Google Fonts:</b> fonts are loaded from Google's servers, which technically receive your IP address; the Site sets no cookies through Google Fonts.</li>
+              <li><b>GitHub Pages:</b> the Site's hosting service. Technical logging on GitHub's own infrastructure is outside the Site owner's control.</li>
+              <li><b>Web3Forms and Firebase:</b> contacted only when you submit the form; the Site sets no cookies through these services.</li>
+            </ul>
+            <p>If analytics (e.g. Google Analytics) or any other tracking tool is ever added, this policy will be updated and the tool will run only after your explicit consent.</p>
+            <h3>3. Managing your preferences</h3>
+            <ul>
+              <li>You can change your language at any time with the <b>TR / EN</b> buttons in the top menu.</li>
+              <li>You can delete all entries by clearing this site's "site data" in your browser settings (Chrome: Settings › Privacy and security › Site data; Firefox: Settings › Privacy &amp; Security › Cookies and Site Data; Safari: Settings › Privacy › Manage Website Data).</li>
+              <li>If you browse in a private window, the entries are deleted automatically when the window closes.</li>
+              <li>If you block local storage the Site keeps working; your preferences simply won't be remembered.</li>
+            </ul>
+          </div>
+        </section>
+
+        <p class="legal-end"><a class="btn btn-ghost btn-sm" href="index.html#iletisim" data-i18n="legal.back">← İletişim formuna dön</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <nav class="legal-links" aria-label="Hukuki metinler" data-i18n-attr="aria-label:legal.nav"><a href="yasal.html#kvkk" data-i18n="legal.fKvkk">KVKK Aydınlatma</a> · <a href="yasal.html#gizlilik" data-i18n="legal.fPriv">Gizlilik Politikası</a> · <a href="yasal.html#cerez" data-i18n="legal.fCookie">Çerez Politikası</a></nav>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/rain.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/legal.js" defer></script>
+</body>
+</html>

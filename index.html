@@ -455,13 +455,23 @@
                 <svg class="string" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 4 400 4"/></svg>
                 <span class="msg" id="msg-message" aria-live="polite"></span>
               </div>
+              <!-- KVKK: aydınlatma (bilgi) + açık rıza (zorunlu onay kutusu) ayrı tutulur.
+                   Metnin tamamı yasal.html#iletisim-formu ve #acik-riza bölümlerindedir. -->
+              <div class="consent" id="consent-wrap">
+                <p class="consent-notice" id="consent-notice"><span data-i18n="form.notice">Kişisel verileriniz yalnızca mesajınıza dönüş yapmak amacıyla işlenir ve ticari amaçla paylaşılmaz. Ayrıntılar:</span> <a href="yasal.html#iletisim-formu" data-legal-modal aria-haspopup="dialog" data-i18n="form.noticeLink">İletişim Formu Aydınlatma Metni</a></p>
+                <div class="consent-box">
+                  <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-required="true" aria-describedby="consent-notice msg-consent">
+                  <label for="f-consent"><span class="consent-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="consent-text" data-i18n="form.consent">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, aydınlatma metninde belirtilen Web3Forms ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</span></label>
+                </div>
+                <span class="msg" id="msg-consent" aria-live="polite"></span>
+              </div>
               <!-- Honeypot: insanlar görmez, botlar doldurur -->
               <div class="hp-field" aria-hidden="true">
                 <label for="f-company-fax">Company fax</label>
                 <input type="text" id="f-company-fax" name="company_fax" tabindex="-1" autocomplete="off">
               </div>
               <div class="form-actions">
-                <button type="submit" class="btn" id="send-btn"><span data-i18n="form.send">Mesajı Gönder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button type="submit" class="btn" id="send-btn" aria-describedby="form-status"><span data-i18n="form.send">Mesajı Gönder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
               </div>
               <div class="sec-shield" aria-hidden="true"><span data-i18n="form.s1">Honeypot</span><span data-i18n="form.s2">Zaman kilidi</span><span data-i18n="form.s3">60 sn bekleme</span><span data-i18n="form.s4">Girdi temizleme</span></div>
@@ -494,8 +504,25 @@
     <div class="wrap">
       <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
       <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <nav class="legal-links" aria-label="Hukuki metinler" data-i18n-attr="aria-label:legal.nav"><a href="yasal.html#kvkk" data-i18n="legal.fKvkk">KVKK Aydınlatma</a> · <a href="yasal.html#gizlilik" data-i18n="legal.fPriv">Gizlilik Politikası</a> · <a href="yasal.html#cerez" data-i18n="legal.fCookie">Çerez Politikası</a></nav>
     </div>
   </footer>
+
+  <!-- ================= HUKUKİ METİN MODALI =================
+       İçerik yasal.html'den yüklenir (js/legal.js). -->
+  <dialog class="legal-modal" id="legal-modal" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-inner">
+      <header class="legal-modal-head">
+        <span class="eyebrow">callahan.exe // kvkk</span>
+        <button type="button" class="drawer-close" id="legal-modal-close" data-legal-close aria-label="Kapat" data-i18n-attr="aria-label:about.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="legal-modal-body legal-doc" id="legal-modal-body"></div>
+      <footer class="legal-modal-foot">
+        <a class="btn btn-ghost btn-sm" id="legal-modal-full" href="yasal.html#iletisim-formu" data-i18n="legal.fullPage">Tüm hukuki metinler →</a>
+        <button type="button" class="btn btn-sm" data-legal-close data-i18n="legal.understood">Anladım</button>
+      </footer>
+    </div>
+  </dialog>
 
 
   <!-- ================= HAKKIMDA ÇEKMECESİ ================= -->
@@ -602,5 +629,6 @@
   <script src="js/cal.js" defer></script>
   <script src="js/terminal.js" defer></script>
   <script src="js/form.js" defer></script>
+  <script src="js/legal.js" defer></script>
 </body>
 </html>
