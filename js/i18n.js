@@ -360,6 +360,11 @@
       'form.dodge2': 'Kaçıyorum: onay kutusunu işaretlemeden olmaz.',
       'form.dodge3': 'Onay yok, gönderim yok.',
       'form.dodge4': 'Bir tık yukarıda: açık rıza kutusu.',
+      'form.guide.start': 'Birkaç alan eksik. Düğme seni sırayla oraya götürüyor.',
+      'form.guide.name': 'Önce adını yaz, düğme burada bekliyor.',
+      'form.guide.email': 'Şimdi e-posta adresin; dönüşü buraya yapacağım.',
+      'form.guide.message': 'Son adım: mesajını yaz (en az 10 karakter).',
+      'form.guide.done': 'Hepsi tamam. Düğme yerine döndü, gönderebilirsin.',
 
       'term.welcome1': 'CallahanOS 5.0 · Doğukan Özkan mühendislik portföyü',
       'term.welcome2': "Komutları görmek için 'help' yazın veya aşağıdaki çiplere tıklayın.",
@@ -420,6 +425,11 @@
       'form.dodge2': 'Dodging: not without ticking the consent box.',
       'form.dodge3': 'No consent, no submission.',
       'form.dodge4': 'One click above: the consent box.',
+      'form.guide.start': 'A few fields are missing. The button will lead you there one by one.',
+      'form.guide.name': 'Start with your name, the button is waiting here.',
+      'form.guide.email': 'Now your email, so I can get back to you.',
+      'form.guide.message': 'Last step: write your message (at least 10 characters).',
+      'form.guide.done': 'All set. The button is back, you can send now.',
 
       'term.welcome1': 'CallahanOS 5.0 · Doğukan Özkan engineering portfolio',
       'term.welcome2': "Type 'help' to list commands or click the chips below.",

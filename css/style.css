@@ -896,3 +896,11 @@ html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001;
 .cal-ver { margin-top: 0; white-space: nowrap; }
 .sensor-wrap[data-where="slot"]::before { box-shadow: 0 0 0 1px rgba(255,255,255,.06); }
 @media (max-width: 760px) { .cal-panel.mini .cal-status { display: none !important; } }
+
+/* ---- Form rehberi: düğme boş alanın yanına gider, göz izler ---- */
+.field.guide .string path { stroke: var(--cyan); }
+.field.guide:not(.invalid) .msg { color: var(--cyan); }
+#send-btn.guiding { z-index: 3; box-shadow: 0 0 0 1px rgba(34,211,238,.55), 0 0 22px rgba(34,211,238,.28); transition: transform .62s var(--spring), box-shadow .3s var(--ease), background .2s var(--ease); }
+.sensor-wrap[data-where="guide"] .sensor-btn { display: none; }
+.sensor-wrap[data-where="guide"]::before { inset: -3%; box-shadow: 0 0 0 1px rgba(34,211,238,.3), 0 0 18px rgba(34,211,238,.18); }
+@media (prefers-reduced-motion: reduce) { #send-btn.guiding { transition: none; } }
