@@ -2,7 +2,9 @@
    CALLAHAN // cal-voice.js — CAL seslendirme
    İki kaynak: (A) audio/cal/<dil>/<id>.mp3 varsa Web Audio efektiyle
    (js/cal-fx.js), (B) yoksa tarayıcının kendi sesi (speechSynthesis).
-   İki tarz: Karanlık (varsayılan) ve Sakin. Varsayılan olarak ses KAPALI.
+   İki ses: CAL 2.0 (iç adı 'dark') ve MiniCAL ('calm'). Hazır kayıtlar
+   audio/cal/<cal20|minical>/<dil>/<id>.mp3; kayıt yoksa tarayıcı sesi.
+   Panel ilk açılışta ses seçimini sorar (cx_cal_pick). Varsayılan: ses KAPALI.
    Dış servis, anahtar, kütüphane yok.
    - Ses sitenin diliyle aynı olmalı; o dilde ses yoksa okunmaz.
    - Uzun metin cümlelere bölünüp sırayla okunur.
@@ -13,7 +15,8 @@
   'use strict';
   var CX = window.CX = window.CX || {};
   var synth = window.speechSynthesis;
-  var KEY_ON = 'cx_cal_voice', KEY_RATE = 'cx_cal_rate', KEY_STYLE = 'cx_cal_style';
+  var KEY_ON = 'cx_cal_voice', KEY_RATE = 'cx_cal_rate', KEY_STYLE = 'cx_cal_style', KEY_PICK = 'cx_cal_pick';
+  var DIR = { dark: 'cal20', calm: 'minical' };   // tarz → kayıt klasörü
   var RATES = { slow: 0.85, normal: 1, fast: 1.2 };   // tarzın hızıyla çarpılır
   // Karanlık: yavaş ve derin, cümleler arasında sessizlik. Bazı sesler pitch'i yok sayar; bu hata değildir.
   // Not: pitch 0.7'nin altına inince Android'deki Google sesi ve bazı Windows sesleri
@@ -52,11 +55,10 @@
     return list.slice().sort(function (a, b) { return sc(b) - sc(a); })[0];
   }
   function hasFile(id, lang) {
-    var A = CX.calData && CX.calData.audio;
-    return !!(id && A && A[lang] && A[lang].indexOf(id) > -1);
+    var A = CX.calData && CX.calData.audio, d = A && A[DIR[style()]];
+    return !!(id && d && d[lang] && d[lang].indexOf(id) > -1);
   }
-  function fileUrl(id, lang) { return 'audio/cal/' + (lang === 'en' ? 'en' : 'tr') + '/' + encodeURIComponent(id) + '.mp3';
-  }
+  function fileUrl(id, lang) { return 'audio/cal/' + DIR[style()] + '/' + (lang === 'en' ? 'en' : 'tr') + '/' + encodeURIComponent(id) + '.mp3'; }
 
   /** Okunuş sözlüğü + sembol/URL temizliği (ekrandaki metne dokunmaz) */
   function pronounce(text, lang) {
@@ -123,7 +125,7 @@
       if (cb.onStart) cb.onStart();
       if (useFile) {
         startPulse(0);
-        Fx.playFile(fileUrl(id, lang), dark, {
+        Fx.playFile(fileUrl(id, lang), false, {
           onEnd: finish,
           onError: function () {   // dosya açılamadı: tarayıcı sesine geç
             if (my !== token) return;
@@ -169,6 +171,29 @@
     setStyle: function (v) { if (STYLES[v]) { write(KEY_STYLE, v); stop(); emit('state'); } },
     enabled: function () { return read(KEY_ON, '0') === '1'; },
     setEnabled: function (on) { write(KEY_ON, on ? '1' : '0'); if (!on) stop(); emit('state'); },
+    /** Ziyaretçi ses seçimini yaptı mı? (CAL 2.0 / MiniCAL / sadece yazı) */
+    picked: function () { return read(KEY_PICK, '') === '1'; },
+    /** v: 'dark' | 'calm' → o ses açık; 'off' → sadece yazı */
+    choose: function (v) {
+      write(KEY_PICK, '1');
+      if (v === 'off') { write(KEY_ON, '0'); stop(); emit('state'); return; }
+      if (STYLES[v]) write(KEY_STYLE, v);
+      write(KEY_ON, '1'); stop(); emit('state');
+    },
+    /** Seçim kartındaki örnek kayıt (yalnızca tıklama içinden). Çalamazsa false. */
+    preview: function (v, cb) {
+      cb = cb || {};
+      var Fx = CX.calFx;
+      if (!DIR[v] || !Fx || !Fx.supported) return false;
+      stop();
+      Fx.unlock();
+      var my = ++token;
+      speaking = true; emit('start');
+      if (cb.onStart) cb.onStart();
+      var end = function () { if (my !== token) return; speaking = false; if (cb.onEnd) cb.onEnd(false); emit('done'); };
+      Fx.playFile('audio/cal/' + DIR[v] + '/ornek.mp3', false, { onEnd: end, onError: end });
+      return true;
+    },
     rate: function () { return read(KEY_RATE, 'normal'); },
     setRate: function (r) { if (RATES[r]) { write(KEY_RATE, r); emit('state'); } },
     speaking: function () { return speaking; },
