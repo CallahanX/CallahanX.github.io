@@ -36,6 +36,11 @@
       tr: "Bunu bilmiyorum, Doğukan'a sorabilirsin.",
       en: "I don't know that. You can ask Doğukan directly."
     },
+    // Bilinmeyen soru tekrarlanırsa sırayla bu yardımcı cümleler eklenir (cevap uydurulmaz)
+    unknownHints: [
+      { tr: 'Stajlar, eğitim, projeler, yazılım, siber güvenlik ya da iletişim hakkında sorabilirsin.', en: 'You can ask about internships, education, projects, software, cyber security or contact.' },
+      { tr: 'Kısa bir soru yazmayı dene, örneğin "projelerin neler" ya da "nerede staj yaptın".', en: 'Try a short question, for example "what are your projects" or "where did you intern".' }
+    ],
     start: ['who', 'internships', 'tour', 'tldr'],
 
     // Bu kelimeler geçen sorular konu dışıdır → "bilmiyorum" (yanlış pozitifi önler)
@@ -177,10 +182,66 @@
         k: { tr: ['goz kirp', 'kirp'], en: ['blink', 'wink'] },
         a: { tr: 'Tamam.', en: 'Done.' },
         act: 'blink', next: ['who', 'tour'] },
+      { id: 'projects', q: { tr: 'Projelerin neler?', en: 'What are the projects?' },
+        k: { tr: ['proje*', 'projeler', 'neler yaptin', 'calismalarin'], en: ['project*', 'portfolio work', 'what have you built'] },
+        a: { tr: 'Üç ana çalışma var: kurgusal bir savunma şirketi için Amiral Defence web konsepti, TÜBİTAK 2209-A destekli Akıllı Baston ve Arduino ile yapılan elektronik denemeler.',
+             en: 'There are three main pieces of work: the Amiral Defence web concept for a fictional defence company, the TÜBİTAK 2209-A backed Smart Cane, and Arduino electronics experiments.' },
+        ev: '#projeler', next: ['amiral', 'baston', 'arduino'] },
+      { id: 'help', q: { tr: 'Neler sorabilirim?', en: 'What can I ask?' },
+        k: { tr: ['ne sorabilirim', 'neler sorabilirim', 'ne yapabilirsin', 'neler yapabilirsin', 'neler biliyorsun', 'ne biliyorsun', 'yardim', 'konular'],
+             en: ['what can i ask', 'what can you do', 'what do you know', 'help', 'topics'] },
+        a: { tr: 'Doğukan\'ın stajlarını, eğitimini, projelerini, yazılım ve siber güvenlik becerilerini, sertifikalarını ve iletişim bilgilerini sorabilirsin. İstersen seni sitede kısa bir tura çıkarırım.',
+             en: 'You can ask about Doğukan\'s internships, education, projects, software and cyber security skills, certificates and contact details. I can also take you on a short tour of the site.' },
+        next: ['internships', 'baston', 'tour'], yes: 'tour' },
+
+      /* ---------- Sohbet: selamlaşma ve kısa cevaplar ----------
+         Listenin sonunda durur: eşit puanda konu cevapları önce gelir. */
       { id: 'hello', q: { tr: 'Merhaba', en: 'Hello' },
-        k: { tr: ['merhaba', 'selam', 'naber', 'hey'], en: ['hello', 'hi', 'hey'] },
+        k: { tr: ['merhaba', 'selam', 'selamlar', 'hey', 'gunaydin', 'iyi aksamlar', 'iyi gunler', 'slm', 'mrb'], en: ['hello', 'hi', 'hey', 'good morning', 'good evening'] },
         a: { tr: 'Merhaba. Doğukan hakkında ne öğrenmek istersin?', en: 'Hello. What would you like to know about Doğukan?' },
-        next: ['about', 'internships', 'tldr'] }
+        next: ['about', 'internships', 'tldr'] },
+      { id: 'howareyou', q: { tr: 'Nasılsın?', en: 'How are you?' },
+        k: { tr: ['naber', 'nbr', 'ne haber', 'nasilsin', 'nasil gidiyor', 'napiyorsun', 'naptin', 'ne yapiyorsun', 'iyi misin', 'keyifler'],
+             en: ['how are you', 'whats up', 'what s up', 'sup', 'how is it going', 'how are things'] },
+        a: { tr: 'Sistemler çalışıyor, ben de izliyorum. Sen nasılsın? Doğukan hakkında merak ettiğin bir şey var mı?',
+             en: 'Systems are running and I am watching. How are you? Is there anything you want to know about Doğukan?' },
+        next: ['help', 'tldr', 'tour'] },
+      { id: 'fine', q: { tr: 'İyiyim', en: 'I\'m fine' },
+        k: { tr: ['iyiyim', 'iyi', 'idare eder', 'fena degil', 'super', 'harika', 'sen nasilsin'], en: ['fine', 'good', 'great', 'not bad', 'im ok', 'i m ok'] },
+        a: { tr: 'Güzel. O zaman sorabilirsin. Stajlar, projeler ya da kısa bir tur, hangisi?',
+             en: 'Good. Then go ahead. Internships, projects or a short tour?' },
+        next: ['internships', 'baston', 'tour'] },
+      { id: 'nothing', q: { tr: 'Hiçbir şey', en: 'Nothing' },
+        k: { tr: ['hic bir sey', 'hicbir sey', 'hicbirsey', 'bir sey yok', 'birsey yok', 'hic', 'bosver', 'bos ver', 'onemli degil', 'farketmez', 'yok', 'sadece bakiyorum', 'bakiyorum'],
+             en: ['nothing', 'nevermind', 'never mind', 'just looking', 'nothing much', 'nah'] },
+        a: { tr: 'Tamam. Bakmaya devam et, ben buradayım. İstersen 30 saniyelik bir turla siteyi gösterebilirim.',
+             en: 'All right. Keep looking, I am here. If you like, I can show you the site in a 30-second tour.' },
+        next: ['tour', 'tldr', 'help'], yes: 'tour' },
+      { id: 'yes', q: { tr: 'Evet', en: 'Yes' },
+        k: { tr: ['evet', 'olur', 'tamam', 'tamamdir', 'ok', 'okey', 'peki', 'he', 'aynen', 'istiyorum', 'baslat'], en: ['yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'go'] },
+        a: { tr: 'Tamam. Aşağıdaki önerilerden birini seçebilir ya da sorunu yazabilirsin.', en: 'Okay. Pick one of the suggestions below or type your question.' },
+        next: ['help', 'tldr', 'tour'] },
+      { id: 'no', q: { tr: 'Hayır', en: 'No' },
+        k: { tr: ['hayir', 'istemiyorum', 'gerek yok', 'yok sagol'], en: ['no', 'nope', 'no thanks'] },
+        a: { tr: 'Peki. Bir şey merak edersen yazman yeterli.', en: 'Fine. If you want to know something, just type it.' },
+        next: ['help', 'tldr'] },
+      { id: 'thanks', q: { tr: 'Teşekkürler', en: 'Thanks' },
+        k: { tr: ['tesekkur', 'tesekkurler', 'tesekkur ederim', 'sagol', 'sag ol', 'sagolun', 'eyvallah', 'eyv', 'tsk', 'tskler', 'mersi'], en: ['thanks', 'thank you', 'thx', 'cheers'] },
+        a: { tr: 'Rica ederim. Başka bir şey sormak istersen buradayım.', en: 'You are welcome. I am here if you want to ask anything else.' },
+        next: ['contact', 'tldr'] },
+      { id: 'bye', q: { tr: 'Görüşürüz', en: 'Bye' },
+        k: { tr: ['gorusuruz', 'gorusmek uzere', 'hosca kal', 'hoscakal', 'bay bay', 'bb', 'kendine iyi bak', 'iyi geceler'], en: ['bye', 'goodbye', 'see you', 'good night'] },
+        a: { tr: 'Görüşürüz. Doğukan\'a ulaşmak istersen iletişim formu sayfanın sonunda.', en: 'See you. If you want to reach Doğukan, the contact form is at the bottom of the page.' },
+        next: ['contact'] },
+      { id: 'praise', q: { tr: 'Güzel site', en: 'Nice site' },
+        k: { tr: ['guzel', 'begendim', 'harika site', 'guzel site', 'cok iyi', 'efsane', 'mukemmel', 'helal'], en: ['nice', 'cool', 'awesome', 'love it', 'nice site', 'great site'] },
+        a: { tr: 'Teşekkürler, Doğukan\'a iletmiş sayılırım. Siteyi nasıl yaptığını merak edersen sorabilirsin.', en: 'Thanks, consider it passed on to Doğukan. You can ask how the site was built.' },
+        next: ['site', 'contact'] },
+      { id: 'rude', q: { tr: 'Sakin ol', en: 'Calm down' },
+        k: { tr: ['salak', 'aptal', 'gerizekali', 'mal', 'saçma', 'sacma', 'sacmalama', 'sacmaliyorsun', 'bos yapma', 'anlamiyorsun', 'calismiyor'], en: ['stupid', 'dumb', 'idiot', 'useless', 'nonsense', 'you dont understand'] },
+        a: { tr: 'Anlaşılan istediğini veremedim. Ben yalnızca Doğukan\'ın portföyüyle ilgili hazır bilgileri bilirim. Konuları görmek için "Neler sorabilirim?" yazabilirsin.',
+             en: 'It seems I could not give you what you wanted. I only know prepared facts about Doğukan\'s portfolio. Type "What can I ask?" to see the topics.' },
+        next: ['help', 'contact'] }
     ]
   };
 })();

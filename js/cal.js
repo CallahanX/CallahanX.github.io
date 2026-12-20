@@ -118,7 +118,10 @@
     }
     function textOf(e) {
       if (e.kind === 'tour') return L(CX.calData.tour[e.idx].t);
-      if (e.kind === 'unknown') return L(CX.calData.unknown);
+      if (e.kind === 'unknown') {
+        var h = CX.calData.unknownHints || [], hint = e.n > 0 && h.length ? h[(e.n - 1) % h.length] : null;
+        return L(CX.calData.unknown) + (hint ? ' ' + L(hint) : '');
+      }
       if (e.kind === 'greet') return L(V && V.style() === 'calm' ? CX.calData.greetCalm : CX.calData.greet);
       if (e.kind === 'note') return CX.t(e.key);
       return L(e.item.a);
@@ -222,14 +225,18 @@
       if (tour > -1) endTour(true);
       push({ kind: 'user', text: q });
       var it = forced || match(q);
+      // "evet" / "olur": önceki cevabın önerdiği şeye geç (örn. tur)
+      var lastBot = entries.filter(function (x) { return x.kind === 'bot' || x.kind === 'unknown'; }).pop();
+      if (it && it.id === 'yes' && lastBot && lastBot.item && lastBot.item.yes) it = byId(lastBot.item.yes) || it;
+      var unkRun = lastBot && lastBot.kind === 'unknown' ? (lastBot.n || 0) + 1 : 0;
       S().lookAt(null);
       S().setMode('analyze');
       var delay = CX.reduced ? 0 : 420;
       setTimeout(function () {
         if (!it) {
           S().setMode('unknown');
-          var u = push({ kind: 'unknown' }, true);
-          chips(['contact', 'about', 'tldr']);
+          var u = push({ kind: 'unknown', n: unkRun }, true);
+          chips(unkRun ? ['help', 'internships', 'contact'] : ['help', 'about', 'tldr']);
           autoSay(u);
           return;
         }

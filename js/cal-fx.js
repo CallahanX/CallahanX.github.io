@@ -1,7 +1,6 @@
 /* ==========================================================
    CALLAHAN // cal-fx.js — CAL için Web Audio katmanı
    - Hazır ses dosyasını (audio/cal/<dil>/<id>.mp3) canlı efektle çalar.
-   - Karanlık tarzda konuşurken çok kısık bir uğultu üretir (dosya yok).
    - AudioContext yalnızca kullanıcı tıklayınca açılır (unlock).
    - Ses durunca bütün düğümler durdurulup bağlantıları kesilir.
    Not: speechSynthesis çıkışı Web Audio'dan geçmez; ona efekt yok.
@@ -10,10 +9,8 @@
   'use strict';
   var CX = window.CX = window.CX || {};
   var AC = window.AudioContext || window.webkitAudioContext;
-  var ctx = null, cache = {}, impulse = null, noiseBuf = null;
+  var ctx = null, cache = {}, impulse = null;
   var play = null;   // { nodes, srcs, done } — çalan dosya
-  var drone = null;  // { nodes, out } — arka plan katmanı
-  var fading = [];   // sönmekte olan arka plan katmanları (yeni ses gelince hemen kapatılır)
 
   /** Yalnızca tıklama/gönderme içinden çağrılır */
   function unlock() {
@@ -34,7 +31,7 @@
   }
   function idle() {
     // Sekme gizliyse ve çalan bir şey yoksa bağlamı askıya al (tıklamayla yeniden açılır)
-    if (ctx && document.hidden && !play && !drone && !fading.length && ctx.state === 'running') { try { ctx.suspend(); } catch (e) { /* yoksay */ } }
+    if (ctx && document.hidden && !play && ctx.state === 'running') { try { ctx.suspend(); } catch (e) { /* yoksay */ } }
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stopAll(); setTimeout(idle, 120); } });
 
@@ -50,12 +47,6 @@
       }
     }
     return (impulse = buf);
-  }
-  function getNoise() {
-    if (noiseBuf) return noiseBuf;
-    var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    return (noiseBuf = buf);
   }
   function biquad(type, f, q, g) {
     var b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f;
@@ -138,50 +129,13 @@
     return { cancel: function () { if (play === me) stopFile(); } };
   }
 
-  /* ---------- Arka plan: 48 Hz + 50.5 Hz (yavaş titreşim) + kısık filtreli gürültü ---------- */
-  function droneOn() {
-    if (!ready() || drone) return;
-    var t = ctx.currentTime, N = [];
-    var out = gain(0);                                    // toplam en fazla 0.05
-    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(0.05, t + 0.6);
-    out.connect(ctx.destination);
-    var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g1 = gain(0.4), g2 = gain(0.4);
-    o1.frequency.value = 48; o2.frequency.value = 50.5;
-    o1.connect(g1); o2.connect(g2); g1.connect(out); g2.connect(out);
-    var nz = ctx.createBufferSource(); nz.buffer = getNoise(); nz.loop = true;
-    var nf = biquad('lowpass', 420, 0.5), ng = gain(0.2);
-    nz.connect(nf); nf.connect(ng); ng.connect(out);
-    [o1, o2, nz].forEach(function (s) { s.start(t); });
-    N.push(o1, o2, nz, g1, g2, nf, ng, out);
-    drone = { nodes: N, out: out };
-  }
-  /** fade: ms cinsinden sönme (doğal bitişte 900, Durdur'da çok kısa) */
-  function droneOff(fade) {
-    if (!drone) return;
-    var d = drone; drone = null;
-    fadeOut(d, fade);
-  }
-  function fadeOut(d, fade) {
-    var t = ctx.currentTime, sec = Math.max(0.03, (fade || 0) / 1000);
-    try { d.out.gain.cancelScheduledValues(t); d.out.gain.setValueAtTime(d.out.gain.value, t); d.out.gain.linearRampToValueAtTime(0, t + sec); } catch (e) { /* yoksay */ }
-    if (fading.indexOf(d) < 0) fading.push(d);
-    clearTimeout(d.timer);
-    d.timer = setTimeout(function () { kill(d.nodes); fading.splice(fading.indexOf(d), 1); idle(); }, sec * 1000 + 40);
-  }
-
-  function stopAll() {
-    stopFile();
-    if (drone) droneOff(30);
-    fading.slice().forEach(function (d) { fadeOut(d, 30); });   // sönmekte olan katman da hemen susar
-  }
+  function stopAll() { stopFile(); }
 
   CX.calFx = {
     supported: !!AC,
     unlock: unlock,
     ready: ready,
     playFile: playFile,
-    droneOn: droneOn,
-    droneOff: droneOff,
     stopAll: stopAll
   };
 })();
