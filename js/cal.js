@@ -430,8 +430,12 @@
       S().dockTo(slot);
       animateTitle();
       if (!entries.length) {
-        if (V && V.supported !== undefined && !V.picked()) { push({ kind: 'pick' }, true); sugg.textContent = ''; }
-        else { push({ kind: 'greet' }, true); chips(CX.calData.start); }
+        // Ses seçimi kartı her açılışta en üstte: önceden seçildiyse o seçenek işaretli gelir
+        if (V && !V.picked()) { push({ kind: 'pick' }, true); sugg.textContent = ''; }
+        else {
+          if (V) push({ kind: 'pick', chosen: V.enabled() ? V.style() : 'off' }, false);
+          push({ kind: 'greet' }, true); chips(CX.calData.start);
+        }
       }
       syncVoiceUi(); viewport();
       setTimeout(function () { input.focus({ preventScroll: true }); }, CX.reduced ? 0 : 120);
