@@ -19,6 +19,16 @@
   'use strict';
   var CX = window.CX = window.CX || {};
 
+  // Türkçe hazır kayıtlar (ElevenLabs): iki seste de aynı 47 cevap
+  var TR_REC = [
+    'greet', 'greet-calm', 'unknown', 'tour-1', 'tour-2', 'tour-3', 'tour-4', 'tour-5',
+    'tour-done', 'who', 'jarvis', 'about', 'edu', 'internships', 'udea', 'cs',
+    'hardware', 'sibervatan', 'certs', 'amiral', 'baston', 'arduino', 'software', 'security',
+    'linux', 'why', 'open', 'location', 'contact', 'article', 'site', 'tldr',
+    'tour', 'message', 'blink', 'projects', 'help', 'hello', 'howareyou', 'fine',
+    'nothing', 'yes', 'no', 'thanks', 'bye', 'praise', 'rude'
+  ];
+
   CX.calData = {
     // Karşılama: Karanlık tarz (varsayılan) ve Sakin tarz
     greet: { tr: 'Seni görüyorum. Ben CAL. Sor.', en: "I see you. I'm CAL. Ask." },
@@ -33,7 +43,10 @@
     // Seçim kartındaki örnekler: audio/cal/cal20/ornek.mp3, audio/cal/minical/ornek.mp3
     // Kimlikler: items içindeki id'ler, ayrıca 'greet' (Karanlık karşılama), 'greet-calm',
     // 'unknown', 'tour-1' ... 'tour-5', 'tour-done'. Örnek: tr: ['greet', 'who', 'internships']
-    audio: { cal20: { tr: [], en: [] }, minical: { tr: [], en: [] } },
+    audio: {
+    cal20: { tr: TR_REC, en: [] },
+    minical: { tr: TR_REC, en: [] }
+    },
     unknown: {
       tr: "Bunu bilmiyorum, Doğukan'a sorabilirsin.",
       en: "I don't know that. You can ask Doğukan directly."

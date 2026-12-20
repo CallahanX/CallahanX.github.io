@@ -105,7 +105,8 @@
     var useFile = hasFile(id, lang) && Fx && Fx.ready();
     var voice = pick(lang, dark);
     var parts = sentences(pronounce(text, lang));
-    if (!useFile && (!synth || !voice || !parts.length)) return false;
+    // Yalnızca hazır kayıtlar çalınır; tarayıcının sistem sesi kullanılmaz
+    if (!useFile) return false;
     var my = ++token;
     var i = 0, gotBoundary = false, pulseTimer = 0, fallback = 0;
     speaking = true;
@@ -127,11 +128,7 @@
         startPulse(0);
         Fx.playFile(fileUrl(id, lang), false, {
           onEnd: finish,
-          onError: function () {   // dosya açılamadı: tarayıcı sesine geç
-            if (my !== token) return;
-            if (synth && voice && parts.length) { clearTimeout(fallback); clearInterval(pulseTimer); startPulse(700); next(); }
-            else finish();
-          }
+          onError: function () { if (my !== token) return; finish(); }   // dosya açılamadı: sessiz bitir
         });
       } else { startPulse(700); next(); }
     }
@@ -161,9 +158,9 @@
 
   CX.calVoice = {
     supported: !!synth,
-    available: function (lang) { return !!pick(lang); },
-    /** Bu cevap okunabilir mi? (tarayıcı sesi ya da hazır dosya) */
-    canSay: function (id, lang) { return !!pick(lang) || (hasFile(id, lang) && !!(CX.calFx && CX.calFx.supported)); },
+    available: function () { return !!(CX.calFx && CX.calFx.supported); },
+    /** Bu cevap okunabilir mi? (yalnızca hazır kayıt) */
+    canSay: function (id, lang) { return hasFile(id, lang) && !!(CX.calFx && CX.calFx.supported); },
     /** Yalnızca kullanıcı tıklaması içinden: Web Audio bağlamını açar */
     unlock: function () { if (CX.calFx && read(KEY_ON, '0') === '1') CX.calFx.unlock(); },
     unlockNow: function () { if (CX.calFx) CX.calFx.unlock(); },

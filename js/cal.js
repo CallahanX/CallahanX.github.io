@@ -146,7 +146,7 @@
           acts.appendChild(btn(CX.t(e.idx < CX.calData.tour.length - 1 ? 'cal.next' : 'cal.finish'), 'pri', function () { stopAt(e.idx + 1); }));
           if (e.idx < CX.calData.tour.length - 1) acts.appendChild(btn(CX.t('cal.finish'), '', endTour));
         }
-        if (V && V.supported) {
+        if (V && V.canSay(idOf(e), CX.i18n.lang)) {   // kaydı olmayan cevapta Dinle düğmesi yok
           var on = speakingEntry === e;
           acts.appendChild(btn(CX.t(on ? 'cal.stop' : 'cal.listen'), 'ghost listen', function () {
             if (speakingEntry === e) { V.stop(); } else { V.unlockNow(); say(e); }
@@ -167,22 +167,22 @@
       PICKS.forEach(function (o) {
         var sel = e.chosen === o.v, on = previewing === o.v;
         var choose = btn(o.name, 'pick-main' + (sel ? ' pri' : ''), function () { pickVoice(e, o.v); },
-          { 'aria-pressed': sel ? 'true' : 'false', title: CX.t('cal.pick.choose'), disabled: e.chosen ? true : null });
+          { 'aria-pressed': sel ? 'true' : 'false', title: CX.t('cal.pick.choose') });
         choose.insertBefore(CX.el('span', { class: 'pick-n', text: o.n, 'aria-hidden': 'true' }), choose.firstChild);
         var row = CX.el('div', { class: 'cal-pick-row' + (sel ? ' sel' : '') }, [choose]);
-        if (V && CX.calFx && CX.calFx.supported && !e.chosen) {
+        if (V && CX.calFx && CX.calFx.supported) {
           row.appendChild(btn(CX.t(on ? 'cal.pick.stop' : 'cal.pick.listen'), 'ghost listen', function () { previewPick(e, o.v); },
             { 'aria-label': on ? CX.t('cal.pick.stop') : CX.t('cal.pick.listenAria', { v: o.name }) }));
         }
         rows.appendChild(row);
       });
       var txt = btn(CX.t('cal.pick.text'), 'pick-main pick-text' + (e.chosen === 'off' ? ' pri' : ''), function () { pickVoice(e, 'off'); },
-        { 'aria-pressed': e.chosen === 'off' ? 'true' : 'false', disabled: e.chosen ? true : null });
+        { 'aria-pressed': e.chosen === 'off' ? 'true' : 'false' });
       rows.appendChild(CX.el('div', { class: 'cal-pick-row' + (e.chosen === 'off' ? ' sel' : '') }, [txt]));
       var kids = [CX.el('p', { text: CX.t('cal.pick.q') }), rows];
       if (e.chosen) {
         var nm = e.chosen === 'off' ? CX.t('cal.pick.text') : (e.chosen === 'dark' ? 'CAL 2.0' : 'MiniCAL');
-        kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.done', { v: nm }) }));
+        kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.done', { v: nm }) + ' ' + CX.t('cal.pick.change') }));
       } else kids.push(CX.el('p', { class: 'cal-pick-note', text: CX.t('cal.pick.note') }));
       return CX.el('div', { class: 'cal-msg cal-bot cal-pick' + (e.chosen ? ' done' : '') }, kids);
     }
@@ -198,14 +198,20 @@
     function pickVoice(e, v) {
       if (!V) return;
       previewing = null;
+      var again = !!e.chosen;
       V.choose(v);
       e.chosen = v;
       refreshEntry(e);
       syncVoiceUi();
       S().pulse();
+      if (again) {   // seçim değişti: yeni karşılama yok, kısa bir sesli onay
+        if (v !== 'off') previewPick(e, v);
+        else { S().setTone(null); afterTyping(); }
+        return;
+      }
       var g = push({ kind: 'greet' }, true);
       chips(CX.calData.start);
-      if (v !== 'off') { V.unlockNow(); autoSay(g); }
+      if (v !== 'off') { V.unlockNow(); if (V.canSay(idOf(g), CX.i18n.lang)) autoSay(g); else previewPick(e, v); }
       setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
     }
     // Örnek dinlerken kesinti olursa (Esc, başka ses) kart düğmesi normale döner
@@ -215,6 +221,26 @@
       var pe = entries.filter(function (x) { return x.kind === 'pick'; })[0];
       if (pe) refreshEntry(pe);
     });
+
+    /** Ses seçimi kartını yeniden göster (durum satırındaki "Ses" düğmesi) */
+    function showPick() {
+      var pe = entries.filter(function (x) { return x.kind === 'pick'; })[0];
+      if (!pe) pe = push({ kind: 'pick', chosen: V && V.picked() ? (V.enabled() ? V.style() : 'off') : null }, false);
+      else refreshEntry(pe);
+      if (pe.node && pe.node.scrollIntoView) pe.node.scrollIntoView({ block: 'nearest', behavior: CX.reduced ? 'auto' : 'smooth' });
+      var first = pe.node && CX.$('button', pe.node);
+      if (first) first.focus({ preventScroll: true });
+    }
+    function syncPickBtn() {
+      if (!pickBtn || !V) return;
+      var nm = !V.enabled() ? CX.t('cal.pick.text') : (V.style() === 'dark' ? 'CAL 2.0' : 'MiniCAL');
+      pickBtn.textContent = CX.t('cal.voiceBtn', { v: nm });
+    }
+    var pickBtn = CX.$('#cal-pick-btn');
+    if (pickBtn) pickBtn.addEventListener('click', function () { if (V) V.unlock(); showPick(); });
+    if (V) V.on(function (t) { if (t === 'state') syncPickBtn(); });
+    document.addEventListener('cx:lang', syncPickBtn);
+    syncPickBtn();
 
     function rerender() {
       finishTyping();
@@ -447,7 +473,7 @@
       if (!V) return;
       var on = !V.enabled();
       V.setEnabled(on); syncVoiceUi();
-      if (on) { V.unlockNow(); V.speak(CX.t('cal.voiceTest'), CX.i18n.lang, voiceCb()); }
+      if (on) { V.unlockNow(); V.preview(V.style(), voiceCb()); }
       else { S().setTone(null); S().setMode(null); }
     });
     if (sBtn && menu) sBtn.addEventListener('click', function () { menu.hidden = !menu.hidden; sBtn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
@@ -456,6 +482,7 @@
       if (!V) return;
       var s = b.getAttribute('data-style');
       V.choose(s);
+      entries.forEach(function (x) { if (x.kind === 'pick' && x.chosen) x.chosen = s; });
       if (s !== 'off') { V.unlockNow(); }
       else { S().setTone(null); S().setMode(null); }
       syncVoiceUi(); rerender();

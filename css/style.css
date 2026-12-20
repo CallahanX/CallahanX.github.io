@@ -906,14 +906,18 @@ html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001;
 @media (prefers-reduced-motion: reduce) { #send-btn.guiding { transition: none; } }
 
 /* ---- CAL ses seçimi kartı ---- */
-.cal-pick .cal-pick-rows { display: grid; gap: 8px; margin: 10px 0 6px; }
+.cal-pick > p:first-child { font-size: 16px; line-height: 1.45; }
+.cal-pick .cal-pick-rows { display: grid; gap: 10px; margin: 12px 0 8px; }
 .cal-pick-row { display: flex; gap: 6px; align-items: stretch; }
-.cal-pick .pick-main { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; border-color: rgba(34,211,238,.28); background: linear-gradient(90deg, rgba(34,211,238,.07), rgba(34,211,238,0) 70%); }
+.cal-pick .pick-main { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 16px; font-size: 16px; font-weight: 600; letter-spacing: .02em; border-color: rgba(34,211,238,.28); background: linear-gradient(90deg, rgba(34,211,238,.07), rgba(34,211,238,0) 70%); }
 .cal-pick .pick-main:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34,211,238,.18); }
-.cal-pick .pick-n { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--cyan); opacity: .8; }
+.cal-pick .pick-n { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--cyan); opacity: .8; }
 .cal-pick .pick-text { font-weight: 400; color: var(--muted); border-style: dashed; background: transparent; }
 .cal-pick .pick-main.pri { border-color: var(--cyan); color: var(--cyan); }
-.cal-pick.done .pick-main:disabled { opacity: .45; }
-.cal-pick.done .pick-main.pri:disabled { opacity: 1; }
-.cal-pick .cal-pick-row .listen { flex: 0 0 auto; }
-.cal-pick-note { font-size: 12px; color: var(--dim); margin: 4px 0 0; }
+.cal-pick .cal-pick-row .listen { flex: 0 0 auto; min-width: 72px; text-align: center; font-size: 13px; }
+.cal-pick-note { font-size: 13px; color: var(--dim); margin: 4px 0 0; }
+
+.cal-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cal-pick-btn { min-height: 32px; padding: 4px 12px; border: 1px solid rgba(34,211,238,.45); border-radius: 999px; background: rgba(34,211,238,.08); color: var(--cyan); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+.cal-pick-btn:hover { background: rgba(34,211,238,.16); }
+.cal-pick-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
