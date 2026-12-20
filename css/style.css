@@ -904,3 +904,16 @@ html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001;
 .sensor-wrap[data-where="guide"] .sensor-btn { display: none; }
 .sensor-wrap[data-where="guide"]::before { inset: -3%; box-shadow: 0 0 0 1px rgba(34,211,238,.3), 0 0 18px rgba(34,211,238,.18); }
 @media (prefers-reduced-motion: reduce) { #send-btn.guiding { transition: none; } }
+
+/* ---- CAL ses seçimi kartı ---- */
+.cal-pick .cal-pick-rows { display: grid; gap: 8px; margin: 10px 0 6px; }
+.cal-pick-row { display: flex; gap: 6px; align-items: stretch; }
+.cal-pick .pick-main { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .02em; border-color: rgba(34,211,238,.28); background: linear-gradient(90deg, rgba(34,211,238,.07), rgba(34,211,238,0) 70%); }
+.cal-pick .pick-main:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34,211,238,.18); }
+.cal-pick .pick-n { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--cyan); opacity: .8; }
+.cal-pick .pick-text { font-weight: 400; color: var(--muted); border-style: dashed; background: transparent; }
+.cal-pick .pick-main.pri { border-color: var(--cyan); color: var(--cyan); }
+.cal-pick.done .pick-main:disabled { opacity: .45; }
+.cal-pick.done .pick-main.pri:disabled { opacity: 1; }
+.cal-pick .cal-pick-row .listen { flex: 0 0 auto; }
+.cal-pick-note { font-size: 12px; color: var(--dim); margin: 4px 0 0; }

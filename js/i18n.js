@@ -301,7 +301,7 @@
     'cal.settings': 'Voice settings', 'cal.close': 'Close the CAL panel', 'cal.speed': 'Reading speed',
     'cal.slow': 'Slow', 'cal.normal': 'Normal', 'cal.fast': 'Fast',
     'cal.dev': 'In development',
-    'cal.style': 'Voice style', 'cal.dark': 'Dark', 'cal.calm': 'Calm',
+    'cal.style': 'Voice', 'cal.dark': 'CAL 2.0', 'cal.calm': 'MiniCAL', 'cal.textOnly': 'Text only',
     'cal.privacy': 'Your questions are not stored and are not sent anywhere.',
     'cal.inputLbl': 'Ask CAL a question', 'cal.ph': 'Type a question…', 'cal.send': 'Send'
   };
@@ -335,6 +335,11 @@
       'cal.ask': "CAL'a sor", 'cal.evidence': 'Kanıtı göster', 'cal.contact': 'İletişim', 'cal.prev': 'Geri', 'cal.next': 'İleri', 'cal.finish': 'Bitir',
       'cal.listen': 'Dinle', 'cal.stop': 'Durdur', 'cal.listenAria': 'Bu cevabı sesli dinle', 'cal.stopAria': 'Sesli okumayı durdur',
       'cal.voiceOn': 'Sesli okumayı aç', 'cal.voiceOff': 'Sesli okumayı kapat', 'cal.noVoice': 'Bu cihazda Türkçe ses yok.',
+      'cal.pick.q': 'Benimle nasıl konuşmak istersin? Bir ses seç ya da sadece yazıyla devam et.',
+      'cal.pick.text': 'Sadece yazı', 'cal.pick.listen': 'Dinle', 'cal.pick.stop': 'Durdur',
+      'cal.pick.listenAria': '{v} sesinden örnek dinle', 'cal.pick.choose': 'Bu sesi seç',
+      'cal.pick.note': 'Seçimini sonra ayarlar düğmesinden değiştirebilir, sesi üstteki düğmeyle açıp kapatabilirsin.',
+      'cal.pick.done': 'Seçildi: {v}',
       'cal.voiceTest': 'Ses açık. Ben CAL.', 'cal.tourDone': 'Tur bitti. Başka bir şey sormak ister misin?',
 
       'form.err.nameReq': 'Ad soyad zorunludur.',
@@ -400,6 +405,11 @@
       'cal.ask': 'Ask CAL', 'cal.evidence': 'Show evidence', 'cal.contact': 'Contact', 'cal.prev': 'Back', 'cal.next': 'Next', 'cal.finish': 'Finish',
       'cal.listen': 'Listen', 'cal.stop': 'Stop', 'cal.listenAria': 'Listen to this answer', 'cal.stopAria': 'Stop reading aloud',
       'cal.voiceOn': 'Turn voice on', 'cal.voiceOff': 'Turn voice off', 'cal.noVoice': 'No English voice on this device.',
+      'cal.pick.q': 'How would you like to talk with me? Pick a voice or continue with text only.',
+      'cal.pick.text': 'Text only', 'cal.pick.listen': 'Listen', 'cal.pick.stop': 'Stop',
+      'cal.pick.listenAria': 'Listen to a {v} sample', 'cal.pick.choose': 'Choose this voice',
+      'cal.pick.note': 'You can change this later in settings, and turn voice on or off with the button above.',
+      'cal.pick.done': 'Selected: {v}',
       'cal.voiceTest': "Voice on. I'm CAL.", 'cal.tourDone': 'Tour finished. Anything else you want to ask?',
 
       'form.err.nameReq': 'Full name is required.',

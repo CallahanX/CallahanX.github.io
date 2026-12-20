@@ -28,10 +28,12 @@
     },
 
     // HAZIR SES DOSYALARI: yalnızca burada adı geçen dosyalar istenir (olmayana istek atılmaz).
-    // Yol: audio/cal/tr/<id>.mp3 ve audio/cal/en/<id>.mp3. Temiz kayıt olsun, efekt sitede eklenir.
+    // Yol: audio/cal/<ses>/<dil>/<id>.mp3 → ses: cal20 (CAL 2.0) veya minical (MiniCAL).
+    // Örnek: audio/cal/cal20/tr/who.mp3. ElevenLabs kayıtları olduğu gibi çalınır (ek efekt yok).
+    // Seçim kartındaki örnekler: audio/cal/cal20/ornek.mp3, audio/cal/minical/ornek.mp3
     // Kimlikler: items içindeki id'ler, ayrıca 'greet' (Karanlık karşılama), 'greet-calm',
     // 'unknown', 'tour-1' ... 'tour-5', 'tour-done'. Örnek: tr: ['greet', 'who', 'internships']
-    audio: { tr: [], en: [] },
+    audio: { cal20: { tr: [], en: [] }, minical: { tr: [], en: [] } },
     unknown: {
       tr: "Bunu bilmiyorum, Doğukan'a sorabilirsin.",
       en: "I don't know that. You can ask Doğukan directly."
