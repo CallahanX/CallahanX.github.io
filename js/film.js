@@ -11,7 +11,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
-  var VER = '?v=20261223a';
+  var VER = '?v=20261223b';
   var L = function (o) { return CX.pick(o); };
   var cur = null, loading = false;
 
