@@ -2,8 +2,7 @@
    CALLAHAN // film.js — CAL vs ZİFİR: oynatıcı
    Terminalde "aws zifir start" yazılınca çalışır, kendiliğinden başlamaz.
    - Sahneler ve replikler yalnızca film başlatılınca indirilir.
-   - İlk 10 saniyede sayfanın gerçek parçaları çatlar, köşesinden sarkar ve
-     düşer; büyük parçalar kırık çizgisinden ikiye ayrılır. Film bitince
+   - İlk 10 saniyede sayfanın gerçek parçaları kopup düşer; film bitince
      hepsi eski yerine döner ve satır içi stiller eski haline getirilir.
    - Saat, ses dosyasını izler; ses açılamazsa film kendi saatiyle sürer.
    - Atla, Esc, sekmeden ayrılma ve hata durumunda sayfa her zaman geri gelir.
@@ -23,7 +22,7 @@
     });
   }
   function load() {
-    return Promise.all([CX.filmData ? 0 : script('js/film-data.js'), CX.createFilmStage ? 0 : script('js/film-scenes.js'), CX.filmShaders ? 0 : script('js/film-shaders.js'),
+    return Promise.all([CX.filmData ? 0 : script('js/film-data.js'), CX.createFilmStage ? 0 : script('js/film-scenes.js'),
       document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('700 40px Inter'), document.fonts.load('500 16px "JetBrains Mono"')]), new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {}) : 0]);
   }
   function rnd(n) { var x = Math.sin(n * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); }
@@ -36,56 +35,32 @@
       var r = n.getBoundingClientRect(); if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > vh) return;
       var cs = getComputedStyle(n); if (cs.display === 'inline' || cs.visibility === 'hidden') return;
       if (r.width * r.height > area * 0.05 && n.children.length > 1 && n.tagName !== 'P' && !(n instanceof SVGElement)) { Array.prototype.forEach.call(n.children, walk); return; }
-      out.push({ n: n, cy: (r.top + r.height / 2) / vh, tr: n.style.transform, ts: n.style.transition, op: n.style.opacity, og: n.style.transformOrigin, cp: n.style.clipPath, cx: (r.left + r.width / 2) / window.innerWidth, w: r.width, h: r.height, l: r.left, t: r.top });
+      out.push({ n: n, cy: (r.top + r.height / 2) / vh, tr: n.style.transform, ts: n.style.transition, op: n.style.opacity, an: n.style.animation });
     }
     CX.$$('.site-header > *, main > *').forEach(walk);
-    ['#sensor-wrap'].forEach(function (s) { var n = CX.$(s); if (n) out.push({ n: n, fade: true, tr: n.style.transform, ts: n.style.transition, op: n.style.opacity, og: n.style.transformOrigin, cp: n.style.clipPath }); });
-    out.forEach(function (p, i) { p.n.style.transition = 'none'; crack(p, i); });
+    ['#sensor-wrap'].forEach(function (s) { var n = CX.$(s); if (n) out.push({ n: n, fade: true, tr: n.style.transform, ts: n.style.transition, op: n.style.opacity, an: n.style.animation }); });
+    out.forEach(function (p) { p.n.style.transition = 'none'; });
     return out;
   }
-  /** Büyük parçayı tırtıklı bir çizgiden ikiye ayırır: alt yarı için geçici bir kopya eklenir */
-  var made = 0;
-  function crack(p, i) {
-    if (!i) made = 0;
-    if (p.fade || CX.reduced || made > 13 || p.w < 90 || p.h < 34 || /^(LI|TR|TD|TBODY|THEAD|OPTION)$/.test(p.n.tagName)) return;
-    var up = [], n = 7, k, base = 38 + rnd(i + 5) * 22, slope = (rnd(i + 6) - 0.5) * 34;
-    for (k = 0; k <= n; k++) up.push((k / n * 100).toFixed(1) + '% ' + (base + slope * (k / n - 0.5) + (rnd(i * 11 + k) - 0.5) * 22).toFixed(1) + '%');
-    var c = p.n.cloneNode(true), s = c.style; made++;
-    [c].concat(CX.$$('*', c)).forEach(function (q) { q.removeAttribute('id'); q.removeAttribute('name'); q.removeAttribute('for'); });
-    c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
-    s.position = 'fixed'; s.boxSizing = 'border-box'; s.margin = '0'; s.left = p.l + 'px'; s.top = p.t + 'px'; s.width = p.w + 'px'; s.height = p.h + 'px'; s.maxWidth = 'none'; s.zIndex = '2'; s.pointerEvents = 'none'; s.transition = 'none'; s.visibility = 'hidden';
-    p.n.parentNode.insertBefore(c, p.n.nextSibling);
-    var r = c.getBoundingClientRect(); s.left = (p.l * 2 - r.left) + 'px'; s.top = (p.t * 2 - r.top) + 'px';  // dönüşümlü üst öğe varsa düzelt
-    s.clipPath = 'polygon(' + up.join(',') + ',100% 100%,0% 100%)'; p.cut = 'polygon(0% 0%,100% 0%,' + up.slice().reverse().join(',') + ')'; p.c = c;
-  }
-  var HITS = [[2.4, 0.63, 0.38], [5, 0.27, 0.6], [7.6, 0.5, 0.5]];             // cama gelen darbeler: film-scenes.js s01 ile aynı
-  function plate(rz, rx, x, y) { return 'perspective(900px) translate3d(' + x.toFixed(1) + 'px,' + Math.min(y, 5000).toFixed(1) + 'px,0) rotateZ(' + rz.toFixed(2) + 'deg) rotateX(' + Math.min(rx, 80).toFixed(2) + 'deg)'; }
   function pose(P, t, calm) {
     P.forEach(function (p, i) {
       var s = p.n.style, h = rnd(i + 1), h2 = rnd(i + 40);
       if (p.fade) { s.opacity = String(Math.max(0, 1 - Math.max(0, t - 4) / 2)); return; }
-      var H = HITS[i % 3], t0 = H[0] + 0.05 + Math.hypot(p.cx - H[1], p.cy - H[2]) * 0.9, right = h > 0.5, k;
-      if (p.c) {                                                              // alt yarı darbede kopar
-        var on = t >= t0; s.clipPath = on ? p.cut : p.cp; p.c.style.visibility = on ? 'visible' : 'hidden';
-        k = Math.max(0, t - t0 - 0.12); p.c.style.transformOrigin = right ? '0% 40%' : '100% 40%';
-        p.c.style.transform = plate((right ? 1 : -1) * (3 * Math.min(1, k * 6) + 46 * k * k), k * k * 38, (right ? -1 : 1) * 26 * k, 3 + 760 * k * k);
-        t0 += 0.35;
-      }
-      // üst yarı tek köşesinden asılı kalır, sönümlenerek sallanır, sonra kopar
-      k = Math.max(0, t - t0); var fall = Math.max(0, k - (1.1 + h2 * 1.7)), lim = calm ? 0 : 6 + 22 * h * Math.min(1, 220 / (p.w || 220));
-      var a = k ? lim * (1 - Math.exp(-k * 1.7) * Math.cos(k * 6.2)) : 0;
-      s.transformOrigin = right ? '100% 0%' : '0% 0%';
-      s.transform = plate((right ? -1 : 1) * (a + 38 * fall * fall), fall * fall * 46, (h - 0.5) * 120 * fall, 820 * fall * fall);
+      var a = Math.min(1, Math.max(0, (t - 0.8) / 4.5)), st = Math.floor(t * 11), x = 0, y = 0, r = 0;
+      if (!calm) { if (rnd(st + i * 3) < a * 0.6) x = (rnd(st * 3 + i) - 0.5) * 30 * a; y = (rnd(st + i * 7) - 0.5) * 5 * a; }
+      r = (h - 0.5) * 7 * a * a;
+      var f = t - (5 + h2 * 4 - (p.cy || 0) * 0.8); if (f > 0) { y += 0.5 * 1500 * f * f; x += (h - 0.5) * 320 * f; r += (h - 0.5) * 150 * f; }
+      s.transform = 'translate3d(' + x.toFixed(1) + 'px,' + Math.min(y, 5000).toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)';
     });
   }
   function rebuild(P, k) { // k: 0-1, parçalar yerine süzülür
     P.forEach(function (p, i) {
       var e = Math.min(1, Math.max(0, k * 1.6 - rnd(i + 3) * 0.6)); e = 1 - Math.pow(1 - e, 3);
-      p.n.style.opacity = e >= 1 ? p.op : String(e); p.n.style.clipPath = p.cp || ''; p.n.style.transformOrigin = p.og; if (p.c) p.c.style.visibility = 'hidden';
+      p.n.style.opacity = e >= 1 ? p.op : String(e);
       if (!p.fade) p.n.style.transform = 'translate3d(0,' + ((1 - e) * 46).toFixed(1) + 'px,0)';
     });
   }
-  function restore(P) { P.forEach(function (p) { var s = p.n.style; if (p.c) p.c.remove(); s.clipPath = p.cp || ''; s.transformOrigin = p.og; s.transform = p.tr; s.opacity = p.op; void p.n.offsetWidth; s.transition = p.ts; }); }
+  function restore(P) { P.forEach(function (p) { var s = p.n.style; s.transform = p.tr; s.opacity = p.op; void p.n.offsetWidth; s.transition = p.ts; }); }
 
   /* ---------- Oynatma ---------- */
   function play(o) {
