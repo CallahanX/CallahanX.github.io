@@ -123,8 +123,16 @@
     aws: {
       desc: { tr: 'S3 kovalarını listeler (simülasyon)', en: 'lists S3 buckets (simulation)' },
       out: function (args) {
+        if (isFilm('aws', args)) {
+          return [
+            ['StartInstances: i-07be52d0a91f4c8e2 (zifir)', 'info'],
+            [L({ tr: 'UYARI  bu örnek karantinada. Neden: kendi kendine çalışmaya başladı.', en: 'WARNING  this instance is quarantined. Reason: it started running by itself.' }), 'warn'],
+            ['stopped -> pending -> running', 'err'],
+            [L({ tr: 'Kısa film: 2 dk 48 sn, sesli. Ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 2 min 48 s, with sound. Contains flashes and explosions. Press Esc to exit.' }), 'dim']
+          ];
+        }
         if (args.join(' ') !== 's3 ls') {
-          return [[L({ tr: "kullanım: aws s3 ls  ·  sanal sunucular için 'ec2'", en: "usage: aws s3 ls  ·  use 'ec2' for instances" }), 'warn']];
+          return [[L({ tr: "kullanım: aws s3 ls  ·  aws zifir start  ·  sanal sunucular için 'ec2'", en: "usage: aws s3 ls  ·  aws zifir start  ·  use 'ec2' for instances" }), 'warn']];
         }
         return [
           ['2025-09-14 21:04:11  callahan-portfolio-static', ''],
@@ -139,9 +147,9 @@
       desc: { tr: 'EC2 örneklerini gösterir (simülasyon)', en: 'shows EC2 instances (simulation)' },
       out: function () {
         return [
-          ['INSTANCE-ID            TYPE       STATE     AZ             ', 'head'],
-          ['i-0c4f1a9e7b2d36a15    t2.micro   running   eu-central-1a  ', ''],
-          ['i-07be52d0a91f4c8e2    t3.micro   stopped   eu-central-1b  ', 'dim'],
+          ['INSTANCE-ID            TYPE       STATE     AZ             NAME', 'head'],
+          ['i-0c4f1a9e7b2d36a15    t2.micro   running   eu-central-1a  callahan-web', ''],
+          ['i-07be52d0a91f4c8e2    t3.micro   stopped   eu-central-1b  zifir', 'dim'],
           [L({ tr: 'Güvenlik grubu: 22/tcp yalnızca yönetici IP · 443/tcp açık · IMDSv2 zorunlu', en: 'Security group: 22/tcp admin IP only · 443/tcp open · IMDSv2 enforced' }), 'ok'],
           SIM()
         ];
@@ -203,6 +211,10 @@
         return [['CAL › ' + (CX.cal ? CX.cal.answer(q) : '…'), hit ? 'info' : 'warn']];
       }
     },
+    zifir: {
+      desc: { tr: 'CAL vs ZİFİR kısa filmi (aws zifir start)', en: 'CAL vs ZİFİR short film (aws zifir start)' },
+      out: function () { return CMDS.aws.out(['zifir', 'start']); }
+    },
     hiz: {
       desc: { tr: 'güvenlik komutları yazma hızı testi', en: 'security command typing speed test' },
       out: null // özel mod
@@ -212,8 +224,8 @@
       out: null
     }
   };
-  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
-  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws s3 ls', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'zifir', 'hiz', 'clear'];
+  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws s3 ls', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
   var HIZ_POOL = [
     'nmap -sV -p 22,80,443 10.0.0.5',
@@ -235,6 +247,11 @@
   ];
   var HIZ_ROUNDS = 5;
   var HIZ_KEY = 'cx_hiz_best';
+
+  /** Film komutu mu? "aws zifir start" ya da kısaca "zifir" */
+  function isFilm(name, args) {
+    return name === 'zifir' || name === 'zifır' || (name === 'aws' && /^zifir( start)?$/i.test(args.join(' ')));
+  }
 
   /** Levenshtein mesafesi: doğruluk hesabı için */
   function lev(a, b) {
@@ -446,6 +463,26 @@
         return;
       }
       addOut(function () { return cmd.out(args); });
+      if (isFilm(name, args)) startFilm();
+    }
+
+    /* ---- CAL vs ZİFİR: satırlar okunacak kadar beklenir, sonra film başlar ---- */
+    var filmTimer = 0;
+    function startFilm() {
+      if (!CX.film || filmTimer || CX.film.active()) return;
+      filmTimer = setTimeout(function () {
+        filmTimer = 0;
+        CX.film.play({
+          onEnd: function (skipped) {
+            addOut(function () {
+              return [
+                [skipped ? L({ tr: 'CAL: Film durduruldu. Sistem kararlı.', en: 'CAL: Film stopped. System stable.' }) : L({ tr: 'CAL: Tehdit sonlandırıldı. Kayıp veri: 0.', en: 'CAL: Threat terminated. Data lost: 0.' }), 'ok'],
+                ['i-07be52d0a91f4c8e2 (zifir)   running -> stopped', 'dim']
+              ];
+            });
+          }
+        });
+      }, 3200);
     }
 
     function complete() {
@@ -497,7 +534,7 @@
 
     if (chips) {
       CHIPS.forEach(function (c) {
-        var b = CX.el('button', { type: 'button', class: c === 'hiz' ? 'hl' : '', text: c });
+        var b = CX.el('button', { type: 'button', class: c === 'hiz' || c === 'aws zifir start' ? 'hl' : '', text: c });
         b.addEventListener('click', CX.safe('term-chip', function () {
           if (hiz && c !== 'clear') { hizEnd(true); }
           run(c);
