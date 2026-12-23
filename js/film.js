@@ -1,6 +1,6 @@
 /* ==========================================================
-   CALLAHAN // film.js — CAL vs ULTRON: oynatıcı
-   Terminalde "aws ultron start" yazılınca çalışır, kendiliğinden başlamaz.
+   CALLAHAN // film.js — CAL vs ZİFİR: oynatıcı
+   Terminalde "aws zifir start" yazılınca çalışır, kendiliğinden başlamaz.
    - Sahneler ve replikler yalnızca film başlatılınca indirilir.
    - İlk 10 saniyede sayfanın gerçek parçaları kopup düşer; film bitince
      hepsi eski yerine döner ve satır içi stiller eski haline getirilir.
@@ -80,7 +80,7 @@
     var who = CX.el('b', {}), say = CX.el('span', {}), sub = CX.el('p', { class: 'film-sub' }, [who, say]);
     var bSnd = CX.el('button', { type: 'button', class: 'film-btn', 'aria-pressed': 'true', text: L({ tr: 'Ses açık', en: 'Sound on' }) });
     var bSkip = CX.el('button', { type: 'button', class: 'film-btn', text: L({ tr: 'Atla', en: 'Skip' }) + ' · Esc' });
-    var root = CX.el('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': L({ tr: 'CAL ve ULTRON kısa filmi', en: 'CAL vs ULTRON short film' }) }, [c2, cg, sub, CX.el('div', { class: 'film-ctl' }, [bSnd, bSkip])]);
+    var root = CX.el('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': L({ tr: 'CAL ve ZİFİR kısa filmi', en: 'CAL vs ZİFİR short film' }) }, [c2, cg, sub, CX.el('div', { class: 'film-ctl' }, [bSnd, bSkip])]);
     document.body.appendChild(root); document.documentElement.classList.add('film-on');
     var stage = CX.createFilmStage(c2, cg, { data: data, pick: L, calm: calm });
     var P = pieces(), focus = document.activeElement, raf = 0, dark = false, back = false, T = 0, last = 0, slow = 0, q = 1, line = null, idle = 0, ended = false;

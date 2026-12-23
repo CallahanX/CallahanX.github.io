@@ -182,7 +182,7 @@
       ['whoami', 'udea', 'cssavunma', 'amiral', 'baston', 'nmap', 'hiz'].forEach(function (c) {
         arr.push({ label: '$ ' + c, group: 'terminal', run: runCmd(c) });
       });
-      arr.push({ label: 'CAL vs ULTRON', group: 'aws', run: runCmd('aws ultron start') });
+      arr.push({ label: 'CAL vs ZİFİR', group: 'aws', run: runCmd('aws zifir start') });
       return arr;
     };
     var current = [];

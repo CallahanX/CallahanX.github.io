@@ -1,5 +1,5 @@
 /* ==========================================================
-   CALLAHAN // film-scenes.js — CAL vs ULTRON: sahneler
+   CALLAHAN // film-scenes.js — CAL vs ZİFİR: sahneler
    - Her kare yalnızca zamana (t) bağlı çizilir: ileri/geri sarılabilir,
      atlanan kare görüntüyü bozmaz.
    - Sahne 2D canvas'a çizilir; WebGL varsa parlama, renk kayması, şok
@@ -31,7 +31,7 @@
     return T[T.length - 1][1];
   }
 
-  /* ---------- ULTRON: üçgenin içindeki göz ----------
+  /* ---------- ZİFİR: üçgenin içindeki göz ----------
      Ne olduğu bilerek belirsiz: duman, yanan kenar, üçgen göz bebeği.
      Piksel başına WebGL'de çizilir; WebGL yoksa sade 2D hali kullanılır.
      u: güç, çatlak, zaman, gövde · k: yatay sıkışma, konuşma, kapak, kenar ilerlemesi · l: bakış */
@@ -76,7 +76,7 @@
         draw: function (px, u, k, l) { px = clamp(Math.round(px / 64) * 64, 128, 960); if (c.width !== px) { c.width = c.height = px; } x.viewport(0, 0, px, px); x.uniform4f(U, u[0], u[1], u[2], u[3]); x.uniform4f(K, k[0], k[1], k[2], k[3]); x.uniform2f(Lk, l[0], l[1]); x.drawArrays(x.TRIANGLES, 0, 3); return x.isContextLost() ? null : c; },
         kill: function () { var e = x.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
       };
-    } catch (e) { if (window.console) console.warn('[CX:film-ultron]', e); return null; }
+    } catch (e) { if (window.console) console.warn('[CX:film-zifir]', e); return null; }
   }
   // Üçgenin kopan parçaları
   var SH = []; (function () {
@@ -231,8 +231,8 @@
       g.globalAlpha = 1;
     }
 
-    /* ---------- ULTRON ---------- */
-    function ultron(t, x, y, S, o) {
+    /* ---------- ZİFİR ---------- */
+    function zifir(t, x, y, S, o) {
       var yaw = o.yaw || 0, asm = o.asm === undefined ? 1 : o.asm, sh = o.shatter || 0, pw = o.pow === undefined ? 1 : o.pow, tk = o.talk || 0, crack = o.crack || 0, i;
       var body = ss(0.35, 0.95, asm) * (1 - ss(0, 0.12, sh)), open = (o.eyes === undefined ? ss(0.8, 1, asm) : Math.min(1.12, o.eyes)) * (1 - ss(0, 0.1, sh)), sq = 0.55 + 0.45 * Math.cos(yaw * 1.1);
       if (!o.wide) open *= 1 - 0.96 * win(t % 6.7, 5.9, 6.12, 0.09, 0.09);      // tek, ağır göz kırpma
@@ -410,7 +410,7 @@
       }
       g.globalCompositeOperation = 'source-over';
     }
-    /** İHA sürüsü: ULTRON'dan CAL'a. Bir kısmını CAL yolda vurur, kalanı duvara çarpar. */
+    /** İHA sürüsü: ZİFİR'den CAL'a. Bir kısmını CAL yolda vurur, kalanı duvara çarpar. */
     function swarm(t, t0, t1, rate, fr, to, R, S) {
       var hits = [], fly = 2.1, dx = to[0] - fr[0], dy = to[1] - fr[1], len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
       for (var n = Math.max(0, Math.floor((t - fly - 0.6 - t0) * rate)); n <= (Math.min(t, t1) - t0) * rate; n++) {
@@ -457,15 +457,15 @@
       var al = ss(1, 9, t), i;
       g.fillStyle = 'rgba(3,4,6,' + (0.55 * ss(4, 10, t)).toFixed(3) + ')'; g.fillRect(-VW, -VH, VW * 2, VH * 2);
       glow(0, 0, VW * 0.75, AM, 0.34 * al * (0.7 + 0.3 * Math.sin(t * 5)));
-      // çatlaklardan bakan ULTRON
-      var ey = win(t, 6.2, 10.4, 0.8, 0.2); if (ey > 0) ultron(t, 0, 10, Math.min(VH * 0.34, VW * 0.3), { body: 0, pow: ey, eyes: ey, talk: talk('ULTRON', t), asm: 1, wide: 1 });
+      // çatlaklardan bakan ZİFİR
+      var ey = win(t, 6.2, 10.4, 0.8, 0.2); if (ey > 0) zifir(t, 0, 10, Math.min(VH * 0.34, VW * 0.3), { body: 0, pow: ey, eyes: ey, talk: talk('ZİFİR', t), asm: 1, wide: 1 });
       if (!calm) for (i = 0; i < 16; i++) { // yırtılma şeritleri
         var st = Math.floor(t * 9), h = rnd(i * 7 + st); if (h > al * 0.55) continue;
         var y = (rnd(i + st * 3) - 0.5) * VH; g.fillStyle = rgba([CY, RD, AM][i % 3], 0.14 + 0.2 * rnd(i + st)); g.fillRect((rnd(st + i * 5) - 0.6) * VW, y, VW * (0.2 + rnd(i) * 0.6), 2 + rnd(i + 2) * 16);
       }
       var M = L({
-        tr: ['callahan.exe yanıt vermiyor', 'ÇEKİRDEK PANİĞİ 0x07BE', 'index.html okunamadı', 'S3: erişim reddedildi', 'Yetkisiz süreç: ultron', 'css/style.css bozuldu', 'BELLEK TAŞTI', 'CAL bağlantısı kesiliyor', 'Yedekler siliniyor...', 'root erişimi alındı'],
-        en: ['callahan.exe is not responding', 'KERNEL PANIC 0x07BE', 'index.html unreadable', 'S3: access denied', 'Unauthorised process: ultron', 'css/style.css corrupted', 'OUT OF MEMORY', 'CAL link dropping', 'Deleting backups...', 'root access granted']
+        tr: ['callahan.exe yanıt vermiyor', 'ÇEKİRDEK PANİĞİ 0x07BE', 'index.html okunamadı', 'S3: erişim reddedildi', 'Yetkisiz süreç: zifir', 'css/style.css bozuldu', 'BELLEK TAŞTI', 'CAL bağlantısı kesiliyor', 'Yedekler siliniyor...', 'root erişimi alındı'],
+        en: ['callahan.exe is not responding', 'KERNEL PANIC 0x07BE', 'index.html unreadable', 'S3: access denied', 'Unauthorised process: zifir', 'css/style.css corrupted', 'OUT OF MEMORY', 'CAL link dropping', 'Deleting backups...', 'root access granted']
       });
       for (i = 0; i < 24; i++) {
         var ta = 2.4 + 6.4 * Math.pow(i / 24, 0.6), k = t - ta; if (k < 0) continue;
@@ -518,7 +518,7 @@
     function push(z, x, y, rot) { g.translate(x || 0, y || 0); g.scale(z, z); if (rot) g.rotate(rot); }
 
     function draw(t) {
-      var D = duo(), uT = talk('ULTRON', t), cT = talk('CAL', t), big = tall ? VW * 0.4 : 215, p, h;
+      var D = duo(), uT = talk('ZİFİR', t), cT = talk('CAL', t), big = tall ? VW * 0.4 : 215, p, h;
       fx = { ab: 0.0016, bl: 0.75, gl: 0, fl: 0, fd: 1, sh: [0.5, 0.5, 0, 0], bar: tall ? 0 : 0.075, gr: 0.05 }; shake = 0;
       function shock(t0, x, y, dur, str) { var a = (t - t0) / dur; if (a > 0 && a < 1) fx.sh = [0.5 + x / VW, 0.5 - y / VH, a * 1.25, str * (1 - a)]; }
       g.save();
@@ -531,12 +531,12 @@
         if (t > 12.6) text(m1.slice(0, nn) + ((t * 1.6) % 1 < 0.55 ? '▌' : ' '), 0, 0, 20, '150,162,180', ta);
         var sp = ss(17, 21.8, t); glow(0, 0, 14 + sp * 160 + uT * 60, AM, sp * 0.95); flare(0, 0, 60 + sp * VW * 0.4, AM, sp * 0.7); dust(t, AM, sp * 0.6, 70, 1); for (h = 0; h < 5; h++) { var wv = win(t, 17.6 + h * 0.75, 18.15 + h * 0.75, 0.12, 0.2); if (wv > 0) { glow((h % 2 ? 1 : -1) * VW * (0.12 + 0.07 * h), 30, 250, AM, wv * 0.5); wraith((h % 2 ? 1 : -1) * VW * (0.12 + 0.07 * h), 250, 430 - h * 20, h + 3, t, wv); } }
       }
-      else if (t < 42.6) {                                                        // ULTRON uyanır
+      else if (t < 42.6) {                                                        // ZİFİR uyanır
         var wa = ss(27.5, 32, t), cu = ss(34.2, 34.35, t); world(t, { c: AM, a: wa * (cu ? 0.75 : 1), z: t * 34, x: Math.sin(t * 0.12) * 60, y: -10 }); if (wa < 1) { g.globalAlpha = 1 - wa; black(); g.globalAlpha = 1; }
         debris(t, 0.6 * (1 - cu * 0.5) * (1 - ss(40.5, 42.5, t)), cu ? 7 : 14, 1.08); if (wa > 0) crowd(t, 16, wa * 0.75, { gap: 330, far: 900, w: 700 });
         p = ss(22, 30, t); fx.fl = 0.35 * (1 - ss(22, 22.6, t));
-        if (!cu) { push(1 + (t - 22) * 0.012); ultron(t, 0, tall ? -40 : -34, big * 0.86, { asm: p, yaw: 0.5 * Math.cos((t - 22) * 0.26), pitch: 0.06, talk: uT, pow: 0.55 + 0.45 * p, eyes: ss(22.6, 24, t) * (0.7 + uT * 0.3), wide: t < 29 }); }
-        else { push(1.55 + (t - 34) * 0.03, 0, tall ? 0 : 30, 0.03 * Math.sin(t * 0.4)); ultron(t, 0, tall ? 0 : -8, big, { yaw: -0.42 + (t - 34.3) * 0.045, pitch: 0.1, talk: uT }); shake = 3 * uT; }
+        if (!cu) { push(1 + (t - 22) * 0.012); zifir(t, 0, tall ? -40 : -34, big * 0.86, { asm: p, yaw: 0.5 * Math.cos((t - 22) * 0.26), pitch: 0.06, talk: uT, pow: 0.55 + 0.45 * p, eyes: ss(22.6, 24, t) * (0.7 + uT * 0.3), wide: t < 29 }); }
+        else { push(1.55 + (t - 34) * 0.03, 0, tall ? 0 : 30, 0.03 * Math.sin(t * 0.4)); zifir(t, 0, tall ? 0 : -8, big, { yaw: -0.42 + (t - 34.3) * 0.045, pitch: 0.1, talk: uT }); shake = 3 * uT; }
         dust(t, AM, 0.8, 90, 2); shock(34.6, 0, 0, 1.2, 0.03); fx.fd = 1 - ss(41, 42.4, t) * 0.75;
       }
       else if (t < 57.2) {                                                        // CAL geri döner
@@ -548,17 +548,17 @@
         dust(t, CY, 0.7 * ss(46, 50, t), 90, 1.4); shock(49.1, 0, 0, 1.3, 0.055); fx.fl = 0.4 * win(t, 49.05, 49.9, 0.08, 0.7); fx.fd = 1 - ss(56.8, 57.2, t) * 0.6;
       }
       else if (t < 72) {                                                          // yüzleşme
-        if (t < 61.8) { world(t, { c: AM, z: t * 30, x: -60, y: 0 }); crowd(t, 46, 1, { gap: 150, come: ss(57.6, 60.6, t), w: 820 }); push(1.12 + (t - 57) * 0.02); ultron(t, 0, tall ? 0 : -30, big * 0.92, { yaw: 0.34 - (t - 57) * 0.05, pitch: 0.12, talk: uT }); dust(t, AM, 0.8, 80, 3); }
+        if (t < 61.8) { world(t, { c: AM, z: t * 30, x: -60, y: 0 }); crowd(t, 46, 1, { gap: 150, come: ss(57.6, 60.6, t), w: 820 }); push(1.12 + (t - 57) * 0.02); zifir(t, 0, tall ? 0 : -30, big * 0.92, { yaw: 0.34 - (t - 57) * 0.05, pitch: 0.12, talk: uT }); dust(t, AM, 0.8, 80, 3); }
         else if (t < 67.6) { world(t, { c: CY, z: t * 16, x: 80, y: 20 }); push(1.1 + (t - 62) * 0.03, tall ? 0 : -40, 0, -0.02); cal(t, 0, -12, tall ? VW * 0.32 : 190, { talk: cT, look: [0.55 + 0.1 * noise(t), -0.12] }); dust(t, CY, 0.8, 80, 1); }
-        else if (t < 70.4) { black(); push(2.5 + (t - 67.6) * 0.12, 0, tall ? 60 : 50); ultron(t, 0, 0, big, { yaw: 0.06, pitch: 0.14, talk: uT, body: 0 }); dust(t, AM, 0.6, 40, 3); fx.ab = 0.004; }
-        else { p = ss(70.4, 72, t); world(t, { c: AM, z: t * 30 }); glow(-VW * 0.5, 0, VW * 0.5, CY, 0.3); push(1 + p * 0.05); ultron(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.08 }); cal(t, D.c[0], D.c[1], D.R, { look: tall ? [0, -0.8] : [0.85, -0.1], spin: 1 + p * 4 }); }
+        else if (t < 70.4) { black(); push(2.5 + (t - 67.6) * 0.12, 0, tall ? 60 : 50); zifir(t, 0, 0, big, { yaw: 0.06, pitch: 0.14, talk: uT, body: 0 }); dust(t, AM, 0.6, 40, 3); fx.ab = 0.004; }
+        else { p = ss(70.4, 72, t); world(t, { c: AM, z: t * 30 }); glow(-VW * 0.5, 0, VW * 0.5, CY, 0.3); push(1 + p * 0.05); zifir(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.08 }); cal(t, D.c[0], D.c[1], D.R, { look: tall ? [0, -0.8] : [0.85, -0.1], spin: 1 + p * 4 }); }
         fx.fl = 0.18 * (1 - ss(57.2, 57.7, t));
       }
       else if (t < 96) battle1(t, D, uT, cT, big, shock);
       else if (t < 112) {                                                         // yenilgi
         var bk = t - 96;
-        if (t < 100.6) { world(t, { c: AM, z: 2200 + bk * 40, a: 0.8 }); var fallK = out3(bk / 4); push(1 + bk * 0.03); ultron(t, D.u[0], D.u[1], D.S * 1.05, { yaw: tall ? 0 : -0.6, pitch: 0.1 }); cal(t, D.c[0] - fallK * 40, D.c[1] + fallK * (tall ? 60 : 105), D.R, { dmg: ss(0, 0.6, bk), pow: 1 - 0.72 * fallK, open: 1 - 0.55 * fallK, look: [-0.3, 0.5] }); shield(t, D.c[0], D.c[1], D.R * 1.75, 1, bk * 0.42, [], 1); boom(D.c[0] + 60, D.c[1], 250, bk, 1.6, AM, 5); fx.fl = 0.8 * (1 - ss(96, 96.8, t)); shock(96, D.c[0], D.c[1], 1.8, 0.1); shake = 24 * (1 - ss(96, 98.6, t)); }
-        else { var pz = t - 100.6; world(t, { c: AM, z: 2400 + pz * 14, a: 0.6, y: 60, led: 0.6 }); crowd(t, 40, 1, { gap: 40, far: 1100, w: 780, y: 60, come: ss(100.6, 106, t) }); push(1 + pz * 0.012); ultron(t, tall ? 0 : VW * 0.1, tall ? -VH * 0.16 : -58, big * 0.98, { yaw: -0.3 + 0.1 * Math.sin(t * 0.5), pitch: 0.24, talk: uT }); cal(t, tall ? -VW * 0.12 : -VW * 0.29, tall ? VH * 0.27 : 150, tall ? VW * 0.12 : 62, { dmg: 1, pow: 0.24 + 0.12 * noise(t * 5), open: 0.42 + 0.06 * noise(t * 2), spin: 0.25, look: [0.6, -0.5] }); text(L({ tr: 'CAL ÇEKİRDEK: %3', en: 'CAL CORE: 3%' }), tall ? -VW * 0.12 : -VW * 0.29, tall ? VH * 0.27 + VW * 0.17 : 246, 13, RD, 0.5 + 0.4 * Math.sin(t * 4)); dust(t, AM, 0.9, 80, 2); shake = uT * 3; }
+        if (t < 100.6) { world(t, { c: AM, z: 2200 + bk * 40, a: 0.8 }); var fallK = out3(bk / 4); push(1 + bk * 0.03); zifir(t, D.u[0], D.u[1], D.S * 1.05, { yaw: tall ? 0 : -0.6, pitch: 0.1 }); cal(t, D.c[0] - fallK * 40, D.c[1] + fallK * (tall ? 60 : 105), D.R, { dmg: ss(0, 0.6, bk), pow: 1 - 0.72 * fallK, open: 1 - 0.55 * fallK, look: [-0.3, 0.5] }); shield(t, D.c[0], D.c[1], D.R * 1.75, 1, bk * 0.42, [], 1); boom(D.c[0] + 60, D.c[1], 250, bk, 1.6, AM, 5); fx.fl = 0.8 * (1 - ss(96, 96.8, t)); shock(96, D.c[0], D.c[1], 1.8, 0.1); shake = 24 * (1 - ss(96, 98.6, t)); }
+        else { var pz = t - 100.6; world(t, { c: AM, z: 2400 + pz * 14, a: 0.6, y: 60, led: 0.6 }); crowd(t, 40, 1, { gap: 40, far: 1100, w: 780, y: 60, come: ss(100.6, 106, t) }); push(1 + pz * 0.012); zifir(t, tall ? 0 : VW * 0.1, tall ? -VH * 0.16 : -58, big * 0.98, { yaw: -0.3 + 0.1 * Math.sin(t * 0.5), pitch: 0.24, talk: uT }); cal(t, tall ? -VW * 0.12 : -VW * 0.29, tall ? VH * 0.27 : 150, tall ? VW * 0.12 : 62, { dmg: 1, pow: 0.24 + 0.12 * noise(t * 5), open: 0.42 + 0.06 * noise(t * 2), spin: 0.25, look: [0.6, -0.5] }); text(L({ tr: 'CAL ÇEKİRDEK: %3', en: 'CAL CORE: 3%' }), tall ? -VW * 0.12 : -VW * 0.29, tall ? VH * 0.27 + VW * 0.17 : 246, 13, RD, 0.5 + 0.4 * Math.sin(t * 4)); dust(t, AM, 0.9, 80, 2); shake = uT * 3; }
       }
       else if (t < 126) {                                                         // kablodan koda
         p = ss(116.4, 121.4, t); var cg = ss(121.6, 125.8, t), R2 = tall ? VW * 0.26 : 142, ey = tall ? -VH * 0.08 : -52, pwr = 0.28 + 0.3 * ss(112.6, 115, t) + 0.42 * p;
@@ -570,7 +570,7 @@
       else if (t < 138) battle2(t, D, uT, cT, big, shock);
       else if (t < 148) {                                                         // son
         black(); var sk = t - 138; burst(t, 138, 0, -10, CY, 420, Math.max(VW, VH) * 0.62); push(1 + sk * 0.018);
-        ultron(t, 0, -20, big * 0.95, { shatter: 0.05 + (1 - Math.exp(-sk * 0.55)) * 1.75, body: 0, yaw: 0.1 + sk * 0.02, pow: 1 - ss(0, 5, sk) * 0.8, eyes: 0 });
+        zifir(t, 0, -20, big * 0.95, { shatter: 0.05 + (1 - Math.exp(-sk * 0.55)) * 1.75, body: 0, yaw: 0.1 + sk * 0.02, pow: 1 - ss(0, 5, sk) * 0.8, eyes: 0 });
         var le = win(t, 141.4, 146.6, 0.6, 1.4) * (0.75 + 0.25 * noise(t * 7) + uT * 0.4); glow(34, -30, 46, AM, le); flare(34, -30, 170, AM, le); dust(t, CY, 0.7 * ss(141, 145, t), 100, 1);
         fx.fl = 1 - ss(138, 139.3, t); shock(138, 0, 0, 2, 0.12); shake = 26 * (1 - ss(138, 140.4, t)); fx.ab = 0.0016 + 0.012 * (1 - ss(138, 140.5, t)); fx.fd = 1 - 0.7 * ss(146.4, 148, t);
       }
@@ -580,9 +580,9 @@
         g.save(); g.translate(0, ny); nameForm(t, ss(148.4, 153.4, t), 1); g.restore(); dust(t, CY, 0.8, 90, 1.2); fx.fd = ss(148, 149, t) * (1 - ss(157, 157.6, t));
       }
       else {                                                                      // jenerik
-        black(); p = out3((t - 157.8) / 1.2); var za = win(t, 157.7, 164.2, 0.3, 0.8), zs = Math.min(1, VW / 1000), ls = lerp(90, 0, p); glow(-VW * 0.2, 0, VW * 0.36, CY, 0.26 * za); glow(VW * 0.2, 0, VW * 0.36, AM, 0.26 * za); push(zs * (1 + (t - 158) * 0.012), -34 * zs);
+        black(); p = out3((t - 157.8) / 1.2); var za = win(t, 157.7, 164.2, 0.3, 0.8), zs = Math.min(1, VW / 1000), ls = lerp(90, 0, p); glow(-VW * 0.2, 0, VW * 0.36, CY, 0.26 * za); glow(VW * 0.2, 0, VW * 0.36, AM, 0.26 * za); push(zs * (1 + (t - 158) * 0.012), 41 * zs);
         text('CAL', -150 - ls, -12, 128, WH, za, SANS, 'right', 700);
-        g.globalAlpha = 1; text('vs', -96, 14, 40, RD, za, MONO, 'center', 700); text('ULTRON', -42 + ls, -12, 128, AM, za, SANS, 'left', 700); flare(0, 62, 520 * p, CY, za); text(L({ tr: 'kablodan koda · callahan.exe', en: 'from cable to code · callahan.exe' }), 34, 100, 19, '160,174,192', za * ss(159, 160, t)); fx.fl = 0.3 * (1 - ss(157.7, 158.3, t)); shock(157.8, 0, 0, 1.1, 0.04);
+        g.globalAlpha = 1; text('vs', -96, 14, 40, RD, za, MONO, 'center', 700); text('ZİFİR', -42 + ls, -12, 128, AM, za, SANS, 'left', 700); flare(0, 62, 520 * p, CY, za); text(L({ tr: 'kablodan koda · callahan.exe', en: 'from cable to code · callahan.exe' }), -41, 100, 19, '160,174,192', za * ss(159, 160, t)); fx.fl = 0.3 * (1 - ss(157.7, 158.3, t)); shock(157.8, 0, 0, 1.1, 0.04);
         var lb = win(t, 164.3, 166, 0.25, 0.6); glow(0, 0, 36, AM, lb); flare(0, 0, 160, AM, lb); line([[0, -62], [54, 31], [-54, 31], [0, -62]], AM, 1.6, lb); line([[-34, 0], [0, -17], [34, 0], [0, 13], [-34, 0]], AM, 1.2, lb); // hâlâ orada
       }
       g.restore();
@@ -591,16 +591,16 @@
 
     function battle1(t, D, uT, cT, big, shock) {
       var bt = (t * 2) % 1, kick = Math.exp(-bt * 5), h, hits; fx.ab = 0.002 + kick * 0.002;
-      if (t < 74.6) { var k = t - 72; world(t, { c: AM, z: t * 90, a: 1 }); push(1.25 + k * 0.05); ultron(t, 0, tall ? 0 : -20, big * 0.9, { yaw: 0.25 - k * 0.16, pitch: 0.12, eyes: 1.12, wide: 1 }); for (h = 0; h < 44; h++) { var q = (k * (0.42 + rnd(h) * 0.5) + rnd(h + 1) * 0.5) - 0.4; if (q < 0) continue; var an = (h % 2 ? 0 : Math.PI) + (rnd(h + 2) - 0.5) * 1.5, d = 120 + q * q * VW * 1.1, hh = 120 + q * q * 1500; wraith(Math.cos(an) * d, Math.sin(an) * d * 0.45 + hh * 0.42, hh, h + 1, t, sat(q * 5) * (1 - ss(0.75, 0.95, q))); } shake = 7; fx.fl = 0.45 * (1 - ss(72, 72.5, t)); shock(72, 0, 0, 1.1, 0.05); }
+      if (t < 74.6) { var k = t - 72; world(t, { c: AM, z: t * 90, a: 1 }); push(1.25 + k * 0.05); zifir(t, 0, tall ? 0 : -20, big * 0.9, { yaw: 0.25 - k * 0.16, pitch: 0.12, eyes: 1.12, wide: 1 }); for (h = 0; h < 44; h++) { var q = (k * (0.42 + rnd(h) * 0.5) + rnd(h + 1) * 0.5) - 0.4; if (q < 0) continue; var an = (h % 2 ? 0 : Math.PI) + (rnd(h + 2) - 0.5) * 1.5, d = 120 + q * q * VW * 1.1, hh = 120 + q * q * 1500; wraith(Math.cos(an) * d, Math.sin(an) * d * 0.45 + hh * 0.42, hh, h + 1, t, sat(q * 5) * (1 - ss(0.75, 0.95, q))); } shake = 7; fx.fl = 0.45 * (1 - ss(72, 72.5, t)); shock(72, 0, 0, 1.1, 0.05); }
       else if (t < 79.4 || t >= 90.8) {
         var late = t >= 90.8, up = late ? 1 : ss(77.2, 78.4, t); world(t, { c: late ? AM : CY, z: t * 60, x: Math.sin(t * 0.5) * 70 });
         push(late ? 1.04 + (t - 90.8) * 0.02 : 1.02, 0, 0, Math.sin(t * 0.6) * 0.014);
-        ultron(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.08, talk: uT, crack: 0 }); hits = swarm(t, 74, 95.4, late ? 34 : 24, D.u, D.c, D.R * 1.75, 74);
+        zifir(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.08, talk: uT, crack: 0 }); hits = swarm(t, 74, 95.4, late ? 34 : 24, D.u, D.c, D.R * 1.75, 74);
         if (late) { var wb = ss(91.4, 92.2, t), uy = D.u[1]; beam(D.u[0] - (tall ? 0 : D.S * 0.12), uy, D.c[0] + (tall ? 0 : D.R * 1.7), D.c[1] - (tall ? D.R * 1.7 : 0), 13 + wb * 15, AM, wb, t); hits.push([D.c[0] + (tall ? 0 : D.R * 1.7), D.c[1] - (tall ? D.R * 1.7 : 0), (t * 2.2 % 1) * 0.45]); glow(D.c[0] + (tall ? 0 : D.R * 1.7), D.c[1] - (tall ? D.R * 1.7 : 0), 150, AM, wb); shake = 5 + wb * 9; }
         cal(t, D.c[0], D.c[1], D.R, { talk: cT, look: tall ? [0, -0.8] : [0.85, -0.1], spin: 3 }); shield(t, D.c[0], D.c[1], D.R * 1.75, up, 0, hits, late ? ss(91.5, 96, t) : 0); shake = Math.max(shake, 3 + kick * 3); shock(77.6, D.c[0], D.c[1], 1, 0.04);
       }
       else if (t < 83.6) { black(); push(1, 0, 0, (t - 79.4) * 0.09); tunnel(t, t < 81.5 ? CY : AM, 1, 0.55); if (t >= 81.2) glow(0, 0, 260 * ss(81.2, 83.6, t), AM, 1); shake = 6; fx.ab = 0.006; fx.fl = 0.3 * (1 - ss(79.4, 79.9, t)); g.rotate(-(t - 79.4) * 0.09); for (h = 0; h < 4; h++) { var ta = 79.8 + h * 0.85, a = win(t, ta, ta + 0.8, 0.12, 0.2); hud(t, (rnd(h + 3) - 0.5) * VW * 0.5, (rnd(h + 5) - 0.5) * VH * 0.4, 34, ['SYN FLOOD', 'SPOOF', 'ROOTKIT', 'PID 0x07BE'][h], a); } }
-      else if (t < 87.4) { world(t, { c: AM, z: t * 80, x: -90 }); crowd(t, 34, 1, { gap: 200, w: 760 }); push(1.5 + (t - 83.6) * 0.05, 0, tall ? 0 : 24, -0.03); ultron(t, 0, tall ? 0 : -10, big * 0.98, { yaw: 0.5 - (t - 83.6) * 0.09, pitch: 0.1, talk: uT, eyes: 1.08, wide: 1 }); hitsRain(t, AM); shake = 4 + kick * 4; }
+      else if (t < 87.4) { world(t, { c: AM, z: t * 80, x: -90 }); crowd(t, 34, 1, { gap: 200, w: 760 }); push(1.5 + (t - 83.6) * 0.05, 0, tall ? 0 : 24, -0.03); zifir(t, 0, tall ? 0 : -10, big * 0.98, { yaw: 0.5 - (t - 83.6) * 0.09, pitch: 0.1, talk: uT, eyes: 1.08, wide: 1 }); hitsRain(t, AM); shake = 4 + kick * 4; }
       else { world(t, { c: CY, z: t * 70, x: 60 }); push(1.12 + (t - 87.4) * 0.03, tall ? 0 : -60, 0, 0.02); var fake = swarm(t, 86, 95, 20, [VW * 0.75, -160], [0, 0], tall ? VW * 0.44 : 290, 105); cal(t, 0, 0, tall ? VW * 0.27 : 160, { talk: cT, look: [0.8 + 0.15 * noise(t * 5), -0.25 + 0.3 * noise(t * 4 + 9)], spin: 4 }); shield(t, 0, 0, tall ? VW * 0.44 : 290, 1, 0, fake, 0.12); for (h = 0; h < 4; h++) { var tb = 87.7 + h * 0.72, b = win(t, tb, tb + 1, 0.1, 0.25); hud(t, VW * (0.2 + 0.07 * h) * (tall ? 0.6 : 1), -150 + rnd(h + 14) * 230, 26, ['DROP', 'RST', 'QUARANTINE', 'READ 100%'][h], b); } shake = 4 + kick * 4; }
       if (t > 74.6) fx.fl = Math.max(fx.fl, 0.22 * (1 - Math.min(1, Math.min.apply(null, [74.6, 83.6, 87.4, 90.8].map(function (x) { return t >= x ? (t - x) / 0.35 : 1; })))));
     }
@@ -608,13 +608,13 @@
 
     function battle2(t, D, uT, cT, big, shock) {
       var k = t - 126, bt = (t * 2) % 1, kick = Math.exp(-bt * 5), h;
-      // çarpışma noktası: önce ULTRON iter, sonra CAL bastırır
+      // çarpışma noktası: önce ZİFİR iter, sonra CAL bastırır
       var m = lerp(0.5, 0.36, ss(126.5, 128.6, t)); m = lerp(m, 0.6, ss(131.6, 133.6, t)); m = lerp(m, 0.93, ss(135.8, 137.8, t));
-      if ((t >= 128.8 && t < 131.6)) { world(t, { c: AM, z: t * 60 }); push(1.6 + (t - 128.8) * 0.08, 0, tall ? 0 : 24, 0.04); glow(-VW * 0.4, 60, VW * 0.5, CY, 0.8); ultron(t, 0, tall ? 0 : -10, big, { yaw: -0.4 + 0.03 * noise(t * 9), pitch: 0.02, talk: uT, crack: ss(129, 131.6, t) * 0.9, eyes: 1.1, wide: 1 }); hitsRain(t, CY); shake = 9; fx.ab = 0.005; return; }
-      if (t >= 132.8 && t < 135.6) { black(); world(t, { c: CY, z: t * 60 }); push(1.25 + (t - 132.8) * 0.12); cal(t, 0, 0, tall ? VW * 0.33 : 200, { charge: 1, talk: cT, look: [0.3, 0], spin: 5 }); var ra = win(t, 133.2, 135.5, 0.3, 0.2); g.strokeStyle = rgba(CY, ra); g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 330 - ss(133, 134.6, t) * 90, 0, TAU); g.stroke(); text('ROOT CAUSE: PID 0x07BE · ultron', 0, tall ? -VW * 0.5 : -238, 17, CY, ra, MONO, 'center', 700); text('kill -9', 0, tall ? VW * 0.5 : 236, 21, RD, win(t, 134.4, 135.6, 0.15, 0.1), MONO, 'center', 700); shake = 6; fx.ab = 0.004; return; }
+      if ((t >= 128.8 && t < 131.6)) { world(t, { c: AM, z: t * 60 }); push(1.6 + (t - 128.8) * 0.08, 0, tall ? 0 : 24, 0.04); glow(-VW * 0.4, 60, VW * 0.5, CY, 0.8); zifir(t, 0, tall ? 0 : -10, big, { yaw: -0.4 + 0.03 * noise(t * 9), pitch: 0.02, talk: uT, crack: ss(129, 131.6, t) * 0.9, eyes: 1.1, wide: 1 }); hitsRain(t, CY); shake = 9; fx.ab = 0.005; return; }
+      if (t >= 132.8 && t < 135.6) { black(); world(t, { c: CY, z: t * 60 }); push(1.25 + (t - 132.8) * 0.12); cal(t, 0, 0, tall ? VW * 0.33 : 200, { charge: 1, talk: cT, look: [0.3, 0], spin: 5 }); var ra = win(t, 133.2, 135.5, 0.3, 0.2); g.strokeStyle = rgba(CY, ra); g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 330 - ss(133, 134.6, t) * 90, 0, TAU); g.stroke(); text('ROOT CAUSE: PID 0x07BE · zifir', 0, tall ? -VW * 0.5 : -238, 17, CY, ra, MONO, 'center', 700); text('kill -9', 0, tall ? VW * 0.5 : 236, 21, RD, win(t, 134.4, 135.6, 0.15, 0.1), MONO, 'center', 700); shake = 6; fx.ab = 0.004; return; }
       world(t, { c: m > 0.5 ? CY : AM, z: t * 60, x: Math.sin(t * 0.4) * 50 }); push(1.03 + ss(135.6, 138, t) * 0.2, 0, 0, Math.sin(t * 0.7) * 0.016);
       var ux = D.u[0] - (tall ? 0 : D.S * 0.12), uy = D.u[1], cx = D.c[0], cy = D.c[1], mx = lerp(cx, ux, m), my = lerp(cy, uy, m), on = ss(126, 126.35, t);
-      ultron(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.04, talk: uT, crack: ss(135, 138, t), eyes: 1.1, wide: 1 }); cal(t, cx, cy, D.R, { charge: 1, talk: cT, look: tall ? [0, -0.6] : [0.7, 0], spin: 5 });
+      zifir(t, D.u[0], D.u[1], D.S, { yaw: tall ? 0 : -0.62, pitch: 0.04, talk: uT, crack: ss(135, 138, t), eyes: 1.1, wide: 1 }); cal(t, cx, cy, D.R, { charge: 1, talk: cT, look: tall ? [0, -0.6] : [0.7, 0], spin: 5 });
       beam(ux, uy, mx, my, 22, AM, on, t); beam(cx, cy, mx, my, 26, CY, on, t); glow(mx, my, 230 + 40 * noise(t * 8), WH, 0.55 * on); glow(mx, my, 330, CY, 0.5 * on); glow(mx, my, 260, AM, 0.5 * on);
       for (h = 0; h < 7; h++) { var a = rnd(h + Math.floor(t * 12)) * TAU; bolt(mx, my, mx + Math.cos(a) * 210, my + Math.sin(a) * 190, 90, h + Math.floor(t * 12) * 5, 1.5, h % 2 ? CY : AM, on); }
       g.globalCompositeOperation = 'lighter'; for (h = 0; h < 90; h++) { var q = (t * (0.8 + rnd(h)) + rnd(h + 1)) % 1, an = rnd(h + 2) * TAU, r = q * 330; g.fillStyle = rgba(h % 2 ? CY : AM, (1 - q) * on); g.fillRect(mx + Math.cos(an) * r, my + Math.sin(an) * r * 0.8 + q * q * 60, 3, 3); } g.globalCompositeOperation = 'source-over';
