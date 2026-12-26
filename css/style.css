@@ -490,6 +490,39 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 html.drawer-lock { overflow: hidden; }
 
 /* ---------- 15 · VİTRİN CANLI ROZET ---------- */
+.shot-cap { margin: 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.showcase-idea .shot-main img { object-fit: contain; }
+
+/* GRID proje sayfaları (grid-projesi.html) */
+.page-hero .flag-ribbon { margin-bottom: 14px; }
+.gp { padding-bottom: clamp(72px, 10vw, 120px); }
+.gp-nav { border-radius: 8px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.gp-nav .method-step { color: var(--text); }
+.gp-nav .method-step[aria-current] { background: var(--surface-2); }
+.gp-nav .method-step[aria-current] .n { color: var(--red); }
+.gp-nav .method-step[aria-current]::after { transform: scaleX(1); }
+.gp-page { padding-top: clamp(36px, 5vw, 56px); }
+.gp-page .sec-title:focus { outline: none; }
+.gp-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.gp-split .mini-list { margin: 0; padding: 0; list-style: none; }
+.gp-text p { color: #cfd3da; max-width: 68ch; }
+.gp-text h3 { font-size: 20px; margin: 28px 0 12px; }
+.gp-table { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.gp-table .ds-table { font-size: 14.5px; }
+.gp-table .ds-table th { color: var(--muted); width: 50%; }
+.gp-table .ds-table td:first-child { color: var(--muted); }
+.gp-table tr:last-child td { border-bottom: 0; }
+.gp-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 14px; }
+.gp-list ul { margin: 0; padding: 0; list-style: none; }
+.gp-list li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+.gp-list li:last-child { border-bottom: 0; }
+.gp-gap { margin-top: 24px; }
+.gp-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+@media (max-width: 920px) {
+  .gp-split { grid-template-columns: 1fr; }
+  .gp-shots { max-width: 280px; }
+}
+
 a.shot-main { color: inherit; transition: border-color .2s; }
 a.shot-main:hover { border-color: var(--red); }
 a.shot-main img { transition: transform .5s var(--ease); }

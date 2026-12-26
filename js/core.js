@@ -173,13 +173,14 @@
         { label: t('pal.edu'), group: t('pal.g.page'), run: function () { location.href = 'egitim.html'; } },
         { label: t('pal.article'), group: t('pal.g.page'), run: function () { location.href = 'makale.html'; } },
         { label: t('pal.amiral'), group: t('pal.g.page'), run: function () { location.href = 'amiral.html'; } },
+        { label: t('pal.grid'), group: t('pal.g.page'), run: function () { location.href = 'grid-projesi.html'; } },
         { label: t('pal.legal'), group: t('pal.g.page'), run: function () { location.href = 'yasal.html'; } },
         { label: t('cal.ask'), group: 'CAL', run: function () { if (onHome && CX.cal && CX.cal.open) setTimeout(CX.cal.open, 30); else location.href = 'index.html#hero'; } },
         { label: t('pal.lang'), group: t('pal.g.pref'), run: function () { if (CX.i18n) CX.i18n.toggle(); } },
         { label: 'GitHub', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.github, '_blank', 'noopener,noreferrer'); } },
         { label: 'LinkedIn', group: t('pal.g.ext'), run: function () { window.open(CX.data.links.linkedin, '_blank', 'noopener,noreferrer'); } }
       ];
-      ['whoami', 'udea', 'cssavunma', 'amiral', 'baston', 'nmap', 'hiz'].forEach(function (c) {
+      ['whoami', 'udea', 'cssavunma', 'amiral', 'grid', 'baston', 'nmap', 'hiz'].forEach(function (c) {
         arr.push({ label: '$ ' + c, group: 'terminal', run: runCmd(c) });
       });
       arr.push({ label: 'CAL vs ZİFİR', group: 'aws', run: runCmd('aws zifir start') });
