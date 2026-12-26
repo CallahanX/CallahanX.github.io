@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://calllahan-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="GRID: geliştirme aşamasında, online otomobil fuarı ve araç oylama platformu girişim fikri." data-i18n-attr="content:gp.desc">
+  <meta name="theme-color" content="#07080a">
+  <meta property="og:title" content="Doğukan Özkan // callahan.exe">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307080a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e5233a' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="gp.docTitle">GRID · Girişim Fikri · Doğukan Özkan // callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261226a">
+  <script src="js/warp.js?v=20261220f"></script>
+</head>
+<body>
+  <canvas id="code-rain" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" class="active" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="gp-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <a href="index.html#grid" data-i18n="nav.proj">Projeler</a> / <span>GRID</span></nav>
+        <span class="flag-ribbon" data-i18n="proj.grid.kicker">Girişim Fikri</span>
+        <h1 id="gp-title">GRID</h1>
+        <p data-i18n="gp.63">Online otomobil fuarı ve araç oylama platformu.</p>
+        <span class="status dev" data-i18n="proj.grid.status">Geliştirme Aşamasında · Henüz Aktif Değil</span>
+      </div>
+    </section>
+
+    <div class="wrap gp" id="gp">
+        <nav class="method-steps gp-nav" id="gp-nav" aria-label="GRID proje sayfaları" data-i18n-attr="aria-label:gp.nav">
+          <a class="method-step" href="#fikir" aria-current="true"><span class="n">01</span><span class="t" data-i18n="gp.59">Fikir</span></a>
+          <a class="method-step" href="#amac"><span class="n">02</span><span class="t" data-i18n="gp.60">Amaç</span></a>
+          <a class="method-step" href="#nasil-calisir"><span class="n">03</span><span class="t" data-i18n="gp.61">Nasıl Çalışır</span></a>
+          <a class="method-step" href="#durum"><span class="n">04</span><span class="t" data-i18n="gp.62">Durum</span></a>
+        </nav>
+        <section class="gp-page" id="fikir" aria-labelledby="fikir-title">
+          <header class="sec-head">
+            <span class="sec-idx">01</span>
+            <h2 class="sec-title" id="fikir-title" tabindex="-1" data-i18n="gp.11">Fikir</h2>
+            <p class="sec-lead" data-i18n="gp.12">GRID, araçların satılmadığı, sergilendiği bir online otomobil fuarı fikridir.</p>
+          </header>
+          <div class="gp-split">
+            <div class="gp-text">
+              <p data-i18n="gp.13">Araç sahibi arabasını fotoğrafları, yapılan modifikasyonları ve hikâyesiyle kendi garajında sergiler. Ziyaretçiler sergileri gezer ve iki araç arasında oy verir. Oylar semt, kategori ve model sıralamalarını oluşturur.</p>
+              <p data-i18n="gp.14">Ad, yarış pistindeki başlangıç dizilişinden geliyor: starting grid. Sıralama ve rekabet fikrini tek kelimede anlatıyor.</p>
+              <h3 data-i18n="gp.15">Neden ilan değil, sergi?</h3>
+              <div class="gp-table"><table class="ds-table"><thead><tr><th scope="col" data-i18n="gp.01">Alım satım sitesinde</th><th scope="col" data-i18n="gp.02">GRID'de</th></tr></thead><tbody><tr><td data-i18n="gp.03">İlan</td><td data-i18n="gp.04">Sergi</td></tr><tr><td data-i18n="gp.05">Satıcı</td><td data-i18n="gp.06">Garaj (araç sahibi)</td></tr><tr><td data-i18n="gp.07">Fiyat, kilometre, takas</td><td data-i18n="gp.08">Modifikasyon listesi, araç hikâyesi, puan</td></tr><tr><td data-i18n="gp.09">Öne çıkan ilanlar</td><td data-i18n="gp.10">Grid sıralaması: P1, P2, P3</td></tr></tbody></table></div>
+            </div>
+            <div class="gp-shots"><img src="img/grid-2.jpg" width="390" height="844" loading="lazy" decoding="async" alt="GRID telefon ana ekranı" data-i18n-attr="alt:gp.16"></div>
+          </div>
+          <div class="gp-foot"><a class="btn btn-sm" href="#amac"><span data-i18n="gp.17">Amaç</span><span aria-hidden="true">→</span></a></div>
+        </section>
+        <section class="gp-page" id="amac" aria-labelledby="amac-title">
+          <header class="sec-head">
+            <span class="sec-idx">02</span>
+            <h2 class="sec-title" id="amac-title" tabindex="-1" data-i18n="gp.18">Amaç</h2>
+            <p class="sec-lead" data-i18n="gp.19">Araç sahiplerinin emeğine düzenli bir vitrin ve adil bir rekabet alanı sunmak.</p>
+          </header>
+          <div class="cert-grid">
+            <article class="card cert">
+              <h3 data-i18n="gp.20">Emeği görünür kılmak</h3>
+              <p data-i18n="gp.21">Bir araca verilen emek sosyal medya akışında hızla kayboluyor. GRID ona kalıcı ve düzenli bir sayfa vermeyi amaçlıyor.</p>
+            </article>
+            <article class="card cert">
+              <h3 data-i18n="gp.22">Adil rekabet</h3>
+              <p data-i18n="gp.23">Araçlar mümkün olduğunca aynı model, kategori veya bölgeden rakiplerle eşleşir. Amaç, en çok takipçisi olanın değil, beğenilen aracın öne çıkması.</p>
+            </article>
+            <article class="card cert">
+              <h3 data-i18n="gp.24">Alışıldık ve sade kullanım</h3>
+              <p data-i18n="gp.25">Marka, seri, model ve ilçe, semt ağacıyla ilk girişte anlaşılan, telefonda rahat kullanılan bir arayüz.</p>
+            </article>
+            <article class="card cert">
+              <h3 data-i18n="gp.26">Güven ve gizlilik</h3>
+              <p data-i18n="gp.27">Plaka gizleme aracı, yayın öncesi moderatör onayı ve her sergide sorun bildirme seçeneği.</p>
+            </article>
+            <article class="card cert">
+              <h3 data-i18n="gp.28">Yerelden başlamak</h3>
+              <p data-i18n="gp.29">Pilot bölge olarak Ankara planlanıyor. Yapı, ileride başka illerin eklenebileceği şekilde kuruldu.</p>
+            </article>
+          </div>
+          <div class="gp-foot"><a class="btn btn-ghost btn-sm" href="#fikir"><span aria-hidden="true">←</span><span data-i18n="gp.30">Fikir</span></a><a class="btn btn-sm" href="#nasil-calisir"><span data-i18n="gp.31">Nasıl Çalışır</span><span aria-hidden="true">→</span></a></div>
+        </section>
+        <section class="gp-page" id="nasil-calisir" aria-labelledby="nasil-calisir-title">
+          <header class="sec-head">
+            <span class="sec-idx">03</span>
+            <h2 class="sec-title" id="nasil-calisir-title" tabindex="-1" data-i18n="gp.32">Nasıl Çalışır</h2>
+            <p class="sec-lead" data-i18n="gp.33">Sergi açmaktan sıralamaya kadar dört adım.</p>
+          </header>
+          <div class="gp-split">
+            <ol class="mini-list">
+              <li><span class="ix">01</span><div><strong data-i18n="gp.34">Sergi aç</strong><span data-i18n="gp.35">Araç ve bölge seçilir, modifikasyonlar ve hikâye yazılır, fotoğraflar yüklenir. Plaka, fotoğrafın üzerinde kapatılabilir.</span></div></li>
+              <li><span class="ix">02</span><div><strong data-i18n="gp.36">Moderatör onayı</strong><span data-i18n="gp.37">Her sergi önce onaya düşer. Onaylandığında vitrinde ve oylamalarda görünür.</span></div></li>
+              <li><span class="ix">03</span><div><strong data-i18n="gp.38">Kafa Kafaya</strong><span data-i18n="gp.39">İki araç yan yana gelir, ziyaretçi beğendiğine dokunur. Sonuç yüzde olarak hemen görünür.</span></div></li>
+              <li><span class="ix">04</span><div><strong data-i18n="gp.40">Grid sıralaması</strong><span data-i18n="gp.41">Puan, satrançtaki ELO sistemine benzer şekilde hesaplanır: güçlü bir rakibi geçmek daha çok puan kazandırır.</span></div></li>
+            </ol>
+            <div class="gp-shots"><img src="img/grid-3.jpg" width="390" height="844" loading="lazy" decoding="async" alt="GRID Kafa Kafaya oylama ekranı" data-i18n-attr="alt:gp.42"></div>
+          </div>
+          <div class="gp-foot"><a class="btn btn-ghost btn-sm" href="#amac"><span aria-hidden="true">←</span><span data-i18n="gp.43">Amaç</span></a><a class="btn btn-sm" href="#durum"><span data-i18n="gp.44">Durum</span><span aria-hidden="true">→</span></a></div>
+        </section>
+        <section class="gp-page" id="durum" aria-labelledby="durum-title">
+          <header class="sec-head">
+            <span class="sec-idx">04</span>
+            <h2 class="sec-title" id="durum-title" tabindex="-1" data-i18n="gp.45">Durum</h2>
+            <p class="sec-lead" data-i18n="gp.46">GRID bir girişim fikri. Geliştirme aşamasında ve henüz aktif değil.</p>
+          </header>
+          <div class="cert-grid">
+            <article class="card cert gp-list"><span class="issuer"><span data-i18n="gp.47">Hazırlanan</span></span><ul><li><span data-i18n="gp.48">Sergi, oylama ve sıralama sayfalarının ilk sürümü</span></li><li><span data-i18n="gp.49">Garaj hesabı ve sergi açma akışı</span></li><li><span data-i18n="gp.50">Moderatör paneli</span></li></ul></article>
+            <article class="card cert gp-list"><span class="issuer"><span data-i18n="gp.51">Sıradaki</span></span><ul><li><span data-i18n="gp.52">Geliştirme ve testlerin tamamlanması</span></li><li><span data-i18n="gp.53">Ankara pilotu</span></li><li><span data-i18n="gp.54">Haftalık etaplar ve podyum</span></li></ul></article>
+            <article class="card cert gp-list"><span class="issuer"><span data-i18n="gp.55">İleride</span></span><ul><li><span data-i18n="gp.56">Diğer iller</span></li><li><span data-i18n="gp.57">Mobil uygulama</span></li></ul></article>
+          </div>
+          <div class="tag-row gp-gap"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag c">Supabase</span><span class="tag c">PostgreSQL</span></div>
+          <div class="showcase-actions gp-gap">
+            <a class="btn btn-sm" href="https://callahanx.github.io/grid/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.grid.live">Geliştirme Sürümünü Gör</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/CallahanX/grid" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.src">Kaynak Kodu</span></a>
+          </div>
+          <div class="gp-foot"><a class="btn btn-ghost btn-sm" href="#nasil-calisir"><span aria-hidden="true">←</span><span data-i18n="gp.58">Nasıl Çalışır</span></a></div>
+        </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <nav class="legal-links" aria-label="Hukuki metinler" data-i18n-attr="aria-label:legal.nav"><a href="yasal.html#kvkk" data-i18n="legal.fKvkk">KVKK Aydınlatma</a> · <a href="yasal.html#gizlilik" data-i18n="legal.fPriv">Gizlilik Politikası</a> · <a href="yasal.html#cerez" data-i18n="legal.fCookie">Çerez Politikası</a></nav>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js?v=20261226a" defer></script>
+  <script src="js/rain.js?v=20261220f" defer></script>
+  <script src="js/i18n.js?v=20261226a" defer></script>
+  <script src="js/data.js?v=20261220f" defer></script>
+  <script src="js/grid-page.js?v=20261226a" defer></script>
+</body>
+</html>
