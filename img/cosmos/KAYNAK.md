@@ -1,0 +1,17 @@
+# Uzay arka planının görsel kaynakları
+
+Bu klasördeki dokular aşağıdaki açık kaynaklardan işlendi (kırpma, boyutlandırma,
+renk yatıştırma, kabartma eğimi çıkarma, sıkıştırma). İşleyen betikler sitede değildir.
+
+| Dosya | Kaynak | Hak |
+|---|---|---|
+| `milky*.webp` | Samanyolu: Kevinmloch, ESA/Gaia/DPAC verisiyle (Gaia EDR3), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Milky_Way_360_equirectangular_rendering_with_foreground_stars_removed.png) | CC BY-SA 4.0. Buradaki uyarlama da CC BY-SA 4.0'dır |
+| `earth*.webp` | NASA Earth Observatory: Blue Marble Next Generation (Reto Stöckli), gece ışıkları | Kamu malı, kaynak gösterilir |
+| `cloud*.webp` | Tom Patterson, shadedrelief.com (Natural Earth III) | Kamu malı |
+| `moon*.webp` | NASA SVS CGI Moon Kit (LRO/LROC) ve LOLA yükseklik haritası (NASA/GSFC, USGS Astrogeology) | Kamu malı |
+| `mars*.webp` | USGS Astrogeology: Viking renk mozaiği ve MOLA yükseklik haritası (NASA/JPL/GSFC) | Kamu malı |
+| `europa.webp` | USGS Astrogeology: Galileo ve Voyager mozaiği (NASA/JPL) | Kamu malı |
+| `jupiter*.webp`, `saturn.webp`, `neptune.webp` | [Solar System Scope](https://www.solarsystemscope.com/textures/), NASA görüntülerine dayanır | CC BY 4.0. Jüpiter'e akış ayrıntısı eklendi, renkler yatıştırıldı |
+| `duz.webp` | Bu sahnenin tek karesi (WebGL desteklemeyen tarayıcılar için) | Samanyolu nedeniyle CC BY-SA 4.0 |
+
+Satürn'ün halkaları, atmosferler ve bütün ışık `js/cosmos.js` içinde hesaplanır.

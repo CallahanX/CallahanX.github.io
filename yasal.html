@@ -14,11 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261228h">
+  <link rel="stylesheet" href="css/style.css?v=20261228n">
   <script src="js/warp.js?v=20261228a"></script>
 </head>
-<body>
-  <canvas id="code-rain" aria-hidden="true"></canvas>
+<body data-cosmos="calm" data-gezegen="moon,neptune,saturn">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
 
   <!-- ================= ÜST BAR ================= -->
@@ -422,6 +422,18 @@
           </div>
         </section>
 
+        <!-- Görsel kaynakları: arka plandaki uzay sahnesinin dokuları (ayrıntı: img/cosmos/KAYNAK.md) -->
+        <section class="legal-sec" id="gorseller" aria-labelledby="img-h">
+          <div class="lb" lang="tr">
+            <h2 id="img-h">Görsel Kaynakları</h2>
+            <p>Sitenin arka planındaki uzay sahnesi açık bilim verilerinden işlenmiştir. Samanyolu: Kevinmloch, ESA/Gaia/DPAC verisiyle, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Jüpiter, Satürn ve Neptün: Solar System Scope, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Dünya, Ay, Mars ve Europa: NASA, USGS Astrogeology. Bulutlar: Tom Patterson. Görseller kırpılmış, renkleri ve ayrıntıları uyarlanmıştır.</p>
+          </div>
+          <div class="lb" lang="en">
+            <h2>Image Credits</h2>
+            <p>The space scene behind the Site is built from open science data. Milky Way: Kevinmloch, using ESA/Gaia/DPAC data, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Jupiter, Saturn and Neptune: Solar System Scope, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Earth, Moon, Mars and Europa: NASA, USGS Astrogeology. Clouds: Tom Patterson. The images were cropped and their colour and detail adapted.</p>
+          </div>
+        </section>
+
         <p class="legal-end"><a class="btn btn-ghost btn-sm" href="index.html#iletisim" data-i18n="legal.back">← İletişim formuna dön</a></p>
       </article>
     </div>
@@ -447,9 +459,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/core.js?v=20261228h" defer></script>
-  <script src="js/rain.js?v=20261220f" defer></script>
+  <script src="js/cosmos.js?v=20261228n" defer></script>
   <script src="js/i18n.js?v=20261228h" defer></script>
-  <script src="js/data.js?v=20261228h" defer></script>
+  <script src="js/data.js?v=20261228n" defer></script>
   <script src="js/legal.js?v=20261220f" defer></script>
 </body>
 </html>
