@@ -110,8 +110,10 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 .reveal.in { opacity: 1; transform: none; filter: none; }
 .no-js .reveal, .reduced .reveal { opacity: 1; transform: none; }
 
-/* Arka plan kod akışı: içerikten geride, okunabilirliği bozmayacak opaklıkta */
-#code-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .34; pointer-events: none; }
+/* Uzay arka planı (js/cosmos.js). .plain: WebGL yoksa veya veri tasarrufunda düz görsel */
+#cosmos { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; z-index: -1; opacity: 0; pointer-events: none; transition: opacity 1.4s ease-out; }
+#cosmos.on { opacity: 1; }
+#cosmos.plain { background: linear-gradient(rgba(5,5,10,.62), rgba(5,5,10,.62)), url(../img/cosmos/nebula-s.webp) 70% 30% / cover no-repeat; }
 
 /* ---------- 03 · ÜST BAR & KOMUT PALETİ ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--header-h); background: rgba(7,8,10,.82); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
@@ -887,7 +889,7 @@ html[lang="tr"] .lb[lang="en"], html[lang="en"] .lb[lang="tr"] { display: none; 
   .legal-doc { font-size: 15px; }
 }
 @media print {
-  .site-header, .site-footer, .legal-toc, #code-rain, .skip-link, .legal-end { display: none !important; }
+  .site-header, .site-footer, .legal-toc, #cosmos, .skip-link, .legal-end { display: none !important; }
   body, .legal-doc { background: #fff; color: #000; }
 }
 
@@ -1043,3 +1045,26 @@ html.film-on, html.film-on body { overflow: hidden; }
 @media (orientation: portrait) { .film-sub { bottom: max(9vh, 64px); }
   .film-sub b { display: block; margin: 0 0 4px; font-size: 13px; }
  }
+
+/* ---------- Uzay arka planı: üstündeki metinler ---------- */
+@media screen {
+/* Doğrudan uzayın üstünde duran metinler: bir ton açık renk ve yumuşak koyu hale */
+.hero-desc, .hero-status, .sec-lead, .upd-head p, .method-head p, .contact-side p { color: #bac0cc; }
+.sec-head .eyebrow, .method-head .eyebrow, .hero-sensor .ro span, .term-note, .chips .lbl, .consent-text { color: #a9afbc; }
+.sec-idx { color: #ff5c6e; }
+.contact-side .go, .crumbs, .crumbs a:not(:hover) { color: #a9afbc; }
+.flag-ribbon, .legal-idx { color: #ff5c6e; }
+.page-hero p { color: #bac0cc; }
+.legal-doc dt, .legal-toc-title, .page-hero .eyebrow { color: #a9afbc; }
+.gp-table { background: rgba(11,12,17,.82); }
+.page-hero > .wrap > *, .crumbs { text-shadow: 0 0 12px rgba(4,4,10,.8), 0 1px 2px rgba(4,4,10,.7); }
+#iletisim { background: linear-gradient(180deg, rgba(5,5,10,0), rgba(5,5,10,.58) 240px); }
+#iletisim .field label, #iletisim .field .cnt, #iletisim .field .msg, #iletisim .sec-shield { color: #a9afbc; }
+#iletisim .field.invalid .msg { color: #ff8a98; } #iletisim .field.valid .msg { color: #86efac; } #iletisim .field.guide:not(.invalid) .msg { color: var(--cyan); }
+#iletisim .field input::placeholder, #iletisim .field textarea::placeholder { color: #7d8492; }
+.field:not(.focus):not(.invalid):not(.valid):not(.guide) .string path { stroke: rgba(255,255,255,.34); }
+.site-footer { background: rgba(5,5,10,.72); }
+.hero-main > *, .sec-head, .upd-head, .method-head, .hero-sensor .ro, .term-note { text-shadow: 0 0 12px rgba(4,4,10,.8), 0 1px 2px rgba(4,4,10,.7); }
+.hero .btn, .hero .badge { text-shadow: none; }
+.hero-status, .hero .btn-ghost:not(:hover), .hero .icon-link { background: rgba(7,7,12,.55); }
+}
