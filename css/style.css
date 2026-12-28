@@ -113,7 +113,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 /* Uzay arka planı (js/cosmos.js). .plain: WebGL yoksa veya veri tasarrufunda düz görsel */
 #cosmos { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; z-index: -1; opacity: 0; pointer-events: none; transition: opacity 1.4s ease-out; }
 #cosmos.on { opacity: 1; }
-#cosmos.plain { background: linear-gradient(rgba(5,5,10,.62), rgba(5,5,10,.62)), url(../img/cosmos/nebula-s.webp) 70% 30% / cover no-repeat; }
+#cosmos.plain { background: #05060a url(../img/cosmos/duz.webp) 62% 50% / cover no-repeat; }
 
 /* ---------- 03 · ÜST BAR & KOMUT PALETİ ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--header-h); background: rgba(7,8,10,.82); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
@@ -1057,14 +1057,19 @@ html.film-on, html.film-on body { overflow: hidden; }
 .page-hero p { color: #bac0cc; }
 .legal-doc dt, .legal-toc-title, .page-hero .eyebrow { color: #a9afbc; }
 .gp-table { background: rgba(11,12,17,.82); }
-.page-hero > .wrap > *, .crumbs { text-shadow: 0 0 12px rgba(4,4,10,.8), 0 1px 2px rgba(4,4,10,.7); }
+.page-hero > .wrap > *, .crumbs { text-shadow: 0 0 5px rgba(4,5,9,.85), 0 0 14px rgba(4,5,9,.8), 0 1px 2px rgba(4,5,9,.8); }
 #iletisim { background: linear-gradient(180deg, rgba(5,5,10,0), rgba(5,5,10,.58) 240px); }
 #iletisim .field label, #iletisim .field .cnt, #iletisim .field .msg, #iletisim .sec-shield { color: #a9afbc; }
 #iletisim .field.invalid .msg { color: #ff8a98; } #iletisim .field.valid .msg { color: #86efac; } #iletisim .field.guide:not(.invalid) .msg { color: var(--cyan); }
 #iletisim .field input::placeholder, #iletisim .field textarea::placeholder { color: #7d8492; }
 .field:not(.focus):not(.invalid):not(.valid):not(.guide) .string path { stroke: rgba(255,255,255,.34); }
 .site-footer { background: rgba(5,5,10,.72); }
-.hero-main > *, .sec-head, .upd-head, .method-head, .hero-sensor .ro, .term-note { text-shadow: 0 0 12px rgba(4,4,10,.8), 0 1px 2px rgba(4,4,10,.7); }
+.hero-main > *, .sec-head, .upd-head, .method-head, .hero-sensor .ro, .term-note { text-shadow: 0 0 5px rgba(4,5,9,.85), 0 0 14px rgba(4,5,9,.8), 0 1px 2px rgba(4,5,9,.8); }
+.exe-txt { color: #ff4257; } .exe-hint { color: #c3c9d4; background: rgba(7,7,12,.55); }
 .hero .btn, .hero .badge { text-shadow: none; }
 .hero-status, .hero .btn-ghost:not(:hover), .hero .icon-link { background: rgba(7,7,12,.55); }
+/* Kartlar hafif saydam: arkadan geçen gezegen ve ışığı belli belirsiz sezilir */
+.card, .upd-film, .upd-list, .matrix-col, .method-step, .showcase, .article-card, .li-cta { background-color: rgba(13,15,19,.88); }
+.brief { background: linear-gradient(180deg, rgba(15,17,21,.88), rgba(11,13,16,.88)); }
+.upd-sec { background: none; }
 }
