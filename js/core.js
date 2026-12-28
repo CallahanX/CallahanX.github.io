@@ -173,6 +173,7 @@
         { label: t('pal.edu'), group: t('pal.g.page'), run: function () { location.href = 'egitim.html'; } },
         { label: t('pal.article'), group: t('pal.g.page'), run: function () { location.href = 'makale.html'; } },
         { label: t('pal.amiral'), group: t('pal.g.page'), run: function () { location.href = 'amiral.html'; } },
+        { label: t('pal.gridsim'), group: t('pal.g.page'), run: function () { location.href = 'grid.html'; } },
         { label: t('pal.grid'), group: t('pal.g.page'), run: function () { location.href = 'grid-projesi.html'; } },
         { label: t('pal.legal'), group: t('pal.g.page'), run: function () { location.href = 'yasal.html'; } },
         { label: t('cal.ask'), group: 'CAL', run: function () { if (onHome && CX.cal && CX.cal.open) setTimeout(CX.cal.open, 30); else location.href = 'index.html#hero'; } },

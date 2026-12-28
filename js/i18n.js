@@ -129,9 +129,9 @@
     'proj.grid.b1': 'Mobile-first React interface',
     'proj.grid.b2': 'Supabase for sign-in, database and photos',
     'proj.grid.b3': 'Moderator approval before publishing',
-    'proj.grid.aria': 'Open the GRID project page',
+    'proj.grid.aria': 'Open the GRID live simulation',
     'proj.grid.open': 'Explore the Project',
-    'proj.grid.live': 'View Development Version',
+    'proj.grid.site': 'Visit the Site',
     'proj.baston.status': 'Design Stage · On Hold',
     'ds.kind': 'Technical summary · design targets',
     'ds.cap': 'Smart Cane design targets',
@@ -257,6 +257,14 @@
     'sb.frame': 'Amiral Defence project preview',
     'sb.missing': 'Project files not found. Copy the source code into projects/amiral-defence/.',
 
+    /* grid.html */
+    'sbg.docTitle': 'GRID · Live Simulation · callahan.exe',
+    'sbg.desc': 'In-site simulation of the GRID startup idea, running on sample data.',
+    'sbg.title': 'Live Simulation',
+    'sbg.frame': 'GRID simulation',
+    'sbg.missing': 'Simulation files not found (projects/grid/).',
+    'sbg.note': 'The real GRID interface running on sample data (the interface itself is in Turkish). Cars, garages and votes are made up; nothing you type is sent anywhere, and a reload clears it.',
+
     /* makale.html */
     'art.eyebrow': 'Article',
     'art.meta': 'Doğukan Özkan · ~6 min read',
@@ -325,7 +333,7 @@
   var STR = {
     tr: {
       'pal.home': 'Ana Sayfa', 'pal.exp': 'Deneyim & Stajlar', 'pal.proj': 'Projeler', 'pal.skills': 'Yetkinlik Matrisi',
-      'pal.term': 'Terminal', 'pal.contact': 'İletişim', 'pal.edu': 'Eğitim & Sertifikalar', 'pal.article': 'Makale: Kablodan Koda', 'pal.amiral': 'Amiral Defence canlı önizleme', 'pal.grid': 'GRID girişim fikri', 'pal.legal': 'KVKK, Gizlilik ve Çerez Politikası', 'pal.lang': 'Dili değiştir: English',
+      'pal.term': 'Terminal', 'pal.contact': 'İletişim', 'pal.edu': 'Eğitim & Sertifikalar', 'pal.article': 'Makale: Kablodan Koda', 'pal.amiral': 'Amiral Defence canlı önizleme', 'pal.grid': 'GRID girişim fikri', 'pal.gridsim': 'GRID canlı simülasyon', 'pal.legal': 'KVKK, Gizlilik ve Çerez Politikası', 'pal.lang': 'Dili değiştir: English',
       'pal.empty': 'Sonuç bulunamadı', 'pal.g.nav': 'bölüm', 'pal.g.page': 'sayfa', 'pal.g.pref': 'ayar', 'pal.g.ext': 'bağlantı',
       'lang.switched': 'Dil: Türkçe',
 
@@ -395,7 +403,7 @@
     },
     en: {
       'pal.home': 'Home', 'pal.exp': 'Experience & Internships', 'pal.proj': 'Projects', 'pal.skills': 'Skills Matrix',
-      'pal.term': 'Terminal', 'pal.contact': 'Contact', 'pal.edu': 'Education & Certificates', 'pal.article': 'Article: From Cable to Code', 'pal.amiral': 'Amiral Defence live preview', 'pal.grid': 'GRID startup idea', 'pal.legal': 'KVKK, Privacy & Cookie Policy', 'pal.lang': 'Switch language: Türkçe',
+      'pal.term': 'Terminal', 'pal.contact': 'Contact', 'pal.edu': 'Education & Certificates', 'pal.article': 'Article: From Cable to Code', 'pal.amiral': 'Amiral Defence live preview', 'pal.grid': 'GRID startup idea', 'pal.gridsim': 'GRID live simulation', 'pal.legal': 'KVKK, Privacy & Cookie Policy', 'pal.lang': 'Switch language: Türkçe',
       'pal.empty': 'No results', 'pal.g.nav': 'section', 'pal.g.page': 'page', 'pal.g.pref': 'setting', 'pal.g.ext': 'link',
       'lang.switched': 'Language: English',
 
