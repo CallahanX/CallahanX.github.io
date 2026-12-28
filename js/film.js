@@ -11,7 +11,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
-  var VER = '?v=20261223b';
+  var VER = '?v=20261228f';
   var L = function (o) { return CX.pick(o); };
   var cur = null, loading = false;
 
@@ -73,7 +73,7 @@
   }
 
   function begin(o, audio) {
-    var data = CX.filmData, calm = CX.reduced;
+    var data = CX.filmData, BK = data.cues.back, calm = CX.reduced;
     document.dispatchEvent(new CustomEvent('cx:overlay'));           // açık panelleri kapat
     if (CX.calVoice) CX.calVoice.stop();
     var c2 = CX.el('canvas', { class: 'film-2d', 'aria-hidden': 'true' }), cg = CX.el('canvas', { class: 'film-gl', 'aria-hidden': 'true' });
@@ -87,21 +87,22 @@
 
     function size() {
       var d = Math.min(window.devicePixelRatio || 1, 2), w = root.clientWidth, h = root.clientHeight, k = Math.min(d, 1000 / Math.min(w, h)) * q;
-      stage.size(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k)));
+      stage.size(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k)), q);
     }
     function captions(t) {
       var l = null; for (var i = 0; i < data.lines.length; i++) { var x = data.lines[i]; if (t >= x.t - 0.05 && t < x.t + x.max) l = x; }
-      if (l === line) return; line = l; sub.classList.toggle('on', !!l);
-      if (l) { who.textContent = l.who; say.textContent = L(l); sub.setAttribute('data-who', l.who); }
+      var part = l && l.cut && t >= l.t + l.cut ? 1 : 0, id = l ? l.id + part : ''; // uzun replik iki altyazıya bölünür
+      if (id === line) return; line = id; sub.classList.toggle('on', !!l);
+      if (l) { who.textContent = l.who; say.textContent = L(l).split(' | ')[l.cut ? part : 0]; sub.setAttribute('data-who', l.who); }
     }
     function draw(t) {
-      var useGL = stage.frame(t); root.classList.toggle('gl', useGL); root.classList.toggle('solid', t >= 10.5);
+      var useGL = stage.frame(t); root.classList.toggle('gl', useGL); root.classList.toggle('solid', t >= data.cues.off);
       captions(t);
-      if (t < 10.8) pose(P, t, calm);
+      if (t < data.cues.off) pose(P, t, calm);
       else if (!dark) { dark = true; document.dispatchEvent(new CustomEvent('cx:visibility', { detail: false })); } // arkadaki animasyonlar dursun
-      if (t >= 165.4 && !back) { back = true; document.dispatchEvent(new CustomEvent('cx:visibility', { detail: true })); }
-      root.style.opacity = t < 165.4 ? '1' : String(Math.max(0, 1 - (t - 165.4) / 1.4));
-      if (t >= 165.4) rebuild(P, (t - 165.4) / 2.4);
+      if (t >= BK && !back) { back = true; document.dispatchEvent(new CustomEvent('cx:visibility', { detail: true })); }
+      root.style.opacity = t < BK ? '1' : String(Math.max(0, 1 - (t - BK) / 1.4));
+      if (t >= BK) rebuild(P, (t - BK) / 2.4);
     }
     function clock(now) {
       var dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; T += dt;
