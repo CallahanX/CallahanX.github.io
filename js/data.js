@@ -41,6 +41,28 @@
       timeoutMs: 9000
     },
 
+    /* ---------- Yeni Güncellemeler listesi ----------
+       En yenisi en üstte. "Yeni" etiketi, tarihten sonraki 7 gün boyunca kendiliğinden görünür.
+       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar */
+    updates: [
+      { date: '2026-12-28', href: 'grid.html',
+        title: { tr: 'GRID simülasyonu', en: 'GRID simulation' },
+        text: { tr: 'Araç oylama platformunun çalışan halini site içinde dene.', en: 'Try the working version of the car voting platform inside the site.' },
+        cta: { tr: 'Simülasyonu aç', en: 'Open the simulation' } },
+      { date: '2026-12-26', href: 'grid-projesi.html',
+        title: { tr: 'GRID girişim fikri', en: 'The GRID venture idea' },
+        text: { tr: 'Online otomobil fuarı fikrinin hikâyesi, ekranları ve mimarisi.', en: 'The story, screens and architecture of the online car show idea.' },
+        cta: { tr: 'Projeyi incele', en: 'View the project' } },
+      { date: '2026-12-20', action: 'cal',
+        title: { tr: 'CAL artık sesli', en: 'CAL now speaks' },
+        text: { tr: 'Sitenin asistanı iki farklı sesle konuşuyor, hangisi olacağını sen seçiyorsun.', en: 'The site assistant speaks Turkish in two different voices, and you choose which one.' },
+        cta: { tr: "CAL'a sor", en: 'Ask CAL' } },
+      { date: '2026-12-20', href: '#baston',
+        title: { tr: 'Akıllı Baston teknik özeti', en: 'Smart Cane datasheet' },
+        text: { tr: 'Tasarım hedefleri ve mesafeye göre uyarı grafiği eklendi.', en: 'Design targets and the distance-to-alert chart were added.' },
+        cta: { tr: 'Özete git', en: 'Go to the datasheet' } }
+    ],
+
     /* ---------- Amiral Defence: ana vitrin ----------
        Ekran görüntülerini /img klasörüne koyup screenshots dizisine ekleyin:
        { src: 'img/amiral-1.webp', alt: { tr: '...', en: '...' } }

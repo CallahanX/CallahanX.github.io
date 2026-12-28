@@ -29,6 +29,7 @@
     'a11y.palette': 'Open command palette (Ctrl K)',
 
     'nav.home': 'Home',
+    'nav.new': "What's New",
     'nav.exp': 'Experience',
     'nav.proj': 'Projects',
     'nav.term': 'Terminal',
@@ -44,6 +45,15 @@
     'hero.b3': 'Cyber Homeland 2027',
     'hero.cta1': 'View Projects',
     'hero.cta2': 'Get in Touch',
+
+    'upd.new': 'New',
+    'upd.pill': 'The CAL vs ZİFİR film is live',
+    'upd.title': "What's New",
+    'upd.lead': 'The latest additions to the site. You can try all of them right here.',
+    'upd.film.aria': 'Start the CAL vs ZİFİR film',
+    'upd.film.text': 'The site crashes, the lights go out and CAL comes face to face with ZİFİR in empty space. A short film of 2 minutes 26 seconds, drawn live in your browser.',
+    'upd.film.cta': 'Watch the film',
+    'upd.film.warn': 'With sound. Contains sudden flashes and explosions.',
 
     'brief.title': 'Quick Profile',
     'brief.k1': 'Education',
@@ -332,6 +342,7 @@
   /* ---------- JS tarafından üretilen metinler ---------- */
   var STR = {
     tr: {
+      'upd.new': 'Yeni', 'upd.pause': 'Önizlemeyi durdur', 'upd.resume': 'Önizlemeyi oynat', 'pal.new': 'Yeni Güncellemeler',
       'pal.home': 'Ana Sayfa', 'pal.exp': 'Deneyim & Stajlar', 'pal.proj': 'Projeler', 'pal.skills': 'Yetkinlik Matrisi',
       'pal.term': 'Terminal', 'pal.contact': 'İletişim', 'pal.edu': 'Eğitim & Sertifikalar', 'pal.article': 'Makale: Kablodan Koda', 'pal.amiral': 'Amiral Defence canlı önizleme', 'pal.grid': 'GRID girişim fikri', 'pal.gridsim': 'GRID canlı simülasyon', 'pal.legal': 'KVKK, Gizlilik ve Çerez Politikası', 'pal.lang': 'Dili değiştir: English',
       'pal.empty': 'Sonuç bulunamadı', 'pal.g.nav': 'bölüm', 'pal.g.page': 'sayfa', 'pal.g.pref': 'ayar', 'pal.g.ext': 'bağlantı',
@@ -402,6 +413,7 @@
       'term.lang': 'Dil değiştirildi: Türkçe'
     },
     en: {
+      'upd.new': 'New', 'upd.pause': 'Pause preview', 'upd.resume': 'Play preview', 'pal.new': "What's New",
       'pal.home': 'Home', 'pal.exp': 'Experience & Internships', 'pal.proj': 'Projects', 'pal.skills': 'Skills Matrix',
       'pal.term': 'Terminal', 'pal.contact': 'Contact', 'pal.edu': 'Education & Certificates', 'pal.article': 'Article: From Cable to Code', 'pal.amiral': 'Amiral Defence live preview', 'pal.grid': 'GRID startup idea', 'pal.gridsim': 'GRID live simulation', 'pal.legal': 'KVKK, Privacy & Cookie Policy', 'pal.lang': 'Switch language: Türkçe',
       'pal.empty': 'No results', 'pal.g.nav': 'section', 'pal.g.page': 'page', 'pal.g.pref': 'setting', 'pal.g.ext': 'link',
