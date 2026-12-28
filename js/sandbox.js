@@ -1,5 +1,5 @@
 /* ==========================================================
-   CALLAHAN // sandbox.js — amiral.html canlı önizleme
+   CALLAHAN // sandbox.js — amiral.html ve grid.html canlı önizleme
    Masaüstü / mobil görünüm, yenileme, tam ekran ve proje
    dosyaları eksikse bilgilendirme. iframe içine hiçbir kod
    enjekte edilmez; proje kendi belgesinde izole çalışır.

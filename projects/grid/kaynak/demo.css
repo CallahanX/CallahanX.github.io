@@ -1,0 +1,14 @@
+/* Simülasyon çubuğu. Uygulamanın kendi stili src/style.css içindedir. */
+.sim{background:#0f1012;color:#e7e9eb;font-size:14px;padding-block:9px}
+.sim .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sim-tag{color:var(--lead);font-stretch:118%}
+.sim-roles{display:flex;border:1px solid #ffffff4d;border-radius:6px;overflow:hidden}
+.sim button{min-height:36px;padding:0 12px;font-weight:650;white-space:nowrap}
+.sim-roles button+button{border-left:1px solid #ffffff4d}
+.sim-roles button[aria-pressed=true]{background:var(--red);color:#fff}
+.sim-tools{display:flex;gap:8px}
+.sim-tools button,.sim p button{border:1px solid #ffffff4d;border-radius:6px}
+.sim button:hover{background:#ffffff1f}.sim-roles button[aria-pressed=true]:hover{background:var(--red)}
+.sim :focus-visible{outline-color:#fff}
+.sim p{flex:1 1 260px;color:#c9cdd1;line-height:1.4;max-width:none}.sim p button{margin-left:6px;color:#fff}
+@media (max-width:520px){.sim-tag{display:none}.sim-roles,.sim-tools{width:100%}.sim-roles button,.sim-tools button{flex:1;padding:0 6px;text-align:center}}

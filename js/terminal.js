@@ -109,6 +109,17 @@
         return lines;
       }
     },
+    grid: {
+      desc: { tr: 'GRID girişim fikri (geliştiriliyor)', en: 'GRID startup idea (in development)' },
+      out: function () {
+        return [
+          ['[ GRID · ' + L({ tr: 'GİRİŞİM FİKRİ', en: 'STARTUP IDEA' }) + ' ]', 'head'],
+          [L({ tr: 'Durum : Geliştirme aşamasında, henüz aktif değil', en: 'Status: In development, not active yet' }), 'warn'],
+          [L({ tr: 'Fikir : Online otomobil fuarı ve araç oylama platformu, pilot bölge Ankara', en: 'Idea  : Online car show and car voting platform, pilot region Ankara' }), ''],
+          ['Stack : React · TypeScript · Vite · Supabase', 'info']
+        ];
+      }
+    },
     baston: {
       desc: { tr: 'TÜBİTAK 2209-A Akıllı Baston', en: 'TÜBİTAK 2209-A Smart Cane' },
       out: function () {
@@ -224,8 +235,8 @@
       out: null
     }
   };
-  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'zifir', 'hiz', 'clear'];
-  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'baston', 'aws s3 ls', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'zifir', 'hiz', 'clear'];
+  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws s3 ls', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
   var HIZ_POOL = [
     'nmap -sV -p 22,80,443 10.0.0.5',
