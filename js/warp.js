@@ -1,7 +1,7 @@
 /* ==========================================================
    CALLAHAN // warp.js — Uzay boşluğu sayfa geçişleri
    - Site içi sayfa bağlantıları: kısa, sakin bir "derinliğe kayma"
-   - Amiral Defence canlı inceleme: yıldızların uzadığı güçlü geçiş
+   - Amiral Defence ve GRID canlı inceleme: yıldızların uzadığı güçlü geçiş
    - Varılan sayfada geçiş tersine oynar (sessionStorage işareti)
    Bu dosya <head> içinde ertelenmeden yüklenir: varış perdesi
    sayfa görünmeden önce kurulur. Hareket azaltma tercihinde kapalı.
@@ -136,7 +136,7 @@
       var href = internal(a);
       if (!href) return;
       e.preventDefault();
-      leave(href, /amiral\.html/.test(href));
+      leave(href, /(amiral|grid)\.html/.test(href));
     });
     // Geri tuşuyla önbellekten dönülürse perde açık kalmasın
     window.addEventListener('pageshow', function (e) {

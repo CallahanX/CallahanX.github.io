@@ -564,6 +564,12 @@ a.shot-main:hover img { transform: scale(1.02); }
   .prose { font-size: 16.5px; }
   .sb-device { height: calc(100vh - var(--header-h) - 190px); }
   .sb-title { width: 100%; }
+  /* grid.html: çubuk simülasyonun üstüne binmesin; telefonda boyut seçimi gerekmez */
+  .sb-app .sb-bar { position: static; }
+  .sb-app .sb-seg { display: none; }
+  .sb-app .sb-title { width: auto; margin: 0; }
+  .sb-app .sb-device { min-height: 440px; height: calc(100vh - var(--header-h) - 140px); height: calc(100svh - var(--header-h) - 140px); }
+  .sb-app .sb-stage { padding: 10px 10px 28px; }
 }
 
 /* ---------- 12 · ANİMASYONLAR & YARDIMCILAR ---------- */
