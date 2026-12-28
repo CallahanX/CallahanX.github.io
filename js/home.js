@@ -103,7 +103,8 @@
           // açılış tıklaması paneli dışarı tıklama sayıp kapatmasın
           go.addEventListener('click', function () { setTimeout(openCal, 30); });
         } else {
-          go = CX.el('a', { class: 'upd-go', href: u.href.charAt(0) === '#' ? u.href : CX.safeUrl(u.href), text: cta });
+          var here = u.href.charAt(0) === '#';
+          go = CX.el('a', { class: 'upd-go', href: here ? u.href : CX.safeUrl(u.href), 'data-drop': here ? u.href : null, text: cta });
         }
         ol.appendChild(CX.el('li', null, [
           CX.el('p', { class: 'upd-meta' }, [fresh(u.date) ? CX.el('b', { class: 'upd-badge', text: CX.t('upd.new') }) : null, CX.el('time', { datetime: u.date, text: date(u.date) })].filter(Boolean)),
