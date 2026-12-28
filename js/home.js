@@ -1,6 +1,7 @@
 /* ==========================================================
    CALLAHAN // home.js
-   Ana sayfa etkileşimleri: Amiral Defence vitrini (data.js'ten),
+   Ana sayfa etkileşimleri: Yeni Güncellemeler ve Amiral Defence
+   vitrini (data.js'ten),
    4 adımlı metodoloji sekmeleri, Akıllı Baston blok şeması.
    ========================================================== */
 (function () {
@@ -78,6 +79,70 @@
     }
     render();
     document.addEventListener('cx:lang', CX.safe('amiral-lang', render));
+  });
+
+  /* ---------- Yeni Güncellemeler ---------- */
+  CX.register('updates', function () {
+    var root = CX.$('#guncellemeler');
+    var ol = CX.$('#upd-list');
+    if (!root || !ol) return;
+    var NEW_DAYS = 7;
+
+    function fresh(iso) { return (Date.now() - new Date(iso + 'T00:00:00').getTime()) / 864e5 < NEW_DAYS; }
+    function date(iso) {
+      return new Date(iso + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function openCal() { if (CX.cal && CX.cal.open) CX.cal.open(); }
+
+    function render() {
+      ol.textContent = '';
+      ((CX.data && CX.data.updates) || []).forEach(function (u) {
+        var cta = CX.pick(u.cta), go;
+        if (u.action === 'cal') {
+          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          // açılış tıklaması paneli dışarı tıklama sayıp kapatmasın
+          go.addEventListener('click', function () { setTimeout(openCal, 30); });
+        } else {
+          go = CX.el('a', { class: 'upd-go', href: u.href.charAt(0) === '#' ? u.href : CX.safeUrl(u.href), text: cta });
+        }
+        ol.appendChild(CX.el('li', null, [
+          CX.el('p', { class: 'upd-meta' }, [fresh(u.date) ? CX.el('b', { class: 'upd-badge', text: CX.t('upd.new') }) : null, CX.el('time', { datetime: u.date, text: date(u.date) })].filter(Boolean)),
+          CX.el('h3', { text: CX.pick(u.title) }), CX.el('p', { class: 'upd-text', text: CX.pick(u.text) }), go
+        ]));
+      });
+      CX.$$('[data-date]', root).forEach(function (n) { n.textContent = date(n.getAttribute('datetime')); });
+      CX.$$('[data-new]', root).forEach(function (n) { n.hidden = !fresh(n.getAttribute('data-new')); });
+      label();
+    }
+
+    CX.$$('[data-film]', root).forEach(function (b) {
+      b.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
+    });
+
+    // Sessiz önizleme: yalnızca ekrandayken oynar; hareket azaltma ya da veri tasarrufu açıksa kendiliğinden başlamaz
+    var video = CX.$('#upd-video');
+    var pause = CX.$('#upd-pause');
+    var auto = !CX.reduced && !(navigator.connection && navigator.connection.saveData);
+    var stopped = !auto;
+    var seen = false;
+    function label() {
+      if (!pause) return;
+      pause.setAttribute('aria-label', CX.t(stopped ? 'upd.resume' : 'upd.pause'));
+      pause.classList.toggle('is-paused', stopped);
+    }
+    function sync() {
+      if (!video) return;
+      if (seen && !stopped && CX.pageVisible && !(CX.film && CX.film.active())) { var p = video.play(); if (p && p.catch) p.catch(function () { /* afiş kalır */ }); }
+      else video.pause();
+    }
+    if (video && pause && 'IntersectionObserver' in window) {
+      video.muted = true; pause.hidden = false;
+      pause.addEventListener('click', function () { stopped = !stopped; label(); sync(); });
+      new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(video);
+      document.addEventListener('cx:visibility', sync);
+    }
+    render();
+    document.addEventListener('cx:lang', CX.safe('updates-lang', render));
   });
 
   /* ---------- 4 adımlı metodoloji ---------- */

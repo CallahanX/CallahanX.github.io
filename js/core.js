@@ -165,6 +165,7 @@
     var items = function () {
       var arr = [
         { label: t('pal.home'), group: t('pal.g.nav'), run: go('hero') },
+        { label: t('pal.new'), group: t('pal.g.nav'), run: go('guncellemeler') },
         { label: t('pal.exp'), group: t('pal.g.nav'), run: go('deneyim') },
         { label: t('pal.proj'), group: t('pal.g.nav'), run: go('projeler') },
         { label: t('pal.skills'), group: t('pal.g.nav'), run: go('yetkinlik') },
