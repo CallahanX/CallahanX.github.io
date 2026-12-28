@@ -11,7 +11,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
-  var VER = '?v=20261228f';
+  var VER = '?v=20261228g';
   var L = function (o) { return CX.pick(o); };
   var cur = null, loading = false;
 
@@ -82,11 +82,13 @@
     var bSkip = CX.el('button', { type: 'button', class: 'film-btn', text: L({ tr: 'Atla', en: 'Skip' }) + ' · Esc' });
     var root = CX.el('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': L({ tr: 'CAL ve ZİFİR kısa filmi', en: 'CAL vs ZİFİR short film' }) }, [c2, cg, sub, CX.el('div', { class: 'film-ctl' }, [bSnd, bSkip])]);
     document.body.appendChild(root); document.documentElement.classList.add('film-on');
-    var stage = CX.createFilmStage(c2, cg, { data: data, pick: L, calm: calm });
+    // Kalite: dokunmatik cihaz orta kademeden, bilgisayar en üstten başlar; çöküş sırasında ölçülüp ayarlanır
+    var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, tier = o.tier || (touch ? 1 : 2), cap = o.cap || (tier > 1 ? 1200 : 1080), tests = [];
+    var stage = CX.createFilmStage(c2, cg, { data: data, pick: L, calm: calm, tier: tier });
     var P = pieces(), focus = document.activeElement, raf = 0, dark = false, back = false, T = 0, last = 0, slow = 0, q = 1, line = null, idle = 0, ended = false;
 
     function size() {
-      var d = Math.min(window.devicePixelRatio || 1, 2), w = root.clientWidth, h = root.clientHeight, k = Math.min(d, 1000 / Math.min(w, h)) * q;
+      var d = Math.min(window.devicePixelRatio || 1, 2), w = root.clientWidth, h = root.clientHeight, k = Math.min(cap > 1200 ? Math.max(d, 1.5) : d, cap / Math.min(w, h)) * q;
       stage.size(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k)), q);
     }
     function captions(t) {
@@ -113,10 +115,20 @@
       raf = 0; if (!cur) return;
       var dt = clock(now);
       if (T >= data.duration) { finish(false); return; }
-      try { draw(T); } catch (e) { if (window.console) console.warn('[CX:film]', e); finish(true); return; }
+      try {
+        // üç kısa ölçüm; hemen ardından gerçek kare çizildiği için ekranda görünmez
+        if (T > 1 + tests.length * 0.7 && T < 6 && tests.length < 3) { tests.push(stage.bench()); if (tests.length === 3) tune(Math.min(tests[1], tests[2])); slow = dt = 0; last = performance.now(); }
+        draw(T);
+      } catch (e) { if (window.console) console.warn('[CX:film]', e); finish(true); return; }
       // yavaş cihazda çözünürlüğü kademeli düşür
       slow = slow * 0.95 + dt * 0.05; if (slow > 0.036 && q > 0.45 && T > 1) { q *= 0.8; slow = 0.02; size(); }
       raf = requestAnimationFrame(tick);
+    }
+    function tune(ms) { // ms: en ağır sahnenin bir karesi
+      if (!ms) return;
+      if (ms < 6) { if (tier < 2) { tier = 2; cap = 1200; stage.detail(2); } else cap = 1440; }
+      else if (ms > 15) { if (tier > 1) { tier = 1; stage.detail(1); } cap = ms > 30 ? 800 : 1000; }
+      size();
     }
     function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(true); }
