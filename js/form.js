@@ -143,6 +143,7 @@
       lastT = now;
       var active = false;
       fields.forEach(function (f) {
+        if (f.held) return;
         var a = -K * (f.y - f.rest) - DAMP * f.v;
         f.v += a * dt;
         f.y += f.v * dt;
@@ -155,6 +156,12 @@
       else lastT = 0;
     }
     function kick() { if (!rafId && CX.pageVisible && !CX.reduced) rafId = requestAnimationFrame(tick); }
+    /** Düşen düğme (js/drop.js) teli gerip bırakır. y: tepe esnemesi (px), v: bırakırken hız */
+    function byString(svg) { return fields.filter(function (f) { return f.path && f.path.parentNode === svg; })[0]; }
+    CX.strings = {
+      hold: function (svg, y) { var f = byString(svg); if (f) { f.held = true; f.y = y; f.v = 0; drawString(f); } },
+      release: function (svg, v) { var f = byString(svg); if (f) { f.held = false; f.v = v || 0; kick(); } }
+    };
     document.addEventListener('cx:visibility', function (e) { if (e.detail) kick(); else if (rafId) { cancelAnimationFrame(rafId); rafId = 0; lastT = 0; } });
 
     fields.forEach(function (f) {
