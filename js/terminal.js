@@ -139,7 +139,7 @@
             ['StartInstances: i-07be52d0a91f4c8e2 (zifir)', 'info'],
             [L({ tr: 'UYARI  bu örnek karantinada. Neden: kendi kendine çalışmaya başladı.', en: 'WARNING  this instance is quarantined. Reason: it started running by itself.' }), 'warn'],
             ['stopped -> pending -> running', 'err'],
-            [L({ tr: 'Kısa film: 2 dk 48 sn, sesli. Ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 2 min 48 s, with sound. Contains flashes and explosions. Press Esc to exit.' }), 'dim']
+            [L({ tr: 'Kısa film: 2 dk 26 sn, sesli. Ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 2 min 26 s, with sound. Contains flashes and explosions. Press Esc to exit.' }), 'dim']
           ];
         }
         if (args.join(' ') !== 's3 ls') {
@@ -487,7 +487,7 @@
           onEnd: function (skipped) {
             addOut(function () {
               return [
-                [skipped ? L({ tr: 'CAL: Film durduruldu. Sistem kararlı.', en: 'CAL: Film stopped. System stable.' }) : L({ tr: 'CAL: Tehdit sonlandırıldı. Kayıp veri: 0.', en: 'CAL: Threat terminated. Data lost: 0.' }), 'ok'],
+                [skipped ? L({ tr: 'CAL: Film durduruldu. Sistem kararlı.', en: 'CAL: Film stopped. System stable.' }) : L({ tr: 'ULTRON: Sistem temizlendi. Kayıp veri: 0.', en: 'ULTRON: System cleansed. Data lost: 0.' }), 'ok'],
                 ['i-07be52d0a91f4c8e2 (zifir)   running -> stopped', 'dim']
               ];
             });
