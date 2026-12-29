@@ -14,7 +14,7 @@ const simulation: Plugin = {
   transform(code, id) {
     if (id.endsWith('/test/fixtures/cars.js')) return code + '\nexport { ARAC };';
     if (!/\/(src|demo)\/.*\.tsx?$/.test(id)) return;
-    // Portföy ile gerçek GRID aynı adreste (callahanx.github.io) durur ve tarayıcı deposunu paylaşır.
+    // Portföy ile gerçek GRID aynı adreste (dogukanozkan.dev) durur ve tarayıcı deposunu paylaşır.
     // Anahtarlar ayrılmazsa buradaki örnek oylar gerçek siteye taşınırdı. Depo da sekmeyle birlikte silinir.
     let out = code.replace(/(['`])grid-(bekleyen-oylar|sergi-taslagi|gorunum|don|gorulen-)/g, '$1gridsim-$2').replace(/\blocalStorage\b/g, 'sessionStorage');
     if (id.endsWith('/src/main.tsx')) {
