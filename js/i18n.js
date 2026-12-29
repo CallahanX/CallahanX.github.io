@@ -142,7 +142,7 @@
     'proj.grid.aria': 'Open the GRID live simulation',
     'proj.grid.open': 'Explore the Project',
     'proj.grid.site': 'Visit the Site',
-    'proj.baston.status': 'Design Stage · On Hold',
+    'proj.baston.status': 'Currently On Hold · Design Stage',
     'ds.kind': 'Technical summary · design targets',
     'ds.cap': 'Smart Cane design targets',
     'ds.r1': 'Sensing', 'ds.v1': 'Ultrasonic module (HC-SR04 class), ~15° cone',
@@ -152,7 +152,7 @@
     'ds.r6': 'Power', 'ds.v6': 'Rechargeable battery (target: one day of use)',
     'ds.figAria': 'Alert interval versus distance',
     'ds.fig': 'Figure 1 · The alert interval shortens as an obstacle gets closer; continuous tone below 0.5 m.',
-    'ds.note': 'Values are design targets, not measurements. The project stopped at the design stage and is not actively developed at the moment.',
+    'ds.note': 'Values are design targets, not measurements. The project stopped at the design stage and is not being worked on at the moment.',
     'proj.baston.title': 'Smart Cane',
     'proj.baston.sub': 'TÜBİTAK 2209-A · Assistive technology for visually impaired people',
     'proj.baston.role': 'Project and software development',
@@ -246,7 +246,7 @@
     'about.title': 'About Me',
     'about.lead': 'I am Doğukan Özkan. I am carrying an engineering discipline that began with electrical-electronics training and matured on defence industry production lines into software and cyber security.',
     'about.p1': 'I studied Electrical-Electronics and Communication Technology at a vocational high school and graduated with a Master Craftsman Certificate. During my internships at UDEA Electronics and CS Defence & Aerospace I worked on harnessing, soldering, testing and automation processes to IPC standards.',
-    'about.p2': 'Today I study Computer Programming at OSTİM Technical University and take part in the Türkiye Cyber Homeland 2027 programme. I work on Linux, AWS, network traffic analysis and web development, and I am developing a smart cane for visually impaired people under TÜBİTAK 2209-A.',
+    'about.p2': 'Today I study Computer Programming at OSTİM Technical University and take part in the Türkiye Cyber Homeland 2027 programme. I work on Linux, AWS, network traffic analysis and web development. The smart cane for visually impaired people, which I started under TÜBİTAK 2209-A, is currently on hold.',
     'about.p3': 'In the field I learned to find a fault by measuring, not guessing. I use the same approach when hunting for a vulnerability in a network.',
     'about.cvTitle': 'Résumé',
     'about.cvBtn': 'Download CV (PDF)',
@@ -266,6 +266,13 @@
     'sb.note': 'The project runs in an isolated iframe; its CSS and JS never mix with the portfolio. KALKAN is a fictional company concept.',
     'sb.frame': 'Amiral Defence project preview',
     'sb.missing': 'Project files not found. Copy the source code into projects/amiral-defence/.',
+
+    /* 404.html */
+    'nf.docTitle': 'Page not found · callahan.exe',
+    'nf.eyebrow': 'Error 404 · No signal',
+    'nf.title': 'There is nothing here, only space',
+    'nf.text': 'The page you are looking for may have moved, or it never existed. You can get back on course below.',
+    'nf.home': 'Back to the home page',
 
     /* grid.html */
     'sbg.docTitle': 'GRID · Live Simulation · callahan.exe',

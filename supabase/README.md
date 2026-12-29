@@ -10,6 +10,8 @@ Fonksiyon mesajı doğrular, kişi başı günde 1 sınırını uygular ve Resen
 
 ## Yeni alan adı alınınca
 
+`araclar/adres.py` buraya dokunmaz, şunlar ayrıca yapılır:
+
 1. `handler.ts` içindeki `ORIGINS` listesine yeni adresi ekle.
 2. Alan adını Resend'de doğrula ve `MAIL_FROM` adresini o alan adına çevir.
 3. Fonksiyonu yeniden yükle.

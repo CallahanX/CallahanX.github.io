@@ -19,7 +19,9 @@
   'use strict';
   var CX = window.CX = window.CX || {};
 
-  // Türkçe hazır kayıtlar (ElevenLabs): iki seste de aynı 47 cevap
+  // Türkçe hazır kayıtlar (ElevenLabs): iki seste de aynı 47 cevap.
+  // 'projects' ve 'tour-3' yazıları kayıttan bir iki cümle uzundur (GRID ve film sonradan
+  // eklendi); kayıtta söylenenler hâlâ doğru. Yeniden kaydedilirse yazının tamamı okunmalı.
   var TR_REC = [
     'greet', 'greet-calm', 'unknown', 'tour-1', 'tour-2', 'tour-3', 'tour-4', 'tour-5',
     'tour-done', 'who', 'jarvis', 'about', 'edu', 'internships', 'udea', 'cs',
@@ -67,14 +69,14 @@
     tour: [
       { sel: '#hero', t: { tr: 'Profil: Doğukan elektrik-elektronik altyapısını bilgisayar programcılığı ve siber güvenlikle birleştiriyor.', en: 'Profile: Doğukan combines an electrical-electronics background with computer programming and cyber security.' } },
       { sel: '#deneyim', t: { tr: 'Deneyim: UDEA Elektronik ve CS Savunma ve Havacılık stajları. Altında kablodan koda metodolojisi var.', en: 'Experience: internships at UDEA Electronics and CS Defence & Aerospace, followed by the cable-to-code methodology.' } },
-      { sel: '#projeler', t: { tr: 'Projeler: Amiral Defence web konsepti, TÜBİTAK 2209-A Akıllı Baston ve Arduino çalışmaları.', en: 'Projects: the Amiral Defence web concept, the TÜBİTAK 2209-A Smart Cane and Arduino work.' } },
+      { sel: '#projeler', t: { tr: 'Projeler: Amiral Defence web konsepti, TÜBİTAK 2209-A Akıllı Baston ve Arduino çalışmaları. GRID girişim fikri de burada.', en: 'Projects: the Amiral Defence web concept, the GRID startup idea, the TÜBİTAK 2209-A Smart Cane and Arduino work.' } },
       { sel: '#yetkinlik', t: { tr: 'Yetkinlik: yüzde yok; her beceri kullanıldığı yerle birlikte listeleniyor.', en: 'Skills: no percentages; every skill is listed with where it was used.' } },
       { sel: '#iletisim', t: { tr: 'İletişim: staj ve Ar-Ge iş birliği için buradan mesaj bırakabilirsin. Tur bu kadar.', en: 'Contact: leave a message here about internships or R&D collaboration. That is the tour.' } }
     ],
 
     items: [
       { id: 'who', q: { tr: 'Sen kimsin?', en: 'Who are you?' },
-        k: { tr: ['sen kimsin', 'kimsin', 'nesin', 'cal kim', 'cal ne', 'adin ne', 'minical', 'surum', 'versiyon'], en: ['who are you', 'what are you', 'your name', 'what is cal', 'minical', 'version'] },
+        k: { tr: ['sen kimsin', 'kimsin', 'nesin', 'cal kim', 'cal ne', 'adin ne', 'minical', '~surum', 'hangi surum', 'kacinci surum', 'surum kac', 'surumun', 'versiyon'], en: ['who are you', 'what are you', 'your name', 'what is cal', 'minical', 'version'] },
         a: { tr: 'Ben MiniCAL, CAL\'ın (Callahan Autonomous Logic) geliştirme aşamasındaki küçük sürümü, şu an v0.4. Bu portföyün rehberiyim. Hazır bilgilerle çalışıyorum, bilmediğimi uydurmam.',
              en: "I'm MiniCAL, the in-development small version of CAL (Callahan Autonomous Logic), currently v0.4. I'm the guide to this portfolio. I work from prepared answers and I don't make things up." },
         next: ['about', 'tldr', 'tour'] },
@@ -132,6 +134,11 @@
         a: { tr: 'GRID, Doğukan\'ın geliştirme aşamasındaki girişim fikri: araçların sergilendiği ve oylandığı bir online otomobil fuarı. Pilot bölge olarak Ankara planlanıyor. Henüz aktif değil ama örnek verilerle çalışan simülasyonu site içinde açılabiliyor.',
              en: 'GRID is Doğukan\'s startup idea, currently in development: an online car show where cars are exhibited and voted on. Ankara is planned as the pilot region. It is not active yet, but you can open a simulation with sample data inside this site.' },
         ev: '#grid', next: ['amiral', 'software'] },
+      { id: 'film', q: { tr: 'CAL vs ZİFİR nedir?', en: 'What is CAL vs ZİFİR?' },
+        k: { tr: ['film', 'zifir', 'cal vs', 'kisa film'], en: ['film', 'movie', 'zifir', 'cal vs'] },
+        a: { tr: 'CAL vs ZİFİR, bu sitenin 2 dakika 26 saniyelik kısa filmi. Site çöküyor ve ben uzay boşluğunda ZİFİR ile karşı karşıya kalıyorum. Hazır video değil, tarayıcında canlı çiziliyor. Sesli izlenir, ani parlama ve patlama içerir.',
+             en: 'CAL vs ZİFİR is this site\'s own short film, 2 minutes 26 seconds long. The site crashes and I come face to face with ZİFİR in empty space. It is not a recorded video, it is drawn live in your browser. It has sound and contains sudden flashes and explosions.' },
+        ev: '#guncellemeler', next: ['projects', 'site'] },
       { id: 'baston', q: { tr: 'Akıllı Baston', en: 'Smart Cane' },
         k: { tr: ['baston', 'tubitak', '2209', 'gorme engelli'], en: ['cane', 'tubitak', '2209', 'visually impaired', 'blind'] },
         a: { tr: 'Akıllı Baston bir TÜBİTAK 2209-A projesi ve tasarım aşamasında. Görme engelliler için ultrasonik sensör, mikrodenetleyici ve Bluetooth sesli uyarıdan oluşuyor. Doğukan\'ın rolü proje ve yazılım geliştirme. Proje şu an aktif olarak geliştirilmiyor.',
@@ -204,15 +211,15 @@
         act: 'blink', next: ['who', 'tour'] },
       { id: 'projects', q: { tr: 'Projelerin neler?', en: 'What are the projects?' },
         k: { tr: ['proje*', 'projeler', 'neler yaptin', 'calismalarin'], en: ['project*', 'portfolio work', 'what have you built'] },
-        a: { tr: 'Üç ana çalışma var: kurgusal bir savunma şirketi için Amiral Defence web konsepti, TÜBİTAK 2209-A destekli Akıllı Baston ve Arduino ile yapılan elektronik denemeler.',
-             en: 'There are three main pieces of work: the Amiral Defence web concept for a fictional defence company, the TÜBİTAK 2209-A backed Smart Cane, and Arduino electronics experiments.' },
-        ev: '#projeler', next: ['amiral', 'grid', 'baston', 'arduino'] },
+        a: { tr: 'Üç ana çalışma var: kurgusal bir savunma şirketi için Amiral Defence web konsepti, TÜBİTAK 2209-A destekli Akıllı Baston ve Arduino ile yapılan elektronik denemeler. Bunlara GRID girişim fikri ve CAL vs ZİFİR kısa filmi eklendi. Akıllı Baston şu an durdu.',
+             en: 'The main pieces of work are the Amiral Defence web concept for a fictional defence company, the GRID startup idea, the TÜBİTAK 2209-A backed Smart Cane (currently on hold) and Arduino electronics experiments. There is also a short film on this site, CAL vs ZİFİR.' },
+        ev: '#projeler', next: ['amiral', 'grid', 'film', 'baston'] },
       { id: 'help', q: { tr: 'Neler sorabilirim?', en: 'What can I ask?' },
         k: { tr: ['ne sorabilirim', 'neler sorabilirim', 'ne yapabilirsin', 'neler yapabilirsin', 'neler biliyorsun', 'ne biliyorsun', 'yardim', 'konular'],
              en: ['what can i ask', 'what can you do', 'what do you know', 'help', 'topics'] },
         a: { tr: 'Doğukan\'ın stajlarını, eğitimini, projelerini, yazılım ve siber güvenlik becerilerini, sertifikalarını ve iletişim bilgilerini sorabilirsin. İstersen seni sitede kısa bir tura çıkarırım.',
              en: 'You can ask about Doğukan\'s internships, education, projects, software and cyber security skills, certificates and contact details. I can also take you on a short tour of the site.' },
-        next: ['internships', 'baston', 'tour'], yes: 'tour' },
+        next: ['internships', 'projects', 'tour'], yes: 'tour' },
 
       /* ---------- Sohbet: selamlaşma ve kısa cevaplar ----------
          Listenin sonunda durur: eşit puanda konu cevapları önce gelir. */
@@ -230,7 +237,7 @@
         k: { tr: ['iyiyim', 'iyi', 'idare eder', 'fena degil', 'super', 'harika', 'sen nasilsin'], en: ['fine', 'good', 'great', 'not bad', 'im ok', 'i m ok'] },
         a: { tr: 'Güzel. O zaman sorabilirsin. Stajlar, projeler ya da kısa bir tur, hangisi?',
              en: 'Good. Then go ahead. Internships, projects or a short tour?' },
-        next: ['internships', 'baston', 'tour'] },
+        next: ['internships', 'projects', 'tour'] },
       { id: 'nothing', q: { tr: 'Hiçbir şey', en: 'Nothing' },
         k: { tr: ['hic bir sey', 'hicbir sey', 'hicbirsey', 'bir sey yok', 'birsey yok', 'hic', 'bosver', 'bos ver', 'onemli degil', 'farketmez', 'yok', 'sadece bakiyorum', 'bakiyorum'],
              en: ['nothing', 'nevermind', 'never mind', 'just looking', 'nothing much', 'nah'] },

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://callahanx.github.io/sitemap.xml
