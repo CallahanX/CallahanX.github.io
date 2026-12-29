@@ -125,7 +125,7 @@
       out: function () {
         return [
           ['[ TÜBİTAK 2209-A · ' + L({ tr: 'AKILLI BASTON', en: 'SMART CANE' }) + ' ]', 'head'],
-          [L({ tr: 'Durum : Ar-Ge / Tasarım Aşamasında', en: 'Status: R&D / Design Stage' }), 'warn'],
+          [L({ tr: 'Durum : Şu an durdu (tasarım aşamasında)', en: 'Status: Currently on hold (design stage)' }), 'warn'],
           [L({ tr: 'Rol   : Proje ve yazılım geliştirme', en: 'Role  : Project and software development' }), ''],
           [L({ tr: 'Akış  : [Ultrasonik Sensör] -> [Mikrodenetleyici] -> [Bluetooth Sesli Uyarı]', en: 'Flow  : [Ultrasonic Sensor] -> [Microcontroller] -> [Bluetooth Voice Alert]' }), 'info']
         ];
