@@ -13,6 +13,6 @@ renk yatıştırma, kabartma eğimi çıkarma, sıkıştırma). İşleyen betikl
 | `europa.webp` | USGS Astrogeology: Galileo ve Voyager mozaiği (NASA/JPL) | Kamu malı |
 | `jupiter*.webp`, `saturn.webp`, `neptune.webp` | [Solar System Scope](https://www.solarsystemscope.com/textures/), NASA görüntülerine dayanır | CC BY 4.0. Jüpiter'e akış ayrıntısı eklendi, renkler yatıştırıldı |
 | `duz.webp` | Bu sahnenin tek karesi (WebGL desteklemeyen tarayıcılar için) | Samanyolu nedeniyle CC BY-SA 4.0 |
-| `../kapak.jpg` | Giriş sahnesinin karesi, link paylaşım görseli (Samanyolu, Dünya, bulutlar) | Samanyolu nedeniyle CC BY-SA 4.0 |
+| `../kapak.jpg` | Link paylaşım görseli: `milky.webp` üzerinden Samanyolu'nun merkezi. Renkler canlandırıldı; tekil yıldızlar ve kırmızı bulutsular (gerçek konumlarında) sonradan eklendi | CC BY-SA 4.0 |
 
 Satürn'ün halkaları, atmosferler ve bütün ışık `js/cosmos.js` içinde hesaplanır.
