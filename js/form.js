@@ -3,12 +3,14 @@
    Fizik: Alanların alt çizgisi yazdıkça ağırlık kazanıp yay
    (spring) fiziğiyle aşağı esner. Doğrulama geçerse form gerilmiş
    bir yay gibi yukarı fırlar; hata varsa geri teper (rebound).
-   Spam / güvenlik (GitHub Pages uyumlu, istemci tarafı):
+   Spam / güvenlik:
      1) Honeypot: gizli "company_fax" alanı doluysa sessizce yut.
      2) Zaman kilidi: sayfa açılışından sonraki ilk 3 sn gönderim yok.
-        Hız sınırı: başarılı gönderimden sonra 60 sn bekleme (localStorage).
      3) Doğrulama + temizleme: katı uzunluk sınırları, e-posta regex,
-        HTML etiketlerini ayıklama ve < > & " ' kaçırma.
+        HTML etiketlerini ayıklama.
+     4) Kişi başı günde 1 mesaj. Asıl sınırı sunucu uygular
+        (supabase/functions/iletisim); buradaki localStorage kaydı yalnızca
+        kullanıcıya boşuna form doldurtmamak içindir.
    KVKK: Açık rıza onay kutusu (#f-consent) işaretlenmeden form
    gönderilmez. Kutu boşken "Gönder" düğmesi imleç yaklaştıkça
    form satırı içinde sağa sola kaçar (yay geçişli). Klavye ve
@@ -20,7 +22,7 @@
    sonrakine geçer; hepsi dolunca düğme yerine döner. Kullanıcı
    sayfayı kaydırırsa rehber kendini kapatır (rahat bırakır).
    Klavye ve azaltılmış hareket tercihinde klasik hata akışı.
-   Servis: CX.data.form (firebase | web3forms) ile değiştirilebilir.
+   Servis adresi: CX.data.form.url
    ========================================================== */
 (function () {
   'use strict';
@@ -29,16 +31,12 @@
 
   var LOADED_AT = Date.now();
   var LOCK_MS = 3000;
-  var COOLDOWN_MS = 60000;
   var LAST_KEY = 'cx_form_last';
   var LIMITS = { name: [2, 60], email: [6, 120], message: [10, 1000] };
-  var CONSENT_VERSION = 'v1.0 (2026-12-20)'; // yasal.html#acik-riza sürümü
+  var CONSENT_VERSION = 'v1.1 (2026-12-29)'; // yasal.html#acik-riza sürümü
 
   /* ---------- Temizleme yardımcıları ---------- */
   function stripTags(s) { return String(s || '').replace(/<\/?[a-z][^>]*>/gi, '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ''); }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
-  }
   function cleanName(s) { return stripTags(s).replace(/\s+/g, ' ').trim(); }
   function cleanEmail(s) { return stripTags(s).replace(/\s+/g, '').trim().toLowerCase(); }
   function cleanMessage(s) { return stripTags(s).replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); }
@@ -47,6 +45,10 @@
 
   function getLast() { try { return Number(localStorage.getItem(LAST_KEY) || 0) || 0; } catch (e) { return 0; } }
   function setLast() { try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch (e) { /* yoksay */ } }
+  function dayOf(ms) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date(ms)); }
+  function sentToday() { return getLast() > 0 && dayOf(getLast()) === dayOf(Date.now()); }
+  // Bu durumlarda kullanıcıya doğrudan yazabileceği adres de gösterilir
+  var OFFER_MAIL = { 'form.limit': 1, 'form.full': 1, 'form.fail': 1, 'form.notConfigured': 1 };
 
   CX.register('form', function () {
     var form = CX.$('#contact-form');
@@ -57,7 +59,6 @@
     var doneText = CX.$('#done-text');
     var again = CX.$('#form-again');
     var honeypot = CX.$('#f-company-fax');
-    var cooldownTimer = 0;
     var sending = false;
     var statusKey = null; // dil değişince durum mesajını yeniden çevirmek için
     var statusVars = null;
@@ -120,6 +121,13 @@
       if (!statusEl) return;
       statusEl.className = 'form-status' + (kind ? ' ' + kind : '');
       statusEl.textContent = key ? CX.t(key, vars) : '';
+      var mail = key && OFFER_MAIL[key] && CX.data && CX.safeUrl(CX.data.links.email);
+      if (mail) {
+        var a = document.createElement('a');
+        a.href = mail; a.textContent = mail.replace('mailto:', '');
+        statusEl.appendChild(document.createTextNode(' '));
+        statusEl.appendChild(a);
+      }
     }
 
     /* ---------- Yay (spring) fiziği ---------- */
@@ -217,7 +225,7 @@
       consentWrap.classList.remove('nudge'); void consentWrap.offsetWidth; consentWrap.classList.add('nudge');
     }
     function dodge(clientX) {
-      if (consentOk() || !sendBtn || !actions || CX.reduced || sendBtn.disabled) return;
+      if (consentOk() || sentToday() || !sendBtn || !actions || CX.reduced || sendBtn.disabled) return;
       var now = Date.now();
       if (now - dodgeAt < 140) return; // tek hamlede birden çok olayı birleştir
       dodgeAt = now;
@@ -242,7 +250,7 @@
       sendBtn.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') dodge(e.clientX); });
       // Dokunmatik: parmak değdiği anda kaç, tıklamayı yut
       sendBtn.addEventListener('pointerdown', function (e) {
-        if (consentOk() || CX.reduced) return;
+        if (consentOk() || sentToday() || CX.reduced) return;
         e.preventDefault();
         dodge(e.clientX);
       });
@@ -372,25 +380,6 @@
     if (sendBtn) sendBtn.addEventListener('pointerdown', function () { lastPtrAt = Date.now(); });
     syncLock();
 
-    /* ---------- Bekleme süresi (cooldown) ---------- */
-    function cooldownLeft() { return Math.max(0, COOLDOWN_MS - (Date.now() - getLast())); }
-    function runCooldown() {
-      clearInterval(cooldownTimer);
-      var upd = function () {
-        var left = cooldownLeft();
-        if (left <= 0) {
-          clearInterval(cooldownTimer); cooldownTimer = 0;
-          if (sendBtn) sendBtn.disabled = false;
-          if (statusKey === 'form.cooldown') setStatus(null, '');
-          return;
-        }
-        if (sendBtn) sendBtn.disabled = true;
-        setStatus('form.cooldown', 'wait', { s: Math.ceil(left / 1000) });
-      };
-      upd();
-      if (cooldownLeft() > 0) cooldownTimer = setInterval(upd, 1000);
-    }
-
     /* ---------- Geri bildirim animasyonları ---------- */
     function shake() {
       if (CX.reduced) return;
@@ -422,47 +411,29 @@
       fields.forEach(function (f) { f.touched = false; f.errKey = null; f.rest = 0; f.v = -1.5; count(f); paint(f); });
       consentTouched = false; paintConsent(); syncLock();
       kick();
-      setStatus(null, '');
-      if (cooldownLeft() > 0) runCooldown();
+      setStatus(sentToday() ? 'form.limit' : null, sentToday() ? 'wait' : '');
     }
     if (again) again.addEventListener('click', resetForm);
 
     /* ---------- Gönderim ---------- */
-    function send(payload, consentAt) {
+    function send(payload) {
       var cfg = (CX.data && CX.data.form) || {};
+      var url = CX.safeUrl(cfg.url);
+      if (!url) return Promise.reject(new Error('not-configured'));
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, cfg.timeoutMs || 9000);
-      var req;
-      if (cfg.provider === 'web3forms') {
-        if (!cfg.web3formsKey) { clearTimeout(timer); return Promise.reject(new Error('not-configured')); }
-        req = fetch(CX.safeUrl(cfg.web3formsUrl) || 'https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: cfg.web3formsKey,
-            subject: 'callahan.exe · ' + payload.name,
-            from_name: 'callahan.exe portfolio',
-            name: payload.name, email: payload.email, message: payload.message,
-            kvkk_acik_riza: consentAt ? 'Evet · ' + CONSENT_VERSION + ' · ' + consentAt : 'Hayır',
-            botcheck: ''
-          }),
-          signal: ctrl ? ctrl.signal : undefined,
-          credentials: 'omit',
-          referrerPolicy: 'strict-origin-when-cross-origin'
-        }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('HTTP ' + r.status); return j; }); });
-      } else {
-        var base = CX.safeUrl(cfg.firebaseUrl);
-        if (!base) { clearTimeout(timer); return Promise.reject(new Error('not-configured')); }
-        req = fetch(base.replace(/\/+$/, '') + '/messages.json', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          signal: ctrl ? ctrl.signal : undefined,
-          credentials: 'omit',
-          referrerPolicy: 'strict-origin-when-cross-origin'
-        }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-      }
-      return req.then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, cfg.timeoutMs || 15000);
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined,
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin-when-cross-origin'
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || !j.ok) throw new Error(j.error || 'HTTP ' + r.status);
+        });
+      }).then(function (v) { clearTimeout(timer); return v; }, function (e) { clearTimeout(timer); throw e; });
     }
 
     form.addEventListener('submit', CX.safe('form-submit', function (e) {
@@ -474,8 +445,8 @@
 
       // 2a) Zaman kilidi
       if (Date.now() - LOADED_AT < LOCK_MS) { setStatus('form.tooFast', 'wait'); shake(); return; }
-      // 2b) Bekleme süresi
-      if (cooldownLeft() > 0) { runCooldown(); shake(); return; }
+      // 2b) Günlük sınır
+      if (sentToday()) { if (guide) stopGuide(false); setStatus('form.limit', 'err'); shake(); return; }
 
       // 3) Doğrulama
       var firstBad = null;
@@ -494,29 +465,29 @@
 
       var name = cleanName(CX.$('#f-name').value);
       var payload = {
-        name: escapeHtml(name).slice(0, LIMITS.name[1] * 2),
-        email: escapeHtml(cleanEmail(CX.$('#f-email').value)),
-        message: escapeHtml(cleanMessage(CX.$('#f-message').value)).slice(0, LIMITS.message[1] * 2),
+        name: name,
+        email: cleanEmail(CX.$('#f-email').value),
+        message: cleanMessage(CX.$('#f-message').value),
         lang: CX.i18n ? CX.i18n.lang : 'tr',
-        page: location.pathname.slice(0, 80),
-        ts: Date.now()
+        consent: CONSENT_VERSION,
+        fax: honeypot ? honeypot.value : ''
       };
 
-      var consentAt = new Date().toISOString();
       sending = true;
       if (sendBtn) sendBtn.disabled = true;
       setStatus('form.sending', 'wait');
-      send(payload, consentAt).then(function () {
+      send(payload).then(function () {
         setLast();
         setStatus(null, '');
         launch(name.split(' ')[0]);
       }).catch(function (err) {
-        setStatus(err && err.message === 'not-configured' ? 'form.notConfigured' : 'form.fail', 'err');
+        var code = err && err.message;
+        setStatus({ limit: 'form.limit', full: 'form.full', 'not-configured': 'form.notConfigured' }[code] || 'form.fail', 'err');
         shake();
         if (window.console) console.warn('[CX:form]', err);
       }).then(function () {
         sending = false;
-        if (sendBtn && cooldownLeft() <= 0) sendBtn.disabled = false;
+        if (sendBtn) sendBtn.disabled = false;
       });
     }));
 
@@ -524,9 +495,9 @@
       fields.forEach(function (f) { if (guide && guide.f === f) guideHint(f); else paint(f); });
       paintConsent();
       if (doneText && doneName) doneText.textContent = CX.t('form.doneName', { name: doneName });
-      if (statusKey) setStatus(statusKey, statusKind, statusKey === 'form.cooldown' ? { s: Math.ceil(cooldownLeft() / 1000) } : statusVars);
+      if (statusKey) setStatus(statusKey, statusKind, statusVars);
     });
 
-    if (cooldownLeft() > 0) runCooldown();
+    if (sentToday()) setStatus('form.limit', 'wait');
   });
 })();

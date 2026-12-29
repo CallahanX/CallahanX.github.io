@@ -397,6 +397,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 .form-status.err { color: #ff8a98; }
 .form-status.ok { color: #86efac; }
 .form-status.wait { color: var(--amber); }
+.form-status a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .sling-form.shake { animation: rebound .5s var(--spring); }
 .sling-form.launch { animation: launch .7s cubic-bezier(.5, -0.45, .3, 1.1) forwards; pointer-events: none; }
 .form-done { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; transform: translateY(30px); transition: opacity .45s var(--ease) .35s, transform .6s var(--spring) .35s; }

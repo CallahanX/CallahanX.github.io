@@ -30,15 +30,11 @@
     },
 
     /* ---------- İletişim formu servisi ----------
-       provider: 'firebase'  → mevcut Firebase Realtime DB (/messages.json)
-       provider: 'web3forms' → web3formsKey alanına erişim anahtarınızı girin
-       Servis değiştirirken index.html içindeki CSP connect-src satırını da güncelleyin. */
+       Supabase'deki "iletisim" fonksiyonu (kaynağı: supabase/functions/iletisim).
+       Adres değişirse index.html içindeki CSP connect-src satırını da güncelleyin. */
     form: {
-      provider: 'firebase',
-      firebaseUrl: 'https://calllahan-default-rtdb.europe-west1.firebasedatabase.app',
-      web3formsUrl: 'https://api.web3forms.com/submit',
-      web3formsKey: '',
-      timeoutMs: 9000
+      url: 'https://kyjenttmcasrqzsgiona.supabase.co/functions/v1/iletisim',
+      timeoutMs: 15000
     },
 
     /* ---------- Yeni Güncellemeler listesi ----------
