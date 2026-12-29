@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://calllahan-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kyjenttmcasrqzsgiona.supabase.co; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Doğukan Özkan (Callahan): Elektrik-elektronik ve savunma sanayii altyapılı bilgisayar programcılığı öğrencisi. Saha deneyimi, projeler ve yetkinlikler." data-i18n-attr="content:meta.desc">
   <meta name="theme-color" content="#07080a">
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261228n">
+  <link rel="stylesheet" href="css/style.css?v=20261229a">
   <script src="js/warp.js?v=20261228a"></script>
 </head>
 <body>
@@ -577,7 +577,7 @@
                 <p class="consent-notice" id="consent-notice"><span data-i18n="form.notice">Kişisel verileriniz yalnızca mesajınıza dönüş yapmak amacıyla işlenir ve ticari amaçla paylaşılmaz. Ayrıntılar:</span> <a href="yasal.html#iletisim-formu" data-legal-modal aria-haspopup="dialog" data-i18n="form.noticeLink">İletişim Formu Aydınlatma Metni</a></p>
                 <div class="consent-box">
                   <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-required="true" aria-describedby="consent-notice msg-consent">
-                  <label for="f-consent"><span class="consent-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="consent-text" data-i18n="form.consent">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, aydınlatma metninde belirtilen Web3Forms ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</span></label>
+                  <label for="f-consent"><span class="consent-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="consent-text" data-i18n="form.consent">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, aydınlatma metninde belirtilen Supabase, Resend ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</span></label>
                 </div>
                 <span class="msg" id="msg-consent" aria-live="polite"></span>
               </div>
@@ -590,7 +590,7 @@
                 <button type="submit" class="btn" id="send-btn" aria-describedby="form-status"><span data-i18n="form.send">Mesajı Gönder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                 <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
               </div>
-              <div class="sec-shield" aria-hidden="true"><span data-i18n="form.s1">Honeypot</span><span data-i18n="form.s2">Zaman kilidi</span><span data-i18n="form.s3">60 sn bekleme</span><span data-i18n="form.s4">Girdi temizleme</span></div>
+              <div class="sec-shield" aria-hidden="true"><span data-i18n="form.s1">Honeypot</span><span data-i18n="form.s2">Zaman kilidi</span><span data-i18n="form.s3">Günde 1 mesaj</span><span data-i18n="form.s4">Girdi temizleme</span></div>
             </form>
             <div class="form-done" id="form-done" aria-live="polite">
               <div>
@@ -738,7 +738,7 @@
   <script src="js/core.js?v=20261228h" defer></script>
   <script src="js/cosmos.js?v=20261228n" defer></script>
   <script src="js/i18n.js?v=20261229a" defer></script>
-  <script src="js/data.js?v=20261228n" defer></script>
+  <script src="js/data.js?v=20261229a" defer></script>
   <script src="js/home.js?v=20261228j" defer></script>
   <script src="js/sensor.js?v=20261220f" defer></script>
   <script src="js/drop.js?v=20261228j" defer></script>
@@ -748,7 +748,7 @@
   <script src="js/cal.js?v=20261220f" defer></script>
   <script src="js/film.js?v=20261228g" defer></script>
   <script src="js/terminal.js?v=20261229a" defer></script>
-  <script src="js/form.js?v=20261228j" defer></script>
+  <script src="js/form.js?v=20261229a" defer></script>
   <script src="js/legal.js?v=20261220f" defer></script>
 </body>
 </html>

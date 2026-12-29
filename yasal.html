@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261228n">
+  <link rel="stylesheet" href="css/style.css?v=20261229a">
   <script src="js/warp.js?v=20261228a"></script>
 </head>
 <body data-cosmos="calm" data-gezegen="moon,neptune,saturn">
@@ -63,7 +63,7 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <span data-i18n="legal.crumb">Hukuki Metinler</span></nav>
         <span class="eyebrow">callahan.exe // legal</span>
         <h1 id="legal-title" data-i18n="legal.title">Hukuki Metinler</h1>
-        <p class="article-meta"><span data-i18n="legal.meta">Sürüm 1.0 · Yürürlük ve son güncelleme: 20 Aralık 2026</span></p>
+        <p class="article-meta"><span data-i18n="legal.meta">Sürüm 1.1 · Yürürlük ve son güncelleme: 29 Aralık 2026</span></p>
         <aside class="legal-note" role="note">
           <b data-i18n="legal.noteTitle">Hukuki denetim notu</b>
           <span data-i18n="legal.noteText">Bu metinler 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve ilgili mevzuat esas alınarak otomatik olarak hazırlanmış taslaklardır. Nihai hukuki denetim için bir avukat tarafından kontrol edilmeleri gerekir. Türkçe ve İngilizce metinler arasında farklılık olması hâlinde Türkçe metin esas alınır.</span>
@@ -122,20 +122,22 @@
             <h3>4. Kişisel verilerin aktarılması</h3>
             <p>Kişisel verileriniz ticari amaçla satılmaz, kiralanmaz veya pazarlama amacıyla üçüncü kişilerle paylaşılmaz. Veriler yalnızca yukarıdaki amaçların gerçekleştirilmesi için gerekli olduğu ölçüde, veri sorumlusu adına hizmet veren aşağıdaki teknik hizmet sağlayıcılara aktarılır:</p>
             <ul>
-              <li><b>Web3Forms</b> (Web3Creative, Hindistan): iletişim formu gönderimlerini alıp e-posta olarak ileten form altyapısı. Hizmet sağlayıcının kendi bildirimine göre altyapısı ABD (AWS us-east), Avrupa Birliği (Hetzner, Almanya/Finlandiya) ve Cloudflare küresel ağı üzerinde çalışır; spam filtrelemesi için IP adresi ve e-posta adresi CleanTalk ve Akismet (ABD) hizmetleriyle paylaşılabilir.</li>
-              <li><b>Google</b> (Google LLC, ABD / Google Ireland Ltd., İrlanda): mesajların ulaştığı Gmail e-posta kutusu ve formun yedek kayıt altyapısı olarak kullanılan Firebase Realtime Database (sunucu bölgesi: europe-west1, Belçika).</li>
+              <li><b>Supabase</b> (Supabase Pte. Ltd., Singapur / Supabase, Inc., ABD): form gönderimlerini alan sunucu işlevi ve günlük gönderim sınırını tutan veritabanı (veritabanı bölgesi: Frankfurt, Almanya). Mesajınız burada kaydedilmez. IP adresiniz ve bağlantı bilgileriniz hizmetin erişim kayıtlarına düşer.</li>
+              <li><b>Resend</b> (Plus Five Five, Inc., ABD): form mesajını e-posta olarak ileten gönderim hizmeti. Ad soyad, e-posta adresi ve mesaj metni bu hizmetten geçer.</li>
+              <li><b>Google</b> (Google LLC, ABD / Google Ireland Ltd., İrlanda): mesajların ulaştığı Gmail e-posta kutusu. 29 Aralık 2026 öncesinde formla gönderilen mesajlar Firebase Realtime Database'de (sunucu bölgesi: europe-west1, Belçika) saklanmış olabilir.</li>
               <li><b>GitHub</b> (GitHub, Inc., ABD): Sitenin barındırıldığı GitHub Pages hizmeti; güvenlik amacıyla ziyaretçi IP adreslerini kaydedebilir.</li>
               <li><b>Google Fonts</b> (Google LLC, ABD): yazı tiplerinin yüklenmesi sırasında tarayıcınızın IP adresi teknik olarak Google sunucularına iletilir.</li>
             </ul>
             <p>Ayrıca, kanunen yetkili kamu kurum ve kuruluşlarına ve adli mercilere, talep edilmesi hâlinde ve KVKK m. 8 ile m. 28 çerçevesinde aktarım yapılabilir.</p>
 
             <h3>5. Yurt dışına aktarım ve olası riskler</h3>
-            <p>Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (ABD, Avrupa Birliği ve Hindistan dahil) bulunduğundan, iletişim formuyla gönderdiğiniz veriler yurt dışına aktarılır. Bu aktarım, form gönderimi sırasında ayrıca alınan <a href="#acik-riza">açık rızanıza</a> (KVKK m. 9/6-a) dayanır. Aktarımın olası riskleri şunlardır: alıcı ülkelerde Türkiye'deki ile eşdeğer bir veri koruma düzeni bulunmayabilir; bu ülkelerin kamu makamları yerel mevzuat uyarınca verilere erişim talep edebilir; haklarınızı yurt dışındaki bir hizmet sağlayıcıya karşı kullanmanız daha güç olabilir. Açık rıza vermek istemezseniz, form yerine doğrudan e-posta veya LinkedIn üzerinden de iletişim kurabilirsiniz; bu kanalların da kendi hizmet sağlayıcılarının yurt dışı altyapısını kullandığını hatırlatırız.</p>
+            <p>Yukarıdaki hizmet sağlayıcıların sunucuları Türkiye dışında (ABD, Avrupa Birliği ve Singapur dahil) bulunduğundan, iletişim formuyla gönderdiğiniz veriler yurt dışına aktarılır. Bu aktarım, form gönderimi sırasında ayrıca alınan <a href="#acik-riza">açık rızanıza</a> (KVKK m. 9/6-a) dayanır. Aktarımın olası riskleri şunlardır: alıcı ülkelerde Türkiye'deki ile eşdeğer bir veri koruma düzeni bulunmayabilir; bu ülkelerin kamu makamları yerel mevzuat uyarınca verilere erişim talep edebilir; haklarınızı yurt dışındaki bir hizmet sağlayıcıya karşı kullanmanız daha güç olabilir. Açık rıza vermek istemezseniz, form yerine doğrudan e-posta veya LinkedIn üzerinden de iletişim kurabilirsiniz; bu kanalların da kendi hizmet sağlayıcılarının yurt dışı altyapısını kullandığını hatırlatırız.</p>
 
             <h3>6. Saklama süreleri</h3>
             <ul>
               <li><b>İletişim talepleri (form ve e-posta):</b> talebin sonuçlandırılması için gereken süre boyunca ve her hâlükârda son yazışma tarihinden itibaren en fazla <b>2 yıl</b>. Görüşme bir staj, iş veya iş birliği ilişkisine dönüşürse, ilgili ilişkinin gerektirdiği süre ve kanuni zamanaşımı süreleri boyunca.</li>
-              <li><b>Web3Forms kayıtları:</b> hizmet sağlayıcının kendi politikasına göre; veri işleme sözleşmesinde gönderim verileri için en fazla <b>3 yıllık</b> fiziksel saklama süresi, SSS sayfasında ise sunucu kayıtlarının yaklaşık <b>2 ayda bir</b> silindiği belirtilmektedir.</li>
+              <li><b>Günlük sınır kaydı (Supabase):</b> IP ve e-posta adresinizden üretilen, geri çevrilemeyen ve yalnızca o gün için geçerli iki özet değer. Ertesi günden itibaren kullanılmaz ve forma gelen ilk yeni gönderimde silinir. Supabase erişim kayıtları, kullanılan planda yaklaşık <b>1 gün</b> saklanır.</li>
+              <li><b>Resend kayıtları:</b> hizmet sağlayıcının bildirimine göre e-posta içeriği ve gönderim kayıtları <b>30 gün</b> saklanır.</li>
               <li><b>Barındırma ve güvenlik kayıtları:</b> GitHub ve Google'ın kendi saklama politikalarında belirtilen süreler boyunca.</li>
             </ul>
             <p>Süresi dolan veriler, Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik uyarınca silinir veya yok edilir.</p>
@@ -192,20 +194,22 @@
             <h3>4. Transfers of personal data</h3>
             <p>Your personal data is not sold, rented or shared with third parties for commercial or marketing purposes. It is transferred only as far as necessary for the purposes above to the following technical service providers acting on the controller's behalf:</p>
             <ul>
-              <li><b>Web3Forms</b> (Web3Creative, India): the form backend that receives contact form submissions and forwards them by email. According to the provider, its infrastructure runs in the United States (AWS us-east), the European Union (Hetzner, Germany/Finland) and on Cloudflare's global network; your IP address and email address may be shared with CleanTalk and Akismet (USA) for spam filtering.</li>
-              <li><b>Google</b> (Google LLC, USA / Google Ireland Ltd., Ireland): the Gmail inbox that receives messages, and Firebase Realtime Database used as the form's fallback storage (server region: europe-west1, Belgium).</li>
+              <li><b>Supabase</b> (Supabase Pte. Ltd., Singapore / Supabase, Inc., USA): the server function that receives form submissions and the database that keeps the daily sending limit (database region: Frankfurt, Germany). Your message is not stored there. Your IP address and connection details appear in the service's access logs.</li>
+              <li><b>Resend</b> (Plus Five Five, Inc., USA): the delivery service that forwards the form message as an email. Your name, email address and message text pass through it.</li>
+              <li><b>Google</b> (Google LLC, USA / Google Ireland Ltd., Ireland): the Gmail inbox that receives messages. Messages sent through the form before 29 December 2026 may have been stored in Firebase Realtime Database (server region: europe-west1, Belgium).</li>
               <li><b>GitHub</b> (GitHub, Inc., USA): the GitHub Pages service that hosts the Site, which may log visitor IP addresses for security purposes.</li>
               <li><b>Google Fonts</b> (Google LLC, USA): when fonts are loaded, your browser's IP address is technically sent to Google's servers.</li>
             </ul>
             <p>Data may also be disclosed to legally authorised public authorities and courts upon request, within the limits of KVKK Articles 8 and 28.</p>
 
             <h3>5. Transfers abroad and possible risks</h3>
-            <p>Because the servers of the providers above are located outside Türkiye (including the USA, the European Union and India), the data you send through the contact form is transferred abroad. This transfer relies on your <a href="#acik-riza">explicit consent</a>, collected separately when you submit the form (KVKK Art. 9/6-a). The possible risks are: the recipient countries may not offer a level of data protection equivalent to Türkiye's; public authorities in those countries may request access to the data under local law; and exercising your rights against a provider abroad may be more difficult. If you prefer not to give consent, you can contact me directly by email or LinkedIn instead of the form; please note that those channels also rely on their providers' infrastructure abroad.</p>
+            <p>Because the servers of the providers above are located outside Türkiye (including the USA, the European Union and Singapore), the data you send through the contact form is transferred abroad. This transfer relies on your <a href="#acik-riza">explicit consent</a>, collected separately when you submit the form (KVKK Art. 9/6-a). The possible risks are: the recipient countries may not offer a level of data protection equivalent to Türkiye's; public authorities in those countries may request access to the data under local law; and exercising your rights against a provider abroad may be more difficult. If you prefer not to give consent, you can contact me directly by email or LinkedIn instead of the form; please note that those channels also rely on their providers' infrastructure abroad.</p>
 
             <h3>6. Retention periods</h3>
             <ul>
               <li><b>Enquiries (form and email):</b> for as long as needed to handle the enquiry and in any case no longer than <b>2 years</b> from the last correspondence. If the conversation leads to an internship, employment or collaboration, for as long as that relationship requires plus statutory limitation periods.</li>
-              <li><b>Web3Forms records:</b> under the provider's own policy; its data processing agreement states a physical retention limit of up to <b>3 years</b> for submission data, while its FAQ states that server logs are deleted roughly <b>every 2 months</b>.</li>
+              <li><b>Daily limit record (Supabase):</b> two irreversible hash values derived from your IP and email address, valid only for that day. They are not used after that day and are deleted when the next new submission arrives. Supabase access logs are kept for about <b>1 day</b> on the plan in use.</li>
+              <li><b>Resend records:</b> according to the provider, email content and delivery logs are kept for <b>30 days</b>.</li>
               <li><b>Hosting and security logs:</b> for the periods set out in GitHub's and Google's own retention policies.</li>
             </ul>
             <p>Data whose retention period has expired is erased or destroyed in line with the Regulation on the Erasure, Destruction or Anonymisation of Personal Data.</p>
@@ -240,14 +244,16 @@
             <h2 id="form-h">İletişim Formu Aydınlatma Metni</h2>
             <p>Veri sorumlusu <b>Doğukan Özkan (callahan.exe)</b> olarak, Sitedeki "Bana Ulaş" iletişim formu aracılığıyla paylaştığınız kişisel verileri KVKK m. 10 uyarınca aşağıdaki şekilde işlediğimi bildiririm.</p>
             <dl class="legal-facts">
-              <div><dt>İşlenen veriler</dt><dd>Ad soyad, e-posta adresi, mesaj içeriği; spam önleme amacıyla form altyapısı tarafından otomatik kaydedilen IP adresi ve gönderim zamanı</dd></div>
+              <div><dt>İşlenen veriler</dt><dd>Ad soyad, e-posta adresi, mesaj içeriği; spam önleme ve kişi başı günde 1 mesaj sınırı için otomatik işlenen IP adresi ve gönderim zamanı</dd></div>
               <div><dt>Amaç</dt><dd><b>Yalnızca</b> iletişim talebinize dönüş yapmak ve talebinizi (staj, Ar-Ge iş birliği, proje görüşmesi vb.) değerlendirmek. Verileriniz bülten, pazarlama veya profil oluşturma amacıyla kullanılmaz.</dd></div>
               <div><dt>Hukuki sebep</dt><dd>KVKK m. 5/2-(c) sözleşmenin kurulmasıyla doğrudan ilgili olması ve m. 5/2-(f) meşru menfaat; yurt dışına aktarım için m. 9/6-(a) açık rızanız</dd></div>
               <div><dt>Toplama yöntemi</dt><dd>Formu doldurup göndermeniz ile kısmen otomatik yollarla, elektronik ortamda</dd></div>
               <div><dt>Saklama süresi</dt><dd>Talebin sonuçlanmasından ve son yazışmadan itibaren en fazla 2 yıl</dd></div>
             </dl>
-            <h3>Web3Forms iletim altyapısı</h3>
-            <p>Form, bir sunucuya sahip olmayan statik bir sitede çalıştığı için gönderimler <b>Web3Forms</b> (Web3Creative, Hindistan) form iletim hizmeti üzerinden şifreli bağlantı (HTTPS) ile alınır ve <b>dknozkn@gmail.com</b> adresine e-posta olarak iletilir. Bu sırada verileriniz Web3Forms'un ABD, Avrupa Birliği ve Cloudflare küresel ağındaki altyapısından geçer; spam filtrelemesi için IP ve e-posta adresiniz CleanTalk ve Akismet (ABD) ile paylaşılabilir; mesaj Google'ın Gmail hizmetinde saklanır. Form yapılandırmasına bağlı olarak gönderim, yedek olarak Google Firebase Realtime Database'e (Belçika) de kaydedilebilir.</p>
+            <h3>Mesajınız nasıl iletilir</h3>
+            <p>Gönderimler şifreli bağlantı (HTTPS) ile <b>Supabase</b> üzerinde çalışan bir sunucu işlevine ulaşır. İşlev bilgileri doğrular, günlük sınırı kontrol eder ve mesajı <b>Resend</b> aracılığıyla <b>dknozkn@gmail.com</b> adresine e-posta olarak iletir. Mesajınız Supabase'de kaydedilmez; Resend'de 30 gün, Google'ın Gmail hizmetinde ise yukarıda belirtilen süre boyunca saklanır.</p>
+            <h3>Günlük gönderim sınırı</h3>
+            <p>Kötüye kullanımı önlemek için kişi başı <b>günde 1 mesaj</b> gönderilebilir. Bunun için IP ve e-posta adresinizden geri çevrilemeyen birer özet üretilir ve yalnızca o gün için kullanılır. Aynı internet bağlantısını paylaşan kişiler tek kişi sayılabilir; bu durumda doğrudan <a href="mailto:dknozkn@gmail.com">e-posta</a> gönderebilirsiniz.</p>
             <h3>Üçüncü taraflarla paylaşım</h3>
             <p>Verileriniz <b>üçüncü taraflarla ticari amaçla paylaşılmaz</b>, satılmaz veya kiralanmaz. Yalnızca yukarıda sayılan ve iletimi teknik olarak mümkün kılan hizmet sağlayıcılara, bu amaçla sınırlı olarak aktarılır.</p>
             <h3>Haklarınız</h3>
@@ -259,14 +265,16 @@
             <h2>Contact Form Privacy Notice</h2>
             <p>As data controller, <b>Doğukan Özkan (callahan.exe)</b> informs you under KVKK Article 10 of how the personal data you share through the Site's "Contact" form is processed.</p>
             <dl class="legal-facts">
-              <div><dt>Data processed</dt><dd>Full name, email address, message content; IP address and submission time recorded automatically by the form backend for spam prevention</dd></div>
+              <div><dt>Data processed</dt><dd>Full name, email address, message content; IP address and submission time processed automatically for spam prevention and the limit of one message per person per day</dd></div>
               <div><dt>Purpose</dt><dd><b>Solely</b> to reply to your enquiry and assess it (internship, R&amp;D collaboration, project discussion, etc.). Your data is not used for newsletters, marketing or profiling.</dd></div>
               <div><dt>Legal basis</dt><dd>KVKK Art. 5/2-(c), directly related to establishing a contract, and Art. 5/2-(f), legitimate interest; your explicit consent under Art. 9/6-(a) for the transfer abroad</dd></div>
               <div><dt>Method of collection</dt><dd>Partly automated, electronically, when you fill in and submit the form</dd></div>
               <div><dt>Retention</dt><dd>No longer than 2 years after your enquiry is closed and the last correspondence</dd></div>
             </dl>
-            <h3>Web3Forms delivery infrastructure</h3>
-            <p>Because the form runs on a static site with no server of its own, submissions are received over an encrypted (HTTPS) connection by the <b>Web3Forms</b> form delivery service (Web3Creative, India) and forwarded by email to <b>dknozkn@gmail.com</b>. Along the way your data passes through Web3Forms' infrastructure in the USA, the European Union and Cloudflare's global network; your IP and email address may be shared with CleanTalk and Akismet (USA) for spam filtering; and the message is stored in Google's Gmail service. Depending on the form configuration, the submission may also be saved as a backup in Google Firebase Realtime Database (Belgium).</p>
+            <h3>How your message is delivered</h3>
+            <p>Submissions travel over an encrypted (HTTPS) connection to a server function running on <b>Supabase</b>. The function validates the input, checks the daily limit and forwards the message by email to <b>dknozkn@gmail.com</b> through <b>Resend</b>. Your message is not stored on Supabase; it is kept for 30 days by Resend and, in Google's Gmail service, for the period stated in the privacy notice.</p>
+            <h3>Daily sending limit</h3>
+            <p>To prevent abuse, each person can send <b>1 message a day</b>. For this, an irreversible hash is derived from your IP address and from your email address and is used only for that day. People sharing the same internet connection may be counted as one person; in that case you can <a href="mailto:dknozkn@gmail.com">email me</a> directly.</p>
             <h3>Sharing with third parties</h3>
             <p>Your data is <b>not shared with third parties for commercial purposes</b>, sold or rented. It is transferred only to the providers listed above that make delivery technically possible, and only for that purpose.</p>
             <h3>Your rights</h3>
@@ -282,24 +290,24 @@
             <span class="legal-idx">03</span>
             <h2 id="riza-h">İletişim Formu Açık Rıza Metni</h2>
             <p>İletişim formunu göndermeden önce işaretlenmesi zorunlu onay kutusunun metni aşağıdadır. Bu onay, aydınlatma metninden ayrı tutulmuştur; aydınlatma metnini okumak bir onay gerektirmez.</p>
-            <blockquote class="legal-quote">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, İletişim Formu Aydınlatma Metni'nde belirtilen Web3Forms ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</blockquote>
+            <blockquote class="legal-quote">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, İletişim Formu Aydınlatma Metni'nde belirtilen Supabase, Resend ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</blockquote>
             <ul>
               <li>Onay yalnızca form gönderimiyle ilgili yurt dışı aktarımı kapsar; başka bir amaçla kullanılmaz.</li>
               <li>Onay vermemeniz hâlinde form gönderilemez; ancak doğrudan <a href="mailto:dknozkn@gmail.com">e-posta</a> veya LinkedIn üzerinden iletişim kurabilirsiniz.</li>
               <li>Açık rızanızı dilediğiniz zaman <a href="mailto:dknozkn@gmail.com?subject=A%C3%A7%C4%B1k%20R%C4%B1za%20Geri%20Alma">dknozkn@gmail.com</a> adresine yazarak geri alabilirsiniz; geri alma ileriye etkilidir ve mesajınız silinir.</li>
-              <li>Web3Forms ile iletilen gönderimlerde, onayın verildiği an ve onay metninin sürümü ispat amacıyla e-postaya eklenir.</li>
+              <li>Onayın verildiği an ve onay metninin sürümü, ispat amacıyla gönderilen e-postaya eklenir.</li>
             </ul>
           </div>
           <div class="lb" lang="en">
             <span class="legal-idx">03</span>
             <h2>Contact Form Explicit Consent</h2>
             <p>Below is the text of the checkbox that must be ticked before the contact form can be sent. This consent is kept separate from the privacy notice; reading the notice does not require consent.</p>
-            <blockquote class="legal-quote">So that I can receive a reply, I give my explicit consent, having been informed of the possible risks, to the transfer abroad of my name, email and message through the Web3Forms and Google infrastructure described in the Contact Form Privacy Notice.</blockquote>
+            <blockquote class="legal-quote">So that I can receive a reply, I give my explicit consent, having been informed of the possible risks, to the transfer abroad of my name, email and message through the Supabase, Resend and Google infrastructure described in the Contact Form Privacy Notice.</blockquote>
             <ul>
               <li>The consent covers only the transfer abroad needed to deliver the form; it is not used for any other purpose.</li>
               <li>If you do not consent, the form cannot be sent, but you can still reach me directly by <a href="mailto:dknozkn@gmail.com">email</a> or LinkedIn.</li>
               <li>You can withdraw consent at any time by writing to <a href="mailto:dknozkn@gmail.com?subject=Consent%20Withdrawal">dknozkn@gmail.com</a>; withdrawal takes effect for the future and your message will be deleted.</li>
-              <li>For submissions delivered through Web3Forms, the time of consent and the consent text version are added to the email as evidence.</li>
+              <li>The time of consent and the consent text version are added to the email as evidence.</li>
             </ul>
           </div>
         </section>
@@ -322,11 +330,11 @@
             <ul>
               <li><b>Sayfaları gezinme:</b> Site tarafından sizinle ilgili bir veri toplanmaz. Barındırma sağlayıcısı GitHub ve yazı tipi sağlayıcısı Google, bağlantının kurulabilmesi için IP adresinizi teknik olarak alır.</li>
               <li><b>CAL asistanı ve terminal:</b> Yazdığınız sorular ve komutlar tarayıcınızda işlenir; kaydedilmez ve hiçbir sunucuya gönderilmez. Sesli okuma özelliği tarayıcınızın yerleşik konuşma motorunu kullanır.</li>
-              <li><b>İletişim formu:</b> Ad soyad, e-posta ve mesaj; açık rızanızla Web3Forms ve Google altyapısı üzerinden iletilir (bkz. <a href="#iletisim-formu">İletişim Formu Aydınlatma Metni</a>).</li>
+              <li><b>İletişim formu:</b> Ad soyad, e-posta ve mesaj; açık rızanızla Supabase, Resend ve Google altyapısı üzerinden iletilir (bkz. <a href="#iletisim-formu">İletişim Formu Aydınlatma Metni</a>).</li>
               <li><b>Dış bağlantılar:</b> LinkedIn, GitHub ve benzeri bağlantılara tıkladığınızda ilgili platformun kendi gizlilik politikası geçerli olur.</li>
             </ul>
             <h3>3. Güvenlik önlemleri</h3>
-            <p>Site yalnızca HTTPS üzerinden sunulur ve katı bir İçerik Güvenliği Politikası (CSP) ile yalnızca listelenen hizmetlere bağlantı kurulmasına izin verir. Form girdileri gönderilmeden önce temizlenir; bot gönderimlerine karşı gizli tuzak alanı (honeypot), zaman kilidi ve gönderim sınırı uygulanır. Gelen mesajlara yalnızca veri sorumlusu, kendi e-posta hesabı üzerinden erişir.</p>
+            <p>Site yalnızca HTTPS üzerinden sunulur ve katı bir İçerik Güvenliği Politikası (CSP) ile yalnızca listelenen hizmetlere bağlantı kurulmasına izin verir. Form girdileri gönderilmeden önce temizlenir; bot gönderimlerine karşı gizli tuzak alanı (honeypot), zaman kilidi ve kişi başı günde 1 mesaj sınırı uygulanır. Gelen mesajlara yalnızca veri sorumlusu, kendi e-posta hesabı üzerinden erişir.</p>
             <h3>4. Çocukların gizliliği</h3>
             <p>Site çocuklara yönelik değildir. 18 yaşından küçükseniz, iletişim formunu velinizin veya vasinizin bilgisiyle kullanmanızı rica ederim.</p>
             <h3>5. Değişiklikler</h3>
@@ -348,11 +356,11 @@
             <ul>
               <li><b>Browsing pages:</b> the Site itself collects no data about you. The hosting provider GitHub and the font provider Google technically receive your IP address in order to establish the connection.</li>
               <li><b>CAL assistant and terminal:</b> the questions and commands you type are processed in your browser; they are not stored or sent to any server. The read-aloud feature uses your browser's built-in speech engine.</li>
-              <li><b>Contact form:</b> name, email and message, delivered with your explicit consent through Web3Forms and Google infrastructure (see the <a href="#iletisim-formu">Contact Form Privacy Notice</a>).</li>
+              <li><b>Contact form:</b> name, email and message, delivered with your explicit consent through Supabase, Resend and Google infrastructure (see the <a href="#iletisim-formu">Contact Form Privacy Notice</a>).</li>
               <li><b>External links:</b> when you follow links to LinkedIn, GitHub and similar platforms, their own privacy policies apply.</li>
             </ul>
             <h3>3. Security measures</h3>
-            <p>The Site is served over HTTPS only and enforces a strict Content Security Policy (CSP) that allows connections only to the listed services. Form input is sanitised before sending, and bot submissions are countered with a hidden honeypot field, a time lock and a rate limit. Only the data controller can access incoming messages, through the controller's own email account.</p>
+            <p>The Site is served over HTTPS only and enforces a strict Content Security Policy (CSP) that allows connections only to the listed services. Form input is sanitised before sending, and bot submissions are countered with a hidden honeypot field, a time lock and a limit of one message per person per day. Only the data controller can access incoming messages, through the controller's own email account.</p>
             <h3>4. Children's privacy</h3>
             <p>The Site is not directed at children. If you are under 18, please use the contact form with the knowledge of your parent or guardian.</p>
             <h3>5. Changes</h3>
@@ -376,7 +384,7 @@
                 <thead><tr><th scope="col">Anahtar</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead>
                 <tbody>
                   <tr><td><code>cx_lang</code></td><td>Seçtiğiniz dil tercihini (TR/EN) hatırlamak</td><td>Siz silene kadar</td></tr>
-                  <tr><td><code>cx_form_last</code></td><td>Spam önleme: son başarılı form gönderiminin zamanı (60 sn bekleme süresi için); ad, e-posta veya mesaj içermez</td><td>Siz silene kadar</td></tr>
+                  <tr><td><code>cx_form_last</code></td><td>Spam önleme: son başarılı form gönderiminin zamanı (günde 1 mesaj sınırı için); ad, e-posta veya mesaj içermez</td><td>Siz silene kadar</td></tr>
                   <tr><td><code>cx_cal_voice</code>, <code>cx_cal_rate</code>, <code>cx_cal_style</code></td><td>CAL asistanının sesli okuma açık/kapalı, hız ve ses tarzı tercihleri</td><td>Siz silene kadar</td></tr>
                   <tr><td><code>cx_hiz_best</code></td><td>Terminaldeki hız oyununda en iyi skorunuz</td><td>Siz silene kadar</td></tr>
                   <tr><td><code>cx_sb_view</code></td><td>Amiral Defence önizlemesinde masaüstü/mobil görünüm tercihi</td><td>Siz silene kadar</td></tr>
@@ -388,7 +396,7 @@
             <ul>
               <li><b>Google Fonts:</b> Yazı tipleri Google sunucularından yüklenir. Google bu sırada IP adresinizi teknik olarak alır; Site, Google Fonts üzerinden çerez yerleştirmez.</li>
               <li><b>GitHub Pages:</b> Sitenin barındırma hizmetidir. GitHub'ın kendi altyapısında uyguladığı teknik kayıtlar Site sahibinin kontrolünde değildir.</li>
-              <li><b>Web3Forms ve Firebase:</b> Yalnızca formu gönderdiğinizde bağlantı kurulur; Site bu hizmetler aracılığıyla çerez yerleştirmez.</li>
+              <li><b>Supabase ve Resend:</b> Yalnızca formu gönderdiğinizde devreye girer; Site bu hizmetler aracılığıyla çerez yerleştirmez.</li>
             </ul>
             <p>Analiz (ör. Google Analytics) veya başka bir izleme aracı eklenmesi hâlinde, bu politika güncellenecek ve araç yalnızca açık rızanız alındıktan sonra çalıştırılacaktır.</p>
             <h3>3. Tercihlerinizi yönetme</h3>
@@ -409,7 +417,7 @@
                 <thead><tr><th scope="col">Key</th><th scope="col">Purpose</th><th scope="col">Duration</th></tr></thead>
                 <tbody>
                   <tr><td><code>cx_lang</code></td><td>Remembers your language choice (TR/EN)</td><td>Until you delete it</td></tr>
-                  <tr><td><code>cx_form_last</code></td><td>Spam prevention: time of the last successful form submission (for the 60 s cooldown); contains no name, email or message</td><td>Until you delete it</td></tr>
+                  <tr><td><code>cx_form_last</code></td><td>Spam prevention: time of the last successful form submission (for the limit of one message a day); contains no name, email or message</td><td>Until you delete it</td></tr>
                   <tr><td><code>cx_cal_voice</code>, <code>cx_cal_rate</code>, <code>cx_cal_style</code></td><td>CAL assistant read-aloud on/off, speed and voice style preferences</td><td>Until you delete it</td></tr>
                   <tr><td><code>cx_hiz_best</code></td><td>Your best score in the terminal speed game</td><td>Until you delete it</td></tr>
                   <tr><td><code>cx_sb_view</code></td><td>Desktop/mobile view preference in the Amiral Defence preview</td><td>Until you delete it</td></tr>
@@ -421,7 +429,7 @@
             <ul>
               <li><b>Google Fonts:</b> fonts are loaded from Google's servers, which technically receive your IP address; the Site sets no cookies through Google Fonts.</li>
               <li><b>GitHub Pages:</b> the Site's hosting service. Technical logging on GitHub's own infrastructure is outside the Site owner's control.</li>
-              <li><b>Web3Forms and Firebase:</b> contacted only when you submit the form; the Site sets no cookies through these services.</li>
+              <li><b>Supabase and Resend:</b> used only when you submit the form; the Site sets no cookies through these services.</li>
             </ul>
             <p>If analytics (e.g. Google Analytics) or any other tracking tool is ever added, this policy will be updated and the tool will run only after your explicit consent.</p>
             <h3>3. Managing your preferences</h3>
@@ -473,7 +481,7 @@
   <script src="js/core.js?v=20261228h" defer></script>
   <script src="js/cosmos.js?v=20261228n" defer></script>
   <script src="js/i18n.js?v=20261229a" defer></script>
-  <script src="js/data.js?v=20261228n" defer></script>
+  <script src="js/data.js?v=20261229a" defer></script>
   <script src="js/legal.js?v=20261220f" defer></script>
 </body>
 </html>
