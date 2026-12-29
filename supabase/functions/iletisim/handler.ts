@@ -1,7 +1,7 @@
 // İletişim formu sunucusu: doğrular, günlük sınırı uygular, mesajı Resend ile e-postaya iletir.
 // Mesaj hiçbir yere kaydedilmez. Node ile test edilebilsin diye Deno'ya özgü şey burada kullanılmaz.
 
-export const ORIGINS = ['https://dogukanozkan.dev', 'https://www.dogukanozkan.dev', 'https://callahanx.github.io'];
+export const ORIGINS = ['https://dogukanozkan.dev', 'https://callahanx.github.io'];
 export const MAIL_TO = 'dknozkn@gmail.com';
 const MAIL_FROM = 'Portföy formu <onboarding@resend.dev>'; // alan adı Resend'de doğrulanınca değişir
 const DAILY_TOTAL = 40; // sitenin tamamı için günlük tavan (Resend ücretsiz planı: günde 100)

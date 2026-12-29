@@ -13,5 +13,6 @@ Fonksiyon mesajı doğrular, kişi başı günde 1 sınırını uygular ve Resen
 `araclar/adres.py` buraya dokunmaz, şunlar ayrıca yapılır:
 
 1. `handler.ts` içindeki `ORIGINS` listesine yeni adresi ekle.
-2. Alan adını Resend'de doğrula ve `MAIL_FROM` adresini o alan adına çevir.
-3. Fonksiyonu yeniden yükle.
+2. Fonksiyonu yeniden yükle.
+
+dogukanozkan.dev için bunlar yapıldı. İsteğe bağlı kalan: alan adını Resend'de doğrulayıp `MAIL_FROM` adresini o alan adına çevirmek. Yapılmazsa da form çalışır, mailler `onboarding@resend.dev` adresinden gelir.
