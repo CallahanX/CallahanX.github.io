@@ -32,12 +32,12 @@ const KISI = {
   /* sağ elde kumanda, sol kol aşağıda */
   kumanda(k, h) {
     k.sifir(); const om = .05; k.eks('Spine2', .03, .05, 0); { const t = 'L', s = 1, S = k.P[k.i(t + ' UpperArm')]; k.uzan(t + ' UpperArm', t + ' Forearm', t + ' Hand', V3(S.x + s * (.10 + om), S.y - k.boyKol * .96, S.z + .04), V3(S.x + s * .5, S.y - .3, S.z - .5)); k.el(t, V3(s * .02, -1, .10), V3(-s, -.05, -.1)); for (let f = 1; f < 5; f++) k.parmak(t, f, .30 + f * .05, .42, .3); }
-    const t = 'R', S = k.P[k.i('R UpperArm')]; k.uzan('R UpperArm', 'R Forearm', 'R Hand', h, V3(S.x - .42, S.y - .55, S.z + .02)); k.el('R', V3(.42, .06, .90), V3(.86, .10, -.42)); // yumruk: avuç içe, başparmak üstte
+    const t = 'R', S = k.P[k.i('R UpperArm')]; k.uzan('R UpperArm', 'R Forearm', 'R Hand', h, V3(S.x - .62, S.y - .46, S.z - .04)); k.el('R', V3(.34, .06, .93), V3(.90, .10, -.34)); // yumruk: avuç içe, başparmak üstte
     for (let f = 1; f < 5; f++) k.parmak('R', f, .80 + .03 * f, 1.12, .74); return k;
   }
 };
 export function komutan(I, V) {
-  const K = kisiKur(I, 'komutan', V), k = K.k; k.boyKol = k.P0[k.i('L UpperArm')].distanceTo(k.P0[k.i('L Forearm')]) + k.P0[k.i('L Forearm')].distanceTo(k.P0[k.i('L Hand')]); K.poz = { A: KISI.arkada(k).sakla(), B: KISI.kumanda(k, V3(-.115, 1.165, .355)).sakla() }; return K;
+  const K = kisiKur(I, 'komutan', V), k = K.k; k.boyKol = k.P0[k.i('L UpperArm')].distanceTo(k.P0[k.i('L Forearm')]) + k.P0[k.i('L Forearm')].distanceTo(k.P0[k.i('L Hand')]); K.poz = { A: KISI.arkada(k).sakla(), B: KISI.kumanda(k, V3(-.215, 1.190, .375)).sakla() }; return K;
 }
 const kolBoy = (k) => { k.boyKol = k.P0[k.i('L UpperArm')].distanceTo(k.P0[k.i('L Forearm')]) + k.P0[k.i('L Forearm')].distanceTo(k.P0[k.i('L Hand')]); };
 /* kız: sağ elde dondurma, sol eli annesinde. h: tutuşan ellerin yeri (kendi model uzayı), d: dondurmanın yeri */
