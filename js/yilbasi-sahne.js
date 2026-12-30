@@ -660,8 +660,9 @@
     show.is.push([o.t, function () { gum(o.x, clamp(o.R / (Math.min(W, H) * 0.42), 0.3, 1), o.tip === 'citir'); }]);
   }
 
+  function film() { return !!((CX.film && CX.film.active && CX.film.active()) || (CX.uzay && CX.uzay.active())); } // kısa filmlerden biri oynuyor mu
   function gosteri(o) {
-    if (show || !on || (CX.film && CX.film.active && CX.film.active())) return;
+    if (show || !on || film()) return;
     o = o || {};
     var root = document.documentElement, son = document.activeElement, eski = window.scrollY, hareketsiz = CX.reduced || !parts.gok;
     if (o.ses) { sesHazir(); sesAyar(true); }
@@ -758,7 +759,7 @@
     if (parts.kar && v > 0.5) parts.kar.supur(x, y, mvx, mvy); if (parts.isik && e.pointerType !== 'touch') parts.isik.imlec(parts.isik.bul(x, y));
   }
   function tikla(e) {
-    if (!on || show) return; var a = e.target.closest && e.target.closest('.btn, .badge, .hero-new, .icon-link'); if (a && parts.kar) parts.kar.silkele(a);
+    if (!on || show || film()) return; var a = e.target.closest && e.target.closest('.btn, .badge, .hero-new, .icon-link'); if (a && parts.kar) parts.kar.silkele(a);
     if (parts.isik && !(e.target.closest && e.target.closest('a, button, input, textarea'))) { var b = parts.isik.bul(e.clientX, e.clientY); if (b) { e.preventDefault(); e.stopPropagation(); parts.isik.bas(b); } }
   }
   var rt = 0, rw = 0;

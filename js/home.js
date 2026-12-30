@@ -102,6 +102,9 @@
           go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
           // açılış tıklaması paneli dışarı tıklama sayıp kapatmasın
           go.addEventListener('click', function () { setTimeout(openCal, 30); });
+        } else if (u.action === 'zifir') {
+          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          go.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
         } else {
           var here = u.href.charAt(0) === '#';
           go = CX.el('a', { class: 'upd-go', href: here ? u.href : CX.safeUrl(u.href), 'data-drop': here ? u.href : null, text: cta });
@@ -117,7 +120,13 @@
     }
 
     CX.$$('[data-film]', root).forEach(function (b) {
-      b.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
+      // film komutla açılır: terminale götürüp komutu orada çalıştırır
+      b.addEventListener('click', function () {
+        if (video) video.pause();
+        if (!CX.terminal || (CX.uzay && CX.uzay.active())) return;
+        CX.terminal.run('aws uzay start');
+        var el = document.getElementById('terminal'); if (el) el.scrollIntoView({ behavior: CX.reduced ? 'auto' : 'smooth' });
+      });
     });
 
     // Sessiz önizleme: yalnızca ekrandayken oynar; hareket azaltma ya da veri tasarrufu açıksa kendiliğinden başlamaz
@@ -133,7 +142,7 @@
     }
     function sync() {
       if (!video) return;
-      if (seen && !stopped && CX.pageVisible && !(CX.film && CX.film.active())) { var p = video.play(); if (p && p.catch) p.catch(function () { /* afiş kalır */ }); }
+      if (seen && !stopped && CX.pageVisible && !(CX.film && CX.film.active()) && !(CX.uzay && CX.uzay.active())) { var p = video.play(); if (p && p.catch) p.catch(function () { /* afiş kalır */ }); }
       else video.pause();
     }
     if (video && pause && 'IntersectionObserver' in window) {

@@ -185,6 +185,7 @@
       ['whoami', 'udea', 'cssavunma', 'amiral', 'grid', 'baston', 'nmap', 'hiz'].forEach(function (c) {
         arr.push({ label: '$ ' + c, group: 'terminal', run: runCmd(c) });
       });
+      arr.push({ label: CX.pick({ tr: 'TÜRÜMÜZ İÇİN (uzay filmi)', en: 'FOR OUR KIND (space film)' }), group: 'aws', run: runCmd('aws uzay start') });
       arr.push({ label: 'CAL vs ZİFİR', group: 'aws', run: runCmd('aws zifir start') });
       if (CX.yilbasi && CX.yilbasi.mevsim) {
         var yb = CX.yilbasi, tercih = t('pal.g.pref');
