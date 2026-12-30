@@ -9,6 +9,7 @@
    - Kare hızını ölçer: cihaz zorlanırsa çözünürlüğü kademeli düşürür
    - Hareketsizken 30 kare/sn; sekme gizliyken ve film açıkken durur
    - Hareket azaltma tercihinde tek kare; WebGL2 yoksa düz görsel
+   - Göktaşı, şimşek, asteroit gibi canlı ayrıntılar: js/cosmos-life.js
    <body data-gezegen="saturn,neptune"> sayfanın durağını seçer.
    <body data-cosmos="calm"> okuma sayfalarında sahneyi kısar.
    ========================================================== */
@@ -75,7 +76,25 @@
     // c: yüzey, h: diskin dışına taşan ışıma
     'void put(vec3 c, vec3 h, float a){ float k = veil(); vec3 s = tone(max(c,0.)*k)*a + tone(max(h,0.)*k)*(1.-a); o = vec4(dit(s)*vis, a*vis); if (a <= 0. && max(h.r,h.b) < .0004) o = vec4(0.); }',
     'float disc(){ return clamp((1.-r)/px+.5, 0., 1.); }',
+    // göktaşı çarpmaları (cosmos-life.js besler). H: yön + boy, K: parlama, kor, iz, yaş (sn)
+    'uniform vec4 H[3], K[3]; float hr, sd; vec2 hw; vec3 hd;',
+    'bool hit(int i){',
+    '  if (H[i].w <= 0. || dot(N,H[i].xyz) <= 0.) return false;',
+    '  vec3 v = N-H[i].xyz*dot(N,H[i].xyz); float l = length(v); hr = l/H[i].w; if (hr > 90.) return false; hd = v/max(l,1e-5);',
+    '  vec3 w = vec3(M[0][1],M[1][1],M[2][1]), ax = normalize(cross(H[i].xyz, w)); hw = vec2(dot(hd,ax), dot(hd,cross(H[i].xyz,ax))); sd = dot(H[i].xyz,w)*7.31; return true;',
+    '}',
+    'float nz(vec2 p){ return textureLod(noi, p, 0.).r; }',
+    // patlamanın yüzeye vuran ışığı: yerin biraz üstünde duran nokta kaynak
+    'vec3 flash(int i, vec3 n){ vec3 p = H[i].xyz*(1.+H[i].w*6.)-N; float q = dot(p,p)/(H[i].w*H[i].w*36.); return vec3(1.,.80,.58)*K[i].x*max(dot(n,normalize(p)),0.)/(q*(1.+q*.07)); }',
+    // ışınsal saçılma: her yöne başka uzunlukta kollar
+    'float rays(int i){ float f = nz(hw*.055+sd), g = nz(hw*.017-sd), len = 1.5+10.*f*f*(.35+g), k = K[i].w*8.+.6; return exp(-hr/len*1.5)*smoothstep(k, k*.55, hr); }',
+    // çukurun kenarı güneşi alır, içi gölgede kalır
+    'vec3 rim(int i){ return hd*mix(-1.15*hr, .55*exp(-(hr-1.)*2.1), smoothstep(.82,1.12,hr))*K[i].z; }',
+    'vec3 hot(float e){ return vec3(1., .07+.62*e, .008+.62*e*e)*e*(.9+2.4*e); }',
+    'vec3 ember(int i){ float e = K[i].y; if (e < .004 || hr > 9.) return vec3(0.); float f = nz(hw*hr*.021+sd), c = smoothstep(.18,.80,f+e*.55); return hot(e)*(exp(-hr*hr*1.7)*c + .7*smoothstep(.72,.97,f)*exp(-hr*.75)*e); }',
+    'float ring(int i, float v, float d){ float a = K[i].w; return exp(-pow((hr-v*(1.-exp(-a*1.1)))/(.7+a*1.5), 2.))*exp(-a*d); }',
     '#ifdef EARTH',
+    'uniform vec4 Z[3]; uniform float zs;',   // şimşekler: yön + şiddet, bulut hücresinin boyu
     'void main(){',
     '  geo(d); float x = max(r-1., 0.), m2 = dot(vec3(e,0.),L), g = smoothstep(-.30,.55,m2);',
     '  vec3 hl = (vec3(.26,.52,1.)*exp(-x*95.)*.62 + vec3(.07,.22,.72)*exp(-x*46.)*.10)*g + vec3(.05,.13,.15)*exp(-x*130.)*.10; hl *= pow(clamp(1.-x/.15,0.,1.), 3.);',
@@ -101,6 +120,11 @@
     '    float city = R(C,0.,2.), sp = city > .02 ? .25+2.2*smoothstep(.80-.55*city, 1., grain(vec2(31.,16.))) : 0.;',
     '    c += vec3(1.,.63,.31)*city*city*sp*ng*(1.-.75*cl)*1.5*smoothstep(0.,.25,nv) + ng*(day*vec3(.4,.7,1.2)*.007 + vec3(.35,.5,.8)*cl*.0040);',
     '  }',
+    '  for (int i = 0; i < 3; i++) {',
+    '    if (hit(i)) c += (day*.5 + .012 + cl*.6)*flash(i, N).ggg*vec3(.84,1.02,1.);',
+    // şimşek bulutun içinden aydınlatır: bulut dokusu ışığı biçimlendirir
+    '    if (Z[i].w > 0.) { vec3 v = N-Z[i].xyz; float q = dot(v,v)/(zs*zs); if (q < 9.) c += Z[i].w*(vec3(.42,.60,1.)*exp(-q*1.6)*(.22+1.5*cl*cl)*(.12+1.9*grain(vec2(1.7,.85))*grain(vec2(5.,2.5))) + vec3(.80,.90,1.)*exp(-q*14.)*(.10+.5*grain(vec2(2.6,1.3)))); }',
+    '  }',
     // hava: disk içinde kenara doğru kalınlaşır, dışında üstel söner
     '  float f = pow(1.-nv, 3.2), s = smoothstep(-.16,.42,mu); c = c*(1.-.45*f*s) + vec3(.16,.40,.95)*f*s*.62 + vec3(1.,.42,.18)*f*exp(-pow((mu+.01)/.06, 2.))*.12;',
     '  put(c, hl, disc());',
@@ -109,9 +133,11 @@
     '#ifdef MOON',
     'void main(){',
     '  geo(d); if (r > 1.+px) { o = vec4(0.); return; } float al = R(A,0.,3.); al *= .91+.18*grain(vec2(12.,6.)); vec2 s = (vec2(R(A,1.,3.), R(A,2.,3.))-.5)*.8;',
-    '  s += (vec2(grain(vec2(15.,8.)), grain(vec2(14.,7.)))-.5)*.09; vec3 n = bump(s*1.55);',
+    '  s += (vec2(grain(vec2(15.,8.)), grain(vec2(14.,7.)))-.5)*.09; vec3 n = bump(s*1.55), lit = vec3(0.), em = vec3(0.);',
+    '  for (int i = 0; i < 3; i++) if (hit(i)) { float k = rays(i)*K[i].z; al = mix(al, min(al*1.2+.20, .95), k); al *= 1.-(.30+.55*K[i].y)*K[i].z*smoothstep(1.15,.4,hr); n = normalize(n+rim(i)); lit += flash(i,n); em += ember(i); }',
     '  float m = max(dot(n,L),0.); float li = m/(m+max(n.z,.08))*1.55*smoothstep(-.03,.16,mu);',   // Ay tozu: kenarda kararmaz
     '  vec3 c = al*al*vec3(1.,.965,.92)*li*1.5 + al*al*vec3(.35,.55,.9)*.010*(1.-smoothstep(-.1,.2,mu));',
+    '  c += (al*al+.02)*lit + em;',
     '  put(c, vec3(0.), disc());',
     '}',
     '#endif',
@@ -120,11 +146,22 @@
     '  geo(d); float x = max(r-1.,0.); vec3 hl = vec3(.55,.42,.36)*exp(-x*130.)*.24*smoothstep(-.15,.5,dot(vec3(e,0.),L))*pow(clamp(1.-x/.10,0.,1.), 3.);',
     '  if (r > 1.+px) { put(vec3(0.), hl, 0.); return; }',
     '  vec3 al = T(A, uv); al = pow(al, vec3(2.5,2.54,2.55)); al = mix(vec3(dot(al, vec3(.3,.55,.15))), al, .80); al *= .90+.20*grain(vec2(17.,9.)); vec2 s = (vec2(R(B,0.,2.), R(B,1.,2.))-.5)*.333;',
-    '  s += (vec2(grain(vec2(20.,10.)), grain(vec2(19.,9.)))-.5)*.022; vec3 n = bump(s*3.1);',
+    '  s += (vec2(grain(vec2(20.,10.)), grain(vec2(19.,9.)))-.5)*.022; vec3 n = bump(s*3.1), lit = vec3(0.), em = vec3(0.);',
+    '  for (int i = 0; i < 3; i++) if (hit(i)) { al *= 1.-.62*min(rays(i)*1.25,1.)*K[i].z; n = normalize(n+rim(i)); lit += flash(i,n) + vec3(1.,.86,.72)*ring(i, 24., 2.1)*.55; em += ember(i); }',
     '  float m = max(dot(n,L),0.), li = pow(m,.86)*smoothstep(-.05,.18,mu);',
     '  vec3 c = al*li*1.75*mix(vec3(1.,.72,.55), vec3(1.), smoothstep(0.,.3,mu));',
+    '  c += (al+.012)*lit + em;',
     '  float f = pow(1.-nv, 3.6), k = smoothstep(-.10,.45,mu); c = c*(1.-.3*f) + vec3(.62,.44,.33)*f*k*.30;',
     '  put(c, hl, disc());',
+    '}',
+    '#endif',
+    '#if defined(GAS) || defined(SATURN)',
+    // Shoemaker-Levy 9 izleri gibi: koyu göbek, ince halka, tek yana savrulan hilal
+    'void scar(int i, inout vec3 al, inout vec3 em){',
+    '  float a = K[i].w, g = 1.-exp(-a*.55), w = nz(hw*.011+sd+hr*.0012), h = hr*(1.+.46*(w-.5)), s = nz(hw*hr*.0046-sd);',
+    '  float k = exp(-pow(h/(1.25*g+.2), 2.)*1.1)*1.05 + exp(-pow((h-2.5*g)/.42, 2.))*.13 + exp(-pow((h-3.3*g)/1.15, 2.))*.70*smoothstep(-.25,.95,hw.x*.9+hw.y*.44)*(.55+.6*s);',
+    '  em += (al+.02)*flash(i, N) + hot(K[i].y)*smoothstep(.08,.6,K[i].y)*exp(-hr*hr*.75);',
+    '  al *= mix(vec3(1.), vec3(.24,.17,.14), min(k,1.)*K[i].z*.86);',
     '}',
     '#endif',
     '#ifdef GAS',
@@ -136,29 +173,30 @@
     '#ifndef PLAIN',
     '  al *= .95+.10*grain(vec2(6.,17.));',
     '#endif',
+    '  vec3 em = vec3(0.); for (int i = 0; i < 3; i++) if (hit(i)) scar(i, al, em);',
     '  float li = pow(clamp((mu+.03)/1.03,0.,1.), .92)*mix(.60, 1., pow(nv,.55));',
     // uydunun gölgesi: yüzeyden güneşe giden ışın uyduya değiyor mu?
     '  vec3 w = S.xyz-N; float k = dot(w,L), ds = sqrt(max(dot(w,w)-k*k,0.)); li *= S.w > 0. && k > 0. ? mix(.05, 1., smoothstep(S.w*.62, S.w*1.22, ds)) : 1.;',
-    '  float f = pow(1.-nv, 3.); vec3 c = al*li*GAIN*mix(vec3(1.,.74,.56), vec3(1.), smoothstep(0.,.35,mu)); c = c*(1.-.35*f) + HAZE*f*smoothstep(-.12,.5,mu);',
+    '  float f = pow(1.-nv, 3.); vec3 c = al*li*GAIN*mix(vec3(1.,.74,.56), vec3(1.), smoothstep(0.,.35,mu)); c = c*(1.-.35*f) + HAZE*f*smoothstep(-.12,.5,mu) + em;',
     '  put(c, hl, disc());',
     '}',
     '#endif',
     '#ifdef SATURN',
     // B: halka kesiti (x: yarıçap; r: parlaklık, g: örtücülük). S.xy = sin/cos açıklık
-    'vec2 ring(float p, float w){ return textureLod(B, vec2((p-1.20)/1.12, .5), max(0., log2(w*1024./1.12))).rg*step(1.20,p)*step(p,2.32); }',
+    'vec2 band(float p, float w){ return textureLod(B, vec2((p-1.20)/1.12, .5), max(0., log2(w*1024./1.12))).rg*step(1.20,p)*step(p,2.32); }',
     'uniform vec2 rot;',
     'void main(){',
     '  const float ob = .915; vec2 d = vec2(d.x*rot.x+d.y*rot.y, d.y*rot.x-d.x*rot.y); vec2 p = vec2(d.x, d.y/ob); geo(p); vec3 Q = vec3(0., S.y, S.x);',
     '  float ln = dot(L,Q); vec3 c = vec3(0.); if (r < 1.+px) {',
-    '  vec3 al = T(A, uv); al *= al; al *= .97+.06*grain(vec2(1.,7.));',
+    '  vec3 al = T(A, uv); al *= al; al *= .97+.06*grain(vec2(1.,7.)); vec3 em = vec3(0.); for (int i = 0; i < 3; i++) if (hit(i)) scar(i, al, em);',
     '  float li = pow(clamp((mu+.03)/1.03,0.,1.), .95)*mix(.58, 1., pow(nv,.5));',
     '  float k = -dot(N,Q)/ln; vec3 P = N+L*k; float rs = length(P);',
-    '  float op = k > 0. ? ring(rs, .02).g : 0.; li *= 1.-.80*op;',                                       // halkaların gezegene düşen gölgesi
-    '  c = al*li*1.18*mix(vec3(1.,.76,.55), vec3(1.), smoothstep(0.,.35,mu)); float f = pow(1.-nv,3.); c = c*(1.-.35*f) + vec3(.50,.44,.34)*f*smoothstep(-.1,.5,mu)*.10;',
+    '  float op = k > 0. ? band(rs, .02).g : 0.; li *= 1.-.80*op;',                                       // halkaların gezegene düşen gölgesi
+    '  c = al*li*1.18*mix(vec3(1.,.76,.55), vec3(1.), smoothstep(0.,.35,mu)); float f = pow(1.-nv,3.); c = c*(1.-.35*f) + vec3(.50,.44,.34)*f*smoothstep(-.1,.5,mu)*.10 + em;',
     '  c += al*vec3(1.,.92,.8)*.006*smoothstep(.25,-.2,mu)*pow(abs(dot(N,Q)),.6)*nv;',                      // halkalardan geceye seken ışık
     '  }',
     '  float a = disc();',
-    '  vec3 g = vec3(d, -d.y*S.y/S.x); float rr = length(g), fw = px*sqrt(1.+pow(g.y/S.x/max(rr,.1),2.)/S.x*.25); vec2 v = ring(rr, fw*1.6);',
+    '  vec3 g = vec3(d, -d.y*S.y/S.x); float rr = length(g), fw = px*sqrt(1.+pow(g.y/S.x/max(rr,.1),2.)/S.x*.25); vec2 v = band(rr, fw*1.6);',
     '  float b = dot(g,L), ds = sqrt(max(rr*rr-b*b,0.)); float sh = b < 0. ? smoothstep(.955,1.03,ds) : 1.;', // gezegenin halkalara düşen gölgesi
     '  float ph = .80+.35*pow(max(dot(normalize(g),L),0.),2.); vec3 rc = mix(vec3(.62,.52,.41), vec3(.93,.86,.76), v.r)*v.r*v.r*.62*sh*ph*(ln > 0. ? 1. : .28) + vec3(.004);',
     '  float ra = v.g*(g.z > 0. ? 1. : 1.-a); rc = tone(rc*veil()); vec3 pc = tone(max(c,0.)*veil())*a;',
@@ -251,7 +289,8 @@
       var rich = !small && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.deviceMemory && navigator.deviceMemory < 4) && !/2g|3g/.test(conn.effectiveType || '');
       var sky, star, way, noi, blank, quad, stars, motes, lost = false, gen = 0;
       var NS = small ? 4200 : 9000, NM = small ? 26 : 60;
-      var B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
+      var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
+      var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
 
       function texture(img, ch, o) {
         var t = gl.createTexture(), f = ch === 1 ? gl.RED : gl.RGB; o = o || {};
@@ -396,16 +435,24 @@
       }
       function sampler(o, n, unit, t) { if (o.u[n]) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t || blank); gl.uniform1i(o.u[n], unit); } }
 
+      /** Canlı ayrıntılardan biri hata verirse yalnızca onlar susar, sahne sürer. */
+      function living(fn, a, b, c) {
+        if (!life || !alive) return;
+        try { life[fn](a, b, c); } catch (err) { life = null; if (window.console) console.warn('[CX:cosmos-life]', err); }
+        useQuad();
+      }
+
       function paint(b, p, a, sc, extra, e) {
         var o = ready(gl, b.prog), u = o.u;
         gl.useProgram(o.p);
         sampler(o, 'A', 1, b.t[0]); sampler(o, 'B', 2, b.t[1]); sampler(o, 'C', 3, b.t[2]); sampler(o, 'noi', 4, noi);
         gl.uniform3f(u.at, a.x, a.y, a.R); gl.uniform2f(u.res2, W, H); gl.uniform2f(u.res, cv.width, cv.height); gl.uniform1f(u.ext, p.ext || 1.02);
-        gl.uniform1f(u.px, 1 / (a.R * dpr)); gl.uniform1f(u.spin, a.lon / 360 - ((T * (p.hz || 0)) % 360) / 360); gl.uniform1f(u.t, T);
+        gl.uniform1f(u.px, 1 / (a.R * dpr)); a.spin = a.lon / 360 - ((T * (p.hz || 0)) % 360) / 360; gl.uniform1f(u.spin, a.spin); gl.uniform1f(u.t, T);
         gl.uniform1f(u.vis, b.vis * e); gl.uniform1f(u.expo, (p.expo || 1) * (calm ? 0.55 : 1));
         gl.uniform3f(u.L, a.l[0], a.l[1], a.l[2]); gl.uniformMatrix3fv(u.M, false, turn(a.lat, a.roll));
         gl.uniform4f(u.scr, sc[0], sc[1], sc[2], 0);
         if (u.S) gl.uniform4f(u.S, extra[0], extra[1], extra[2], extra[3]);
+        if (u['H[0]']) { if (a.k && life && alive) living('mark', a, u, e); else { gl.uniform4fv(u['H[0]'], NONE); if (u['Z[0]']) gl.uniform4fv(u['Z[0]'], NONE); } }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
@@ -438,6 +485,10 @@
         gl.uniform1f(star.u.gain, (calm ? 0.55 : 0.92) * e); gl.uniform1f(star.u.s, 0); gl.drawArrays(gl.POINTS, 0, NS);
         gl.uniform1f(star.u.s, 1); gl.drawArrays(gl.POINTS, NS, NM);
 
+        alive = !!dt && !calmDown();
+        view = { F: C.f, X: C.x, Y: C.y, ax: ax, tf: tf, sc: sc, u: u, prog: prog, W: W, H: H, dpr: dpr, e: e, calm: calm, small: small, level: level, rush: Math.abs(sy - ssy) / H, age: (now - born) / 1000 };
+        living('begin', view, dt);
+
         /* gezegenler: uzaktaki önce */
         var list = route.map(function (k, i) { return pose(k, i, u); });
         useQuad();
@@ -463,18 +514,20 @@
             var th = -0.55 + a.w * 0.5 + Math.sin(T * 0.012) * 0.45, d = 1.75, m = [Math.sin(th + 0.95) * d, 0.10 + 0.05 * Math.sin(T * 0.02), Math.cos(th + 0.95) * d];
             ex = [m[0], m[1], m[2], 0.058]; mo = m;
           }
-          paint(b, p, a, sc, ex, v);
+          paint(b, p, a, sc, ex, v); living('over', a);
           if (mo && B.europa && B.europa.ok) {
             B.europa.vis = b.vis;
             paint(B.europa, { hz: 0.4, ext: 1.05, expo: 0.95 }, { x: a.x + mo[0] * a.R, y: a.y - mo[1] * a.R, R: a.R * 0.058, l: a.l, lat: 0, lon: 30, roll: 0 }, sc, [0, 0, 0, 0], v);
           }
         });
-
+        living('front');
       }
+      function calmDown() { return level >= LV.length; }
       function saturn(b, p, a, sc, ex, v, l, r) {
         var o = ready(gl, b.prog); gl.useProgram(o.p);
         if (o.u.rot) gl.uniform2f(o.u.rot, Math.cos(r), Math.sin(r));
-        paint(b, p, { x: a.x, y: a.y, R: a.R, l: l, lat: p.open, lon: a.lon, roll: 0 }, sc, ex, v);
+        var s = { k: a.k, x: a.x, y: a.y, R: a.R, l: l, lat: p.open, lon: a.lon, roll: 0, c: Math.cos(r), s: Math.sin(r), ob: 0.915, open: ex };
+        paint(b, p, s, sc, ex, v); living('over', s);
       }
 
       /* ---------- Döngü ---------- */
@@ -507,7 +560,7 @@
         raf = requestAnimationFrame(loop);
         if (prev) judge(now - prev);
         prev = now;
-        var busy = now - active < 1500 || now - born < 3200;
+        var busy = now - active < 1500 || now - born < 3200 || !!(life && life.busy);
         if (now - last < (busy ? 15 : 31)) return;             // etkinken 60, dinlenirken 30 kare/sn
         var dt = Math.min(0.05, (now - last) / 1000); last = now;
         step(dt); draw(now, dt);
@@ -533,15 +586,20 @@
       });
       document.addEventListener('cx:visibility', function (e) { paused = !e.detail && !document.hidden; e.detail ? start() : stop(); });
       cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); lost = true; stop(); });
-      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); resize(); start(); still(); }));
+      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); resize(); start(); still(); }));
 
       setup(); resize(); measure(); setInterval(measure, 4000);
+      if (CX.cosmosLife && !CX.reduced) {
+        life = CX.cosmosLife({ gl: gl, build: build, ready: ready, sampler: sampler, useQuad: useQuad, noise: function () { return noi; }, HEAD: HEAD + DITHER,
+          turn: turn, clamp: clamp, mix: mix, ease: ease, norm: norm, open: function () { return alive && !paused && !lost; } });
+      }
       born = performance.now(); active = born;
       draw(born, 0);
       cv.classList.add('on');
       if (CX.reduced || frozen) still(); else start();
       CX.cosmos = {
         level: function () { return level; },
+        life: function () { return life; },
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + (B[k].big ? '+' : ''); }); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },
         stop: function () { frozen = true; stop(); }

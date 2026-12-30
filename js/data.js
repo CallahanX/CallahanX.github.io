@@ -41,9 +41,9 @@
        En yenisi en üstte. "Yeni" etiketi, tarihten sonraki 7 gün boyunca kendiliğinden görünür.
        href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar */
     updates: [
-      { date: '2026-12-28', href: '#hero',
-        title: { tr: 'Yeni uzay arka planı', en: 'New space background' },
-        text: { tr: "Aşağı kaydırdıkça Dünya'dan galaksinin merkezine kadar gidiyorsun.", en: 'Scroll down to travel from Earth to the centre of the galaxy.' },
+      { date: '2026-12-30', href: '#hero',
+        title: { tr: 'Uzay arka planı canlandı', en: 'The space background came alive' },
+        text: { tr: "Dünya'dan galaksinin merkezine giderken bir gözün arka planda olsun, orada bir şeyler oluyor.", en: 'Keep an eye on the background on your way from Earth to the centre of the galaxy. Things happen out there.' },
         cta: { tr: "Dünya'dan başla", en: 'Start from Earth' } },
       { date: '2026-12-28', href: 'grid.html',
         title: { tr: 'GRID simülasyonu', en: 'GRID simulation' },
