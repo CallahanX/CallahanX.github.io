@@ -32,7 +32,7 @@ const C = {
     }
     this.fl = I * .9 + I0 * .10 + (kara ? .10 : .02); const s = tit(u, (kara ? .006 : .003) + (y > 0 ? .012 * Math.exp(-y) + .05 * kar(kn * .7, kn, y) : 0));
     c.position.set(e.x + s[0] * .4, e.y + .006 * Math.sin(u * 2.1) - .02 * Math.max(0, -pt), e.z); yw += s[0]; pt += s[1]; c.lookAt(c.position.x + Math.sin(yw) * Math.cos(pt), c.position.y + Math.sin(pt), c.position.z - Math.cos(yw) * Math.cos(pt)); c.rotateZ(s[2] * .5 - .05 * Math.sin(yw));
-    const yk = kara && !son ? 0 : 1 - kar(1.6, 3.4, u), an = kar(-.35, -.6, yw), d = 1 / mix(mix(1 / 40, 1 / .33, yk), 1 / (yk > .5 ? .34 : kara && !son ? .60 : .74), an); return { od: [d, mix(mix(.12, .55, yk), .45, an)], har: .6, flas: y > 0 ? .97 * Math.exp(-y * 6.5) : 0, flasR: [9, mix(8.4, 4.6, kar(0, .6, y)), mix(7.4, 1.8, kar(0, .6, y))] };
+    const cz = kara && !son, yk = cz ? 0 : 1 - kar(1.6, 3.4, u), an = cz ? kar(.02, -.34, yw) : kar(-.35, -.6, yw), d = 1 / mix(mix(1 / 40, 1 / .33, yk), 1 / (yk > .5 ? .34 : cz ? .60 : .74), an); return { od: [d, mix(mix(.0045, .55, yk), cz ? .30 : .45, an)], har: .6, flas: y > 0 ? .97 * Math.exp(-y * 6.5) : 0, flasR: [9, mix(8.4, 4.6, kar(0, .6, y)), mix(7.4, 1.8, kar(0, .6, y))] };
   },
   /* B1: balıkçı, şafak */
   balikci(u, c) {
@@ -65,7 +65,7 @@ const C = {
     this.fl = I * .9 + .12; this.tp = .35 + .2 * h1(Math.floor(u * 7)); k.koy(S.poz); k.eks('Spine2', -.006 * Math.sin(u * 3), 0, 0); k.eks('R Forearm', 0, 0, .03 * Math.sin(u * 2.3) + .05 * don); k.eks('L Forearm', .02 * Math.sin(u * 1.7), 0, 0); A.yaz(); { const h = S.hud.u; h.uA.value = -don; h.uP.value = .05 * Math.sin(u * .7); h.uK.value = .8; } S.ad.hat.forEach((w) => { w.visible = true; });
     const b = kar(.15, 1.15, u), yw = mix(-.26, .02 + .10 * Math.sin(u * .9), b) + q[0], pt = mix(-.74, -.03 + .03 * Math.sin(u * .7), b) + q[1], L = I * .8 + this.tp;
     this.gmk = V3(0, .9, -.3); this.gmy = 1.0; this.I.uGun.value.set(.35, .55, -.75).normalize(); this.kIs = (Y, C) => { const y = (i, p, w, r, e, a, d, f) => { const l = Math.hypot(p, w, r); Y[i].set(p / l, w / l, r / l, e); C[i].set(a, d, f); }; y(0, .35, .55, -.75, .2, 1.35, .52, .26); y(1, -.6, .7, -.3, .4, .22, .20, .30); y(2, 0, -.1, -1, .4, .10, .42, .50); y(3, 0, 1, .2, .5, .16, .10, .10); y(4, .3, .2, -1, .3, 1.2 * L, .50 * L, .20 * L); y(5, -.4, .1, .4, .5, .06, .05, .07); this.B.uOrt.value.set(.05, .035, .04); };
-    c.fov = mix(58, 56, b); c.near = .04; { const e = V3(0, 1.16, 0), z = V3(0, 0, 1), d = V3(Math.sin(yw) * Math.cos(pt), Math.sin(pt), -Math.cos(yw) * Math.cos(pt)).applyAxisAngle(z, don); S.g.rotation.set(0, 0, don); S.g.position.copy(e).sub(e.clone().applyAxisAngle(z, don)); c.up.set(0, 1, 0).applyAxisAngle(z, don); c.position.set(q[0] * .3, q[1] * .3, .01).applyAxisAngle(z, don).add(e); c.lookAt(d.add(c.position)); } return { har: .45, od: [1 / mix(1 / .62, 1 / 40, b), mix(.35, .05, b)] };
+    c.fov = mix(58, 56, b); c.near = .04; { const e = V3(0, 1.16, 0), z = V3(0, 0, 1), d = V3(Math.sin(yw) * Math.cos(pt), Math.sin(pt), -Math.cos(yw) * Math.cos(pt)).applyAxisAngle(z, don); S.g.rotation.set(0, 0, don); S.g.position.copy(e).sub(e.clone().applyAxisAngle(z, don)); c.up.set(0, 1, 0).applyAxisAngle(z, don); c.position.set(q[0] * .3, q[1] * .3, .01).applyAxisAngle(z, don).add(e); c.lookAt(d.add(c.position)); } return { har: .45, od: [1 / mix(1 / .62, 1 / 40, b), mix(.16, .0032, b)] };
   }
 };
 Object.assign(Yer.prototype, C);

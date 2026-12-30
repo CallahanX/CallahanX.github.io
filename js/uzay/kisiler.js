@@ -45,6 +45,19 @@ export function kizDurus(k, h, d) {
   if (!k.boyKol) kolBoy(k); k.sifir(); k.eks('Spine1', .02, 0, 0); { const S = k.P[k.i('L UpperArm')]; k.uzan('L UpperArm', 'L Forearm', 'L Hand', h, V3(S.x + .25, S.y - .4, S.z - .35)); k.el('L', V3(-.10, .82, .45), V3(.35, .40, -.85), .5); for (let f = 1; f < 5; f++) k.parmak('L', f, .62 + .04 * f, .80, .5); }
   const S = k.P[k.i('R UpperArm')]; k.uzan('R UpperArm', 'R Forearm', 'R Hand', d, V3(S.x - .30, S.y - .50, S.z - .05)); k.el('R', V3(.50, .20, .80), V3(.80, .05, -.50)); for (let f = 1; f < 5; f++) k.parmak('R', f, .72 + .04 * f, 1.10, .75); return k;
 }
+/* bileği, avuç ortası c noktasına gelecek biçimde götür; il: parmak yönü, av: avuç normali, dr: dirsek noktası */
+const avucOrta = (k, t) => k.P[k.i(t + ' Finger2')].clone().add(k.P[k.i(t + ' Finger3')]).multiplyScalar(.275).addScaledVector(k.P[k.i(t + ' Hand')], .45);
+export function avucGotur(k, t, c, il, av, dr, bk = .62) { let h = c.clone(); for (let n = 0; n < 14; n++) { k.uzan(t + ' UpperArm', t + ' Forearm', t + ' Hand', h, dr); k.el(t, il, av, n ? .3 : bk); h.add(c).sub(avucOrta(k, t)); } return k; }
+/* kız ile annesi el ele: avuç avuca, annenin parmakları küçük elin sırtına sarılır. c: ellerin buluştuğu yer (dünya) */
+export function elEle(K, A, c) {
+  const k = K.k, a = A.k; for (const q of [k, a]) if (!q.boyKol) kolBoy(q); K.g.updateMatrixWorld(true); A.g.updateMatrixWorld(true); const Ki = K.g.matrixWorld.clone().invert(), Ai = A.g.matrixWorld.clone().invert();
+  const Sk = k.P[k.i('L UpperArm')], Sa = a.P[a.i('R UpperArm')]; // avuçların arası: iki elin yarı kalınlıkları
+  avucGotur(k, 'L', c.clone().add(V3(-.004, -.004, .020)).applyMatrix4(Ki), V3(.93, -.22, .12), V3(.05, .10, 1), V3(Sk.x + .22, Sk.y - .5, Sk.z - .22)); avucGotur(a, 'R', c.clone().add(V3(0, .006, -.018)).applyMatrix4(Ai), V3(-.10, -.97, -.06), V3(.10, 0, -1), V3(Sa.x - .4, Sa.y - .3, Sa.z - .5));
+  const KA = Ki.clone().multiply(A.g.matrixWorld), AK = Ai.clone().multiply(K.g.matrixWorld), o = K.g.scale.x; k.kavra('L', a.elYuzey('R', [.020 / o, .0085 / o], KA, { parmak: false }), { r: .0088, uc: .017 }); a.kavra('R', k.elYuzey('L', [.0150 * o, .0070 * o], AK), { r: .0098 });
+  { const e = k.P[k.i('L Finger1')].clone().lerp(k.P[k.i('L Finger11')], .3).addScaledVector(k.avuc('L'), -.016 / o).applyMatrix4(AK); a.basparmak('R', e, .026); const f = a.P[a.i('R Hand')].clone().lerp(a.P[a.i('R Finger3')], .42).addScaledVector(a.avuc('R'), .043).applyMatrix4(KA); k.basparmak('L', f, .020); } return [k, a];
+}
+/* sol kolu başka bir duruştan al */
+export function solKol(k, p) { for (const i of k.alt[k.i('L Clavicle')]) k.L[i].copy(p.L[i]); k.hesap(k.alt[k.i('L Clavicle')]); return k; }
 /* anne: sağ eli kızında, sol kolu aşağıda */
 export function anneDurus(k, h) {
   if (!k.boyKol) kolBoy(k); rahat(k, { om: .03 }); const S = k.P[k.i('R UpperArm')]; k.uzan('R UpperArm', 'R Forearm', 'R Hand', h, V3(S.x - .5, S.y - .4, S.z - .5)); k.el('R', V3(-.10, -.95, .15), V3(.15, -.1, 1)); for (let f = 1; f < 5; f++) k.parmak('R', f, .50 + .05 * f, .80, .5); return k;
