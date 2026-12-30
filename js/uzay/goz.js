@@ -1,5 +1,5 @@
 /* Göz: ekranı dolduran makro göz. İris lifleri, kornea yansıması, kapak, kirpik; hepsi hesapla. */
-import { T } from './motor.js';
+import { T } from './motor.js?v=20261231a';
 
 const FS = `precision highp float;precision highp sampler2D;precision highp samplerCube;in vec2 v;out vec4 o;
 uniform samplerCube uEnv;uniform vec2 uBak,uYer;uniform float uAs,uZum,uKirp,uPup,uEnvK,uGenc,uT,uLod,uTers;uniform vec3 uIr1,uIr2,uTen,uK1,uK2,uK3;

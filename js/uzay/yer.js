@@ -1,10 +1,10 @@
 /* Yeryüzü sahneleri: gökyüzü, deniz, şehir; sahil (çocuk ve annesi), balkon, tekne, istasyon penceresi, kokpit. */
-import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js';
-import { olcek } from './kopru.js';
-import { h1 } from './parca.js';
-import { boyaIsik, esya } from './kisi.js';
-import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, avucta, astroDurus, astroEl, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js';
-import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js';
+import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js?v=20261231a';
+import { olcek } from './kopru.js?v=20261231a';
+import { h1 } from './parca.js?v=20261231a';
+import { boyaIsik, esya } from './kisi.js?v=20261231a';
+import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, avucta, astroDurus, astroEl, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js?v=20261231a';
+import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js?v=20261231a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 export const UFUK = `uniform vec3 uBat,uUf,uOr,uTe,uSr; uniform vec4 uPar[6]; uniform vec3 uParC[6]; uniform float uYil;

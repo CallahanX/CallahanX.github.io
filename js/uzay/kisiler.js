@@ -1,6 +1,6 @@
 /* Filmdeki kişiler: yükleme, duruşlar, ifadeler */
-import { T } from './motor.js';
-import { Kisi, kapsuller } from './kisi.js';
+import { T } from './motor.js?v=20261231a';
+import { Kisi, kapsuller } from './kisi.js?v=20261231a';
 
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), DQ = (x, y, z) => new T.Quaternion().setFromEuler(new T.Euler(x, y, z, 'YXZ'));
 const TARIF = {
@@ -83,7 +83,7 @@ return k;
 /* astronotun elleri: sağ eli kulaklıkta (baş nereye dönerse izler), sol eli yuvarlak pencerenin kenarında. W: model -> dünya, hal: [merkez, yarıçap, açı] */
 export function astroEl(k, W, hal) {
   const h = k.i('Head'), q = k.Q[h].clone().multiply(k.Q0[h].clone().invert()), bs = (v) => v.sub(k.P0[h]).applyQuaternion(q).add(k.P[h]), yn = (v) => v.applyQuaternion(q); let S = k.P[k.i('R UpperArm')];
-  avucGotur(k, 'R', bs(V3(-.126, 1.612, -.032)), yn(V3(.10, .80, -.52)), yn(V3(1, .02, .10)), V3(S.x - .34, S.y - .55, S.z + .42), .62, .80); for (let f = 1; f < 5; f++) k.parmak('R', f, .05 + .04 * f, .20, .14); k.basparmak('R', bs(V3(-.098, 1.572, .012)), .024);
+  avucGotur(k, 'R', bs(V3(-.128, 1.606, .008)), yn(V3(.10, .80, -.52)), yn(V3(1, .02, .10)), V3(S.x - .34, S.y - .55, S.z + .42), .62, .80); for (let f = 1; f < 5; f++) k.parmak('R', f, .05 + .04 * f, .20, .14); k.basparmak('R', bs(V3(-.100, 1.560, .044)), .024);
   const I = W.clone().invert(), [c, r, a] = hal, Y = []; for (let i = -9; i <= 9; i++) Y.push(V3(c.x + r * Math.cos(a + i * .05), c.y + r * Math.sin(a + i * .05), c.z).applyMatrix4(I)); const K = []; for (let i = 0; i < 18; i++) K.push([Y[i], Y[i + 1], .014]);
   const yn2 = (x, y, z) => V3(x, y, z).transformDirection(I), ca = Math.cos(a), sa = Math.sin(a); S = k.P[k.i('L UpperArm')]; avucGotur(k, 'L', V3(c.x + (r + .012) * ca, c.y + (r + .012) * sa, c.z + .032).applyMatrix4(I), yn2(-ca, -sa, -.25), yn2(ca * .25, sa * .25, -1), V3(S.x + .5, S.y - .6, S.z + .1), .62, .90); k.kavra('L', kapsuller(K), { r: .0098, mx: [1.3, 1.5, .9] }); return k;
 }

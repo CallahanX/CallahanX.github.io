@@ -1,8 +1,8 @@
 /* Yeryüzü çekimleri: her biri kendi süresi içinde (u) kamera, ışık ve olayları kurar. */
-import { T } from './motor.js';
-import { h1 } from './parca.js';
-import { Yer } from './yer.js';
-import { avucta } from './kisiler.js';
+import { T } from './motor.js?v=20261231a';
+import { h1 } from './parca.js?v=20261231a';
+import { Yer } from './yer.js?v=20261231a';
+import { avucta } from './kisiler.js?v=20261231a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yz = (p) => V3(p[0], p[2], -p[1]);
 const tit = (t, k, s = 1) => [(Math.sin(t * 13.1 * s) + Math.sin(t * 21.7 * s + 1)) * .5 * k, (Math.sin(t * 15.3 * s + 2) + Math.sin(t * 24.9 * s)) * .5 * k, (Math.sin(t * 11.9 * s + 4)) * k * .6];
@@ -13,7 +13,7 @@ const C = {
   /* gökteki izler: n füze, şehre ve ötesine */
   yagmur(u, n, t0, ar, sd = 1, o = {}) { let I = 0; for (let i = 0; i < n; i++) { const s = sd * 7 + i * 3.7, x = (h1(s) - .5) * (o.en || 5200), z = -(o.z0 || 1900) - h1(s * 1.9) * (o.dz || 4200), T0 = t0 + i * ar + h1(s * 2.7) * ar, S = (o.sure || 5) * (.8 + .5 * h1(s * 4.1)); const b = [x, -4, z], a = [x + (h1(s * 5) - .35) * 2600, 4600 + 2600 * h1(s * 6), z - 2600 + 1800 * h1(s * 7)]; const w = this.dusen(u, T0, S, a, b, { k: o.k || 1, g: (o.g || .0011), n: 20 }); if (w >= 1 && !o.pat0) { I += this.yerPat(u, T0 + S, b, (o.b || 210) * (.7 + .8 * h1(s * 8)), 6, i * 3 + sd, { par: .28 }); } } return I; },
   /* Ç2: dondurma, çocuğun yüzü */
-  cocukYuz(u, c, o = {}) { const S = this.sahil('alaca'); S.m.set.userData.golge = false; this.I.uGunC.value.multiplyScalar(.52); this.I.uGun.value.set(-.80, .34, -.62).normalize(); this.gmk = V3(-.2, .85, 0); this.gmy = 1.15; const T1 = o.bak || 3.6, l = Math.max(0, Math.sin(u * 1.9 - .6)); const bak = kar(T1, T1 + 1.1, u); this.kizYaz({ don: mix(-.20 - .05 * l, -.05, bak), egil: mix(-.13 - .09 * l, .30, bak), ag: (1 - bak) * .5 * l * l + bak * .28, kirp: u % 3.1 > 2.95 ? 1 : 0, gul: (1 - bak) * .6, kas: bak * .8 }); c.fov = 24; const x = kar(0, 6, u); c.position.set(mix(.52, .30, x), mix(.98, 1.05, x), mix(-1.34, -.98, x)); c.lookAt(mix(.0, .01, x), mix(1.015, 1.065, x), -.10); this.isk = 1; const f = bak * (.35 + .25 * Math.sin(u * 5)); this.tp = f * .5; this.fl = f * .25; return { od: [c.position.distanceTo(V3(0, 1.08, -.12)), .8], har: .4 }; },
+  cocukYuz(u, c, o = {}) { const S = this.sahil('alaca'); S.m.set.userData.golge = false; this.I.uGunC.value.multiplyScalar(.52); this.I.uGun.value.set(-.80, .34, -.62).normalize(); this.gmk = V3(-.2, .85, 0); this.gmy = 1.15; const T1 = o.bak || 3.6, l = Math.max(0, Math.sin(u * 1.9 - .6)); const bak = kar(T1, T1 + 1.1, u); this.kizYaz({ don: mix(-.20 - .05 * l, -.05, bak), egil: mix(-.13 - .09 * l, .30, bak), ag: (1 - bak) * .30 * l * l + bak * .22, kirp: u % 3.1 > 2.95 ? 1 : 0, gul: (1 - bak) * .6, kas: bak * .8 }); c.fov = 24; const x = kar(0, 6, u); c.position.set(mix(.52, .30, x), mix(.98, 1.05, x), mix(-1.34, -.98, x)); c.lookAt(mix(.0, .01, x), mix(1.015, 1.065, x), -.10); this.isk = 1; const f = bak * (.35 + .25 * Math.sin(u * 5)); this.tp = f * .5; this.fl = f * .25; return { od: [c.position.distanceTo(V3(0, 1.08, -.12)), .8], har: .4 }; },
   /* kızın gözünden. o: hava ('alaca' huzur, 'kara' yangın), vur: son patlamanın anı, kn: şok dalgasının varış süresi */
   kizGozu(u, c, o = {}) {
     const kara = o.hava === 'kara', son = !!o.vur, S = this.sahil(o.hava || 'alaca'), K = S.kz, T0 = o.vur || 99, y = u - T0, kn = o.kn || 1.45; S.m.set.userData.golge = false; K.m.bas.visible = false; K.hat.forEach((w) => { w.visible = false; });

@@ -9,7 +9,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX) return;
-  var busy = false, mod = null, VER = '?v=20261230a';
+  var busy = false, mod = null, VER = '?v=20261231a';
 
   function supported() {
     try { var c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; var ok = !!g.getExtension('EXT_color_buffer_float') || !!g.getExtension('EXT_color_buffer_half_float'); var l = g.getExtension('WEBGL_lose_context'); if (l) l.loseContext(); return ok && typeof DecompressionStream === 'function'; } catch (e) { return false; }
