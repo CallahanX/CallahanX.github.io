@@ -299,7 +299,7 @@
       q.addColorStop(0, 'rgba(' + a + ',.95)'); q.addColorStop(0.10, 'rgba(' + a + ',.55)'); q.addColorStop(0.28, 'rgba(' + b + ',.20)'); q.addColorStop(0.6, 'rgba(' + b + ',.05)'); q.addColorStop(1, 'rgba(' + b + ',0)');
       x.fillStyle = q; x.fillRect(0, 0, 128, 128); return c;
     }
-    glow.s = sprite(0, '255,214,150', '255,150,60'); glow.k = sprite(0, '255,120,110', '255,30,45');
+    glow.s = sprite(0, '255,226,110', '255,186,10'); glow.k = sprite(0, '52,74,206', '20,40,200'); // sarı ve lacivert
 
     function kurulum() {
       var hd = CX.$('.site-header'); dy = hd ? hd.offsetHeight : 0;
@@ -322,7 +322,7 @@
       var adim = small ? 3 : 3, no = 0;
       for (i = 2; i < P.length - 1; i += adim) {
         if (P[i].pin) continue;
-        var kir = no % 3 === 1, b = { i: i, x: P[i].x, y: P[i].y + 16, px: P[i].x, py: P[i].y + 16, kir: kir, on: true, v: 0, hedef: 1, dogum: 0.25 + no * 0.045, faz: r() * 9 }; B.push(b); no++;
+        var kir = no % 2 === 1, b = { i: i, x: P[i].x, y: P[i].y + 16, px: P[i].x, py: P[i].y + 16, kir: kir, on: true, v: 0, hedef: 1, dogum: 0.25 + no * 0.045, faz: r() * 9 }; B.push(b); no++;
       }
       bozuk = B.length > 4 && !tamir ? B[Math.round(B.length * (small ? 0.72 : 0.42))] : null;
       if (bozuk) bozuk.ariza = true;
@@ -390,7 +390,7 @@
         g.restore();
       });
       g.globalCompositeOperation = 'lighter';
-      B.forEach(function (b) { if (b.v < 0.01) return; var c = merkez(b), r = (small ? 15 : 22); g.globalAlpha = Math.min(1, 0.95 * b.v); g.drawImage(b.kir ? glow.k : glow.s, c[0] - r, c[1] - r, r * 2, r * 2); });
+      B.forEach(function (b) { if (b.v < 0.01) return; var c = merkez(b), r = (small ? 15 : 22); g.globalAlpha = Math.min(1, (b.kir ? 0.6 : 0.95) * b.v); g.drawImage(b.kir ? glow.k : glow.s, c[0] - r, c[1] - r, r * 2, r * 2); });
       if (kivilcim.length) {
         kivilcim = kivilcim.filter(function (s) { s.t += dt; s.vy += 700 * dt; s.x += s.vx * dt; s.y += s.vy * dt; return s.t < s.o; });
         g.lineWidth = 1.1; kivilcim.forEach(function (s) { g.globalAlpha = 1 - s.t / s.o; g.strokeStyle = s.t < 0.12 ? '#fff' : '#ffc46b'; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 0.022, s.y - s.vy * 0.022); g.stroke(); });
