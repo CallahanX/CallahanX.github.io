@@ -3,7 +3,7 @@ import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js';
 import { olcek } from './kopru.js';
 import { h1 } from './parca.js';
 import { boyaIsik, esya } from './kisi.js';
-import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, avucta, astroDurus, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js';
+import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, avucta, astroDurus, astroEl, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js';
 import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -110,10 +110,10 @@ export class Yer {
   /* yeni iç setler: istasyon penceresi, kokpit, sandal; içlerindeki kişiler */
   icSet(ad) {
     if (this.set[ad]) return this.set[ad]; const V = this.V.ic, KS = this.V.kisi, B = this.B, g = new T.Group(), S = this.set[ad] = { g, m: {} }, y = (n, K, o) => { const e = esya(B, K, V[n], o); e.traverse((q) => { q.frustumCulled = false; }); S.m[n] = e; g.add(e); return e; }, kim = (n) => { const A = S.ad = kisiKur(B, n, { pk: KS[(n === 'pilot' ? 'adam' : n) + 'P'], isk: KS[n === 'pilot' ? 'adam' : n], dk: KS.dk }); g.add(A.g); return A; };
-    if (ad === 'tekne') { y('tekne', this.V.katY, { olc: 2.2, nk: 1.2, hat: .8 }); const A = kim('balikci'); A.g.position.set(0, 0, .60); balikciDurus(A.k, -.535, V3(.30, .665, .42)); }
+    if (ad === 'tekne') { y('tekne', this.V.katY, { olc: 2.2, nk: 1.2, hat: .8 }); const A = kim('balikci'); A.g.position.set(0, 0, .60); balikciDurus(A.k, -.535, V3(.30, .665, .42)); const K = y('bere', this.V.katY, { olc: 9, nk: .9, hat: .8 }), h = A.k.i('Head'); A.g.add(K); K.matrixAutoUpdate = false; const m0 = new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert(); S.bere = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(m0); K.matrixWorldNeedsUpdate = true; }; }
     else { y(ad, this.V.kat, { olc: ad === 'kupol' ? 5 : 7, nk: 1.1, hat: .7, fk: 1.6 }); y(ad + 'E', this.V.kat, { alb: this.V.ekran, ekr: ad === 'kupol' ? '1.6' : '2.4', hat: 0 }).m.userData.golge = false; }
-    if (ad === 'kupol') { const A = kim('astro'); astroDurus(A.k); const h = A.k.i('Head'), K = y('kulaklik', this.V.kat, { olc: 8, hat: .6 }); A.g.add(K); K.matrixAutoUpdate = false; S.kul = new T.Matrix4().makeTranslation(0, 1.606, -.030).multiply(new T.Matrix4().makeRotationX(-.06)).premultiply(new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert()); S.kulY = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(S.kul); K.matrixWorldNeedsUpdate = true; }; }
-    if (ad === 'kokpit') { const A = kim('pilot'); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .10); pilotDurus(A.k, -.526, V3(.362, .868, .295), V3(-.392, .800, .285)); S.hud = this.hudKur(); g.add(S.hud.g); }
+    if (ad === 'kupol') { const A = kim('astro'); astroDurus(A.k); const h = A.k.i('Head'), K = y('kulaklik', this.V.kat, { olc: 8, hat: .6 }); A.g.add(K); K.matrixAutoUpdate = false; S.kul = new T.Matrix4().makeTranslation(0, 1.606, -.030).multiply(new T.Matrix4().makeRotationX(-.06)).premultiply(new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert()); S.elY = () => { A.g.updateMatrixWorld(true); astroEl(A.k, A.g.matrixWorld, [V3(0, 0, -1.158), .457, 3.72]); }; S.kulY = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(S.kul); K.matrixWorldNeedsUpdate = true; }; }
+    if (ad === 'kokpit') { const A = kim('pilot'); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .10); pilotDurus(A.k, -.526, V3(.365, .787, .368), V3(-.373, .725, .372)); S.hud = this.hudKur(); g.add(S.hud.g); }
     S.poz = S.ad.k.sakla(); g.visible = false; this.s.add(g); return S;
   }
   /* camdaki uçuş göstergesi: sabit çizelge ve yatışla dönen ufuk merdiveni */
