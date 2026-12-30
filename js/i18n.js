@@ -285,7 +285,7 @@
 
     /* makale.html */
     'art.eyebrow': 'Article',
-    'art.meta': 'Doğukan Özkan · ~6 min read',
+    'art.meta': 'Doğukan Özkan · ~2 min read',
     'art.back': '← Back to home',
     'art.li': 'View on LinkedIn',
     'art.endNote': 'This article was first published on LinkedIn.',
