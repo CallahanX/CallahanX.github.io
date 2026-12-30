@@ -142,8 +142,20 @@
             [L({ tr: 'Kısa film: 2 dk 26 sn, sesli. Ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 2 min 26 s, with sound. Contains flashes and explosions. Press Esc to exit.' }), 'dim']
           ];
         }
+        if (isUzayClear('aws', args)) return [];
+        if (isUzay('aws', args)) {
+          return [
+            ['GroundStation: ReserveContact  satellite=callahan-1  region=orbit-1', 'info'],
+            [L({ tr: 'Bağlantı penceresi açık. Türümüz İçin görevi hazırlanıyor.', en: 'Contact window is open. Preparing mission For Our Kind.' }), ''],
+            [L({ tr: 'Kısa film: 3 dk 36 sn, sesli. Savaş sahnesi, ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 3 min 36 s, with sound. Contains war scenes, flashes and explosions. Press Esc to exit.' }), 'dim']
+          ];
+        }
         if (args.join(' ') !== 's3 ls') {
-          return [[L({ tr: "kullanım: aws s3 ls  ·  aws zifir start  ·  sanal sunucular için 'ec2'", en: "usage: aws s3 ls  ·  aws zifir start  ·  use 'ec2' for instances" }), 'warn']];
+          return [
+            [L({ tr: 'kullanım: aws s3 ls  ·  aws uzay start  ·  aws zifir start', en: 'usage: aws s3 ls  ·  aws uzay start  ·  aws zifir start' }), 'warn'],
+            [L({ tr: 'aws uzay start --mp3: filmi kendi şarkınla izle, bu cihaz şarkını hatırlar  ·  aws uzay sil: şarkıyı unut', en: 'aws uzay start --mp3: watch the film with your own song, this device remembers it  ·  aws uzay clear: forget the song' }), 'dim'],
+            [L({ tr: "sanal sunucular için 'ec2'", en: "use 'ec2' for instances" }), 'dim']
+          ];
         }
         return [
           ['2025-09-14 21:04:11  callahan-portfolio-static', ''],
@@ -222,6 +234,10 @@
         return [['CAL › ' + (CX.cal ? CX.cal.answer(q) : '…'), hit ? 'info' : 'warn']];
       }
     },
+    uzay: {
+      desc: { tr: 'TÜRÜMÜZ İÇİN kısa filmi (aws uzay start)', en: 'FOR OUR KIND short film (aws uzay start)' },
+      out: function (args) { return CMDS.aws.out(['uzay', isUzayClear('uzay', args || []) ? 'sil' : 'start']); }
+    },
     zifir: {
       desc: { tr: 'CAL vs ZİFİR kısa filmi (aws zifir start)', en: 'CAL vs ZİFİR short film (aws zifir start)' },
       out: function () { return CMDS.aws.out(['zifir', 'start']); }
@@ -235,8 +251,8 @@
       out: null
     }
   };
-  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'zifir', 'hiz', 'clear'];
-  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws s3 ls', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
+  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'uzay', 'zifir', 'hiz', 'clear'];
+  var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws s3 ls', 'aws uzay start', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
   // Yılbaşı döneminde (js/yilbasi.js) yılın adıyla bir komut eklenir: "2027"
   var YB = CX.yilbasi && CX.yilbasi.mevsim ? String(CX.yilbasi.yil) : '';
@@ -276,6 +292,18 @@
   /** Film komutu mu? "aws zifir start" ya da kısaca "zifir" */
   function isFilm(name, args) {
     return name === 'zifir' || name === 'zifır' || (name === 'aws' && /^zifir( start)?$/i.test(args.join(' ')));
+  }
+
+  /** Uzay filmi: "aws uzay start", kısaca "uzay"; --mp3 ile kullanıcının kendi şarkısı */
+  function isUzay(name, args) {
+    var a = args.join(' ').toLowerCase();
+    return (name === 'uzay' && /^(start)?( ?--(mp3|muzik|müzik))?$/.test(a)) || (name === 'aws' && /^uzay( start)?( --(mp3|muzik|müzik))?$/.test(a));
+  }
+
+  /** "aws uzay sil": bu cihazda saklanan şarkıyı unut */
+  function isUzayClear(name, args) {
+    var a = args.join(' ').toLowerCase();
+    return (name === 'uzay' && /^(sil|clear)$/.test(a)) || (name === 'aws' && /^uzay (sil|clear)$/.test(a));
   }
 
   /** Levenshtein mesafesi: doğruluk hesabı için */
@@ -489,6 +517,8 @@
       }
       addOut(function () { return cmd.out(args); });
       if (isFilm(name, args)) startFilm();
+      if (isUzayClear(name, args)) clearUzay();
+      if (isUzay(name, args)) startUzay(/--/.test(args.join(' ')));
     }
 
     /* ---- CAL vs ZİFİR: satırlar okunacak kadar beklenir, sonra film başlar ---- */
@@ -508,6 +538,51 @@
           }
         });
       }, 3200);
+    }
+
+    /* ---- TÜRÜMÜZ İÇİN: gerçek yükleme çubuğu, sonra sayfa uzaya açılır ---- */
+    function startUzay(own) {
+      if (!CX.uzay || CX.uzay.active() || filmTimer || (CX.film && CX.film.active())) return;
+      if (own) {
+        var pick = CX.el('input', { type: 'file', accept: 'audio/*,.mp3', hidden: true });
+        pick.addEventListener('change', CX.safe('uzay-file', function () { var f = pick.files && pick.files[0]; pick.remove(); if (f) { CX.uzay.song.save(f); launchUzay(f); } }));
+        document.body.appendChild(pick); pick.click();
+        addOut(function () { return [[L({ tr: 'Bir şarkı seç. Dosya hiçbir yere yüklenmez; yalnızca bu cihazda saklanır ve film bundan sonra onunla açılır.', en: 'Choose a song. The file is not uploaded anywhere; it is kept only on this device and the film will open with it from now on.' }), 'info']]; });
+        return;
+      }
+      launchUzay(null);
+    }
+    function clearUzay() {
+      if (!CX.uzay) return;
+      CX.uzay.song.clear().then(function (had) {
+        addOut(function () { return [[had ? L({ tr: 'Kayıtlı şarkı bu cihazdan silindi. Film özgün müziğiyle açılacak.', en: 'The saved song was removed from this device. The film will open with its original score.' }) : L({ tr: 'Bu cihazda kayıtlı şarkı yok. Film zaten özgün müziğiyle açılıyor.', en: 'There is no saved song on this device. The film already opens with its original score.' }), had ? 'ok' : 'dim']]; });
+        scrollEnd();
+      });
+    }
+    function launchUzay(file) {
+      var st = { p: 0, n: '', done: false };
+      var bar = function () { var k = Math.round(st.p * 24), s = ''; for (var i = 0; i < 24; i++) s += i < k ? '█' : '░'; return s + '  ' + Math.round(st.p * 100) + '%' + (st.done ? '' : '  ' + st.n); };
+      var paint = function () { var n = out.querySelector('[data-live]'); if (n) n.textContent = bar(); };
+      var shown = false, line = function () { if (shown) return; shown = true; addOut(function () { return [[bar(), 'info']]; }, true); var l = out.lastElementChild; if (l) l.setAttribute('data-live', '1'); scrollEnd(); };
+      var r = body.getBoundingClientRect();
+      var ok = CX.uzay.play({
+        file: file, origin: [r.left + r.width * 0.35, Math.min(window.innerHeight * 0.9, Math.max(window.innerHeight * 0.1, r.top + r.height * 0.6))],
+        onSong: function (ad) { st.s = ad; },
+        onProgress: function (p, n) { st.p = p; st.n = n; if (!isTyping()) line(); if (shown) paint(); },
+        onStart: function () { line(); st.done = true; paint(); var l = out.querySelector('[data-live]'); if (l) l.removeAttribute('data-live'); addOut(function () { return [[L({ tr: 'Bağlantı kuruldu. Yerçekimi kapatılıyor.', en: 'Link established. Switching gravity off.' }), 'ok']].concat(st.s ? [[L({ tr: 'Şarkı: ', en: 'Song: ' }) + st.s, 'dim']] : []); }, true); },
+        onEnd: function (skipped) {
+          addOut(function () {
+            return [
+              [skipped ? L({ tr: 'Görev iptal edildi. Yerçekimi geri geldi.', en: 'Mission aborted. Gravity restored.' }) : L({ tr: 'Görev tamamlandı. Geriye kalan: bir soru.', en: 'Mission complete. What remains: one question.' }), skipped ? 'warn' : 'ok'],
+              ['callahan-1   contact: CLOSED', 'dim']
+            ].concat(st.s ? [[CX.uzay.song.has() ? L({ tr: 'Bu cihaz şarkını hatırlıyor. Unutması için "aws uzay sil" yaz.', en: 'This device remembers your song. Type "aws uzay clear" to forget it.' }) : L({ tr: 'Şarkı bu cihaza kaydedilemedi, bir dahaki sefere yeniden seçmen gerekecek.', en: 'The song could not be saved on this device, you will need to choose it again next time.' }), 'dim']] : []);
+          });
+        },
+        onError: function (k) {
+          addOut(function () { return [[k === 'webgl' ? L({ tr: 'Bu tarayıcı filmi çizemiyor (WebGL 2 gerekli). Güncel bir tarayıcıyla dene.', en: 'This browser cannot draw the film (WebGL 2 is required). Try an up to date browser.' }) : st.s ? L({ tr: 'Film başlatılamadı. Şarkı dosyası açılamıyor olabilir; "aws uzay start --mp3" ile başka bir dosya seç ya da "aws uzay sil" yaz.', en: 'The film could not start. The song file may be unreadable; choose another file with "aws uzay start --mp3" or type "aws uzay clear".' }) : L({ tr: 'Film yüklenemedi. Bağlantını kontrol edip yeniden dene.', en: 'The film could not be loaded. Check your connection and try again.' }), 'err']]; });
+        }
+      });
+      if (!ok) return;
     }
 
     function complete() {
@@ -559,7 +634,7 @@
 
     if (chips) {
       CHIPS.forEach(function (c) {
-        var b = CX.el('button', { type: 'button', class: c === 'hiz' || c === 'aws zifir start' ? 'hl' : '', text: c });
+        var b = CX.el('button', { type: 'button', class: c === 'hiz' || c === 'aws uzay start' || c === 'aws zifir start' ? 'hl' : '', text: c });
         b.addEventListener('click', CX.safe('term-chip', function () {
           if (hiz && c !== 'clear') { hizEnd(true); }
           run(c);

@@ -47,13 +47,14 @@
     'hero.cta2': 'Get in Touch',
 
     'upd.new': 'New',
-    'upd.pill': 'The CAL vs ZİFİR film is live',
+    'upd.pill': 'The film FOR OUR KIND is live',
     'upd.title': "What's New",
     'upd.lead': 'The latest additions to the site. You can try all of them right here.',
-    'upd.film.aria': 'Start the CAL vs ZİFİR film',
-    'upd.film.text': 'The site crashes, the lights go out and CAL comes face to face with ZİFİR in empty space. A short film of 2 minutes 26 seconds, drawn live in your browser.',
+    'upd.film.aria': 'Start the film FOR OUR KIND',
+    'upd.film.title': 'FOR OUR KIND',
+    'upd.film.text': 'The page loses gravity, turns to dust and you find yourself at the window of a spaceship. Type "aws uzay start" in the terminal or start it here. A 3 and a half minute short film, drawn live in your browser, in Turkish with English subtitles.',
     'upd.film.cta': 'Watch the film',
-    'upd.film.warn': 'With sound. Contains sudden flashes and explosions.',
+    'upd.film.warn': 'With sound. Contains war scenes, sudden flashes and explosions.',
 
     'brief.title': 'Quick Profile',
     'brief.k1': 'Education',

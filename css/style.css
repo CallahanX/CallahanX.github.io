@@ -1047,6 +1047,17 @@ html.film-on, html.film-on body { overflow: hidden; }
   .film-sub b { display: block; margin: 0 0 4px; font-size: 13px; }
  }
 
+/* ---- TÜRÜMÜZ İÇİN kısa filmi (js/uzay/film.js) ---- */
+.uz-b { position: absolute; left: 0; right: 0; background: #000; transform: scaleY(0); }
+.uz-ust { top: 0; transform-origin: 50% 0; }
+.uz-alt { bottom: 0; transform-origin: 50% 100%; }
+.uz-baslik { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; opacity: 0; pointer-events: none; text-align: center; letter-spacing: .3em; color: #f2f5f8; }
+.uz-baslik strong { font-family: var(--font-display, inherit); font-size: clamp(26px, 5.2vw, 78px); font-weight: 500; line-height: 1.1; margin-right: -.3em; }
+.uz-baslik span { font-family: var(--font-mono); font-size: clamp(11px, 1.05vw, 15px); letter-spacing: .32em; color: rgba(242,245,248,.62); }
+.uz .film-sub[data-who="KOMUTAN"] b { color: #ff5a62; }
+.uz .film-sub[data-who="FİLO"] b { color: var(--cyan); }
+.uz .film-sub[data-who="ÇOCUK"] b, .uz .film-sub[data-who="ANNE"] b, .uz .film-sub[data-who="BALIKÇI"] b, .uz .film-sub[data-who="ASTRONOT"] b { color: #ffd2a0; }
+
 /* ---------- Uzay arka planı: üstündeki metinler ---------- */
 @media screen {
 /* Doğrudan uzayın üstünde duran metinler: bir ton açık renk ve yumuşak koyu hale */
