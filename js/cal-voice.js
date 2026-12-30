@@ -129,7 +129,7 @@
         Fx.playFile(fileUrl(id, lang), false, {
           onEnd: finish,
           onError: function () { if (my !== token) return; finish(); }   // dosya açılamadı: sessiz bitir
-        });
+        }, RATES[read(KEY_RATE, 'normal')] || 1);
       } else { startPulse(700); next(); }
     }
     function finish() {
@@ -158,7 +158,13 @@
 
   CX.calVoice = {
     supported: !!synth,
-    available: function () { return !!(CX.calFx && CX.calFx.supported); },
+    available: function (lang) {
+      if (!(CX.calFx && CX.calFx.supported)) return false;
+      var l = lang || (CX.i18n && CX.i18n.lang) || 'tr';
+      var A = CX.calData && CX.calData.audio;
+      if (!A) return false;
+      return Object.keys(A).some(function (k) { return A[k] && A[k][l] && A[k][l].length > 0; });
+    },
     /** Bu cevap okunabilir mi? (yalnızca hazır kayıt) */
     canSay: function (id, lang) { return hasFile(id, lang) && !!(CX.calFx && CX.calFx.supported); },
     /** Yalnızca kullanıcı tıklaması içinden: Web Audio bağlamını açar */

@@ -80,8 +80,9 @@
    * url'deki dosyayı çalar. dark: Karanlık efekt zinciri; değilse temiz (yalnızca sıkıştırıcı).
    * cb: { onStart, onEnd, onError }. Dönen nesnenin cancel() yöntemi vardır.
    */
-  function playFile(url, dark, cb) {
+  function playFile(url, dark, cb, rate) {
     stopFile();
+    var r = typeof rate === 'number' && rate > 0 ? rate : 1;
     var me = { nodes: [], srcs: [], done: false };
     play = me;
     load(url).then(function (buf) {
@@ -90,10 +91,10 @@
       var N = me.nodes, out = limiter(), master = gain(0.9);
       out.connect(master); master.connect(ctx.destination); N.push(out, master);
       var input = gain(1); N.push(input);
-      var s1 = ctx.createBufferSource(); s1.buffer = buf; me.srcs.push(s1);
+      var s1 = ctx.createBufferSource(); s1.buffer = buf; s1.playbackRate.value = r; me.srcs.push(s1);
       if (dark) {
-        s1.playbackRate.value = 0.86;                               // daha kalın ve yavaş
-        var s2 = ctx.createBufferSource(); s2.buffer = buf; s2.playbackRate.value = 0.84;
+        s1.playbackRate.value = 0.86 * r;                           // daha kalın ve yavaş
+        var s2 = ctx.createBufferSource(); s2.buffer = buf; s2.playbackRate.value = 0.84 * r;
         var dl = ctx.createDelay(0.1); dl.delayTime.value = 0.025;  // 25 ms gecikmeli ikinci katman
         var g2 = gain(0.18);
         s2.connect(dl); dl.connect(g2); g2.connect(input); me.srcs.push(s2); N.push(dl, g2);

@@ -203,7 +203,8 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 .sensor-wrap.docked #sensor-grid,
 .sensor-wrap.docked #iris-fibers,
 .sensor-wrap.docked .s-line path { display: none; }
-.sensor-wrap.docked .sensor-rot circle { stroke-width: 1.5; }
+.sensor-wrap.docked .sensor-rot circle,
+.sensor-wrap.docked .sensor-rot ellipse { stroke-width: 1.5; }
 .sensor-wrap.docked .sensor-rot.rev circle { stroke-dasharray: 26 10; }
 .sensor-wrap.docked .sensor-rot:not(.rev) circle { stroke-dasharray: 2 5; }
 .sensor-wrap.docked #sensor-iris > circle { stroke-width: 1.6; }
@@ -631,7 +632,7 @@ a.shot-main:hover img { transform: scale(1.02); }
 /* ---------- DUYARLI DÜZEN ---------- */
 @media (max-width: 1160px) {
   .nav-toggle { display: inline-block; }
-  .nav-links { position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: rgba(7,8,10,.97); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 16px; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
+  .nav-links { position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #07080a; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 16px; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
   .nav-links.open { opacity: 1; transform: none; pointer-events: auto; }
   .nav-links a { padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
   .nav-links a.active::after { left: 0; right: auto; width: 3px; top: 12px; bottom: 12px; height: auto; }
@@ -642,7 +643,8 @@ a.shot-main:hover img { transform: scale(1.02); }
   .brief-strip dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brief.brief-strip dl div { border-right: 0; border-bottom: 1px dashed var(--line); }
   .showcase-media { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
-  .exp-grid { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: minmax(0, 1fr); }
+  .exp-card, .proj-card { min-width: 0; }
   .matrix { grid-template-columns: 1fr; }
   .matrix-col { border-right: 0; border-bottom: 1px solid var(--line); }
   .matrix-col:last-child { border-bottom: 0; }
@@ -718,7 +720,7 @@ a.shot-main:hover img { transform: scale(1.02); }
 .cal-eye-slot { width: 64px; height: 64px; flex: none; border-radius: 50%; }
 .cal-id { flex: 1; min-width: 0; }
 .cal-id h2 { margin: 0; font-family: var(--font-mono); font-size: 18px; letter-spacing: .18em; color: var(--text); min-height: 1.2em; }
-.cal-sub { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-sub { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--dim); white-space: normal; }
 .cal-tools { display: flex; gap: 2px; }
 .cal-ic { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
 .cal-ic:hover { background: var(--surface-2); color: var(--text); }
@@ -989,7 +991,7 @@ html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001;
 .cal-pick .pick-main { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 16px; font-size: 16px; font-weight: 600; letter-spacing: .02em; border-color: rgba(34,211,238,.28); background: linear-gradient(90deg, rgba(34,211,238,.07), rgba(34,211,238,0) 70%); }
 .cal-pick .pick-main:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34,211,238,.18); }
 .cal-pick .pick-n { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--cyan); opacity: .8; }
-.cal-pick .pick-text { font-weight: 400; color: var(--muted); border-style: dashed; background: transparent; }
+.cal-pick .pick-text { font-weight: 400; color: var(--text); border-style: dashed; background: transparent; }
 .cal-pick .pick-main.pri { border-color: var(--cyan); color: var(--cyan); }
 .cal-pick .cal-pick-row .listen { flex: 0 0 auto; min-width: 72px; text-align: center; font-size: 13px; }
 .cal-pick-note { font-size: 13px; color: var(--dim); margin: 4px 0 0; }

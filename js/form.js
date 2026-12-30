@@ -41,7 +41,9 @@
   function cleanEmail(s) { return stripTags(s).replace(/\s+/g, '').trim().toLowerCase(); }
   function cleanMessage(s) { return stripTags(s).replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); }
   var EMAIL_RE = /^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/i;
-  var NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü' .-]+$/;
+  var NAME_RE;
+  try { NAME_RE = new RegExp("^[\\p{L}\\p{M}' .-]+$", 'u'); }
+  catch (e) { NAME_RE = /^[A-Za-zÀ-ÖØ-öø-ÿÇĞİÖŞÜçğıöşü' .-]+$/; }
 
   function getLast() { try { return Number(localStorage.getItem(LAST_KEY) || 0) || 0; } catch (e) { return 0; } }
   function setLast() { try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch (e) { /* yoksay */ } }

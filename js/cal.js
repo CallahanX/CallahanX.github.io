@@ -82,7 +82,7 @@
     var V = CX.calVoice, S = function () { return CX.sensor || { setMode: noop, lookAt: noop, lookAtEl: noop, blink: noop, pulse: noop, dockTo: noop, setTone: noop, hold: function (m, cb) { if (cb) cb(); } }; };
     function noop() {}
     var mq = window.matchMedia('(max-width: 760px)');
-    var entries = [], typing = [], lastFocus = null, titled = false, tour = -1, tourTimer = 0, speakingEntry = null;
+    var entries = [], typing = [], lastFocus = null, titled = false, tour = -1, tourTimer = 0, askTimer = 0, speakingEntry = null;
 
     /* ---------- Yardımcılar ---------- */
     function L(o) { return CX.pick(o); }
@@ -319,8 +319,11 @@
       var unkRun = lastBot && lastBot.kind === 'unknown' ? (lastBot.n || 0) + 1 : 0;
       S().lookAt(null);
       S().setMode('analyze');
+      clearTimeout(askTimer);
       var delay = CX.reduced ? 0 : 420;
-      setTimeout(function () {
+      askTimer = setTimeout(function () {
+        askTimer = 0;
+        if (!isOpen()) return;
         if (!it) {
           S().setMode('unknown');
           var u = push({ kind: 'unknown', n: unkRun }, true);
@@ -442,6 +445,7 @@
     }
     function close(keepFocus) {
       if (!isOpen()) return;
+      clearTimeout(askTimer); askTimer = 0;
       stopVoice(); finishTyping();
       if (tour > -1) endTour(true);
       panel.classList.remove('open');
