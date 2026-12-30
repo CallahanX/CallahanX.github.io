@@ -238,6 +238,20 @@
   var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'zifir', 'hiz', 'clear'];
   var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws s3 ls', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
+  // Yılbaşı döneminde (js/yilbasi.js) yılın adıyla bir komut eklenir: "2027"
+  var YB = CX.yilbasi && CX.yilbasi.mevsim ? String(CX.yilbasi.yil) : '';
+  if (YB) {
+    CMDS[YB] = {
+      desc: { tr: 'yeni yıl kutlaması', en: 'new year celebration' },
+      out: function () {
+        if (!CX.yilbasi.acik) return [[L({ tr: 'Yılbaşı teması kapalı. Girişteki düğmeden açabilirsin.', en: 'The New Year theme is off. Turn it on from the button at the top.' }), 'warn']];
+        setTimeout(function () { CX.yilbasi.goster(); }, 1500);
+        return [['$ systemctl start yeni-yil@' + YB, 'dim'], [L({ tr: 'Gökyüzü hazırlanıyor...', en: 'Preparing the sky...' }), 'ok']];
+      }
+    };
+    ORDER.splice(ORDER.length - 1, 0, YB); CHIPS.unshift(YB);
+  }
+
   var HIZ_POOL = [
     'nmap -sV -p 22,80,443 10.0.0.5',
     'sudo ufw allow 443/tcp',
