@@ -186,6 +186,11 @@
         arr.push({ label: '$ ' + c, group: 'terminal', run: runCmd(c) });
       });
       arr.push({ label: 'CAL vs ZİFİR', group: 'aws', run: runCmd('aws zifir start') });
+      if (CX.yilbasi && CX.yilbasi.mevsim) {
+        var yb = CX.yilbasi, tercih = t('pal.g.pref');
+        if (yb.acik && onHome) arr.push({ label: CX.pick({ tr: 'Yeni yıl kutlamasını başlat', en: 'Start the New Year celebration' }), group: String(yb.yil), run: function () { yb.goster(); } });
+        arr.push(yb.acik ? { label: CX.pick({ tr: 'Yılbaşı temasını kapat', en: 'Turn off the New Year theme' }), group: tercih, run: yb.kapat } : { label: CX.pick({ tr: 'Yılbaşı temasını aç', en: 'Turn on the New Year theme' }), group: tercih, run: yb.ac });
+      }
       return arr;
     };
     var current = [];

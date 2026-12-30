@@ -95,6 +95,7 @@
     'float ring(int i, float v, float d){ float a = K[i].w; return exp(-pow((hr-v*(1.-exp(-a*1.1)))/(.7+a*1.5), 2.))*exp(-a*d); }',
     '#ifdef EARTH',
     'uniform vec4 Z[3]; uniform float zs;',   // şimşekler: yön + şiddet, bulut hücresinin boyu
+    'uniform vec4 Q[4]; uniform vec3 Qc[4];',   // dışarıdan gelen ışıklar (yilbasi-sahne.js): konum + erim, renk
     'void main(){',
     '  geo(d); float x = max(r-1., 0.), m2 = dot(vec3(e,0.),L), g = smoothstep(-.30,.55,m2);',
     '  vec3 hl = (vec3(.26,.52,1.)*exp(-x*95.)*.62 + vec3(.07,.22,.72)*exp(-x*46.)*.10)*g + vec3(.05,.13,.15)*exp(-x*130.)*.10; hl *= pow(clamp(1.-x/.15,0.,1.), 3.);',
@@ -125,6 +126,7 @@
     // şimşek bulutun içinden aydınlatır: bulut dokusu ışığı biçimlendirir
     '    if (Z[i].w > 0.) { vec3 v = N-Z[i].xyz; float q = dot(v,v)/(zs*zs); if (q < 9.) c += Z[i].w*(vec3(.42,.60,1.)*exp(-q*1.6)*(.22+1.5*cl*cl)*(.12+1.9*grain(vec2(1.7,.85))*grain(vec2(5.,2.5))) + vec3(.80,.90,1.)*exp(-q*14.)*(.10+.5*grain(vec2(2.6,1.3)))); }',
     '  }',
+    '  for (int i = 0; i < 4; i++) if (Q[i].w > 0.) { vec3 v = Q[i].xyz-N; float q = dot(v,v)/(Q[i].w*Q[i].w); c += (day*.55+.010+cl*.55)*Qc[i]*max(dot(N,normalize(v))+.12,0.)/(1.+q*4.); }',
     // hava: disk içinde kenara doğru kalınlaşır, dışında üstel söner
     '  float f = pow(1.-nv, 3.2), s = smoothstep(-.16,.42,mu); c = c*(1.-.45*f*s) + vec3(.16,.40,.95)*f*s*.62 + vec3(1.,.42,.18)*f*exp(-pow((mu+.01)/.06, 2.))*.12;',
     '  put(c, hl, disc());',
@@ -290,6 +292,7 @@
       var sky, star, way, noi, blank, quad, stars, motes, lost = false, gen = 0;
       var NS = small ? 4200 : 9000, NM = small ? 26 : 60;
       var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
+      var sahne = { perde: 1, isik: [] }, yer = null;   // dış denetim: metin perdesi, ek ışıklar; Dünya'nın son yeri
       var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
 
       function texture(img, ch, o) {
@@ -452,8 +455,20 @@
         gl.uniform3f(u.L, a.l[0], a.l[1], a.l[2]); gl.uniformMatrix3fv(u.M, false, turn(a.lat, a.roll));
         gl.uniform4f(u.scr, sc[0], sc[1], sc[2], 0);
         if (u.S) gl.uniform4f(u.S, extra[0], extra[1], extra[2], extra[3]);
+        if (u['Q[0]']) lamps(u, a);
         if (u['H[0]']) { if (a.k && life && alive) living('mark', a, u, e); else { gl.uniform4fv(u['H[0]'], NONE); if (u['Z[0]']) gl.uniform4fv(u['Z[0]'], NONE); } }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      /** Dışarıdan verilen ışıklar (CX.cosmos.sahne.isik): ekran konumu Dünya'nın eksenine çevrilir. */
+      var Q4 = new Float32Array(16), Q3 = new Float32Array(12);
+      function lamps(u, a) {
+        Q4.fill(0);
+        sahne.isik.slice(0, 4).forEach(function (l, i) {
+          var x = (l.x - a.x) / a.R, y = -(l.y - a.y) / a.R, r2 = x * x + y * y;
+          Q4.set([x, y, Math.sqrt(Math.max(0, 1 - r2)) + (l.h || 0.05), l.r / a.R], i * 4); Q3.set(l.c, i * 3);
+        });
+        gl.uniform4fv(u['Q[0]'], Q4); gl.uniform3fv(u['Qc[0]'], Q3);
       }
 
       function draw(now, dt) {
@@ -463,6 +478,7 @@
         var sc = wide ? [mix(0.5, 0.5 - box * 0.24 / W, hero), mix(box * 0.42, box * 0.31, hero) / W, mix(0.52, 0.72, hero)] : [0.5, 0.8, mix(0.64, 0.66, hero)];
 
         if (calm && wide) sc = [0.5, 400 / W, 0.74];                // okuma sütunu ortada: arkası iyice kararır
+        sc[2] *= sahne.perde;
 
         /* gökyüzü: girişte Samanyolu'nun Kartal kolu, sonda galaksi merkezi */
         var j = Math.sin(prog * Math.PI), q = ease(prog);
@@ -492,6 +508,7 @@
         /* gezegenler: uzaktaki önce */
         var list = route.map(function (k, i) { return pose(k, i, u); });
         useQuad();
+        yer = null;
         list.forEach(function (a, i) {
           var p = P[a.k], b = B[a.k];
           if (Math.abs(a.w) < 1.75 && (i === 0 || now - born > 1500)) load(a.k, rich && (i > 0 || (b && b.ok && now - born > 2500)));
@@ -501,6 +518,7 @@
           b.vis = dt ? Math.min(1, b.vis + dt * 1.1) : 1;
           var near = 0.3 + a.R / H; a.x -= lx * 12 * near; a.y -= ly * 9 * near - Math.sin(T * 0.13 + i * 2) * 3;
           var ex = [0, 0, 0, 0], v = ease(b.vis) * e;
+          if (a.k === 'earth') yer = { x: a.x, y: a.y, R: a.R, v: v };
           if (a.k === 'saturn') {
             var o = Math.sin(p.open * RAD), c = Math.cos(p.open * RAD), r = a.roll * RAD, cr = Math.cos(r), sr = Math.sin(r), l = a.l;
             ex = [o, c, 0, 0];
@@ -600,6 +618,8 @@
       CX.cosmos = {
         level: function () { return level; },
         life: function () { return life; },
+        sahne: sahne,
+        yer: function () { return yer; },
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + (B[k].big ? '+' : ''); }); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },
         stop: function () { frozen = true; stop(); }
