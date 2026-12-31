@@ -22,3 +22,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--------------------------------------------------------------------------
+
+Bulutlar (film/bulut-*.webp)
+NOAA / NASA GOES-18 ABI (bant 2 ve bant 13), tam disk, 7 Eylul 2025, 20.00 UTC.
+https://registry.opendata.aws/noaa-goes/
+ABD hukumeti verisi, kamu mali. Goruntuler islenip yeniden izdusurulmustur; NOAA ya da NASA bu filmi onaylamis degildir.

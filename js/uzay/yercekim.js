@@ -1,8 +1,8 @@
 /* Yeryüzü çekimleri: her biri kendi süresi içinde (u) kamera, ışık ve olayları kurar. */
-import { T } from './motor.js?v=20261231b';
-import { h1 } from './parca.js?v=20261231b';
-import { Yer } from './yer.js?v=20261231b';
-import { eldeYaz } from './kisiler.js?v=20261231b';
+import { T } from './motor.js?v=20270101a';
+import { h1 } from './parca.js?v=20270101a';
+import { Yer } from './yer.js?v=20270101a';
+import { eldeYaz } from './kisiler.js?v=20270101a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yz = (p) => V3(p[0], p[2], -p[1]);
 const tit = (t, k, s = 1) => [(Math.sin(t * 13.1 * s) + Math.sin(t * 21.7 * s + 1)) * .5 * k, (Math.sin(t * 15.3 * s + 2) + Math.sin(t * 24.9 * s)) * .5 * k, (Math.sin(t * 11.9 * s + 4)) * k * .6];
@@ -52,7 +52,7 @@ const C = {
   },
   /* A1: istasyon penceresi: astronot, inen ışıklar */
   kupol(u, c) {
-    this.hava('gece'); const S = this.icSet('kupol'), G = this.G, A = S.ad, k = A.k, t = this.t; S.g.visible = true; G.u.uDP.value.set(.10, -.86, -.72); G.u.uIs.value.set(-.91, .10, -.42).normalize(); G.don(G.u.uDP.value.clone().negate(), 34, 88, .4); G.u.uYildiz.value = .5; G.u.uVurN.value = 0; G.u.uKarart.value = 0; this.uz = true; if (!this.kup.kupol) this.kup.kupol = this.M.kupCek(null, V3(0, 0, 0), 64, (h, q, a, y) => G.cek(h, q, a, y)); this.I.uEnv.value = this.kup.kupol.texture; this.I.uGun.value.set(.06, -.30, -.95).normalize(); this.gmk = V3(0, 0, -.3); this.gmy = 1.6; this.gmz = 1; this.lamR = [.72, .86, 1]; this.lamK = 0;
+    this.hava('gece'); const S = this.icSet('kupol'), G = this.G, A = S.ad, k = A.k, t = this.t; S.g.visible = true; G.u.uDP.value.set(.10, -.86, -.72); G.u.uIs.value.set(-.91, .10, -.42).normalize(); G.don(G.u.uDP.value.clone().negate(), 34, 88, .4).yama(G.u.uDP.value.clone().negate(), 1, 0); G.u.uYildiz.value = .5; G.u.uVurN.value = 0; G.u.uKarart.value = 0; this.uz = true; if (!this.kup.kupol) this.kup.kupol = this.M.kupCek(null, V3(0, 0, 0), 64, (h, q, a, y) => G.cek(h, q, a, y)); this.I.uEnv.value = this.kup.kupol.texture; this.I.uGun.value.set(.06, -.30, -.95).normalize(); this.gmk = V3(0, 0, -.3); this.gmy = 1.6; this.gmz = 1; this.lamR = [.72, .86, 1]; this.lamK = 0;
     const V = V3(), hz = kar(0, 6, u); for (let i = 0; i < 130; i++) { const s = i * 1.7, w = (h1(s) * 1.3 + u * .085 * (.7 + .6 * h1(s * 3))) - .15; if (w > 1.06 || w < 0) continue; const x0 = (h1(s * 5) - .5) * 420, y0 = 60 + 150 * h1(s * 7), x1 = (h1(s * 5) - .5) * 1200 - 200, y1 = -130 - 520 * h1(s * 11), f = (q, v) => v.set(mix(x0, x1, q), mix(y0, y1, q * q * .4 + q * .6), mix(-120, -2600, Math.pow(q, 1.35))); f(w, V); const g = 1.1 + 1.6 * h1(s * 9), l = (.7 + .3 * Math.sin(t * 9 + i)) * kar(1.06, .8, w); this.P.ek(0, V.x, V.y, V.z, g * 3.0, .72, .86, 1, 2.6 * l, .3); this.P.iz(10, (j, v) => f(Math.max(0, w - j * .010), v), (q) => g * .55 * (1 - q * .6), (q, C) => { C[0] = .60; C[1] = .78; C[2] = 1; C[3] = 5.0 * l * (1 - q) * (1 - q); }); }
     k.koy(S.poz); const n = Math.sin(u * 1.1), bk = kar(.3, 1.6, u); k.eks('Spine2', -.012 * n, 0, 0); k.boyun(mix(.10, .26, bk) + .01 * n, mix(-.10, .16, bk) - .12 * kar(4.2, 5.4, u)); const a = this.agz('a1', u - 2.08) * .8; A.yuz({ kirp: u % 3.3 > 3.12 ? 1 : 0, kas: .6 * bk, ag: Math.max(a, .10 * bk) }); A.g.rotation.y = 1.82 + .02 * Math.sin(u * .5); A.g.position.set(-.36 + .012 * Math.sin(u * .6), -1.50 + .010 * Math.sin(u * .8), -.60); S.elY(); A.yaz(); S.kulY();
     this.kIs = (Y, C) => { const y = (i, p, q, r, w, a, b, d) => { const l = Math.hypot(p, q, r); Y[i].set(p / l, q / l, r / l, w); C[i].set(a, b, d); }; y(0, .06, -.30, -.95, .30, 1.05, 1.42, 1.95); y(1, -.75, .10, -.66, .25, .95, .86, .72); y(2, .3, .5, 1, .5, .16, .14, .13); y(3, .75, -.5, .1, .3, .10, .30, .38); y(4, .1, .6, -.8, .3, .30 * hz, .36 * hz, .5 * hz); y(5, 0, 1, 0, .6, .05, .06, .08); this.B.uOrt.value.set(.055, .075, .11); };

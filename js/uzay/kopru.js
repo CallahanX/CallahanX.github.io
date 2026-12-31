@@ -1,8 +1,8 @@
 /* Köprü seti: gemi içi, komutan, kumanda, pencere, holo masalar */
-import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20261231b';
-import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20261231b';
-import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20261231b';
-import { h1 } from './parca.js?v=20261231b';
+import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20270101a';
+import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20270101a';
+import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20270101a';
+import { h1 } from './parca.js?v=20270101a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z);
 export const olcek = (h) => { const a = new Float32Array(8); (h.ls || []).forEach((q, i) => { a[i] = q; }); return a; };
@@ -35,7 +35,7 @@ export class Kopru {
     this.govde = mk(P.kopru.g, malzeme(I, { PISMIS: 1, PISMIS2: 1, EKRAN: 1, INCE: 1, KAT: 1, UV: P.kopru.h.u !== undefined }, V.katU), 'kopru');
     this.zemin = mk(P.zemin.g, malzeme(I, { PISMIS: 1, PISMIS2: 1, YANSI: 1 }, V.katU), 'zemin');
     // komutan: kemikli gövde, elinde kumanda
-    const kg = this.kg = new T.Group(); kg.rotation.y = Math.PI; kg.position.y = .317; k.add(kg); const B = this.B = boyaIsik(I); B.uFir.value = V.firca; const A = this.A = komutan(B, V.kom); kg.add(A.g);
+    const kg = this.kg = new T.Group(); kg.rotation.y = Math.PI; kg.position.y = .317; k.add(kg); const B = this.B = boyaIsik(I); B.uGer.value = .8; B.uFir.value = V.firca; const A = this.A = komutan(B, V.kom); kg.add(A.g);
     const R = this.kum = new T.Group(), g1 = esya(B, V.kat, V.kumanda.kumanda, { olc: 7, hat: .8 }), g2 = esya(B, V.kat, V.kumanda.dugme, { olc: 7, hat: .8 }); R.add(g1, g2); this.dugme = g2; A.g.add(R); A.k.koy(A.poz.B); eldeTut(A.k, R, 'R', { y: -.016, u: -.012 });
     { const h = R.userData.elK; this.kumP = V3(0, .09, 0).applyMatrix4(new T.Matrix4().compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(R.userData.el)).multiply(V3(-1, 1, -1)).add(V3(0, kg.position.y, 0)); } // düğmenin sahnedeki yeri: yakın planların kamerası buna göre durur
     R.traverse((q) => { q.frustumCulled = false; });

@@ -1,16 +1,16 @@
 /* SON EMİR: komutla açılan uzay filmi. Zaman çizelgesi, köprü kamerası, oynatıcı. S: müzik saniyesi, dosya zamanı = S + 6. */
-import { Motor, T, doku, indir, paket, KATV } from './motor.js?v=20261231b';
-import { Gok } from './gok.js?v=20261231b';
-import { Kopru, ekranDoku } from './kopru.js?v=20261231b';
-import { Goz } from './goz.js?v=20261231b';
-import { Parca, h1 } from './parca.js?v=20261231b';
-import { katAc, katDizi, fircaDoku, KATMAN } from './kisi.js?v=20261231b';
-import { KISI_DOSYA } from './kisiler.js?v=20261231b';
-import { KATMANY } from './sehir.js?v=20261231b';
-import { Uzay } from './uzay.js?v=20261231b';
-import { Yer } from './yer.js?v=20261231b';
-import './yercekim.js?v=20261231b';
-import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20261231b';
+import { Motor, T, doku, indir, paket, KATV } from './motor.js?v=20270101a';
+import { Gok } from './gok.js?v=20270101a';
+import { Kopru, ekranDoku } from './kopru.js?v=20270101a';
+import { Goz } from './goz.js?v=20270101a';
+import { Parca, h1 } from './parca.js?v=20270101a';
+import { katAc, katDizi, fircaDoku, KATMAN } from './kisi.js?v=20270101a';
+import { KISI_DOSYA } from './kisiler.js?v=20270101a';
+import { KATMANY } from './sehir.js?v=20270101a';
+import { Uzay } from './uzay.js?v=20270101a';
+import { Yer } from './yer.js?v=20270101a';
+import './yercekim.js?v=20270101a';
+import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20270101a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yum = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
 const KOK = new URL('../../', import.meta.url).href, D = KOK + 'img/cosmos/', F = KOK + 'film/', SES = KOK + 'audio/film/', SUR = new URL(import.meta.url).search; // SUR: sürüm eki, film dosyaları güncellenince önbellekte eskisi kalmasın
@@ -39,9 +39,9 @@ export const REPLIK = [
 const KIM = { 'FİLO': 'FLEET', KOMUTAN: 'COMMANDER', ASTRONOT: 'ASTRONAUT', 'BALIKÇI': 'FISHERMAN', 'ÇOCUK': 'CHILD', ANNE: 'MOTHER' };
 
 /* ---------- Çekimler: [başlangıç, tür, ad, seçenek, renk ayarı] ---------- */
-const kop = { poz: 1.5, kon: 1.08, vin: .45 }, uz = { poz: 1.15, kon: 1.06 }, sah = { poz: 2.4, kon: 1.30, sat_: 1.1 }, kara = { poz: 2.6, kon: 1.34, sat_: 1.04 };
+const kop = { poz: 1.5, kon: 1.14, vin: .42, bl: .045 }, uz = { poz: 1.12, kon: 1.20, sat_: 1.12, boya: 0, ciz: 0, bl: .040, ks: .34, vin: .30 }, sah = { poz: 2.4, kon: 1.30, sat_: 1.1 }, kara = { poz: 2.6, kon: 1.34, sat_: 1.04 };
 export const CEKIM = [
-  [6.2, 'k', 'gozden', 0, kop], [22.636, 'k', 'gozden', { kay: 3.649 }, kop], [29.4, 'k', 'dinle', 0, kop], [34.8, 'k', 'disari', 0, { ...kop, boya: .45, boyaR: 1.3, bl: .032 }], [39.9, 'k', 'yan', 0, kop],
+  [6.2, 'k', 'gozden', 0, kop], [22.636, 'k', 'gozden', { kay: 3.649 }, kop], [29.4, 'k', 'dinle', 0, kop], [34.8, 'k', 'disari', 0, { ...kop, bl: .032 }], [39.9, 'k', 'yan', 0, kop],
   [70.584, 'k', 'omuz', 0, kop], [75.4, 'k', 'kumanda', 0, kop], [78.6, 'k', 'basla', 0, kop], [81.3, 'k', 'dugme', 0, kop], [83.4, 'k', 'alarm', 0, kop],
   [88, 'u', 'firlatma', 0, uz], [94.6, 'u', 'gecit', 0, uz], [101, 'u', 'mekik', 0, uz], [107.4, 'k', 'akis', 0, kop], [112.2, 'u', 'sessiz', 0, uz],
   [134.516, 'y', 'kupol', 0, { poz: 1.75, kon: 1.08 }], [141, 'u', 'uyanis', 0, uz], [144.1, 'u', 'catisma', 0, uz], [151.6, 'u', 'salvo', 0, uz], [157.7, 'u', 'binek', 0, uz], [163, 'u', 'uyduPat', 0, uz], [168.3, 'u', 'mekikPat', 0, uz], [173.3, 'k', 'yol', 0, kop],
@@ -49,18 +49,18 @@ export const CEKIM = [
   [240.003, 'u', 'carpma', 0, { poz: 1.3, kon: 1.1 }], [245, 'k', 'yuzAtes', 0, { ...kop, poz: 1.3, kon: 1.12 }], [248, 'y', 'kizGozu', { hava: 'kara' }, kara], [254.4, 'k', 'yuzSon', 0, { ...kop, poz: 1.15, kon: 1.16 }], [258, 'y', 'kizGozu', { hava: 'kara', vur: 12.55, kn: 1.45 }, { poz: 1.6, kon: 1.2 }],
   [272, 'x', 'siyah'], [279.2, 'k', 'yalniz', 0, kop], [284.3, 'x', 'baslik'], [288.9, 's', 'donus'],
 ];
-const BAZ = { bl: .055, se: .02, esik: .9, poz: 1, vin: .35, gren: .014, ks: .16, sat_: 1.06, kon: 1, kar: 0, ca: .0022, flas: 0, odak: null, odakR: 0, har: .5, isin: 0, alfa: 1, boya: .75, boyaR: 2.4, ciz: .5 };
+const BAZ = { bl: .055, se: .02, esik: .9, poz: 1, vin: .35, gren: .014, ks: .26, sat_: 1.06, kon: 1, kar: 0, ca: .0018, flas: 0, odak: null, odakR: 0, har: .5, isin: 0, alfa: 1, boya: .0, boyaR: 1.6, ciz: .0 };
 
 /* ---------- Yükleme ---------- */
 export async function yukle(say) {
-  let n = 0, top = 0; const kisiler = ['komutan', 'kiz', 'anne', 'astro', 'balikci', 'adam'], KD = [...new Set([...kisiler, 'pilot'].flatMap((k) => KISI_DOSYA[k]))], adet = 33 + (KATMAN.length + KATMANY.length) * 2 + KD.length + kisiler.length, ad = (s) => { say && say(Math.min(1, n / adet), s); }; const al = async (u, s) => { const b = await indir(u.startsWith(F) ? u + SUR : u); top += b.byteLength; n++; ad(s); return b; };
+  let n = 0, top = 0; const kisiler = ['komutan', 'kiz', 'anne', 'astro', 'balikci', 'adam'], KD = [...new Set([...kisiler, 'pilot'].flatMap((k) => KISI_DOSYA[k]))], adet = 37 + (KATMAN.length + KATMANY.length) * 2 + KD.length + kisiler.length, ad = (s) => { say && say(Math.min(1, n / adet), s); }; const al = async (u, s) => { const b = await indir(u.startsWith(F) ? u + SUR : u); top += b.byteLength; n++; ad(s); return b; };
   const dk = async (u, o, s) => [await al(u, s), o], pk = async (u, s) => paket(await al(u, s)); const rep = { sarS: T.RepeatWrapping, an: 8 };
   // geniş bellekli bilgisayarda patlamalar iki kat ayrıntılı doku kullanır
   const yuk = !matchMedia('(pointer: coarse)').matches && (navigator.deviceMemory || 8) >= 8 && !(navigator.connection && navigator.connection.saveData);
   const PT = (k) => 'patla-' + k + (yuk ? 'b' : '') + '.webp';
-  const [gun, bulut, gece, yol, p1, p2, p3, py, yd, kp, km, sahil, balkon, veri] = await Promise.all([dk(D + 'earth.webp', rep, 'earth.webp'), dk(D + 'cloud.webp', { ...rep, duz: true }, 'cloud.webp'), dk(D + 'earthx.webp', { ...rep, duz: true }, 'earthx.webp'), dk(D + 'milky.webp', { duz: true }, 'milky.webp'), dk(F + PT('1'), { duz: true }, PT('1')), dk(F + PT('2'), { duz: true }, PT('2')), dk(F + PT('3'), { duz: true }, PT('3')), dk(F + PT('yer'), { duz: true }, PT('yer')), dk(F + 'yer.webp', { an: 4 }, 'yer.webp'), pk(F + 'kopru.bin', 'kopru.bin'), pk(F + 'komutan.bin', 'komutan.bin'), pk(F + 'sahil.bin', 'sahil.bin'), pk(F + 'balkon.bin', 'balkon.bin'), al(F + 'veri.json', 'veri.json').then((b) => JSON.parse(new TextDecoder().decode(b)))]);
+  const b4 = yuk ? '' : '-s', R1 = { duz: true, tek: true, an: 8 }; const [ba, bb, bh, bi, gun, bulut, gece, yol, p1, p2, p3, py, yd, kp, km, sahil, balkon, veri] = await Promise.all([dk(F + 'bulut-a' + b4 + '.webp', R1, 'bulut-a'), dk(F + 'bulut-b' + b4 + '.webp', R1, 'bulut-b'), dk(F + 'bulut-h.webp', { ...R1, an: 1 }, 'bulut-h'), dk(F + 'bulut-ince.webp', { ...R1, sar: T.RepeatWrapping }, 'bulut-ince'), dk(D + 'earth.webp', rep, 'earth.webp'), dk(D + 'cloud.webp', { ...rep, duz: true }, 'cloud.webp'), dk(D + 'earthx.webp', { ...rep, duz: true }, 'earthx.webp'), dk(D + 'milky.webp', { duz: true }, 'milky.webp'), dk(F + PT('1'), { duz: true }, PT('1')), dk(F + PT('2'), { duz: true }, PT('2')), dk(F + PT('3'), { duz: true }, PT('3')), dk(F + PT('yer'), { duz: true }, PT('yer')), dk(F + 'yer.webp', { an: 4 }, 'yer.webp'), pk(F + 'kopru.bin', 'kopru.bin'), pk(F + 'komutan.bin', 'komutan.bin'), pk(F + 'sahil.bin', 'sahil.bin'), pk(F + 'balkon.bin', 'balkon.bin'), al(F + 'veri.json', 'veri.json').then((b) => JSON.parse(new TextDecoder().decode(b)))]);
   const kisi = { dk: {} }, uydu = {}, arac = {}, ic = {}; let kat, katY; const bina = {}, elde = {}; await Promise.all([katAc((f) => al(F + 'katy/' + f, f), yuk ? 1024 : 512, KATMANY).then((q) => { katY = q; }), pk(F + 'bina.bin', 'bina.bin').then((p) => { Object.assign(bina, p); }), pk(F + 'sokak.bin', 'sokak.bin').then((p) => { Object.assign(bina, p); }), pk(F + 'elde.bin', 'elde.bin').then((p) => { Object.assign(elde, p); }), ...['anne', 'astro', 'balikci', 'adam'].map((k) => pk(F + k + '.bin', k + '.bin').then((p) => { kisi[k + 'P'] = p; })), katAc((f) => al(F + 'kat/' + f, f), yuk ? 1024 : 512).then((q) => { kat = q; }), ...KD.map((f) => al(F + f + '.webp', f + '.webp').then((b) => doku(b, { an: 4, duz: /n$/.test(f) })).then((x) => { kisi.dk[f] = x; })), ...kisiler.map((k) => al(F + k + '.json', k + '.json').then((b) => { kisi[k] = JSON.parse(new TextDecoder().decode(b)); })), pk(F + 'kiz.bin', 'kiz.bin').then((p) => { kisi.kizP = p; }), pk(F + 'kumanda.bin', 'kumanda.bin').then((p) => { kisi.kumanda = p; }), ...['kupol', 'kokpit', 'tekne'].map((k) => pk(F + k + '2.bin', k + '2.bin').then((p) => { if (p.ekran) { ic[k + 'E'] = p.ekran; delete p.ekran; } Object.assign(ic, p); })), ...['uydu', 'mekik2', 'fuze2', 'avci2', 'ana2'].map((k) => pk(F + k + '.bin', k + '.bin').then((p) => { Object.assign(k === 'uydu' ? uydu : arac, p); })), ...['avci_a', 'avci_n'].map((f) => al(F + f + '.webp', f + '.webp').then((b) => doku(b, { an: 4, duz: /n$/.test(f) })).then((x) => { kisi.dk[f] = x; }))]);
-  const t = {}; for (const [k, v] of Object.entries({ gun, bulut, gece, yol, p1, p2, p3, py, yd })) t[k] = await doku(v[0], v[1]); return { t, kat, katY, bina, elde, kisi, uydu, arac, kp, km, ic, set: { sahil, balkon }, veri, top };
+  const t = {}; for (const [k, v] of Object.entries({ ba, bb, bh, bi, gun, bulut, gece, yol, p1, p2, p3, py, yd })) t[k] = await doku(v[0], v[1]); return { t, kat, katY, bina, elde, kisi, uydu, arac, kp, km, ic, set: { sahil, balkon }, veri, top };
 }
 
 /* ---------- Köprü çekimleri ---------- */
@@ -92,7 +92,7 @@ const KOPRU = {
 export class Sahne {
   constructor(tuval, Y, o = {}) {
     const M = this.M = new Motor(tuval, { w: 64, h: 27, ms: o.ms === undefined ? 4 : o.ms, sakla: o.sakla }); const t = Y.t; this.veri = Y.veri; let s = 7; const rn = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-    const G = this.G = new Gok(M, { gun: t.gun, bulut: t.bulut, gece: t.gece, yol: t.yol }), ek = ekranDoku(rn); this.katU = KATV(); this.kat = katDizi(M, Y.kat); this.katU.uKatA.value = this.kat.a; this.katU.uKatN.value = this.kat.n; this.katU.uKatS.value = this.kat.s; const fir = M.fir = fircaDoku(); this.K = new Kopru(M, G, { kopru: Y.kp, kom: { pk: Y.km, isk: Y.kisi.komutan, dk: Y.kisi.dk }, kumanda: Y.kisi.kumanda, kat: this.kat, katU: this.katU, firca: fir, J: Y.veri.komutan, gece: t.gece, ekran: ek }); const P = this.P = new Parca(M, { p1: t.p1, p2: t.p2, p3: t.p3, py: t.py }); this.U = new Uzay(M, G, P, { arac: Y.arac, uydu: Y.uydu, gJ: Y.veri.gemiler, kat: this.kat, dk: Y.kisi.dk, firca: fir }); this.Y = new Yer(M, G, P, { doku: t.yd, yol: t.yol, ekran: ek, agiz: Y.veri.agiz, kat: this.kat, ic: Y.ic, katY: katDizi(M, Y.katY, KATMANY), bina: Y.bina, elde: Y.elde, kisi: Y.kisi, firca: fir }); for (const k in Y.set) this.Y.kurSet(k, Y.set[k], Y.veri[k]);
+    const G = this.G = new Gok(M, { ba: t.ba, bb: t.bb, bh: t.bh, bi: t.bi, gun: t.gun, bulut: t.bulut, gece: t.gece, yol: t.yol }), ek = ekranDoku(rn); this.katU = KATV(); this.kat = katDizi(M, Y.kat); this.katU.uKatA.value = this.kat.a; this.katU.uKatN.value = this.kat.n; this.katU.uKatS.value = this.kat.s; const fir = M.fir = fircaDoku(); this.K = new Kopru(M, G, { kopru: Y.kp, kom: { pk: Y.km, isk: Y.kisi.komutan, dk: Y.kisi.dk }, kumanda: Y.kisi.kumanda, kat: this.kat, katU: this.katU, firca: fir, J: Y.veri.komutan, gece: t.gece, ekran: ek }); const P = this.P = new Parca(M, { p1: t.p1, p2: t.p2, p3: t.p3, py: t.py }); this.U = new Uzay(M, G, P, { arac: Y.arac, uydu: Y.uydu, gJ: Y.veri.gemiler, kat: this.kat, dk: Y.kisi.dk, firca: fir }); this.Y = new Yer(M, G, P, { doku: t.yd, yol: t.yol, ekran: ek, agiz: Y.veri.agiz, kat: this.kat, ic: Y.ic, katY: katDizi(M, Y.katY, KATMANY), bina: Y.bina, elde: Y.elde, kisi: Y.kisi, firca: fir }); for (const k in Y.set) this.Y.kurSet(k, Y.set[k], Y.veri[k]);
     this.Z = new Goz(M); this.akis = new Akis(M); this.E = new T.Matrix4(); this.on = null; this.kam = null; this.sakin = !!o.sakin; this.kg = (h, c, a, y) => G.cek(h, c, a, y);
   }
   /* köprüden görülen filo ve patlamalar */
@@ -109,11 +109,11 @@ export class Sahne {
   }
   patlat(u, n, ates) { const P = this.P; let I = 0; for (let i = 0; i < 9; i++) { const s = n * 11 + i * 3.7, t = -.8 + i * .42 + h1(s) * .3; const p = [(h1(s * 3) - .35) * 190, 10 + (h1(s * 5) - .5) * 80, -240 - 160 * h1(s * 7)]; I += P.patla(u, { p, t, b: 13 + 15 * h1(s * 9), s: 2.4, n: s, k: 26, h: .8 }); } return Math.min(1.1, I * .8); }
   kopruKur(ad, u, S, o) {
-    const K = this.K, G = this.G, g = G.u; K.kur(); G.don(K.GD.clone().negate(), 18, -35, .3); g.uYildiz.value = .35; g.uDunK.value = 1; g.uKarart.value = 0; g.uVurN.value = 0; K.I.uT.value = S; K.poz('A'); K.goster(true); { const q = K.cam.material.uniforms; q.uK.value = .5; q.uL.value = 2.6; } for (const h of K.holo) h.rotation.y = S * .25;
+    const K = this.K, G = this.G, g = G.u; K.kur(); G.don(K.GD.clone().negate(), 18, -35, .3).yama(K.GD.clone().negate(), 0, .5, .92); g.uYildiz.value = .35; g.uDunK.value = 1; g.uKarart.value = 0; g.uVurN.value = 0; K.I.uT.value = S; K.poz('A'); K.goster(true); { const q = K.cam.material.uniforms; q.uK.value = .5; q.uL.value = 2.6; } for (const h of K.holo) h.rotation.y = S * .25;
     if (S > 200) { let n = 0; for (let i = 0; i < 20; i++) { const y = S - 203 - i * 2.6; if (y < 0) continue; const a = -.9 + 1.5 * h1(i * 3.1), b = -.75 + 1.3 * h1(i * 5.7); const v = g.uVur.value[n]; v.copy(K.GD).negate().normalize(); v.x += a * .85; v.y += b * .85; v.normalize(); v.w = Math.min(y, 9); n++; } g.uVurN.value = n; g.uKarart.value = .55 * kar(205, 270, S); }
     const c = K.kamera; c.up.set(0, 1, 0); const P = this.P; P.u.uGunC.value.set(4, 3.6, 3.2); P.u.uOrtR.value.set(.02, .03, .05); K.cam.material.uniforms.uEnv.value = K.I.uEnv.value; const r = KOPRU[ad](u, c, K, this, o); K.durum({ al: r.al, pr: r.pr, fl: r.fl, flc: r.flc, fly: r.fly, dn: r.dn, ek: r.ek, gn: r.gn, gk: r.gk }); K.s.updateMatrixWorld(true); { const y = r.yz; this.M.golge(K.s, K.I.uGun.value, y ? V3(0, y[0], y[1]) : V3(0, 1.25, 0), y ? y[2] : 1.35, K.I); } if (!this.kEnv) { this.kEnv = true; const v = g.uVurN.value; g.uVurN.value = 0; K.env(); g.uVurN.value = v; } return r;
   }
-  gokKup() { if (!this.gkup) { const G = this.G, g = G.u; this.K.kur(); G.don(this.K.GD.clone().negate(), 18, -35, .3); g.uYildiz.value = .35; g.uKarart.value = 0; g.uVurN.value = 0; this.gkup = this.M.kupCek(null, V3(0, 0, 0), 512, this.kg); } return this.gkup; }
+  gokKup() { if (!this.gkup) { const G = this.G, g = G.u; this.K.kur(); G.don(this.K.GD.clone().negate(), 18, -35, .3).yama(this.K.GD.clone().negate(), 0, .5, .92); g.uYildiz.value = .35; g.uKarart.value = 0; g.uVurN.value = 0; this.gkup = this.M.kupCek(null, V3(0, 0, 0), 512, this.kg); } return this.gkup; }
   gozKur(ad, u, S) {
     const M = this.M, G = this.G; if (ad === 'goz') { this.gokKup(); const x = yum(-1, 11, u), q = Math.floor(u * 1.7), a = h1(q) - .5, b = h1(q + 9) - .5, k = kirp(u, 4.6, 1.6); return { f: this.Z.cek({ env: this.gkup.texture, zum: mix(.70, .37, x), yer: [mix(.0, .01, x), mix(-.02, -.02, x)], bak: [.012 * a, .010 * b], kirp: k, pup: .30 - .05 * kar(2, 7, u) + .008 * Math.sin(u * 5), envK: 11, lod: 0, k1: [.36, .48, .74], k2: [.22, .17, .12], k3: [.010, .015, .025], t: u, genc: 0, ir1: [.15, .25, .36], ir2: [.34, .30, .22], ten: [.52, .33, .25] }) }; }
     const Y = this.Y; Y.t = S; Y.temiz(); Y.hava('kara'); const g = Y.gu; let n = 0; for (let i = 0; i < 12; i++) { const s = i * 3.7 + 1, w = (u * .42 + h1(s)) % 1.3; const a = V3((h1(s * 2) - .5) * 1.9 + .3, 1.35, -.75 - h1(s * 3) * .5).normalize(), b = V3((h1(s * 2) - .5) * 1.7, .03 + .42 * h1(s * 4), -1).normalize(), h = a.clone().lerp(b, Math.min(w, 1)).normalize(), k = a.clone().lerp(b, Math.max(0, Math.min(w, 1) - .34)).normalize(); g.uIzA.value[n].set(k.x, k.y, k.z, w > 1 ? Math.max(0, 1 - (w - 1) * 4) : 1); g.uIzB.value[n].set(h.x, h.y, h.z, 1); n++; } g.uIzN.value = n; g.uInce.value = .42; let R = this.ckup; if (!R) R = this.ckup = M.kupCek(null, V3(0, 1, 0), 384, Y.gok); else M.kupYenile(R, null, V3(0, 1, 0), Y.gok); g.uIzN.value = 0; g.uInce.value = 1;

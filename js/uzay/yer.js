@@ -1,10 +1,10 @@
 /* Yeryüzü sahneleri: gökyüzü, deniz, şehir; sahil (çocuk ve annesi), balkon, tekne, istasyon penceresi, kokpit. */
-import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js?v=20261231b';
-import { olcek } from './kopru.js?v=20261231b';
-import { h1 } from './parca.js?v=20261231b';
-import { boyaIsik, esya } from './kisi.js?v=20261231b';
-import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, astroDurus, astroEl, balikciDurus, pilotDurus, eldeKoy, eldeYaz } from './kisiler.js?v=20261231b';
-import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js?v=20261231b';
+import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js?v=20270101a';
+import { olcek } from './kopru.js?v=20270101a';
+import { h1 } from './parca.js?v=20270101a';
+import { boyaIsik, esya } from './kisi.js?v=20270101a';
+import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, astroDurus, astroEl, balikciDurus, pilotDurus, eldeKoy, eldeYaz } from './kisiler.js?v=20270101a';
+import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js?v=20270101a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 export const UFUK = `uniform vec3 uBat,uUf,uOr,uTe,uSr; uniform vec4 uPar[6]; uniform vec3 uParC[6]; uniform float uYil;
@@ -51,7 +51,7 @@ export class Yer {
     this.s = new T.Scene(); this.k = new T.Group(); this.s.add(this.k); this.set = {}; const bg = new T.BoxGeometry(1, 1, 1); bg.translate(0, .5, 0); this.bg = bg;
     const mt = (vs, fs, o = {}) => new T.RawShaderMaterial(Object.assign({ glslVersion: T.GLSL3, vertexShader: vs, fragmentShader: fs, uniforms: u, side: T.DoubleSide }, o)); this.sm = mt(SEH_V, SEH_F, { side: T.DoubleSide });
     const q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0]), 3)); q.setIndex([0, 1, 2, 0, 2, 3]); this.den = new T.Mesh(q, mt(ZEM_V, DEN_F)); this.cad = new T.Mesh(q, zeminMalzeme(u, V.katY, V.firca, I)); this.cu = this.cad.material.uniforms; for (const m of [this.den, this.cad]) { m.frustumCulled = false; m.visible = false; this.s.add(m); }
-    this.bm = binaMalzeme(u, V.katY, V.firca, I); this.tra = new Trafik(V.bina, this.bm, 78); this.tra.g.visible = false; this.s.add(this.tra.g); this.mah = {}; const B = this.B = boyaIsik(I); B.uFir.value = V.firca; this.ky = { uKatA: { value: V.katY.a }, uKatN: { value: V.katY.n }, uKatS: { value: V.katY.s }, uKatT: { value: 1 }, uKatM: { value: new T.Matrix4() } };
+    this.bm = binaMalzeme(u, V.katY, V.firca, I); this.tra = new Trafik(V.bina, this.bm, 78); this.tra.g.visible = false; this.s.add(this.tra.g); this.mah = {}; const B = this.B = boyaIsik(I); B.uGer.value = .8; B.uFir.value = V.firca; this.ky = { uKatA: { value: V.katY.a }, uKatN: { value: V.katY.n }, uKatS: { value: V.katY.s }, uKatT: { value: 1 }, uKatM: { value: new T.Matrix4() } };
     this.seh = {}; this.gok = (h, c, a, y) => { const g = this.gu; g.uIP.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).invert(); g.uKon.value.setFromMatrixPosition(c.matrixWorld); g.uAy.value = a === -1 ? -1 : 1; this.M.tk.material = this.gm; const r = this.M.r; r.setRenderTarget(h, y); r.render(this.M.ts, this.M.tc); }; const bz = new Uint8Array([255, 255, 255, 255]); this.byz = new T.DataTexture(bz, 1, 1); this.byz.needsUpdate = true;
     this.kup = {};
   }
