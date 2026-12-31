@@ -73,7 +73,7 @@ const x = kar(-.6, 6.9, u), y = 1 - x; c.fov = 40; c.position.set(-15 * y * y + 
   }
   /* ---- U5: savunma uyduları uyanıyor */
   uyanis(u, c) {
-    this.ortam('e', { dp: [.4, -1.02, -.62], s: [-.35, .45, .62], la: 24, lo: -44 }); const a = kar(-.8, 2.6, u); const p = V3(0, 0, 0), d = V3(mix(-1, -.4, a), mix(-.35, -.9, a), mix(-.1, .3, a)); this.koy('uydu', 2, p, d, mix(.9, .5, a)); this.gm = [p, 14]; const q = this.dm.quaternion.clone();
+    this.ortam('e', { dp: [.4, -1.02, -.62], s: [-.42, .12, .80], la: 24, lo: -44 }); const a = kar(-.8, 2.6, u); const p = V3(0, 0, 0), d = V3(mix(-1, -.4, a), mix(-.35, -.9, a), mix(-.1, .3, a)); this.koy('uydu', 2, p, d, mix(.9, .5, a)); this.gm = [p, 14]; const q = this.dm.quaternion.clone();
     for (let i = 0; i < 9; i++) { const o = V3((i % 3 - 1) * 170 + 40 * h1(i), 20 + 36 * (h1(i * 3) - .5), -190 - 160 * Math.floor(i / 3)); const g = kar(.8 + i * .12, 3.2 + i * .12, u); this.koy('uydular', i, o, V3(mix(-1, .1, g), mix(-.3, .25, g), mix(-.1, 1, g)), mix(.9, .1, g)); }
     // uyanış: gövdedeki küçük kırmızı durum ışığı yanıp söner, arkadaki uydular ateşe başlar
     const s = kar(.9, 1.2, u) * (.35 + .65 * Math.pow(.5 + .5 * Math.cos(u * 9), 3)), n = V3(.95, 1.2, .2).applyQuaternion(q); if (s > 0) this.P.ek(0, n.x, n.y, n.z, .16, 1, .20, .10, 5 * s, 1);
