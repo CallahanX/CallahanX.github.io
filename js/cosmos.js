@@ -434,10 +434,10 @@
         p = P[k]; x = wide ? p.x : 0.5 + (p.x - 0.5) * 1.05; l = p.l; rol = p.rol; pit = p.pit;
         if (own.length && (p.x > 0.5) !== (i % 2 === 0)) { x = 1 - x; rol = -rol; l = x > 0.5 ? [0.64, 0.30, 0.70] : [0.84, 0.30, 0.36]; }                       // alt sayfalarda ilk durak hep sağda, başlığın karşısında
         // güneş hep aynı yanda kalır: kamera hiç geri dönmez. Durakta gezegenin çevresinde hafif bir yay çizer
-        var yan = x > 0.5 ? 1 : -1, az = yan * w * 9 * RAD, on = p.on || 0.25, dol = 0, sn = 0;
+        var yan = x > 0.5 ? 1 : -1, az = yan * w * 9 * RAD, on = p.on || 0.25, dol = yan > 0 && w > 0 ? ease(w / 0.35) * 0.9 : 0, sn = 0;   // yanından geçerken karanlık yüzü kapkara kalmasın
         if (p.son && !own.length && i === route.length - 1 && w > 0) {
           // son durak: kamera gezegenin gece yüzüne dolanır, güneş arkasından doğar
-          sn = ease(w / 0.9); az = 0; l = D.norm(l); var ps = D.norm([(p.son * 2 - 1) * ax, 0.07, -1]), a0 = Math.atan2(l[2], l[0]), a1 = Math.atan2(ps[2], ps[0]), an = mix(a0, a1, sn), ly0 = mix(l[1], ps[1], sn), yt = Math.sqrt(1 - ly0 * ly0);
+          sn = ease(w / 0.9); az = 0; dol = 0; l = D.norm(l); var ps = D.norm([(p.son * 2 - 1) * ax, 0.07, -1]), a0 = Math.atan2(l[2], l[0]), a1 = Math.atan2(ps[2], ps[0]), an = mix(a0, a1, sn), ly0 = mix(l[1], ps[1], sn), yt = Math.sqrt(1 - ly0 * ly0);
           l = [Math.cos(an) * yt, ly0, Math.sin(an) * yt]; on = mix(on, 1.5, sn); dol = 0.5 * sn;
         }
         l = [l[0] * Math.cos(az) - l[2] * Math.sin(az), l[1], l[0] * Math.sin(az) + l[2] * Math.cos(az)];
