@@ -1,8 +1,8 @@
 /* Yeryüzü çekimleri: her biri kendi süresi içinde (u) kamera, ışık ve olayları kurar. */
-import { T } from './motor.js?v=20261231a';
-import { h1 } from './parca.js?v=20261231a';
-import { Yer } from './yer.js?v=20261231a';
-import { eldeYaz } from './kisiler.js?v=20261231a';
+import { T } from './motor.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
+import { Yer } from './yer.js?v=20261231b';
+import { eldeYaz } from './kisiler.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yz = (p) => V3(p[0], p[2], -p[1]);
 const tit = (t, k, s = 1) => [(Math.sin(t * 13.1 * s) + Math.sin(t * 21.7 * s + 1)) * .5 * k, (Math.sin(t * 15.3 * s + 2) + Math.sin(t * 24.9 * s)) * .5 * k, (Math.sin(t * 11.9 * s + 4)) * k * .6];

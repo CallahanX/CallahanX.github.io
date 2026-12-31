@@ -1,7 +1,7 @@
 /* Uzay sahneleri: filo, mekik, füzeler, savunma uyduları. Her çekim kendi yerel zamanının (u) işlevidir. */
-import { T, isik } from './motor.js?v=20261231a';
-import { esya, boyaIsik } from './kisi.js?v=20261231a';
-import { h1 } from './parca.js?v=20261231a';
+import { T, isik } from './motor.js?v=20261231b';
+import { esya, boyaIsik } from './kisi.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), kar = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 const UP = V3(0, 1, 0), m4 = new T.Matrix4(), q4 = new T.Quaternion(), v1 = V3(), v2 = V3(), v3 = V3(), v4 = V3();

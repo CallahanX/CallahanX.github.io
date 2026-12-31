@@ -1,7 +1,7 @@
 /* Şehir: ayrıntılı binalar (gerçek doku katmanları, pencerelerin arkasında oda), sokak eşyası. Boyanmış ışık. */
-import { T, ORTAK } from './motor.js?v=20261231a';
-import { UFUK } from './yer.js?v=20261231a';
-import { h1 } from './parca.js?v=20261231a';
+import { T, ORTAK } from './motor.js?v=20261231b';
+import { UFUK } from './yer.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
 
 const KATSEC_YER = 'if(det==17){k=0;o=.9;}else if(det==18){k=8;o=1.3;}else if(det==1){k=15;o=.8;}else if(det==10){k=12;o=1.2;}';
 export { KATSEC_YER };

@@ -1,16 +1,16 @@
-/* TÜRÜMÜZ İÇİN: komutla açılan uzay filmi. Zaman çizelgesi, köprü kamerası, oynatıcı. S: müzik saniyesi, dosya zamanı = S + 6. */
-import { Motor, T, doku, indir, paket, KATV } from './motor.js?v=20261231a';
-import { Gok } from './gok.js?v=20261231a';
-import { Kopru, ekranDoku } from './kopru.js?v=20261231a';
-import { Goz } from './goz.js?v=20261231a';
-import { Parca, h1 } from './parca.js?v=20261231a';
-import { katAc, katDizi, fircaDoku, KATMAN } from './kisi.js?v=20261231a';
-import { KISI_DOSYA } from './kisiler.js?v=20261231a';
-import { KATMANY } from './sehir.js?v=20261231a';
-import { Uzay } from './uzay.js?v=20261231a';
-import { Yer } from './yer.js?v=20261231a';
-import './yercekim.js?v=20261231a';
-import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20261231a';
+/* SON EMİR: komutla açılan uzay filmi. Zaman çizelgesi, köprü kamerası, oynatıcı. S: müzik saniyesi, dosya zamanı = S + 6. */
+import { Motor, T, doku, indir, paket, KATV } from './motor.js?v=20261231b';
+import { Gok } from './gok.js?v=20261231b';
+import { Kopru, ekranDoku } from './kopru.js?v=20261231b';
+import { Goz } from './goz.js?v=20261231b';
+import { Parca, h1 } from './parca.js?v=20261231b';
+import { katAc, katDizi, fircaDoku, KATMAN } from './kisi.js?v=20261231b';
+import { KISI_DOSYA } from './kisiler.js?v=20261231b';
+import { KATMANY } from './sehir.js?v=20261231b';
+import { Uzay } from './uzay.js?v=20261231b';
+import { Yer } from './yer.js?v=20261231b';
+import './yercekim.js?v=20261231b';
+import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yum = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
 const KOK = new URL('../../', import.meta.url).href, D = KOK + 'img/cosmos/', F = KOK + 'film/', SES = KOK + 'audio/film/', SUR = new URL(import.meta.url).search; // SUR: sürüm eki, film dosyaları güncellenince önbellekte eskisi kalmasın
@@ -171,8 +171,8 @@ export async function oyna(o = {}) {
   const tuval = el('canvas', 'uz-gl'); tuval.setAttribute('aria-hidden', 'true'); const dok = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   try { ses = new Ses(o); const [y] = await Promise.all([yukle((p, ad) => say(p * .82, ad)), ses.kur()]); Y = y; X = new Sahne(tuval, Y, { ms: dok ? 2 : 4, sakin: o.sakin, sakla: o.sakla }); if (!o.isitma) await X.isit((p) => say(.82 + p * .18, L('sahneler', 'scenes'))); } catch (e) { acik = null; if (X) X.at(); if (ses) ses.at(); throw e; }
   say(1, ''); if (O.iptal) { acik = null; X.at(); ses.at(); return false; }
-  const kok = el('div', 'film uz'), ust = el('i', 'uz-b uz-ust'), alt = el('i', 'uz-b uz-alt'), kim = el('b'), soz = el('span'), yazi = el('p', 'film-sub'), bas = el('div', 'uz-baslik'), kart = el('strong', '', L('TÜRÜMÜZ İÇİN', 'FOR OUR KIND')), altk = el('span', '', L('callahan.exe sundu', 'presented by callahan.exe')), ctl = el('div', 'film-ctl'), bS = el('button', 'film-btn', L('Ses açık', 'Sound on')), bA = el('button', 'film-btn', L('Atla', 'Skip') + ' · Esc');
-  bas.append(kart, altk); yazi.append(kim, soz); bS.type = bA.type = 'button'; bS.setAttribute('aria-pressed', 'true'); ctl.append(bS, bA); kok.append(tuval, ust, alt, bas, yazi, ctl); kok.setAttribute('role', 'dialog'); kok.setAttribute('aria-modal', 'true'); kok.setAttribute('aria-label', L('Türümüz İçin kısa filmi', 'For Our Kind short film')); document.body.append(kok); document.documentElement.classList.add('film-on', 'uz-on'); document.documentElement.classList.remove('uz-don');
+  const kok = el('div', 'film uz'), ust = el('i', 'uz-b uz-ust'), alt = el('i', 'uz-b uz-alt'), kim = el('b'), soz = el('span'), yazi = el('p', 'film-sub'), bas = el('div', 'uz-baslik'), kart = el('strong', '', L('SON EMİR', 'THE LAST ORDER')), altk = el('span', '', L('callahan.exe sundu', 'presented by callahan.exe')), ctl = el('div', 'film-ctl'), bS = el('button', 'film-btn', L('Ses açık', 'Sound on')), bA = el('button', 'film-btn', L('Atla', 'Skip') + ' · Esc');
+  bas.append(kart, altk); yazi.append(kim, soz); bS.type = bA.type = 'button'; bS.setAttribute('aria-pressed', 'true'); ctl.append(bS, bA); kok.append(tuval, ust, alt, bas, yazi, ctl); kok.setAttribute('role', 'dialog'); kok.setAttribute('aria-modal', 'true'); kok.setAttribute('aria-label', L('Son Emir kısa filmi', 'The Last Order short film')); document.body.append(kok); document.documentElement.classList.add('film-on', 'uz-on'); document.documentElement.classList.remove('uz-don');
   const M = X.M, say_ = new Sayfa(), odak = document.activeElement; let toz = null, z = 0, son = 0, raf = 0, dur = false, satir = -1, bos = 0, yav = 0, q = o.kalite || (dok ? .8 : 1), kutu = null, karanlik = false, geri = false, olc = [], merkez = o.merkez || [innerWidth / 2, innerHeight / 2], sonCek = -1;
   const boyut = () => { const w = kok.clientWidth, h = kok.clientHeight, A = Math.min(2.39, Math.max(w / h, 1.25)), d = Math.min(window.devicePixelRatio || 1, 2); let bw = w, bh = w / A; if (bh > h) { bh = h; bw = h * A; } const tav = dok ? 1.15e6 : 3.2e6; let k = d * q; if (bw * bh * k * k > tav * q * q) k = Math.sqrt(tav * q * q / (bw * bh)); kutu = { w: Math.round(bw * k), h: Math.round(bh * k), k, x: Math.round((w - bw) / 2 * k), y: Math.round((h - bh) / 2 * k), W: Math.round(w * k), H: Math.round(h * k), bh: (h - bh) / 2 }; M.kutu = kutu; M.w = 0; M.boyut(kutu.w, kutu.h); X.on = null; ust.style.height = alt.style.height = Math.max(0, kutu.bh).toFixed(1) + 'px'; };
   const altyazi = (S) => { let n = -1; for (let i = 0; i < REPLIK.length; i++) if (S >= REPLIK[i][0] - .05 && S < REPLIK[i][1]) n = i; if (n === satir) return; satir = n; yazi.classList.toggle('on', n >= 0); if (n >= 0) { const r = REPLIK[n]; kim.textContent = L(r[2], KIM[r[2]]); soz.textContent = L(r[3], r[4]); yazi.dataset.who = r[2]; } };

@@ -1,5 +1,5 @@
 /* Parçacıklar: patlama, kıvılcım, enkaz, parıltı, şok halkası, duman; ve füze izleri. Hepsi zamanın işlevidir (geri sarılabilir). */
-import { T, ORTAK } from './motor.js?v=20261231a';
+import { T, ORTAK } from './motor.js?v=20261231b';
 
 export const h1 = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const VS = `${ORTAK}

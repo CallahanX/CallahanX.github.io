@@ -1,5 +1,5 @@
 /* Uzay göğü: Dünya (gerçek NASA dokuları), atmosfer, Güneş, Samanyolu, yıldızlar. Dünya her pikselde ışın izlenerek çizilir. */
-import { T, ORTAK, VS_TAM } from './motor.js?v=20261231a';
+import { T, ORTAK, VS_TAM } from './motor.js?v=20261231b';
 
 const DUNYA = `
 uniform sampler2D uGun_,uBulut,uGece,uYol,uGur; uniform vec3 uX,uY,uZ,uDP,uIs; uniform mat3 uDR; uniform float uT,uYildiz,uIsS,uDunK,uBulutT,uKarart,uGeceK; uniform vec4 uVur[24]; uniform int uVurN;

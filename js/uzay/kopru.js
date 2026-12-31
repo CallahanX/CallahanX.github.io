@@ -1,8 +1,8 @@
 /* Köprü seti: gemi içi, komutan, kumanda, pencere, holo masalar */
-import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20261231a';
-import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20261231a';
-import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20261231a';
-import { h1 } from './parca.js?v=20261231a';
+import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20261231b';
+import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20261231b';
+import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z);
 export const olcek = (h) => { const a = new Float32Array(8); (h.ls || []).forEach((q, i) => { a[i] = q; }); return a; };

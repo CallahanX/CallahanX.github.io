@@ -146,7 +146,7 @@
         if (isUzay('aws', args)) {
           return [
             ['GroundStation: ReserveContact  satellite=callahan-1  region=orbit-1', 'info'],
-            [L({ tr: 'Bağlantı penceresi açık. Türümüz İçin görevi hazırlanıyor.', en: 'Contact window is open. Preparing mission For Our Kind.' }), ''],
+            [L({ tr: 'Bağlantı penceresi açık. Son Emir görevi hazırlanıyor.', en: 'Contact window is open. Preparing mission The Last Order.' }), ''],
             [L({ tr: 'Kısa film: 3 dk 36 sn, sesli. Savaş sahnesi, ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 3 min 36 s, with sound. Contains war scenes, flashes and explosions. Press Esc to exit.' }), 'dim']
           ];
         }
@@ -235,7 +235,7 @@
       }
     },
     uzay: {
-      desc: { tr: 'TÜRÜMÜZ İÇİN kısa filmi (aws uzay start)', en: 'FOR OUR KIND short film (aws uzay start)' },
+      desc: { tr: 'SON EMİR kısa filmi (aws uzay start)', en: 'THE LAST ORDER short film (aws uzay start)' },
       out: function (args) { return CMDS.aws.out(['uzay', isUzayClear('uzay', args || []) ? 'sil' : 'start']); }
     },
     zifir: {
@@ -540,7 +540,7 @@
       }, 3200);
     }
 
-    /* ---- TÜRÜMÜZ İÇİN: gerçek yükleme çubuğu, sonra sayfa uzaya açılır ---- */
+    /* ---- SON EMİR: gerçek yükleme çubuğu, sonra sayfa uzaya açılır ---- */
     function startUzay(own) {
       if (!CX.uzay || CX.uzay.active() || filmTimer || (CX.film && CX.film.active())) return;
       if (own) {

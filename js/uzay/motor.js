@@ -1,4 +1,4 @@
-/* TÜRÜMÜZ İÇİN: çizim motoru. three.js (MIT) üstünde: paket çözücü, malzemeler, ışık, son işlem. */
+/* SON EMİR: çizim motoru. three.js (MIT) üstünde: paket çözücü, malzemeler, ışık, son işlem. */
 import * as T from './three.js';
 
 /* ---------- ortak GLSL ---------- */

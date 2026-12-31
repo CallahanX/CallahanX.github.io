@@ -1049,7 +1049,7 @@ html.film-on, html.film-on body { overflow: hidden; }
   .film-sub b { display: block; margin: 0 0 4px; font-size: 13px; }
  }
 
-/* ---- TÜRÜMÜZ İÇİN kısa filmi (js/uzay/film.js) ---- */
+/* ---- SON EMİR kısa filmi (js/uzay/film.js) ---- */
 /* Film açılınca menü, CAL küresi ve yılbaşı katmanları ilk anda söner; film kapanınca yavaşça geri gelir */
 html.uz-on :is(.site-header, .sensor-wrap, .cal-panel, .read-progress, .toast, #yb-gok, #yb-on, #yb-isik, #yb-kar) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; animation: none !important; transition: opacity .45s ease, visibility 0s linear .45s !important; }
 html.uz-don :is(.site-header, .sensor-wrap, .cal-panel, #yb-gok, #yb-on, #yb-isik, #yb-kar) { animation: none !important; transition: opacity .8s ease !important; }
