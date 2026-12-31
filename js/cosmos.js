@@ -213,12 +213,12 @@
      Durakta: x ekran genişliğine, r kısa kenara oranla; l: ışığın yönü; pit/rol: toz diskinin yatıklığı;
      lat/lon/roll: görünen yüz; hz: derece/sn. Uzaydaki yerleri js/cosmos-disk.js içinde (YER). */
   var P = {
-    earth:   { def: 'EARTH', tex: [['earth', 3], ['cloud', 1], ['earthx', 1]], x: 0.80, y: 0.40, r: 0.29, l: [0.80, 0.30, 0.44], pit: 15, rol: 3, lat: 14, lon: -30, roll: 12, hz: 0.2, ext: 1.15, expo: 1.42 },
-    moon:    { def: 'MOON', tex: [['moon', 1]], x: 0.13, y: 0.47, r: 0.25, l: [-0.52, 0.30, 0.76], pit: 13, rol: -4, lat: 6, lon: 8, roll: -14, hz: 0.12, ext: 1.02, expo: 1.05 },
-    mars:    { def: 'MARS', tex: [['mars', 3], ['marsx', 1]], x: 0.93, y: 0.50, r: 0.46, l: [0.62, 0.32, 0.66], pit: 14, rol: 5, lat: 8, lon: -72, roll: 20, hz: 0.28, ext: 1.12, expo: 0.98 },
-    jupiter: { def: 'GAS;GAIN 1.25;HAZE vec3(.17,.14,.11)*.5', tex: [['jupiter', 3]], x: 0.05, y: 0.50, r: 0.60, l: [-0.50, 0.28, 0.76], pit: 12, rol: -5, lat: -8, lon: 40, roll: -7, hz: 0.75, ext: 1.12, expo: 1.0 },
-    saturn:  { def: 'SATURN', tex: [['saturn', 3, 1]], x: 0.80, y: 0.47, r: 0.215, l: [0.66, 0.34, 0.58], pit: 15, rol: 4, lat: 17, lon: 0, roll: 17, hz: 0.6, ext: 2.36, expo: 1.1, open: 17 },
-    neptune: { def: 'GAS;PLAIN;GAIN 1.35;HAZE vec3(.10,.24,.42)*.6', tex: [['neptune', 3, 1]], x: 0.15, y: 0.48, r: 0.24, l: [0.62, 0.10, -0.62], pit: 10, rol: -3, on: 1.5, dol: 0.5, sakin: [0.70, 0.34, 0.52], lat: -20, lon: 60, roll: 24, hz: 0.5, ext: 1.12, expo: 1.05 },
+    earth:   { def: 'EARTH', tex: [['earth', 3], ['cloud', 1], ['earthx', 1]], x: 0.80, y: 0.40, r: 0.29, l: [0.72, 0.30, 0.62], pit: 15, rol: 3, lat: 14, lon: -30, roll: 12, hz: 0.2, ext: 1.15, expo: 1.42 },
+    moon:    { def: 'MOON', tex: [['moon', 1]], x: 0.13, y: 0.47, r: 0.25, l: [0.84, 0.30, 0.36], uz: 0.040, pit: 13, rol: -4, lat: 6, lon: 8, roll: -14, hz: 0.12, ext: 1.02, expo: 1.05 },
+    mars:    { def: 'MARS', tex: [['mars', 3], ['marsx', 1]], x: 0.93, y: 0.50, r: 0.46, l: [0.60, 0.32, 0.74], uz: 0.032, pit: 14, rol: 5, lat: 8, lon: -72, roll: 20, hz: 0.28, ext: 1.12, expo: 0.98 },
+    jupiter: { def: 'GAS;GAIN 1.25;HAZE vec3(.17,.14,.11)*.5', tex: [['jupiter', 3]], x: 0.05, y: 0.50, r: 0.60, l: [0.86, 0.28, 0.34], uz: 0.060, pit: 12, rol: -5, lat: -8, lon: 40, roll: -7, hz: 0.75, ext: 1.12, expo: 1.0 },
+    saturn:  { def: 'SATURN', tex: [['saturn', 3, 1]], x: 0.80, y: 0.47, r: 0.215, l: [0.63, 0.32, 0.70], uz: 0.050, pit: 15, rol: 4, lat: 17, lon: 0, roll: 17, hz: 0.6, ext: 2.36, expo: 1.1, open: 17 },
+    neptune: { def: 'GAS;PLAIN;GAIN 1.35;HAZE vec3(.10,.24,.42)*.6', tex: [['neptune', 3, 1]], x: 0.15, y: 0.48, r: 0.24, l: [0.84, 0.32, 0.36], uz: 0.040, son: 0.80, pit: 10, rol: -3, lat: -20, lon: 60, roll: 24, hz: 0.5, ext: 1.12, expo: 1.05 },
     // yalnızca geniş açıda görünen küçükler
     mercury: { def: 'MOON;TINT vec3(1.12,.90,.70)', tex: [['moon', 1]], mini: 1, l: [0.8, 0.3, 0.4], lat: 0, lon: 90, roll: 2, hz: 0.1, ext: 1.02, expo: 1.1 },
     venus:   { def: 'GAS;PLAIN;TINT vec3(3.1,2.2,1.15);GAIN 1.2;HAZE vec3(.30,.20,.08)', tex: [['neptune', 3, 1]], mini: 1, l: [0.8, 0.3, 0.4], lat: 0, lon: 0, roll: 3, hz: 0.2, ext: 1.12, expo: 1.0 },
@@ -228,7 +228,7 @@
   var GENIS = { yatay: { x: 0.985, y: 0.33, R: 0.25, pit: 25, rol: -8, yon: 0 }, dikey: { x: 0.96, y: 0.20, R: 0.140, pit: 40, rol: -8, yon: 24 } };
   var ROUTE = ['genis', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'neptune'];
   // kısa sayfalarda durak sayısı azalır
-  var SHORT = { 1: ['genis'], 2: ['genis', 'saturn'], 3: ['genis', 'earth', 'saturn'], 4: ['genis', 'earth', 'jupiter', 'saturn'], 5: ['genis', 'earth', 'mars', 'jupiter', 'saturn'], 6: ['genis', 'earth', 'moon', 'mars', 'jupiter', 'saturn'], 7: ROUTE };
+  var SHORT = { 1: ['genis'], 2: ['genis', 'saturn'], 3: ['genis', 'earth', 'neptune'], 4: ['genis', 'earth', 'saturn', 'neptune'], 5: ['genis', 'earth', 'jupiter', 'saturn', 'neptune'], 6: ['genis', 'earth', 'mars', 'jupiter', 'saturn', 'neptune'], 7: ROUTE };
 
   function build(gl, vs, fs) {
     var p = gl.createProgram();
@@ -413,44 +413,94 @@
 
       /* ---------- Durum ---------- */
       var T = 40, last = 0, born = 0, raf = 0, active = 0, route = ['genis'], S = 1, ax = 1, tf = 1;
-      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1;
+      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, hiz = 0, scrollMax = 1;
       function measure() {
         scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        var U = scrollMax / Math.max(1, H), n = clamp(Math.round(U / (coarse ? 2.2 : 1.6)), 1, 7);
+        var U = scrollMax / Math.max(1, H), n = clamp(Math.round(U / (coarse ? 2.2 : 1.35)), 1, 7);
         route = own.length ? own.slice(0, Math.max(1, n)) : SHORT[n];
         S = Math.max(1.1, U / route.length);                      // iki durak arası (ekran boyu cinsinden)
+        yolKur();
       }
 
       /** Durağın kamerası. w: durağa uzaklık (-1 geliyor, 0 tam karşıda, 1 geçti). */
       function kamera(k, i, w) {
-        var wide = W > H * 1.05, m = wide ? H : Math.min(H * 0.72, W * 1.15), c, p, x, l, rol;
+        var wide = W > H * 1.05, m = wide ? H : Math.min(H * 0.72, W * 1.15), c, p, x, l, rol, pit;
         if (k === 'genis') {
           // giriş: kaydırdıkça güneş yukarı çekilir, kamera diske yaklaşır
           p = GENIS[wide ? 'yatay' : 'dikey'];
           c = D.genis({ x: p.x * W, y: (p.y - w * 0.10) * H, R: p.R * H * Math.exp(w * 0.10), pit: p.pit - w * 3, rol: p.rol, yon: p.yon + w * 5 }, W, H, ax, tf);
-          c.dexp = 0.82; c.sky = 0.16; c.sunk = 0.52; c.on = 0.95; c.dol = 0.70; return c;
+          c.dexp = 0.82; c.sky = 0.16; c.sunk = 0.52; c.on = 0.95; c.dol = 0.70; c.son = 13; return c;
         }
-        p = P[k]; x = wide ? p.x : 0.5 + (p.x - 0.5) * 1.05; l = calm && p.sakin || p.l; rol = p.rol;   // okuma sayfasında güneş yazının arkasına gelmez
-       
-        if (own.length && (p.x > 0.5) !== (i % 2 === 0)) { x = 1 - x; l = [-l[0], l[1], l[2]]; rol = -rol; }   // alt sayfalarda ilk durak hep sağda, başlığın karşısında
-        c = D.durak(k, { x: x * W, y: H * (p.y - w * 0.62), R: p.r * m * Math.exp(w * 0.10), l: l, pit: p.pit - w * 4, rol: rol }, W, H, ax, tf);
-        c.dexp = Math.pow(D.YER[k][0] / 2.0, 1.45) * 0.95; c.sky = 0.9; c.sunk = 0.8; c.on = calm ? 0.25 : p.on || 0.25; c.dol = calm ? 0 : p.dol || 0; return c;
+        p = P[k]; x = wide ? p.x : 0.5 + (p.x - 0.5) * 1.05; l = p.l; rol = p.rol; pit = p.pit;
+        if (own.length && (p.x > 0.5) !== (i % 2 === 0)) { x = 1 - x; rol = -rol; l = x > 0.5 ? [0.64, 0.30, 0.70] : [0.84, 0.30, 0.36]; }                       // alt sayfalarda ilk durak hep sağda, başlığın karşısında
+        // güneş hep aynı yanda kalır: kamera hiç geri dönmez. Durakta gezegenin çevresinde hafif bir yay çizer
+        var yan = x > 0.5 ? 1 : -1, az = yan * w * 9 * RAD, on = p.on || 0.25, dol = 0, sn = 0;
+        if (p.son && !own.length && i === route.length - 1 && w > 0) {
+          // son durak: kamera gezegenin gece yüzüne dolanır, güneş arkasından doğar
+          sn = ease(w / 0.9); az = 0; l = D.norm(l); var ps = D.norm([(p.son * 2 - 1) * ax, 0.07, -1]), a0 = Math.atan2(l[2], l[0]), a1 = Math.atan2(ps[2], ps[0]), an = mix(a0, a1, sn), ly0 = mix(l[1], ps[1], sn), yt = Math.sqrt(1 - ly0 * ly0);
+          l = [Math.cos(an) * yt, ly0, Math.sin(an) * yt]; on = mix(on, 1.5, sn); dol = 0.5 * sn;
+        }
+        l = [l[0] * Math.cos(az) - l[2] * Math.sin(az), l[1], l[0] * Math.sin(az) + l[2] * Math.cos(az)];
+        var g = sn ? 0 : w, gx = g < 0 ? g * (0.10 - g * 0.12) : g * 0.10, gr = g < 0 ? g * (0.35 - g * 0.9) : g * 0.35;
+        c = D.durak(k, { x: (x + yan * gx) * W, y: H * (p.y - w * 0.03), R: p.r * m * Math.exp(gr), l: l, pit: pit, rol: rol }, W, H, ax, tf);
+        var ro = D.yer(k); ro = Math.hypot(ro[0], ro[2]);
+        c.dexp = Math.pow(ro / 2.0, 1.45) * 0.95; c.sky = 0.55; c.sunk = 0.8; c.on = calm ? 0.25 : on; c.dol = calm ? 0 : dol; c.son = 24; return c;
       }
+      /** Yolu kurar: her durak, bir öncekinden bakınca ilerde küçük görünecek uzaklığa yerleşir. Kamera hep ileri akar. */
+      var YOL = {}, ANAHTAR = '';
+      function yolKur() {
+        var ad = route.join() + W + 'x' + H; if (ad === ANAHTAR) return; ANAHTAR = ad;
+        var once = null, m = Math.sqrt(W * H); YOL = {}; KUTUP = {}; Object.keys(D.KON).forEach(function (k) { delete D.KON[k]; });
+        route.forEach(function (k, i) {
+          if (k === 'genis') return;
+          var R = D.YER[k][3], h = D.YER[k][2], p = P[k], q;
+          if (!once) q = D.yer(k);
+          else {
+            var z = R * H / (2 * tf * (p.uz || 0.04) * m), ile = D.norm([-once.R[2][0], 0, -once.R[2][2]]), sag = [-ile[2], 0, ile[0]];
+            q = D.add(D.add(once.p, ile, z), sag, (p.x > 0.5 ? 1 : -1) * R * 1.5); q[1] = h;
+          }
+          D.KON[k] = YOL[k] = q; once = kamera(k, i, 0); kutup(k, once);
+        });
+      }
+      /** Açılıştaki dizilişten yol dizilişine geçiş: gezegen yalnızca görünmezken yer değiştirir. Dönen değer: görünürlük. */
+      function yerles(f) {
+        var G = {}, ilk = route[0] === 'genis' ? route[1] : '';
+        Object.keys(P).forEach(function (k) {
+          if (k === ilk || (!ilk && YOL[k])) { D.KON[k] = YOL[k]; G[k] = 1; return; }
+          var esik = GEC[k] || 0.46, yolda = !ilk || f > esik;
+          if (yolda && YOL[k]) D.KON[k] = YOL[k]; else delete D.KON[k];
+          G[k] = !yolda ? 1 - ease((f - esik + 0.12) / 0.12) : YOL[k] ? ease((f - esik) / 0.12) : 0;
+        });
+        return G;
+      }
+      var GEC = {};
       /** Kaydırmaya göre kamera: durakta oyalanır, sonra sıradakine uçar. */
       function bakis(u) { var c = bakis2(u); c.f = clamp(u / S, 0, route.length - 1); return c; }
       function bakis2(u) {
         var f = clamp(u / S, 0, route.length - 1), i = Math.min(route.length - 1, Math.floor(f)), w = f - i, fazla = u / S - (route.length - 1);
         if (i === route.length - 1) return kamera(route[i], i, clamp(Math.max(0, fazla), 0, 1));
         if (w === 0) return kamera(route[i], i, 0);
-        var k = ease((w - 0.16) / 0.68), a = kamera(route[i], i, w), b = kamera(route[i + 1], i + 1, w - 1); if (k <= 0) return a; if (k >= 1) return b;
-        var c = D.arasi(a, b, k); ['dexp', 'sky', 'sunk', 'on', 'dol'].forEach(function (n) { c[n] = mix(a[n], b[n], k); }); return c;
+        var k = ease((w - 0.10) / 0.80), a = kamera(route[i], i, w), b = kamera(route[i + 1], i + 1, w - 1); if (k <= 0) return a; if (k >= 1) return b;
+        var c = D.arasi(a, b, k); ['dexp', 'sky', 'sunk', 'on', 'dol', 'son'].forEach(function (n) { c[n] = mix(a[n], b[n], k); });
+        if (route[i] === 'genis') {
+          // güneşten uzaklaşırken varılacak gezegen kadrajdan çıkmaz: kamera başını ona çevirir
+          var hv = D.mul(c.R, D.add(D.yer(route[i + 1]), c.p, -1)), sinir = Math.atan(ax * 0.58), fark = Math.atan2(hv[0], -hv[2]);
+          if (Math.abs(fark) > sinir) { var dn = (fark - (fark > 0 ? sinir : -sinir)) * ease(k / 0.30), ca = Math.cos(dn), sa = Math.sin(dn), X = c.R[0], Z = c.R[2]; c.R = [D.add(X.map(function (q) { return q * ca; }), Z, sa), c.R[1], D.add(Z.map(function (q) { return q * ca; }), X, -sa)]; }
+        }
+        // yanından geçerken gezegene çarpmaz: fazla yaklaşırsa dışarı açılır
+        [route[i], route[i + 1]].forEach(function (n) {
+          if (n === 'genis') return;
+          var C = D.yer(n), v = D.add(c.p, C, -1), x = Math.hypot(v[0], v[1], v[2]) / D.YER[n][3], q = Math.sqrt(x * x + 2.6 * (1 - ease((x - 1.2) / 1.8)) * Math.sin(Math.PI * k)) / x;
+          c.p = [C[0] + v[0] * q, C[1] + v[1] * q, C[2] + v[2] * q];
+        });
+        return c;
       }
       var KUTUP = {};
       /** Gezegenin kendi ekseni uzayda sabittir: durakta istenen yüz görünecek biçimde bir kez hesaplanır. */
-      function kutup(k) {
-        if (KUTUP[k]) return KUTUP[k];
+      function kutup(k, c) {
+        if (KUTUP[k] && !c) return KUTUP[k];
         var p = P[k], m = turn(k === 'saturn' ? p.open : p.lat, p.roll), A = [0, 1, 2].map(function (r) { return [m[r], m[3 + r], m[6 + r]]; });
-        var c = D.durak(k, { x: (p.x || 0.8) * 1440, y: (p.y || 0.4) * 900, R: 200, l: p.l, pit: p.pit || 14, rol: p.rol || 0 }, 1440, 900, Math.tan(33 * RAD) * 1.6, Math.tan(33 * RAD));
+        c = c || D.durak(k, { x: (p.x || 0.8) * 1440, y: (p.y || 0.4) * 900, R: 200, l: p.l, pit: p.pit || 14, rol: p.rol || 0 }, 1440, 900, Math.tan(33 * RAD) * 1.6, Math.tan(33 * RAD));
         return (KUTUP[k] = D.mm(A, D.mm(c.Lo, c.R)));
       }
       /** Gezegeni ekrana indirir: yeri, boyu, kendi eksenine göre ışığı ve duruşu. */
@@ -511,14 +561,21 @@
         gl.uniform4fv(u['Q[0]'], Q4); gl.uniform3fv(u['Qc[0]'], Q3);
       }
 
-      var GI = null, YON = 0;
+      var GI = null, YON = 0, GOK = null, gokk = -1;
+      /** Samanyolu'nun duruşu (dünya ekseninden galaksi eksenine). Açılışta Kartal kolu çapraz iner; yolculukta kuşak ufuktan sağa doğru yükselir. */
       function gokKur() {
-        // Samanyolu'nun uzaydaki duruşu: açılışta Kartal kolu ekranın solunda çapraz iner
         var t0 = Math.tan(33 * RAD), c = D.genis({ x: GENIS.yatay.x * 1440, y: GENIS.yatay.y * 900, R: GENIS.yatay.R * 900, pit: GENIS.yatay.pit, rol: GENIS.yatay.rol, yon: GENIS.yatay.yon }, 1440, 900, t0 * 1.6, t0);
-        var b = basis(20, -5, -40), B3 = [b.x, b.y, [-b.f[0], -b.f[1], -b.f[2]]], A = D.mm(D.tr(B3), c.R);   // dünya ekseninden galaksi eksenine
+        var b = basis(20, -5, -40), B3 = [b.x, b.y, [-b.f[0], -b.f[1], -b.f[2]]];
+        var eg = 38 * RAD, tepe = -72 * RAD, mer = -85 * RAD, ku = [-Math.sin(eg) * Math.cos(tepe), Math.cos(eg), -Math.sin(eg) * Math.sin(tepe)], yk = Math.atan(Math.tan(eg) * Math.cos(mer - tepe));
+        var X = [Math.cos(mer) * Math.cos(yk), Math.sin(yk), Math.sin(mer) * Math.cos(yk)];
+        GOK = [D.mm(D.tr(B3), c.R), [X, D.cross(ku, X), ku]]; gokk = -1;
+        D.mavi(D.norm(D.mulT(c.R, [(0.60 * 2 - 1) * t0 * 1.6, (1 - 0.145 * 2) * t0, -1])));
+      }
+      function gokDon(k) {
+        if (k === gokk) return; gokk = k;
+        var A = k <= 0 ? GOK[0] : k >= 1 ? GOK[1] : D.dondur(GOK[0], GOK[1], k);
         D.gok(new Float32Array([A[0][0], A[1][0], A[2][0], A[0][1], A[1][1], A[2][1], A[0][2], A[1][2], A[2][2]]));
         GI = new Float32Array([A[0][0], A[0][1], A[0][2], A[1][0], A[1][1], A[1][2], A[2][0], A[2][1], A[2][2]]);
-        D.mavi(D.norm(D.mulT(c.R, [(0.60 * 2 - 1) * t0 * 1.6, (1 - 0.145 * 2) * t0, -1])));
       }
       function draw(now, dt) {
         var e = CX.reduced || !dt ? 1 : ease((now - born) / 1800), u = ssy / H, prog = clamp(ssy / scrollMax, 0, 1), wide = W >= 1100;
@@ -530,18 +587,19 @@
         sc[2] *= sahne.perde;
 
         tf = Math.tan((W > H ? 33 : 38) * RAD); ax = tf * W / H;
-        var C = bakis(u), ts = Math.sin(T * 0.05), tc = Math.cos(T * 0.041);
+        var GO0 = yerles(clamp(u / S, 0, route.length - 1)), C = bakis(u), ts = Math.sin(T * 0.05), tc = Math.cos(T * 0.041);
         // fare ve zamanla hafif salınım: yakındaki taşlar uzaktakilerden çok oynar
-        C.p = D.add(D.add(C.p, C.R[0], C.z * (lx * 0.018 + ts * 0.010)), C.R[1], C.z * (-ly * 0.012 + tc * 0.006));
-        var gun = { c: C, sc: sc, W: W, H: H, cw: cv.width, ch: cv.height, dpr: dpr, ax: ax, tf: tf, e: e, calm: calm, level: level, way: way, noi: noi, sonK: 13,
+        C.p = D.add(D.add(C.p, C.R[0], C.z * (lx * 0.022 + ts * 0.020)), C.R[1], C.z * (-ly * 0.014 + tc * 0.010));
+        var gun = { c: C, sc: sc, W: W, H: H, cw: cv.width, ch: cv.height, dpr: dpr, ax: ax, tf: tf, e: e, calm: calm, level: level, way: way, noi: noi, sonK: C.son,
           expo: (calm ? 0.42 : 1) * e, on: C.on, dexp: C.dexp, sky: C.sky, sunk: C.sunk * (calm ? 0.55 : 1) };
         // durakta yalnızca durağın gezegeni büyük görünür; araya giren öteki devler uçuş sırasında silinir
         var hedef = {}, GO = {}; if (route[Math.floor(C.f)] === 'genis' && C.f % 1 < 0.3) hedef = null; else [Math.floor(C.f), Math.ceil(C.f)].forEach(function (i) { hedef[route[i]] = 1; });
         var gor = gun.gor = function (k) {
           if (GO[k] !== undefined) return GO[k];
-          if (!hedef || hedef[k]) return (GO[k] = 1);
-          var q = D.izdusum(C, D.yer(k), D.YER[k][3], W, H, ax, tf); return (GO[k] = q ? 1 - ease((q.R / Math.min(W, H) - 0.085) / 0.04) : 1);
+          if (GO0[k] < 0.01 || !hedef || hedef[k]) return (GO[k] = GO0[k]);
+          var q = D.izdusum(C, D.yer(k), D.YER[k][3], W, H, ax, tf); return (GO[k] = GO0[k] * (q ? 1 - ease((q.R / Math.min(W, H) - 0.085) / 0.04) : 1));
         };
+        gokDon(route[0] === 'genis' ? ease((C.f - 0.12) / 0.76) : 1);
         gl.disable(gl.BLEND); D.arka(gun, dt); var gs = gun.gun;
 
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -567,7 +625,7 @@
         route.forEach(function (k, i) { if (k !== 'genis' && Math.abs(fi - i) < 1.6 && (i === 0 || now - born > 1500)) load(k, rich && (B[k] && B[k].ok) ? 2 : 1); });
         var alan = [];
         if (fi < 1.2 && route[0] === 'genis') alan.push({ r: 3.0, f: YON + 0.25, en: 3.0, boy: 4.4, s: 0.020, h: 0.16, n: 1 });
-        route.forEach(function (k, i) { if (k === 'genis' || Math.abs(fi - i) > 0.75) return; var y = D.YER[k], q = y[3]; alan.push({ r: y[0], f: y[1], en: Math.min(3, q * 34 / y[0]), boy: q * 30, s: q * 0.13, h: q * 1.5, n: 0.7 }); });
+        route.forEach(function (k, i) { if (k === 'genis' || Math.abs(fi - i) > 0.75) return; var y = D.yer(k), q = D.YER[k][3], ro = Math.hypot(y[0], y[2]); alan.push({ r: ro, f: Math.atan2(y[2], y[0]), en: Math.min(3, q * 34 / ro), boy: q * 30, s: q * 0.13, h: q * 1.5, n: 0.7 }); });
         var tas = level < 3 && D.gorunur() > 0.2;
         if (tas) { alan.forEach(function (a) { D.taslar(a, T, 0, true); }); alan.forEach(function (a) { D.taslar(a, T, 0, false); }); }
         useQuad();
@@ -654,8 +712,12 @@
       }
       function step(dt) {
         T += dt;
-        var k = 1 - Math.exp(-dt * 2.6), k2 = 1 - Math.exp(-dt * 6.5);
-        lx += (mx - lx) * k; ly += (my - ly) * k; ssy += (sy - ssy) * k2;
+        var k = 1 - Math.exp(-dt * 2.6);
+        lx += (mx - lx) * k; ly += (my - ly) * k;
+        // kamera kaydırmayı yay gibi izler: yumuşak kalkar, yumuşak durur; hızlı savurmada gezegenlerin arasından akarak yetişir
+        var ara = sy - ssy, sinir = S * H * Math.max(1.1, Math.abs(ara) / (S * H) * 1.6);
+        hiz = clamp(hiz + (ara * 30 - hiz * 11) * dt, -sinir, sinir); ssy += hiz * dt;
+        if (Math.abs(ara) < 0.2 && Math.abs(hiz) < 2) { ssy = sy; hiz = 0; }
       }
       function loop(now) {
         raf = 0;
@@ -671,7 +733,7 @@
       var paused = false;
       function start() { if (!raf && CX.pageVisible && !paused && !lost && !frozen && !CX.reduced) { prev = 0; last = performance.now() - 16; raf = requestAnimationFrame(loop); } }
       function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-      function still() { if ((CX.reduced || frozen) && !lost) { ssy = sy; draw(performance.now(), 0); } }
+      function still() { if ((CX.reduced || frozen) && !lost) { ssy = sy; hiz = 0; draw(performance.now(), 0); } }
 
       window.addEventListener('pointermove', function (e) {
         if (e.pointerType === 'touch') return;
@@ -706,8 +768,8 @@
         level: function () { return level; },
         life: function () { return life; },
         sahne: sahne,
-        yer: function () { return yer; },
-        disk: D, durak: function () { return { route: route, S: S, P: P, G: GENIS, KUTUP: KUTUP, kur: gokKur }; },
+        f: function () { return ssy / H / S; }, yerles: yerles, yer: function () { return yer; },
+        disk: D, durak: function () { return { route: route, S: S, P: P, G: GENIS, KUTUP: KUTUP, kur: gokKur, yol: YOL, yerles: yerles, bakis: bakis, ax: ax, tf: tf, W: W, H: H }; },
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + B[k].boy; }).concat(D.hazir() ? ['disk'] : []); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },
         bekle: function () { return busyUp || queue.length > 0 || Object.keys(B).some(function (k) { return !B[k].ok; }); },

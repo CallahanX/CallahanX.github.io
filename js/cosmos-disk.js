@@ -48,7 +48,9 @@
     mercury: [1.9265, 2.5845, 0.031, 0.0194], venus: [2.3926, 2.5823, 0.0468, 0.0293], earth: [2.8199, 2.5878, 0.0946, 0.0557], moon: [2.7481, 2.6553, 0.0442, 0.0147], mars: [2.9099, 2.4781, 0.0501, 0.0294],
     jupiter: [3.3292, 2.5327, 0.2007, 0.1487], saturn: [3.2809, 2.8757, 0.1784, 0.0939], uranus: [3.3217, -2.8722, 0.1046, 0.0581], neptune: [4.7329, -2.6282, 0.1118, 0.0621]
   };
-  function yer(k) { var p = YER[k]; return [p[0] * Math.cos(p[1]), p[2], p[0] * Math.sin(p[1])]; }
+  // gezinti başlayınca duraklar yolun üstüne dizilir: o an geçerli yerler burada tutulur (js/cosmos.js yolKur)
+  var KON = {};
+  function yer(k) { if (KON[k]) return KON[k]; var p = YER[k]; return [p[0] * Math.cos(p[1]), p[2], p[0] * Math.sin(p[1])]; }
   /** Bir noktaya gelen güneş ışığının yönü (noktadan güneşe). */
   function gunes(P) { var r = Math.hypot(P[0], P[2]) || 1; return norm([-P[0] / r, EL, -P[2] / r]); }
 
@@ -89,7 +91,7 @@
       '    float ca = mix(1., g1*2.6, .52+.44*k)*mix(1., g2*2.6, .50+.42*kk);',
       '    float L = se*ca*mix(.42, 1.45, smoothstep(.22,.66,u0));',
       // renk: içte altın, dışa doğru bakır, kahve ve soğuk gri
-      '    float h = log(r); vec3 to = mix(vec3(1.,.66,.30), vec3(.92,.47,.20), smoothstep(.15,.85,h)); to = mix(to, vec3(.66,.40,.26), smoothstep(.7,1.5,h)); to = mix(to, vec3(.40,.36,.36), smoothstep(1.4,2.2,h));',
+      '    float h = log(r); vec3 to = mix(vec3(1.,.66,.30), vec3(.92,.47,.20), smoothstep(.15,.85,h)); to = mix(to, vec3(.66,.40,.26), smoothstep(.7,1.5,h)); to = mix(to, vec3(.44,.37,.35), smoothstep(1.7,2.7,h));',
       '    float tz = smoothstep(.40,.72, textureLod(duman, q*vec2(3.,17.)+vec2(.2,u1*.05), 0.).r); L = mix(L, (.30+.75*m)*mix(.5,1.35,u0), tz*.70); L = mix(L, mix(.34,.62,u0), .62*(1.-exp(-t/(cam.y*13.))));',
       '    vec3 a = mix(to*vec3(.92,.74,.62), to, clamp(L*1.1,0.,1.));',
       '    float isik = 1.25/pow(r, 1.5);',
@@ -232,10 +234,10 @@
     function ekran(s, W, H, ax, tf, x, y, Rp, Rw) { var z = Rw * H / (2 * tf * Rp); return [(x / W * 2 - 1) * ax * z, (1 - y / H * 2) * tf * z, -z]; }
     /** Gezegen durağı: ışık (l) ve diskin yatıklığı (pit, rol) ekranda nasıl istendiyse kamera öyle kurulur. */
     function durak(k, s, W, H, ax, tf) {
-      var C = yer(k), Rw = YER[k][3], pv = ekran(0, W, H, ax, tf, s.x, s.y, s.R, Rw), Lo = yerel(pv), l = norm(s.l), Lv = mulT(Lo, l);
+      var C = yer(k), Rw = YER[k][3], pv = ekran(0, W, H, ax, tf, s.x, s.y, s.R, Rw), Lo = yerel(pv), Lv = norm(s.l);   // l: güneşin yönü, kamera eksenlerinde
       var pt = s.pit * RAD, rl = s.rol * RAD, up = mulT(Lo, [Math.sin(rl), Math.cos(rl) * Math.cos(pt), Math.cos(rl) * Math.sin(pt)]);
       var n1 = norm(add(up, Lv, -dot(up, Lv))), e = Math.atan(EL), ce = Math.cos(e), se = Math.sin(e), a2 = comb(n1, ce, Lv, se, Lv, 0), a1 = comb(Lv, ce, n1, -se, Lv, 0), a3 = cross(a1, a2);
-      var f = YER[k][1], b1 = [-Math.cos(f), 0, -Math.sin(f)], b2 = [0, 1, 0], b3 = cross(b1, b2);
+      var f = Math.atan2(C[2], C[0]), b1 = [-Math.cos(f), 0, -Math.sin(f)], b2 = [0, 1, 0], b3 = cross(b1, b2);
       var R = [0, 1, 2].map(function (i) { return comb(b1, a1[i], b2, a2[i], b3, a3[i]); });
       return { R: R, p: add(C, mulT(R, pv), -1), Lo: Lo, z: -pv[2] };
     }
@@ -246,13 +248,13 @@
       var R = [0, 1, 2].map(function (i) { return comb(b1, a1[i], b2, a2[i], b3, a3[i]); });
       return { R: R, p: mulT(R, pv).map(function (x) { return -x; }), z: -pv[2] };
     }
+    /** İki kamera arasında uçuş. Yolun hızı en yakın cisme uzaklıkla orantılıdır: ayrılırken hızlanır, yanaşırken yavaşlar. */
     function arasi(a, b, k) {
       if (k <= 0) return a; if (k >= 1) return b;
-      var d = Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]), z = Math.exp(mix(Math.log(a.z), Math.log(b.z), k));
-      // yakınlaşırken hız ölçekle azalır: uzaktan gelip durağa yumuşak yanaşır
-      var r = Math.log(b.z / a.z), kk = Math.abs(r) < 0.05 ? k : mix(k, (Math.exp(r * k) - 1) / (Math.exp(r) - 1), 0.8);
-      var p = comb(a.p, 1 - kk, b.p, kk, a.p, 0); p[1] += Math.sin(Math.PI * kk) * d * 0.10;
-      return { R: rows(slerp(quat(a.R), quat(b.R), k)), p: p, z: z };
+      var d = Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) + 1e-6;
+      var L = Math.exp(mix(Math.log(a.z / (b.z + d)), Math.log((a.z + d) / b.z), k)), kk = clamp((L * (b.z + d) - a.z) / (1 + L) / d, 0, 1);
+      var p = comb(a.p, 1 - kk, b.p, kk, a.p, 0); p[1] += 4 * kk * (1 - kk) * d * 0.045;
+      return { R: rows(slerp(quat(a.R), quat(b.R), k)), p: p, z: Math.min(a.z + kk * d, b.z + (1 - kk) * d), kk: kk };
     }
     /** Dünya noktasını ekrana indirir. */
     function izdusum(c, P, Rw, W, H, ax, tf) {
@@ -317,7 +319,7 @@
     }
 
     return {
-      YER: YER, KAM: KAM, setup: setup, yukle: yukle, durak: durak, genis: genis, arasi: arasi, izdusum: izdusum, yerel: yerel, yer: yer, gunes: gunes, mul: mul, mulT: mulT, mm: mm, tr: tr, dot: dot, add: add, norm: norm,
+      YER: YER, KON: KON, KAM: KAM, setup: setup, yukle: yukle, durak: durak, genis: genis, arasi: arasi, cross: cross, dondur: function (a, b, k) { return rows(slerp(quat(a), quat(b), k)); }, izdusum: izdusum, yerel: yerel, yer: yer, gunes: gunes, mul: mul, mulT: mulT, mm: mm, tr: tr, dot: dot, add: add, norm: norm,
       arka: arka, gunesCiz: gunesCiz, yildizCiz: yildizCiz, pus: pus, taslar: taslar, kalite: kalite, kam: kam, hazir: function () { return hazir >= 6; }, gorunur: function () { return gorunur; },
       gok: function (g) { G = g; }, mavi: function (d) { MAVI = d; }
     };
