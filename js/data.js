@@ -41,10 +41,10 @@
        En yenisi en üstte. "Yeni" etiketi, tarihten sonraki 7 gün boyunca kendiliğinden görünür.
        href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır */
     updates: [
-      { date: '2026-12-30', href: '#hero',
-        title: { tr: 'Uzay arka planı canlandı', en: 'The space background came alive' },
-        text: { tr: "Dünya'dan galaksinin merkezine giderken bir gözün arka planda olsun, orada bir şeyler oluyor.", en: 'Keep an eye on the background on your way from Earth to the centre of the galaxy. Things happen out there.' },
-        cta: { tr: "Dünya'dan başla", en: 'Start from Earth' } },
+      { date: '2026-12-31', href: '#hero',
+        title: { tr: 'Uzay arka planı yenilendi', en: 'The space background, rebuilt' },
+        text: { tr: "Güneş, toz diski ve asteroitler geldi. Sayfa kaydıkça kamera gezegenlere iniyor, sonunda Neptün'den dönüp Güneş'e bakıyor.", en: 'Now with the Sun, a dust disk and asteroids. The camera drops to each planet as you scroll, then looks back at the Sun from Neptune.' },
+        cta: { tr: "Güneş'ten başla", en: 'Start from the Sun' } },
       { date: '2026-12-28', action: 'zifir',
         title: { tr: 'CAL vs ZİFİR kısa filmi', en: 'CAL vs ZİFİR short film' },
         text: { tr: 'Site çöküyor ve CAL uzay boşluğunda ZİFİR ile karşı karşıya kalıyor. 2 dakika 26 saniye, sesli.', en: 'The site crashes and CAL comes face to face with ZİFİR in empty space. 2 minutes 26 seconds, with sound.' },

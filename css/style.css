@@ -113,7 +113,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 /* Uzay arka planı (js/cosmos.js). .plain: WebGL yoksa veya veri tasarrufunda düz görsel */
 #cosmos { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; z-index: -1; opacity: 0; pointer-events: none; transition: opacity 1.4s ease-out; }
 #cosmos.on { opacity: 1; }
-#cosmos.plain { background: #05060a url(../img/cosmos/duz.webp) 62% 50% / cover no-repeat; }
+#cosmos.plain { background: #05060a url(../img/cosmos/duz.webp?v=20261231d) 62% 50% / cover no-repeat; }
 
 /* ---------- 03 · ÜST BAR & KOMUT PALETİ ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--header-h); background: rgba(7,8,10,.82); backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
@@ -1069,7 +1069,7 @@ html.uz-don :is(.site-header, .sensor-wrap, .cal-panel, #yb-gok, #yb-on, #yb-isi
 @media screen {
 /* Doğrudan uzayın üstünde duran metinler: bir ton açık renk ve yumuşak koyu hale */
 .hero-desc, .hero-status, .sec-lead, .upd-head p, .method-head p, .contact-side p { color: #bac0cc; }
-.sec-head .eyebrow, .method-head .eyebrow, .hero-sensor .ro span, .term-note, .chips .lbl, .consent-text { color: #a9afbc; }
+.sec-head .eyebrow, .method-head .eyebrow, .hero-sensor .ro span, .term-note, .chips .lbl, .consent-text { color: #c6cbd5; }
 .sec-idx { color: #ff5c6e; }
 .contact-side .go, .crumbs, .crumbs a:not(:hover) { color: #a9afbc; }
 .flag-ribbon, .legal-idx { color: #ff5c6e; }

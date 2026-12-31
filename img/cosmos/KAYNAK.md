@@ -12,7 +12,9 @@ renk yatıştırma, kabartma eğimi çıkarma, sıkıştırma). İşleyen betikl
 | `mars*.webp` | USGS Astrogeology: Viking renk mozaiği ve MOLA yükseklik haritası (NASA/JPL/GSFC) | Kamu malı |
 | `europa.webp` | USGS Astrogeology: Galileo ve Voyager mozaiği (NASA/JPL) | Kamu malı |
 | `jupiter*.webp`, `saturn.webp`, `neptune.webp` | [Solar System Scope](https://www.solarsystemscope.com/textures/), NASA görüntülerine dayanır | CC BY 4.0. Jüpiter'e akış ayrıntısı eklendi, renkler yatıştırıldı |
+| `disk*.webp`, `serit.webp`, `cakil*.webp`, `kaya*.webp`, `plazma.webp`, `duman.webp` | Bu site için kodla üretildi: toz diski, taşlar ve güneşin yüzeyi | Kendi çalışmamız |
+| `*-xs.webp` | Yukarıdaki gezegen dokularının uzaktan görünen küçük boyları | Kaynağıyla aynı |
 | `duz.webp` | Bu sahnenin tek karesi (WebGL desteklemeyen tarayıcılar için) | Samanyolu nedeniyle CC BY-SA 4.0 |
 | `../kapak.jpg` | Link paylaşım görseli: `milky.webp` üzerinden Samanyolu'nun merkezi. Renkler canlandırıldı; tekil yıldızlar ve kırmızı bulutsular (gerçek konumlarında) sonradan eklendi | CC BY-SA 4.0 |
 
-Satürn'ün halkaları, atmosferler ve bütün ışık `js/cosmos.js` içinde hesaplanır.
+Satürn'ün halkaları, atmosferler ve bütün ışık `js/cosmos.js` ve `js/cosmos-disk.js` içinde hesaplanır.
