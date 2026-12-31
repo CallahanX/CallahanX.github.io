@@ -1,4 +1,4 @@
-/* TÜRÜMÜZ İÇİN: çizim motoru. three.js (MIT) üstünde: paket çözücü, malzemeler, ışık, son işlem. */
+/* SON EMİR: çizim motoru. three.js (MIT) üstünde: paket çözücü, malzemeler, ışık, son işlem. */
 import * as T from './three.js';
 
 /* ---------- ortak GLSL ---------- */
@@ -418,7 +418,7 @@ export class Motor {
     r.autoClear = false; r.toneMapping = T.NoToneMapping; r.outputColorSpace = T.LinearSRGBColorSpace; r.setPixelRatio(1); r.info.autoReset = true; r.setClearColor(0x000000, 0);
     this.ms = o.ms === undefined ? 4 : o.ms; this.gur = gurultu(); this.tk = new T.Mesh(new T.BufferGeometry(), null); this.tk.geometry.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); this.tk.frustumCulled = false;
     this.ts = new T.Scene(); this.ts.add(this.tk); this.tc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.gec = {}; for (const k in FS) this.gec[k] = this.tam(FS[k]);
-    this.ayar = { bl: .055, se: .02, esik: .9, poz: 1, vin: .35, gren: .014, ks: .16, sat_: 1.06, kon: 1.0, kar: 0, ca: .012, flas: 0, flasC: new T.Vector3(1, 1, 1), gol: new T.Vector3(), ort: new T.Vector3(), isi: new T.Vector3(), odak: null, har: 1, isin: 0, isinM: new T.Vector2(.5, .5), isinE: .6, alfa: 1 };
+    this.ayar = { bl: .055, se: .02, esik: .9, poz: 1, vin: .35, gren: .014, ks: .16, sat_: 1.06, kon: 1.0, kar: 0, ca: .0022, flas: 0, flasC: new T.Vector3(1, 1, 1), gol: new T.Vector3(), ort: new T.Vector3(), isi: new T.Vector3(), odak: null, har: 1, isin: 0, isinM: new T.Vector2(.5, .5), isinE: .6, alfa: 1 };
     this.gm = new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: `in vec3 position;\n#ifdef INST\nin mat4 instanceMatrix;\n#endif\nuniform mat4 modelMatrix,viewMatrix,projectionMatrix;void main(){mat4 M=modelMatrix;\n#ifdef INST\nM=M*instanceMatrix;\n#endif\ngl_Position=projectionMatrix*viewMatrix*M*vec4(position,1.);}`, fragmentShader: FS_GOLGE, side: T.DoubleSide }); this.gmi = this.gm.clone(); this.gmi.defines = { INST: 1 };
     this.boyut(o.w || 1280, o.h || 536);
   }

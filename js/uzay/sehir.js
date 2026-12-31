@@ -1,7 +1,7 @@
 /* Şehir: ayrıntılı binalar (gerçek doku katmanları, pencerelerin arkasında oda), sokak eşyası. Boyanmış ışık. */
-import { T, ORTAK } from './motor.js';
-import { UFUK } from './yer.js';
-import { h1 } from './parca.js';
+import { T, ORTAK } from './motor.js?v=20261231b';
+import { UFUK } from './yer.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
 
 const KATSEC_YER = 'if(det==17){k=0;o=.9;}else if(det==18){k=8;o=1.3;}else if(det==1){k=15;o=.8;}else if(det==10){k=12;o=1.2;}';
 export { KATSEC_YER };
@@ -35,7 +35,7 @@ void main(){ int kt=int(vR.w*255./4.+.5); vec3 V=uKon-vP; float D=length(V); V/=
  } else {
   int kk=min(kt,15); vec3 al; 
   if(kt>=17){ al=vec3(.35)*vC; ro=.6; } else { vec2 uu=u*uKatS[kk]; vec3 m=texture(uKatN,vec3(uu,float(kk))).xyz*2.-1.; al=texture(uKatA,vec3(uu,float(kk))).rgb*vC; T=normalize(T-on*dot(T,on)); B=normalize(B-on*dot(B,on)); vec3 nn=normalize(on*max(m.z,.25)+(T*m.x+B*m.y)*1.6); nn=vM*nn; N=gl_FrontFacing?nn:-nn; }
-  float kir=texture(uGur,vec2(u.x*.9,u.y*.045)).b*.6+texture(uGur,u*.11).r*.4; al*=mix(1.,.62+.62*kir,kt==15?.2:.75)*(.88+.24*f); al=mix(al,al*mix(vec3(.80,.86,1.),vec3(1.12,1.,.84),vS.x),.7); // yağmur izi, bina tonu
+  float kir=texture(uGur,vec2(u.x*.9,u.y*.045)).b*.6+texture(uGur,u*.11).r*.4; al*=mix(1.,.62+.62*kir,kt==15?.2:.75)*(.88+.24*f); al=mix(al,al*mix(vec3(.80,.86,1.),vec3(1.12,1.,.84),vS.x),.7); { float r=vS.w*6.; vec3 bo=r<1.?vec3(1.18,1.06,.84):r<2.?vec3(.78,.88,.86):r<3.?vec3(1.10,.80,.70):r<4.?vec3(.72,.74,.80):r<5.?vec3(1.10,1.10,1.08):vec3(.90,.84,.68); al*=mix(vec3(1.),bo,kt==15?.35:.85); } // yağmur izi, bina boyası
   float ao=mix(.25,1.,vA)*mix(.55,1.,smoothstep(0.,9.,h)); float ca=dot(N,normalize(vec3(uBat.x,.25,uBat.z)))*.5+.5; vec3 am=mix(uOr*1.3+uTe,uUf*1.05+uOr*.5,ca*ca)*(.72+.38*N.y)+uTe*.5; float gn=rp(dot(N,uGun),f)*smoothstep(.15,.6,vA); vec3 I=am*ao*1.35+uGunC*gn*.62;
   vec3 L=uFlP-vP; float d2=dot(L,L); L/=sqrt(d2); I+=uFlC*(rp(dot(N,L),f)+.10)*2.4e5/(d2+2e4);
   float sk=exp(-h/5.5)*(1.-.4*max(N.y,0.)); I+=uLam*isk*sk*(.8+.5*sin(vP.x*.21+vS.x*9.)*sin(vP.z*.24))*1.1*mix(.4,1.,vA); I+=uLam*isk*.035*vA;
@@ -80,7 +80,7 @@ export function mahalle(pk, mt, sm, bg, o) {
     const X = (i + .5) * A, Z = -(r + .5) * A, d = Math.hypot(X - o.bx, Z - o.bz), m = Math.exp(-Math.pow((X + 330) / 430, 2)) * Math.exp(-Math.pow((r - 15) / 6.0, 2)); if (r < 0 && (Math.abs(X - o.bx) < A || !o.arka)) continue; if (Z > o.bz - 10 && Math.abs(X) > 700) continue;
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
       if (R() < .07) { R(); continue; } const q = R(), t = d > or ? 0 : m > .25 && q < .5 ? 'ofis' : (r < 2 && q > .8 && Math.abs(i) < 3 && r > 0) ? 'blok' : tur[Math.floor(q * 8)];
-      if (t) { const y = .92 + .2 * R(), x = X + a * (13.2 + .6 * R()), z = Z + b * (29.2 - DR[t] / 2); if (o.bos && o.bos(x, z, t)) continue; const e = Math.hypot(x - o.bx, z - o.bz); L.push([t + (e < yk ? '' : '_'), x, z, b > 0 ? 0 : Math.PI, y]); }
+      if (t) { const y = .84 + .46 * R(), x = X + a * (13.2 + .6 * R()), z = Z + b * (29.2 - DR[t] / 2); if (o.bos && o.bos(x, z, t)) continue; const e = Math.hypot(x - o.bx, z - o.bz); L.push([t + (e < yk ? '' : '_'), x, z, b > 0 ? 0 : Math.PI, y]); }
       else { let h = 15 + 22 * R() + m * (40 + 190 * R() * R()); if (R() < .06) h += 25; const w = 21 + 6 * R(), dz = 16 + 8 * R(), x = X + a * 14, z = Z + b * 17; K.push([x, z, w, dz, h]); if (h > 85) K.push([x, z, w * .6, dz * .6, h * (1.12 + .15 * R())]); if (h > 130) K.push([x, z, 1.2, 1.2, h * 1.42]); if (R() < .5) K.push([x + (R() - .5) * 9, z + (R() - .5) * 6, 4 + 4 * R(), 4 + 3 * R(), h + 3]); }
     }
     if (d < 210) for (let k = 0; k < 4; k++) for (let j = 0; j < 5; j++) { const u = -26 + j * 13, c = 31.4, x = X + (k < 2 ? (k ? c : -c) : u), z = Z + (k < 2 ? u : (k === 3 ? c : -c)); if (R() < .22 || (o.bos && o.bos(x, z, 'agac'))) continue; D.push([(o.palm && R() < .4 ? 'palm' + (R() * 2 | 0) : 'agac' + (R() * 3 | 0)), x, z, R() * 6.28, .75 + .35 * R()]); }

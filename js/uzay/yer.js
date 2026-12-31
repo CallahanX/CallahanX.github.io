@@ -1,10 +1,10 @@
 /* Yeryüzü sahneleri: gökyüzü, deniz, şehir; sahil (çocuk ve annesi), balkon, tekne, istasyon penceresi, kokpit. */
-import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js';
-import { olcek } from './kopru.js';
-import { h1 } from './parca.js';
-import { boyaIsik, esya } from './kisi.js';
-import { kisiKur, kizDurus, anneDurus, adamDurus, avucta, astroDurus, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js';
-import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js';
+import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js?v=20261231b';
+import { olcek } from './kopru.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
+import { boyaIsik, esya } from './kisi.js?v=20261231b';
+import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, astroDurus, astroEl, balikciDurus, pilotDurus, eldeKoy, eldeYaz } from './kisiler.js?v=20261231b';
+import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
 export const UFUK = `uniform vec3 uBat,uUf,uOr,uTe,uSr; uniform vec4 uPar[6]; uniform vec3 uParC[6]; uniform float uYil;
@@ -23,15 +23,16 @@ void main(){ vec4 q=uIP*vec4(v*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-uKon); d
  o=vec4(max(c,0.)*uPoz,1.); }`;
 const SEH_V = `${ORTAK} in vec3 position,normal; in mat4 instanceMatrix; in vec4 iS; uniform mat4 modelMatrix,viewMatrix,projectionMatrix; uniform float uKayY,uYs; out vec3 p,n,l; out vec4 s; flat out vec3 b; void main(){ vec3 z=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)); l=position*z; b=z; n=mat3(modelMatrix)*normal; vec4 w=modelMatrix*instanceMatrix*vec4(position,1.); w.y+=uKayY; p=w.xyz; w.y=p.y*uYs+(uYs<0.?2.*0.:0.); s=iS; gl_Position=projectionMatrix*viewMatrix*w; }`;
 const SEH_F = `${ORTAK} in vec3 p,n,l; in vec4 s; flat in vec3 b; out vec4 o; uniform sampler2D uGur; uniform vec3 uKon,uFlP,uFlC,uKarP; uniform float uKayY,uKarR,uIsk,uSisY,uPoz,uT,uAyk; uniform vec2 uHz; ${UFUK}
-void main(){ vec3 N=normalize(n); vec3 V=p-uKon; float D=length(V); float h=p.y*uHz.x+uHz.y; vec3 al=mix(vec3(.055,.056,.062),vec3(.105,.095,.085),s.x)*(.7+.6*s.y);
+void main(){ vec3 N=normalize(n); vec3 V=p-uKon; float D=length(V); float h=p.y*uHz.x+uHz.y; vec3 al=mix(vec3(.055,.056,.062),vec3(.105,.095,.085),s.x)*(.45+1.15*s.y)*(abs(N.x)>.5?.72:1.12);
  float ca=dot(N,normalize(vec3(uBat.x,.35,uBat.z)))*.5+.5; vec3 am=mix(uOr,uUf,ca*ca)*(.35+.65*sat(h/40.))*(N.y>.5?1.1:.75)+uTe*.4; vec3 c=al*am*1.5;
  vec3 L=uFlP-p; float d2=dot(L,L); L/=sqrt(d2); c+=al*uFlC*(max(dot(N,L),0.)+.12)*2.4e5/(d2+2e4);
  float ku=length(p.xz-uKarP.xz); float fr=uKarR-ku; float kp=smoothstep(-30.,20.,fr+ (s.z-.5)*180.); float ya=1.-kp; if(kp>.02&&kp<.98)ya*=step(.45,h11(floor(uT*24.)+s.w*91.));
  if(abs(N.y)<.5){ vec2 u=abs(N.x)>.5?vec2(l.z+b.z*.5,h):vec2(l.x+b.x*.5,h); float cw=mix(2.6,4.4,s.z),ch=3.3; if(s.w>.72){cw*=.55;} vec2 g=u/vec2(cw,ch); vec2 id=floor(g),f=fract(g); vec2 fw=fwidth(g); float k=h12(id+s.xy*313.+abs(N.x)*17.); float ls=mix(.16,.58,fract(s.w*7.3)); if(s.w>.72)ls*=1.25; float on=step(k,ls); vec2 wa=smoothstep(vec2(.18,.24),vec2(.18,.24)+fw+.02,f)*smoothstep(vec2(.18,.18),vec2(.18,.18)+fw+.02,1.-f); float w=wa.x*wa.y; float ort=ls*.26; float lod=sat(max(fw.x,fw.y)*1.5-.35); float sv=exp2(ceil(log2(max(max(fw.x,fw.y)*2.6,1.)))); vec2 g3=g/sv,f3=fract(g3); float k3=h12(floor(g3)+s.xy*131.+sv); vec2 w3=smoothstep(vec2(.12),vec2(.40),f3)*smoothstep(vec2(.12),vec2(.40),1.-f3); float on2=mix(on*w*(.35+1.1*fract(k*37.)),ort*.35+step(k3,ls*.75)*w3.x*w3.y*(.25+.9*fract(k3*51.)),lod);
-  vec3 wc=mix(vec3(1.,.66,.34),vec3(.80,.90,1.),step(.74,fract(k*13.+s.x))*.85); c=mix(c,c*.35+am*.020,w*(1.-lod)); c+=wc*on2*uIsk*mix(1.7,1.25,lod)*ya*step(3.,h)*step(h,b.y-1.5); }
+  vec3 wc=mix(vec3(1.,.66,.34),vec3(.80,.90,1.),step(.74,fract(k*13.+s.x))*.85); c=mix(c,c*.35+am*.020,w*(1.-lod)); c+=wc*on2*uIsk*mix(1.7,1.25,lod)*ya*step(3.,h)*step(h,b.y-1.5);
+  { float kt=.5+.5*sin(h*.42+s.x*9.),dk=.5+.5*sin(u.x*mix(.5,1.3,s.y)+s.z*7.); c*=.80+.22*kt+.20*dk; float cam=s.w>.55?.34:.12; vec3 R=reflect(V/D,N); c+=gokR(vec3(R.x,abs(R.y)*.6+.04,R.z))*cam*(.45+.55*dk)*smoothstep(4.,60.,h); } }
  else { float r=step(.86,s.w); c+=vec3(1.,.10,.06)*r*smoothstep(2.2,.5,length(l.xz))*(.5+.5*sin(uT*2.+s.x*40.))*3.*ya; }
  if(uAyk>0.){ c*=1.-.62*uAyk; float yn=smoothstep(.45,.70,texture(uGur,vec2(p.x+p.z,0.)*.0021+.13).r); c+=vec3(1.,.27,.05)*uAyk*exp(-h/mix(14.,46.,yn))*(.05+.75*yn)*(.85+.15*sin(uT*8.+s.x*40.)); }
- float f=1.-exp(-D*uSisY*exp(-max(h,0.)*.006)); vec3 dr=V/D; vec3 sc=gokR(vec3(dr.x,max(dr.y,.012),dr.z))+parR(vec3(dr.x,max(dr.y,.02),dr.z),.5); c=mix(c,sc,sat(f)); o=vec4(c*uPoz,1.); }`;
+ float f=1.-exp(-D*uSisY*1.25*exp(-max(h,0.)*.0035)); vec3 dr=V/D; vec3 sc=gokR(vec3(dr.x,max(dr.y,.012),dr.z))+parR(vec3(dr.x,max(dr.y,.02),dr.z),.5); c=mix(c,sc,sat(f)); o=vec4(c*uPoz,1.); }`;
 const ZEM_V = `${ORTAK} in vec3 position; uniform mat4 viewMatrix,projectionMatrix; uniform float uY; uniform vec2 uZ; out vec3 p; void main(){ p=vec3(position.x*26000.,uY,mix(uZ.x,uZ.y,position.y)); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`;
 const DEN_F = `${ORTAK} in vec3 p; out vec4 o; uniform vec3 uKon,uKarP,uFlP,uFlC; uniform vec2 uCoz; uniform sampler2D uYansi,uGur; uniform float uT,uDal,uSok,uSisY,uPoz; ${UFUK}
 float W(vec2 q){ float t=uT; return texture(uGur,q*.021+t*vec2(.0061,.0032)).r*1.0+texture(uGur,q.yx*.047-t*vec2(.0082,.0051)).r*.55+texture(uGur,q*.13+t*vec2(.013,-.011)).b*.22+texture(uGur,q.yx*.37-t*vec2(.021,.017)).b*.09; }
@@ -41,6 +42,7 @@ void main(){ vec3 V=p-uKon; float D=length(V); V/=D; float e=max(.02,D*.0022); v
  vec3 c=mix(vec3(.005,.0105,.0145)*(1.+lum(uOr)*7.),R/uPoz,F); vec3 L=uFlP-p; float d2=dot(L,L); c+=vec3(.25,.35,.4)*uFlC*.05*3e5/(d2+4e4)*(.4+h*.5); c+=(gokR(vec3(0.,.4,-1.))*.8+uFlC*.02)*sk*1.4*(.4+h);
  float f=1.-exp(-D*uSisY*.8); vec3 sc=gokR(normalize(vec3(V.x,.010,V.z))); c=mix(c,sc,sat(f)); o=vec4(c*uPoz,1.); }`;
 const _b = V3(0, 0, 0);
+const ANNE = [-.56, 0, .02]; // annenin kıza göre yeri
 export class Yer {
   constructor(M, G, P, V) {
     this.M = M; this.G = G; this.P = P; this.V = V; const I = this.I = isik(); I.uGur.value = M.gur; I.uEkran.value = V.ekran; this.kamera = new T.PerspectiveCamera(35, 2.39, .08, 30000);
@@ -102,16 +104,16 @@ export class Yer {
   /* sahildeki kişiler: kız ve annesi */
   sahilKisi() {
     const V = this.V.kisi, S = this.set.sahil, B = this.B; if (S.kz) return S; const K = S.kz = kisiKur(B, 'kiz', { pk: V.kizP, isk: V.kiz, dk: V.dk }), A = S.an = kisiKur(B, 'anne', { pk: V.anneP, isk: V.anne, dk: V.dk }), o = .86;
-    K.g.rotation.y = A.g.rotation.y = Math.PI; K.g.scale.setScalar(o); A.g.position.set(-.47, 0, .02); S.g.add(K.g, A.g); const D = S.dn = esya(B, this.V.katY, this.V.elde.dondurma, { olc: 14, hat: .7, nk: .5 }); D.traverse((q) => { q.frustumCulled = false; }); K.g.add(D);
-    kizDurus(K.k, V3(.262, .955, .03), V3(-.100, 1.005, .245)); S.kp = K.k.sakla(); eldeTut(K.k, D, 'R', { y: .045, n: .020, u: -.006 }); anneDurus(A.k, V3(-.235, .935, .02)); S.ap = A.k.sakla(); S.kp2 = kizDurus(K.k, V3(.262, .955, .03), V3(-.128, 1.085, .305)).sakla(); S.kp3 = kizDurus(K.k, V3(.262, .955, .03), V3(-.062, 1.150, .232)).sakla(); this.kizYaz({}); return S;
+    K.g.rotation.y = A.g.rotation.y = Math.PI; K.g.scale.setScalar(o); A.g.position.set(...ANNE); S.g.add(K.g, A.g); const D = S.dn = esya(B, this.V.katY, this.V.elde.dondurma, { olc: 14, hat: .7, nk: .5 }); D.traverse((q) => { q.frustumCulled = false; }); K.g.add(D);
+    const h = V3(.262, .955, .03), z = (d) => solKol(kizDurus(K.k, h, d), S.kp).sakla(); const d0 = V3(-.050, 1.062, .262), d2 = V3(-.086, 1.135, .327); kizDurus(K.k, h, d0); anneDurus(A.k, V3(-.235, .935, .02)); elEle(K, A, V3(ANNE[0] + .205, .822, ANNE[2] - .02)); S.kp = K.k.sakla(); S.ap = A.k.sakla(); eldeKoy(K.k, D, 'R', new T.Matrix4().makeTranslation(d0.x, d0.y, d0.z)); S.kp2 = z(d2); S.kp3 = z(V3(-.020, 1.200, .254)); S.kpC = kizDurus(K.k, V3(.262, .955, .10), d2).sakla(); this.kizYaz({}); return S;
   }
   /* yeni iç setler: istasyon penceresi, kokpit, sandal; içlerindeki kişiler */
   icSet(ad) {
     if (this.set[ad]) return this.set[ad]; const V = this.V.ic, KS = this.V.kisi, B = this.B, g = new T.Group(), S = this.set[ad] = { g, m: {} }, y = (n, K, o) => { const e = esya(B, K, V[n], o); e.traverse((q) => { q.frustumCulled = false; }); S.m[n] = e; g.add(e); return e; }, kim = (n) => { const A = S.ad = kisiKur(B, n, { pk: KS[(n === 'pilot' ? 'adam' : n) + 'P'], isk: KS[n === 'pilot' ? 'adam' : n], dk: KS.dk }); g.add(A.g); return A; };
-    if (ad === 'tekne') { y('tekne', this.V.katY, { olc: 2.2, nk: 1.2, hat: .8 }); const A = kim('balikci'); A.g.position.set(0, 0, .60); balikciDurus(A.k, -.535, V3(.30, .665, .42)); }
+    if (ad === 'tekne') { y('tekne', this.V.katY, { olc: 2.2, nk: 1.2, hat: .8 }); const A = kim('balikci'); A.g.position.set(0, 0, .60); balikciDurus(A.k, -.535, V3(.30, .665, .42)); const K = y('bere', this.V.katY, { olc: 9, nk: .9, hat: .8 }), h = A.k.i('Head'); A.g.add(K); K.matrixAutoUpdate = false; const m0 = new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert(); S.bere = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(m0); K.matrixWorldNeedsUpdate = true; }; }
     else { y(ad, this.V.kat, { olc: ad === 'kupol' ? 5 : 7, nk: 1.1, hat: .7, fk: 1.6 }); y(ad + 'E', this.V.kat, { alb: this.V.ekran, ekr: ad === 'kupol' ? '1.6' : '2.4', hat: 0 }).m.userData.golge = false; }
-    if (ad === 'kupol') { const A = kim('astro'); astroDurus(A.k); const h = A.k.i('Head'), K = y('kulaklik', this.V.kat, { olc: 8, hat: .6 }); A.g.add(K); K.matrixAutoUpdate = false; S.kul = new T.Matrix4().makeTranslation(0, 1.606, -.030).multiply(new T.Matrix4().makeRotationX(-.06)).premultiply(new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert()); S.kulY = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(S.kul); K.matrixWorldNeedsUpdate = true; }; }
-    if (ad === 'kokpit') { const A = kim('pilot'); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .10); pilotDurus(A.k, -.526, V3(.362, .868, .295), V3(-.392, .800, .285)); S.hud = this.hudKur(); g.add(S.hud.g); }
+    if (ad === 'kupol') { const A = kim('astro'); astroDurus(A.k); const h = A.k.i('Head'), K = y('kulaklik', this.V.kat, { olc: 8, hat: .6 }); A.g.add(K); K.matrixAutoUpdate = false; S.kul = new T.Matrix4().makeTranslation(0, 1.606, -.030).multiply(new T.Matrix4().makeRotationX(-.06)).premultiply(new T.Matrix4().compose(A.k.P0[h], A.k.Q0[h], V3(1, 1, 1)).invert()); S.elY = () => { A.g.updateMatrixWorld(true); astroEl(A.k, A.g.matrixWorld, [V3(0, 0, -1.158), .457, 3.72]); }; S.kulY = () => { K.matrix.compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(S.kul); K.matrixWorldNeedsUpdate = true; }; }
+    if (ad === 'kokpit') { const A = kim('pilot'); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .10); pilotDurus(A.k, -.526, V3(.365, .787, .368), V3(-.373, .725, .372)); S.hud = this.hudKur(); g.add(S.hud.g); }
     S.poz = S.ad.k.sakla(); g.visible = false; this.s.add(g); return S;
   }
   /* camdaki uçuş göstergesi: sabit çizelge ve yatışla dönen ufuk merdiveni */
@@ -124,19 +126,19 @@ export class Yer {
   }
   /* balkondaki adamın gövdesi ve çayı */
   balkonKisi() {
-    const V = this.V.kisi, S = this.set.balkon, B = this.B; if (S.ad) return S; const A = S.ad = kisiKur(B, 'adam', { pk: V.adamP, isk: V.adam, dk: V.dk }); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .30); S.g.add(A.g); adamDurus(A.k, V3(.27, 1.085, .275), V3(-.150, 1.285, .285)); S.adp = A.k.sakla();
-    const C = S.cay = esya(B, this.V.katY, this.V.elde.bardak, { olc: 8, hat: .7, nk: .4 }); C.traverse((q) => { q.frustumCulled = false; }); A.g.add(C); return S;
+    const V = this.V.kisi, S = this.set.balkon, B = this.B; if (S.ad) return S; const A = S.ad = kisiKur(B, 'adam', { pk: V.adamP, isk: V.adam, dk: V.dk }); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .30); S.g.add(A.g); const c = V3(-.068, 1.330, .380); adamDurus(A.k, V3(.27, 1.085, .275), c); S.adp = A.k.sakla();
+    const C = S.cay = esya(B, this.V.katY, this.V.elde.bardak, { olc: 8, hat: .7, nk: .4 }); C.traverse((q) => { q.frustumCulled = false; }); A.g.add(C); eldeKoy(A.k, C, 'R', new T.Matrix4().makeRotationY(.7).setPosition(c)); return S;
   }
   /* kızın başı ve yüzü; egil > 0 yukarı bakar */
   kizYaz(o) {
-    const S = this.set.sahil, K = S.kz, k = K.k, A = S.an.k, t = this.t || 0, n = Math.sin(t * 1.9); k.koy(o.goz ? S.kp3 : S.kp, S.kp2, o.el || 0); k.eks('Spine2', -.010 * n, 0, 0); const x = -(o.egil || 0), y = o.don || 0; k.boyun(x, y, o.yat || 0); eldeYaz(k, S.dn); if (o.dus) { S.dn.matrix.elements[13] -= o.dus / .86; S.dn.matrix.elements[12] -= o.dus * .1; } K.yuz({ ag: o.ag || 0, kirp: o.kirp || 0, kas: o.kas || 0, gul: o.gul || 0, yuv: o.yuv || 0, gen: o.gen || 0, bas: o.bas || 0 }); K.yaz();
-    A.koy(o.comel ? S.ac : S.ap); S.an.g.position.set(...(o.comel ? S.acY : [-.47, 0, .02])); S.an.g.rotation.y = o.comel ? S.acD : Math.PI; A.eks('Spine2', -.007 * Math.sin(t * 1.3), 0, 0); A.boyun(-(o.aEgil || 0), o.aDon || 0); S.an.yuz({ kirp: o.aKirp || 0, ag: o.aAg || 0, gul: o.aGul || 0, kas: o.aKas || 0 }); S.an.yaz();
+    const S = this.set.sahil, K = S.kz, k = K.k, A = S.an.k, t = this.t || 0, n = Math.sin(t * 1.9); k.koy(o.comel ? S.kpC : o.goz ? S.kp3 : S.kp, S.kp2, o.comel ? 0 : o.el || 0); k.eks('Spine2', -.010 * n, 0, 0); const x = -(o.egil || 0), y = o.don || 0; k.boyun(x, y, o.yat || 0); eldeYaz(k, S.dn); if (o.dus) { S.dn.matrix.elements[13] -= o.dus / .86; S.dn.matrix.elements[12] -= o.dus * .1; } K.yuz({ ag: o.ag || 0, kirp: o.kirp || 0, kas: o.kas || 0, gul: o.gul || 0, yuv: o.yuv || 0, gen: o.gen || 0, bas: o.bas || 0 }); K.yaz();
+    A.koy(o.comel ? S.ac : S.ap); S.an.g.position.set(...(o.comel ? S.acY : ANNE)); S.an.g.rotation.y = o.comel ? S.acD : Math.PI; A.eks('Spine2', -.007 * Math.sin(t * 1.3), 0, 0); A.boyun(-(o.aEgil || 0), o.aDon || 0); S.an.yuz({ kirp: o.aKirp || 0, ag: o.aAg || 0, gul: o.aGul || 0, kas: o.aKas || 0 }); S.an.yaz();
   }
   /* anne kızının önünde çömelir, elini iki eliyle tutar */
   comel(S) {
-    if (S.ac) return; const A = S.an.k, y0 = -.52, D = S.acD = .55, p = S.acY = [-.36, 0, -.55], M = new T.Matrix4().makeRotationY(D).setPosition(...p).invert(), h = V3(-.225, .82, -.026).applyMatrix4(M); anneDurus(A, h); A.sifir(); A.kay.set(0, y0, -.06); A.hesap(A.sira); A.eks('Spine', .22, 0, 0);
+    if (S.ac) return; const A = S.an.k, y0 = -.52, D = S.acD = .55, p = S.acY = [-.36, 0, -.55], M = new T.Matrix4().makeRotationY(D).setPosition(...p).invert(), h = V3(-.225, .82, -.086).applyMatrix4(M), KA = M.clone().multiply(new T.Matrix4().makeRotationY(Math.PI)).scale(V3(.86, .86, .86)); anneDurus(A, h); S.kz.k.koy(S.kpC); const el = S.kz.k.elYuzey('L', [.0130, .0060], KA); A.sifir(); A.kay.set(0, y0, -.06); A.hesap(A.sira); A.eks('Spine', .22, 0, 0);
     for (const [t, s] of [['L', 1], ['R', -1]]) { const T1 = A.P0[A.i(t + ' Foot')].clone(), on = t === 'R'; T1.z += on ? .20 : -.24; T1.y = on ? T1.y : .11; T1.x += s * .02; const H = A.P[A.i(t + ' Thigh')]; A.uzan(t + ' Thigh', t + ' Calf', t + ' Foot', T1, V3(H.x + s * .10, on ? H.y + .6 : H.y - .4, H.z + 1.2)); if (!on) A.eks(t + ' Foot', .95, 0, 0); else A.eks(t + ' Foot', 0, 0, 0); }
-    for (const [t, s] of [['R', -1], ['L', 1]]) { const S1 = A.P[A.i(t + ' UpperArm')], q = h.clone(); q.x += s * .045; q.y += t === 'L' ? .02 : -.02; q.z -= .05; A.uzan(t + ' UpperArm', t + ' Forearm', t + ' Hand', q, V3(S1.x + s * .5, S1.y - .5, S1.z - .1)); A.el(t, V3(-s * .35, .10, .95), V3(-s, .1, -.25)); for (let f = 1; f < 5; f++) A.parmak(t, f, .45 + .05 * f, .7, .45); }
+    for (const [t, s] of [['R', -1], ['L', 1]]) { const S1 = A.P[A.i(t + ' UpperArm')], q = h.clone(); q.x += s * .045; q.y += t === 'L' ? .02 : -.02; q.z -= .05; A.uzan(t + ' UpperArm', t + ' Forearm', t + ' Hand', q, V3(S1.x + s * .5, S1.y - .5, S1.z - .1)); A.el(t, V3(-s * .35, .10, .95), V3(-s, .1, -.25)); A.kavra(t, el, { r: .0098 }); }
     S.ac = A.sakla();
   }
   /* mahalleler: 'arka' sahilin gerisi, 'balkon' balkondan görünen şehir */

@@ -1,5 +1,5 @@
 /* Kişiler: kemikli gövde, yüz ifadeleri ve boyanmış ışık (animasyon filmi görünümü) */
-import { T, ORTAK, tuvalDoku } from './motor.js';
+import { T, ORTAK, tuvalDoku } from './motor.js?v=20261231b';
 
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const YON = 6; // boyama ışığı sayısı
@@ -17,6 +17,7 @@ uniform vec4 uYon[${YON}]; uniform vec3 uYonC[${YON}]; // yön + sarma, renk
 uniform sampler2D uFir; uniform vec3 uGolT; // fırça ; gölge tonu
 float D_g(float nh,float a){float q=a*a,d=nh*nh*(q-1.)+1.;return q/(PI*d*d);}
 float boyaR(float x,float f,float y){ x+=(f-.5)*.34*y; return .60*smoothstep(-.06,.16,x)+.40*smoothstep(.26,.86,x); }
+float boyaT(float x,float f){ x+=(f-.5)*.06; return .52*smoothstep(-.14,.42,x)+.48*smoothstep(.12,.98,x); } // ten: geniş ve düzgün geçiş, fırça izi kenarı kırmaz
 `;
 const VS = `
 in vec3 position; in vec4 aN,aC,aR;
@@ -121,7 +122,12 @@ uniform highp sampler2DArray uKatA,uKatN; uniform float uKatS[24],uKatO;
 #ifdef YANMA
 uniform float uYanik; uniform vec4 uYaraP,uKes;
 #endif
-float golge(vec3 p,vec3 n){ vec4 q=uGolM*vec4(p+n*uGolK,1.); vec3 s=q.xyz*.5+.5; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.))))return 1.; float r=0.; vec2 t=1.5/vec2(textureSize(uGol,0)); for(int i=0;i<9;i++){ vec2 d=vec2(i%3-1,i/3-1); r+=step(s.z-.0010,texture(uGol,s.xy+d*t).r); } return smoothstep(.15,.85,r/9.); }
+#ifdef GOZM
+// göz küresi: ak, iris lifleri, göz bebeği, kapak gölgesi, kornea parlaması. uGz: göz merkezi ve yarıçapı, uBak: bakış (sağ-sol, yukarı-aşağı), uGzK: kapanma, uGzP: göz bebeği, uGzI: irisin sinüs yarıçapı
+uniform vec4 uGz; uniform vec2 uBak; uniform float uGzK,uGzP,uGzI,uGzU; uniform vec3 uIr1,uIr2;
+#endif
+// yumuşak gölge: döndürülmüş 16 örnek; yarıçap gerçek ölçüde (yüzde yaklaşık 1 cm), böylece kenar basamak basamak kırılmaz
+float golge(vec3 p,vec3 n){ vec4 q=uGolM*vec4(p+n*(uGolK+.0035),1.); vec3 s=q.xyz*.5+.5; if(any(lessThan(s,vec3(0.)))||any(greaterThan(s,vec3(1.))))return 1.; float yk=max(uGolK/.0022,.01),R=max(.0125/(2.*yk),1.6/float(textureSize(uGol,0).x)),a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832,r=0.; for(int i=0;i<16;i++){ float f=(float(i)+.5)/16.,t=a+float(i)*2.39996; r+=step(s.z-.0010-R*.55*f,texture(uGol,s.xy+vec2(cos(t),sin(t))*sqrt(f)*R).r); } return smoothstep(.06,.94,r/16.); }
 void main(){
 #ifdef YANMA
   float ks=9.; if(uKes.w<900.){ ks=dot(vO,uKes.xyz)-uKes.w+(texture(uFir,vO.zy*.09+vO.x*.13).g-.5)*3.2+(texture(uFir,vO.xz*.31+vO.y*.21).r-.5)*.9; if(ks<0.)discard; }
@@ -162,13 +168,32 @@ void main(){
 #ifdef NOR
   { vec3 p1=dFdx(vP),p2=dFdy(vP); vec2 u1=dFdx(vU),u2=dFdy(vU); vec3 a=cross(p2,N),b=cross(N,p1); vec3 t=a*u1.x+b*u2.x,k=a*u1.y+b*u2.y; float m=inversesqrt(max(max(dot(t,t),dot(k,k)),1e-20)); vec3 q=texture(uNor,vU).xyz*2.-1.; q.xy*=uNorK*(gl_FrontFacing?1.:-1.); N=normalize(t*m*q.x+k*m*q.y+N*q.z); }
 #endif
-  float f1=texture(uFir,vU*uFk).r,f2=texture(uFir,vU*uFk*.43+.37).g,f3=texture(uFir,vU*uFk*2.3).b; float f=f1*.5+f2*.35+f3*.15; f=clamp((f-.5)*1.9+.5,0.,1.);
+#ifdef GOZM
+  bool gz=vR.w>.9; float gzA=1.,gzB=0.; vec3 gzN=N;
+  if(gz){
+    vec3 gn=normalize(vO-vec3(uGz.x*sign(vO.x),uGz.yz)),gf=vec3(sin(uBak.x)*cos(uBak.y),sin(uBak.y),cos(uBak.x)*cos(uBak.y)),gx=normalize(cross(vec3(0.,1.,0.),gf)),gy=cross(gf,gx);
+    // model uzayı ile dünya arasındaki dönüş: yüzeydeki iki teğetten
+    vec3 t1=dFdx(vP),t2=dFdy(vP),l1=dFdx(vO),l2=dFdy(vO); l1-=gn*dot(gn,l1); l2-=gn*dot(gn,l2); t1-=N*dot(N,t1); t2-=N*dot(N,t2); float A=dot(l1,l1),B=dot(l1,l2),C=dot(l2,l2),de=max(A*C-B*B,1e-24); float v1=dot(V,t1),v2=dot(V,t2); vec3 Vl=(l1*(v1*C-v2*B)+l2*(v2*A-v1*B))/de+gn*dot(V,N); vec3 Vg=vec3(dot(Vl,gx),dot(Vl,gy),max(dot(Vl,gf),.25));
+    vec2 d=vec2(dot(gn,gx),dot(gn,gy))/uGzI; float on=step(0.,dot(gn,gf)),rd=length(d)+(1.-on)*9.; vec2 di=d-Vg.xy/Vg.z*.20*smoothstep(1.1,.7,rd); float r=length(di)+(1.-on)*9.,a=atan(di.y,di.x)/6.2832,w=max(fwidth(rd)*1.2,.02);
+    float n1=texture(uFir,vec2(a*2.,r*.05+.3)).r,n2=texture(uFir,vec2(a*5.,r*.10+.7)).g,n3=texture(uFir,vec2(a*3.+.4,r*.55)).b,li=clamp((n1*.6+n2*.4-.5)*2.2+.5,0.,1.);
+    vec3 ir=mix(uIr1*.45,uIr1*1.5,li); ir=mix(ir,mix(uIr2*.6,uIr2*1.5,li),smoothstep(.62,.40,r+(n3-.5)*.18)*.8); ir*=1.-.80*smoothstep(.74,1.02,r); float pu=uGzP; ir*=smoothstep(pu-w,pu+.05+w,r)*.985+.015;
+    float kn=smoothstep(.30,.80,abs(gn.x)); vec3 ak=mix(vec3(.35,.33,.32),vec3(.31,.165,.135),kn*.62); float vn=smoothstep(.10,.0,abs(texture(uFir,gn.xy*vec2(.55,1.3)+.2).r-.5))*kn; ak=mix(ak,vec3(.46,.12,.09),vn*.30); ak*=.92+.16*n3;
+    alb=mix(ir,ak,smoothstep(1.02-w,1.07+w,rd)); ro=.5; me=0.; em=0.;
+    float us=mix(uGzU,-.20,uGzK); gzA=mix(.20,1.,smoothstep(us+.05,us-.17,gn.y))*mix(.60,1.,smoothstep(-.29,-.17,gn.y))*mix(.40,1.,smoothstep(.80,.42,abs(gn.x)));
+    // kornea: iristen dışa doğru kabaran saydam tümsek
+    vec3 e=(gx*d.x+gy*d.y)*uGzI; e-=gn*dot(gn,e); float e1=dot(e,l1),e2=dot(e,l2); vec3 ew=(t1*(e1*C-e2*B)+t2*(e2*A-e1*B))/de; gzB=smoothstep(1.25,.95,rd); gzN=normalize(N+ew*gzB*.75);
+  }
+#endif
+  float f1=texture(uFir,vU*uFk).r,f2=texture(uFir,vU*uFk*.43+.37).g,f3=texture(uFir,vU*uFk*2.3).b; float f=f1*.5+f2*.35+f3*.15; f=clamp((f-.5)*1.9*(.30+.70*uSert)+.5,0.,1.);
+#ifdef GOZM
+  if(gz)f=.5;
+#endif
   alb*=.90+.20*f; float nv=max(dot(N,V),.03);
   // boyanmış ışık: iki tonlu geçiş, sınırda doygun renk
   vec3 I=uOrt+textureLod(uEnv,N,6.).rgb*uEnvK*.9; vec3 sp=vec3(0.),sn=vec3(0.); vec3 f0=mix(vec3(.035),alb,me); float gg=golge(vP,gN);
-  for(int i=0;i<${YON};i++){ vec3 c=uYonC[i]; if(c.x+c.y+c.z<=0.)continue; vec3 L=uYon[i].xyz; float w=uYon[i].w,nl=dot(N,L); float x=(nl+w)/(1.+w); if(i==0)x=min(x,mix(-.3+.42*uTen*(1.-uSert),1.,gg)); float t=boyaR(x,f,uSert); t*=mix(1.,smoothstep(0.,.55,oc),.75); I+=c*t; sn+=c*max(0.,t*(1.-t))*4.;
+  for(int i=0;i<${YON};i++){ vec3 c=uYonC[i]; if(c.x+c.y+c.z<=0.)continue; vec3 L=uYon[i].xyz; float w=uYon[i].w,nl=dot(N,L); float x=(nl+w)/(1.+w); if(i==0){ float yg=smoothstep(.02,.30,dot(gN,L)); x=min(x,mix(-.3+.42*uTen*(1.-uSert),1.,mix(1.,gg,yg))); } float t=mix(boyaR(x,f,uSert),boyaT(x,f),uTen); t*=mix(1.,smoothstep(0.,.55,oc),.75); I+=c*t; sn+=c*max(0.,t*(1.-t))*4.;
     vec3 H=normalize(L+V); float r=max(ro*ro,.06),s=D_g(max(dot(N,H),0.),r)*.25/max(nv,.25); s=mix(s,.9*smoothstep(.35,.75,s*(.6+.8*f)),.55); sp+=c*s*smoothstep(-.02,.15,x)*mix(vec3(.05+.25*(1.-ro)*(1.-ro)),alb*.9+.1,me); }
-  for(int i=0;i<4;i++){ vec3 c=uIsC[i]; if(c.x+c.y+c.z<=0.)continue; vec3 L=uIsP[i].xyz-vP; float d2=dot(L,L); L/=sqrt(d2); c/=d2+uIsP[i].w*uIsP[i].w; float t=boyaR(dot(N,L),f,uSert); I+=c*t; sn+=c*t*(1.-t)*3.; }
+  for(int i=0;i<4;i++){ vec3 c=uIsC[i]; if(c.x+c.y+c.z<=0.)continue; vec3 L=uIsP[i].xyz-vP; float d2=dot(L,L); L/=sqrt(d2); c/=d2+uIsP[i].w*uIsP[i].w; float t=mix(boyaR(dot(N,L),f,uSert),boyaT(dot(N,L),f),uTen); I+=c*t; sn+=c*t*(1.-t)*3.; }
   I*=mix(1.,oc,.55); vec3 c=alb*(1.-me)*I;
   if(uTen>0.){ float g=lum(alb); c+=mix(vec3(g),alb,1.6)*vec3(1.,.26,.12)*sn*.34*uTen; }else c+=alb*alb*sn*.5;
   c=mix(c,c*uGolT,1.-smoothstep(0.,.35,lum(I)));
@@ -176,7 +201,8 @@ void main(){
   c+=sp*(uTen>0.?.30:1.);
   // kenar ışığı: fırça kenarlı ince şerit
   { float e=pow(1.-nv,3.2); for(int i=1;i<3;i++){ float k=smoothstep(.0,.5,dot(N,uYon[i].xyz)+.25); c+=uYonC[i]*smoothstep(.22,.42,e*(.7+.6*f))*k*(.05+.55*alb)*uKen; } }
-#ifdef GOZ
+#ifdef GOZM
+  if(gz){ c=alb*I*gzA; vec3 Rg=reflect(-V,gzN); float ka=smoothstep(.25,.75,gzA),fg=.022+.5*pow(1.-max(dot(gzN,V),0.),5.); vec3 y=textureLod(uEnv,Rg,1.2).rgb*uEnvK; c+=y*fg*(.5+.8*gzB)*ka; for(int i=0;i<${YON};i++){ float h=dot(gzN,normalize(uYon[i].xyz+V)); c+=min(uYonC[i],vec3(2.5))*(smoothstep(.9958,.9986,h)*.42+pow(max(h,0.),120.)*.02)*step(0.,dot(N,uYon[i].xyz))*ka; } }
 #endif
   c+=alb*em*8.+kz;
 #ifdef KAT
@@ -198,7 +224,7 @@ export function katDizi(M, im, L = KATMAN) {
 export async function katmanlar(M, al, boy, L = KATMAN) { return katDizi(M, await katAc(al, boy, L), L); }
 /* katmanlı cansız model */
 export function esya(I, K, p, o = {}) {
-  const u = { uKatA: { value: K.a }, uKatN: { value: K.n }, uKatS: { value: K.s }, uKatO: { value: o.olc || 1 }, uNorK: { value: o.nk || 1.6 }, uFk: { value: o.fk || 1 }, uSert: { value: 1 }, uKen: { value: o.ken === undefined ? .8 : o.ken }, uTon: { value: V3(...(o.ton || [1, 1, 1])) } }, d = { KAT: 1, EK: p.h.xk !== undefined, INST: !!o.inst };
+  const u = { uKatA: { value: K.a }, uKatN: { value: K.n }, uKatS: { value: K.s }, uKatO: { value: o.olc || 1 }, uNorK: { value: o.nk || 1.6 }, uFk: { value: o.fk || 1 }, uSert: { value: o.sert === undefined ? 1 : o.sert }, uKen: { value: o.ken === undefined ? .8 : o.ken }, uTon: { value: V3(...(o.ton || [1, 1, 1])) } }, d = { KAT: 1, EK: p.h.xk !== undefined, INST: !!o.inst };
   if (o.alb) { d.KAT = false; d.UV = 1; d.NOR = !!o.nor; d.ISI = o.isi; u.uAlb = { value: o.alb }; u.uNor = { value: o.nor || null }; u.uNorK.value = o.nk || 1; } if (o.pen) d.PEN = o.pen; if (o.ekr) d.EKR = o.ekr; if (o.yan) { d.YANMA = 1; u.uYanik = { value: 0 }; u.uYaraP = { value: new T.Vector4(0, 0, 0, 1) }; u.uKes = { value: new T.Vector4(0, 0, 1, 999) }; }
   const yap = (mt) => (o.inst ? new T.InstancedMesh(p.g, mt, o.inst) : new T.Mesh(p.g, mt)), G = new T.Group(), m = yap(boyaMalzeme(I, d, u, { side: T.DoubleSide })); m.userData.golge = !o.inst; G.add(m); G.m = m; m.frustumCulled = false;
   if (o.inst) m.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -214,6 +240,8 @@ export function boyaMalzeme(I, d = {}, u = {}, o = {}) {
 }
 
 /* ---------- iskelet ---------- */
+/* kapsül listesinin yüzeyine uzaklık: [[a, b, yarıçap], ...] */
+export const kapsuller = (K) => { const p = V3(), q = V3(); return (v) => { let e = 1e9; for (const [a, b, r] of K) { p.copy(v).sub(a); q.copy(b).sub(a); const t = Math.min(1, Math.max(0, p.dot(q) / Math.max(q.lengthSq(), 1e-12))); e = Math.min(e, p.addScaledVector(q, -t).length() - r); } return e; }; };
 const _q = new T.Quaternion(), _m = new T.Matrix4(), _v = V3(), _w = V3();
 export class Iskelet {
   constructor(j) {
@@ -252,7 +280,29 @@ el(t, il, av, bk = .62) {
   /* parmak bükme: k 0..1 her boğum; bas: başparmak */
   parmak(t, f, a, b, c, yan = 0) { const n = this.avuc(t), i0 = this.i(t + ' Finger' + f), i1 = this.i(t + ' Finger' + f + '1'), i2 = this.i(t + ' Finger' + f + '2'); const d = this.P[i1].clone().sub(this.P[i0]).normalize(), ax = V3().crossVectors(d, n).normalize(); if (yan) this.don(i0, new T.Quaternion().setFromAxisAngle(n, yan)); this.don(i0, new T.Quaternion().setFromAxisAngle(ax, a)); this.don(i1, new T.Quaternion().setFromAxisAngle(ax, b)); this.don(i2, new T.Quaternion().setFromAxisAngle(ax, c)); return this; }
   /* başparmak ucunu h noktasına götür (CCD), ucu hafif bükük kalsın */
-  basparmak(t, h, uc = .024) { const a = ['0', '01', '02'].map((q) => this.i(t + ' Finger' + q)), tip = () => { const d = this.P[a[2]].clone().sub(this.P[a[1]]).normalize(); const e = V3(0, 1, 0).applyQuaternion(this.Q[a[2]]); return this.P[a[2]].clone().addScaledVector(e.dot(d) > .3 ? e : d, uc); }; for (let n = 0; n < 14; n++) for (const [i, k] of [[2, .35], [1, .7], [0, .8]]) { const p = this.P[a[i]], u = tip().sub(p).normalize(), v = h.clone().sub(p).normalize(); this.don(a[i], new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(u, v), k)); } return this; }
+  basparmak(t, h, uc = .026, sin = [.85, .75, .80]) {
+    const a = ['0', '01', '02'].map((q) => this.i(t + ' Finger' + q)), X = (i) => V3(1, 0, 0).applyQuaternion(this.Q[i]), tip = () => this.P[a[2]].clone().addScaledVector(X(a[2]), uc); // kemik ekseni x: uç, son boğumla birlikte döner
+    for (let n = 0; n < 24; n++) for (const [i, k] of [[2, .22], [1, .5], [0, .8]]) {
+      const b = a[i], p = this.P[b], u = tip().sub(p).normalize(), v = h.clone().sub(p).normalize(); this.don(b, new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(u, v), k));
+      const o = this.L[b].angleTo(this.lq[b]); if (o > sin[i]) { this.L[b].slerp(this.lq[b], 1 - sin[i] / o); this.hesap(this.alt[b]); } // eklem sınırı: parmak geriye katlanmaz
+    } return this;
+  }
+  /* bir elin sınır yüzeyi: tarak kemikleri ve parmaklar kapsül olarak. M: bu modelden hedef modele dönüşüm; r: [avuç, parmak] yarıçapı */
+  elYuzey(t, r, M, o = {}) {
+    const g = (a) => { const v = this.P[this.i(t + ' ' + a)].clone(); return M ? v.applyMatrix4(M) : v; }, K = [], H = g('Hand'); for (let f = 1; f < 5; f++) { const a = g('Finger' + f); K.push([H, a, r[0]]); if (o.parmak !== false) { const b = g('Finger' + f + '1'), c = g('Finger' + f + '2'); K.push([a, b, r[1]], [b, c, r[1]], [c, c.clone().addScaledVector(c.clone().sub(b).normalize(), r[1] * 2.4), r[1]]); } } if (o.bas) { const a = g('Finger0'), b = g('Finger01'), c = g('Finger02'); K.push([a, b, r[1] * 1.2], [b, c, r[1] * 1.1], [c, c.clone().addScaledVector(c.clone().sub(b).normalize(), r[1] * 2.4), r[1]]); }
+    return kapsuller(K);
+  }
+  /* parmakları F yüzeyine (noktadan uzaklık) değene kadar boğum boğum kapat; içine girmez, havada kalmaz */
+  kavra(t, F, o = {}) {
+    const r = o.r || .0082, uc = o.uc || .021, mx = o.mx || [1.4, 1.75, 1.15], on = o.on || [-.25, .28, .18], ad = .035;
+    for (const f of o.f || [1, 2, 3, 4]) {
+      const I = ['', '1', '2'].map((q) => this.i(t + ' Finger' + f + q)), n = this.avuc(t), d = this.P[I[1]].clone().sub(this.P[I[0]]).normalize(), ax = V3().crossVectors(d, n).normalize(), don = (i, a) => this.don(i, new T.Quaternion().setFromAxisAngle(ax, a)); if (o.yan) this.don(I[0], new T.Quaternion().setFromAxisAngle(n, o.yan * (f - 2.5)));
+      const uz = () => { const u = this.P[I[2]].clone().sub(this.P[I[1]]).normalize(), e = V3(0, 1, 0).applyQuaternion(this.Q[I[2]]), x = V3(1, 0, 0).applyQuaternion(this.Q[I[2]]); return this.P[I[2]].clone().addScaledVector(e.dot(u) > .3 ? e : x.dot(u) > .3 ? x : u, uc); };
+      const deg = (j) => { const N = [this.P[I[0]], this.P[I[1]], this.P[I[2]], uz()]; for (let k = j; k < 3; k++) for (const w of [.4, .7, 1]) { _w.copy(N[k]).lerp(N[k + 1], w); if (F(_w) < r) return true; } return false; };
+      for (let j = 0; j < 3; j++) don(I[j], on[j]);
+      for (let j = 0; j < 3; j++) { let a = on[j]; while (deg(j) && a > on[j] - .5) { don(I[j], -ad); a -= ad; } while (a < mx[j]) { don(I[j], ad); a += ad; if (deg(j)) { don(I[j], -ad); a -= ad; break; } } }
+    } return this;
+  }
   sakla() { return { L: this.L.map((q) => q.clone()), k: this.kay.clone() }; }
   koy(p, q, t) { for (let i = 0; i < this.n; i++) { this.L[i].copy(p.L[i]); if (q) this.L[i].slerp(q.L[i], t); } this.kay.copy(p.k); if (q) this.kay.lerp(q.k, t); this.hesap(this.sira); return this; }
   yaz() { const d = this.d; for (let i = 0; i < this.n; i++) { _m.compose(this.P[i], this.Q[i], _v.set(1, 1, 1)).multiply(this.T[i]); const e = _m.elements, o = i * 12; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) d[o + r * 4 + c] = e[c * 4 + r]; } this.tx.needsUpdate = true; return this; }
@@ -261,10 +311,11 @@ el(t, il, av, bk = .62) {
 export class Kisi {
   constructor(I, V) {
     this.g = new T.Group(); this.k = new Iskelet(V.isk); this.m = {}; this.D = {}; this.I = I;
-    for (const ad in V.parca) { const { g, h } = V.parca[ad], a = (V.ayar && V.ayar[ad]) || {}, dk = V.doku[a.dk || ad]; const mo = (h.mo || []), u = { uAlb: { value: dk.a }, uNor: { value: dk.n || null }, uKem: { value: this.k.tx }, uNorK: { value: a.nk === undefined ? 1 : a.nk }, uTen: { value: a.ten || 0 }, uFk: { value: a.fk || 3 }, uSert: { value: a.sert === undefined ? 1 : a.sert }, uKen: { value: a.ken === undefined ? 1 : a.ken }, uTon: { value: V3(...(a.ton || [1, 1, 1])) } }; mo.forEach((q, i) => { u['uD' + i] = { value: 0 }; });
-      const d = { EK: 1, KEMIK: 1, UV: 1, MORF: String(mo.length), NOR: !!dk.n, ALFA: a.alfa, ITME: a.it }; const q = new T.Mesh(g, boyaMalzeme(I, d, u, { side: a.cift ? T.DoubleSide : T.FrontSide })); q.frustumCulled = false; q.name = ad; q.userData.golge = a.golge !== false && !a.alfa; q.userData.gm = boyaGolge(this.k.tx, { EK: 1, KEMIK: 1, MORF: '0' }); this.g.add(q); this.m[ad] = q; this.D[ad] = mo;
+    for (const ad in V.parca) { const { g, h } = V.parca[ad], a = (V.ayar && V.ayar[ad]) || {}, dk = V.doku[a.dk || ad]; const mo = (h.mo || []), u = { uAlb: { value: dk.a }, uNor: { value: dk.n || null }, uKem: { value: this.k.tx }, uNorK: { value: a.nk === undefined ? 1 : a.nk }, uTen: { value: a.ten || 0 }, uFk: { value: a.fk || 3 }, uSert: { value: a.sert === undefined ? 1 : a.sert }, uKen: { value: a.ken === undefined ? 1 : a.ken }, uTon: { value: V3(...(a.ton || [1, 1, 1])) } }; const gz = h.gz && a.goz !== 0; if (gz) { Object.assign(u, { uGz: { value: new T.Vector4(...h.gz) }, uBak: { value: new T.Vector2() }, uGzK: { value: 0 }, uGzP: { value: .36 }, uGzI: { value: a.iris || .35 }, uGzU: { value: a.kapak || .19 }, uIr1: { value: V3(...(a.ir1 || [.090, .102, .092])) }, uIr2: { value: V3(...(a.ir2 || [.13, .095, .055])) } }); this.gz = u; } mo.forEach((q, i) => { u['uD' + i] = { value: 0 }; });
+      const d = { EK: 1, KEMIK: 1, UV: 1, MORF: String(mo.length), NOR: !!dk.n, ALFA: a.alfa, ITME: a.it, GOZM: !!gz }; const q = new T.Mesh(g, boyaMalzeme(I, d, u, { side: a.cift ? T.DoubleSide : T.FrontSide })); q.frustumCulled = false; q.name = ad; q.userData.golge = a.golge !== false && !a.alfa; q.userData.gm = boyaGolge(this.k.tx, { EK: 1, KEMIK: 1, MORF: '0' }); this.g.add(q); this.m[ad] = q; this.D[ad] = mo;
       if (a.hat !== 0 && !a.alfa) { const hu = Object.assign({}, u, { uHat: { value: a.hat || 1.3 } }); const w = new T.Mesh(g, boyaMalzeme(I, Object.assign({}, d, { HAT: 1, NOR: false }), hu, { side: T.BackSide })); w.frustumCulled = false; w.renderOrder = -1; this.g.add(w); (this.hat = this.hat || []).push(w); } }
   }
-  yuz(o) { for (const ad in this.m) this.D[ad].forEach((q, i) => { this.m[ad].material.uniforms['uD' + i].value = (o[q[0]] || 0) * q[1]; }); }
+  /* o.bak: [sağ-sol, yukarı-aşağı] bakış açısı, o.pup: göz bebeği */
+  yuz(o) { if (this.gz) { const b = o.bak || [0, 0]; this.gz.uBak.value.set(b[0], b[1]); this.gz.uGzK.value = o.kirp || 0; this.gz.uGzP.value = o.pup || .36; } for (const ad in this.m) this.D[ad].forEach((q, i) => { this.m[ad].material.uniforms['uD' + i].value = (o[q[0]] || 0) * q[1]; }); }
   yaz() { this.k.yaz(); }
 }

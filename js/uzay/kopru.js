@@ -1,7 +1,8 @@
 /* Köprü seti: gemi içi, komutan, kumanda, pencere, holo masalar */
-import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js';
-import { boyaIsik, fircaDoku, esya } from './kisi.js';
-import { komutan, eldeTut, eldeYaz, dugmeYeri } from './kisiler.js';
+import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20261231b';
+import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20261231b';
+import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20261231b';
+import { h1 } from './parca.js?v=20261231b';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z);
 export const olcek = (h) => { const a = new Float32Array(8); (h.ls || []).forEach((q, i) => { a[i] = q; }); return a; };
@@ -35,7 +36,9 @@ export class Kopru {
     this.zemin = mk(P.zemin.g, malzeme(I, { PISMIS: 1, PISMIS2: 1, YANSI: 1 }, V.katU), 'zemin');
     // komutan: kemikli gövde, elinde kumanda
     const kg = this.kg = new T.Group(); kg.rotation.y = Math.PI; kg.position.y = .317; k.add(kg); const B = this.B = boyaIsik(I); B.uFir.value = V.firca; const A = this.A = komutan(B, V.kom); kg.add(A.g);
-    const R = this.kum = new T.Group(), g1 = esya(B, V.kat, V.kumanda.kumanda, { olc: 7, hat: .8 }), g2 = esya(B, V.kat, V.kumanda.dugme, { olc: 7, hat: .8 }); R.add(g1, g2); this.dugme = g2; A.g.add(R); A.k.koy(A.poz.B); eldeTut(A.k, R, 'R', { y: -.040, u: -.012 }); R.traverse((q) => { q.frustumCulled = false; });
+    const R = this.kum = new T.Group(), g1 = esya(B, V.kat, V.kumanda.kumanda, { olc: 7, hat: .8 }), g2 = esya(B, V.kat, V.kumanda.dugme, { olc: 7, hat: .8 }); R.add(g1, g2); this.dugme = g2; A.g.add(R); A.k.koy(A.poz.B); eldeTut(A.k, R, 'R', { y: -.016, u: -.012 });
+    { const h = R.userData.elK; this.kumP = V3(0, .09, 0).applyMatrix4(new T.Matrix4().compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(R.userData.el)).multiply(V3(-1, 1, -1)).add(V3(0, kg.position.y, 0)); } // düğmenin sahnedeki yeri: yakın planların kamerası buna göre durur
+    R.traverse((q) => { q.frustumCulled = false; });
     // holo masalar
     this.holo = []; for (const q of [-1, 1]) { const u = { uR: { value: V3(.25, .8, 1) }, uGece: { value: V.gece }, uT: I.uT, uK: { value: .8 }, uAl: { value: 0 } }; const h = new T.Mesh(new T.SphereGeometry(.30, 48, 32), new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: HV, fragmentShader: HF, uniforms: u, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, premultipliedAlpha: true })); h.position.set(q * 4.75, 1.42, -.55); h.renderOrder = 6; k.add(h); this.holo.push(h); }
     // cam
@@ -44,13 +47,14 @@ export class Kopru {
     this.kamera = new T.PerspectiveCamera(35, 2.39, .05, 2000); this.GD = V3(-.3484, -.2954, -1.6389); this.GS = V3(.85, .25, -.45).normalize();
     this.gok = (h, c, ay, yz_) => G.cek(h, c, ay, yz_); this.poz('A'); this.durum({});
   }
+  kumYer() { return this.kumP.clone(); }
   poz(p) { this.p = p; this.kum.visible = p === 'B'; return this; }
   /* duruş ve ifade: don/egil/yat baş açıları (film ekseni), agiz, kirp, cat, bas: düğmeye basış */
   yuz(o = {}) {
     const A = this.A, k = A.k, S = this.I.uT.value, n = Math.sin(S * 1.35), e = (a, x, y, z) => k.eks(a, x, y, z); k.koy(A.poz[this.p]); e('Spine1', -.006 * n, 0, 0); e('Spine2', -.008 * n, .02 * Math.sin(S * .31), 0);
     const x = -(o.egil || 0), y = o.don || 0, z = -(o.yat || 0); e('Spine2', 0, y * .12, 0); { const q = new T.Quaternion().setFromEuler(new T.Euler(x * .4, y * .36, z * .4, 'YXZ')), r = q.clone().invert(); k.don('Neck', q); k.don('L Clavicle', r); k.don('R Clavicle', r); } e('Head', x * .6, y * .52, z * .6);
-    if (this.p === 'B') { this.dugme.position.z = -.0030 * (o.bas || 0); k.basparmak('R', dugmeYeri(k, this.kum, o.bas || 0)); eldeYaz(k, this.kum); }
-    A.yuz({ ag: o.agiz || 0, kirp: o.kirp || 0, cat: o.cat || 0, yuv: o.buz || 0, bas: o.agiz ? 0 : .12, gen: (o.agiz || 0) * .25 }); A.yaz();
+    if (this.p === 'B') { this.dugme.position.y = -basis(o.bas || 0)[1]; dugmeBas(k, this.kum, o.bas || 0); eldeYaz(k, this.kum); }
+    A.yuz({ ag: o.agiz || 0, kirp: (o.kirp || 0) * 1.1, cat: o.cat || 0, yuv: o.buz || 0, bas: o.agiz ? 0 : .12, gen: (o.agiz || 0) * .25, bak: o.bak || [.030 * (h1(Math.floor(S * 1.3)) - .5) * 2, .016 * (h1(Math.floor(S * 1.3) + 7) - .5) * 2], pup: o.pup }); A.yaz();
   }
   goster(v) { this.kg.visible = v; }
   /* ışık durumu. al: kırmızı alarm 0-1, pr: beyaz ışıklar, fl: dışarıdaki patlama, ek: ekranlar */
@@ -64,7 +68,7 @@ export class Kopru {
     for (const h of this.holo) { h.material.uniforms.uAl.value = al; }
     { const Y = this.B.uYon.value, C = this.B.uYonC.value, fl = d.fl || 0, fc = d.flc || [1, .62, .36], sn = Math.min(2, fl), ek = d.ek === undefined ? 1 : d.ek, dn = d.dn === undefined ? 1 : d.dn; const y = (i, x, a, z, w) => { const l = Math.hypot(x, a, z); Y[i].set(x / l, a / l, z / l, w); };
       y(0, .80, .30, -.52, .05); C[0].copy(I.uGunC.value).multiplyScalar(1.7); y(1, -.55, -.10, -.83, .30); C[1].set(.22, .46, .95).multiplyScalar(.55 * dn); y(2, -.35, .75, .55, .15); C[2].set(.70, .84, 1).multiplyScalar(.9 * pr);
-      y(3, .25, .70, .65, .25); C[3].set(1, .06, .03).multiplyScalar(al * 1.1); y(4, .05, .12, -.99, .35); C[4].set(...fc).multiplyScalar(sn * 2.2); y(5, .30, -.55, -.45, .40); C[5].set(.20, .62, .80).multiplyScalar(.16 * ek); }
+      y(3, .25, .70, .65, .25); C[3].set(1, .06, .03).multiplyScalar(al * 1.1); y(4, ...(d.fly || [.05, .12, -.99]), d.fly ? .12 : .35); C[4].set(...fc).multiplyScalar(sn * 2.2); y(5, .30, -.55, -.45, .40); C[5].set(.20, .62, .80).multiplyScalar(.16 * ek); }
   }
   kur() { // ortam küpü ve ölçekler
     const u = this.G.u; u.uDP.value.copy(this.GD); u.uIs.value.copy(this.GS); this.kup = null;
