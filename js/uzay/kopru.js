@@ -1,7 +1,7 @@
 /* Köprü seti: gemi içi, komutan, kumanda, pencere, holo masalar */
 import { T, malzeme, isik, ORTAK, tuvalDoku, KATV } from './motor.js?v=20261231a';
 import { boyaIsik, fircaDoku, esya } from './kisi.js?v=20261231a';
-import { komutan, eldeTut, eldeYaz, dugmeYeri } from './kisiler.js?v=20261231a';
+import { komutan, eldeTut, eldeYaz, dugmeBas, basis } from './kisiler.js?v=20261231a';
 import { h1 } from './parca.js?v=20261231a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z);
@@ -36,8 +36,8 @@ export class Kopru {
     this.zemin = mk(P.zemin.g, malzeme(I, { PISMIS: 1, PISMIS2: 1, YANSI: 1 }, V.katU), 'zemin');
     // komutan: kemikli gövde, elinde kumanda
     const kg = this.kg = new T.Group(); kg.rotation.y = Math.PI; kg.position.y = .317; k.add(kg); const B = this.B = boyaIsik(I); B.uFir.value = V.firca; const A = this.A = komutan(B, V.kom); kg.add(A.g);
-    const R = this.kum = new T.Group(), g1 = esya(B, V.kat, V.kumanda.kumanda, { olc: 7, hat: .8 }), g2 = esya(B, V.kat, V.kumanda.dugme, { olc: 7, hat: .8 }); R.add(g1, g2); this.dugme = g2; A.g.add(R); A.k.koy(A.poz.B); eldeTut(A.k, R, 'R', { y: -.040, u: -.012 });
-    { const h = R.userData.elK; this.kumP = V3(0, .06, 0).applyMatrix4(new T.Matrix4().compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(R.userData.el)).multiply(V3(-1, 1, -1)).add(V3(.017, kg.position.y + .047, .071)); } // kumandanın sahnedeki yeri: yakın planların kamerası buna göre durur
+    const R = this.kum = new T.Group(), g1 = esya(B, V.kat, V.kumanda.kumanda, { olc: 7, hat: .8 }), g2 = esya(B, V.kat, V.kumanda.dugme, { olc: 7, hat: .8 }); R.add(g1, g2); this.dugme = g2; A.g.add(R); A.k.koy(A.poz.B); eldeTut(A.k, R, 'R', { y: -.016, u: -.012 });
+    { const h = R.userData.elK; this.kumP = V3(0, .09, 0).applyMatrix4(new T.Matrix4().compose(A.k.P[h], A.k.Q[h], V3(1, 1, 1)).multiply(R.userData.el)).multiply(V3(-1, 1, -1)).add(V3(0, kg.position.y, 0)); } // düğmenin sahnedeki yeri: yakın planların kamerası buna göre durur
     R.traverse((q) => { q.frustumCulled = false; });
     // holo masalar
     this.holo = []; for (const q of [-1, 1]) { const u = { uR: { value: V3(.25, .8, 1) }, uGece: { value: V.gece }, uT: I.uT, uK: { value: .8 }, uAl: { value: 0 } }; const h = new T.Mesh(new T.SphereGeometry(.30, 48, 32), new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: HV, fragmentShader: HF, uniforms: u, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, premultipliedAlpha: true })); h.position.set(q * 4.75, 1.42, -.55); h.renderOrder = 6; k.add(h); this.holo.push(h); }
@@ -53,7 +53,7 @@ export class Kopru {
   yuz(o = {}) {
     const A = this.A, k = A.k, S = this.I.uT.value, n = Math.sin(S * 1.35), e = (a, x, y, z) => k.eks(a, x, y, z); k.koy(A.poz[this.p]); e('Spine1', -.006 * n, 0, 0); e('Spine2', -.008 * n, .02 * Math.sin(S * .31), 0);
     const x = -(o.egil || 0), y = o.don || 0, z = -(o.yat || 0); e('Spine2', 0, y * .12, 0); { const q = new T.Quaternion().setFromEuler(new T.Euler(x * .4, y * .36, z * .4, 'YXZ')), r = q.clone().invert(); k.don('Neck', q); k.don('L Clavicle', r); k.don('R Clavicle', r); } e('Head', x * .6, y * .52, z * .6);
-    if (this.p === 'B') { this.dugme.position.z = -.0030 * (o.bas || 0); k.basparmak('R', dugmeYeri(k, this.kum, o.bas || 0)); eldeYaz(k, this.kum); }
+    if (this.p === 'B') { this.dugme.position.y = -basis(o.bas || 0)[1]; dugmeBas(k, this.kum, o.bas || 0); eldeYaz(k, this.kum); }
     A.yuz({ ag: o.agiz || 0, kirp: (o.kirp || 0) * 1.1, cat: o.cat || 0, yuv: o.buz || 0, bas: o.agiz ? 0 : .12, gen: (o.agiz || 0) * .25, bak: o.bak || [.030 * (h1(Math.floor(S * 1.3)) - .5) * 2, .016 * (h1(Math.floor(S * 1.3) + 7) - .5) * 2], pup: o.pup }); A.yaz();
   }
   goster(v) { this.kg.visible = v; }

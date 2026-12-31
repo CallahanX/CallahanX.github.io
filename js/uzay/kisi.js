@@ -280,7 +280,13 @@ el(t, il, av, bk = .62) {
   /* parmak bükme: k 0..1 her boğum; bas: başparmak */
   parmak(t, f, a, b, c, yan = 0) { const n = this.avuc(t), i0 = this.i(t + ' Finger' + f), i1 = this.i(t + ' Finger' + f + '1'), i2 = this.i(t + ' Finger' + f + '2'); const d = this.P[i1].clone().sub(this.P[i0]).normalize(), ax = V3().crossVectors(d, n).normalize(); if (yan) this.don(i0, new T.Quaternion().setFromAxisAngle(n, yan)); this.don(i0, new T.Quaternion().setFromAxisAngle(ax, a)); this.don(i1, new T.Quaternion().setFromAxisAngle(ax, b)); this.don(i2, new T.Quaternion().setFromAxisAngle(ax, c)); return this; }
   /* başparmak ucunu h noktasına götür (CCD), ucu hafif bükük kalsın */
-  basparmak(t, h, uc = .024) { const a = ['0', '01', '02'].map((q) => this.i(t + ' Finger' + q)), tip = () => { const d = this.P[a[2]].clone().sub(this.P[a[1]]).normalize(); const e = V3(0, 1, 0).applyQuaternion(this.Q[a[2]]); return this.P[a[2]].clone().addScaledVector(e.dot(d) > .3 ? e : d, uc); }; for (let n = 0; n < 14; n++) for (const [i, k] of [[2, .35], [1, .7], [0, .8]]) { const p = this.P[a[i]], u = tip().sub(p).normalize(), v = h.clone().sub(p).normalize(); this.don(a[i], new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(u, v), k)); } return this; }
+  basparmak(t, h, uc = .026, sin = [.85, .75, .80]) {
+    const a = ['0', '01', '02'].map((q) => this.i(t + ' Finger' + q)), X = (i) => V3(1, 0, 0).applyQuaternion(this.Q[i]), tip = () => this.P[a[2]].clone().addScaledVector(X(a[2]), uc); // kemik ekseni x: uç, son boğumla birlikte döner
+    for (let n = 0; n < 24; n++) for (const [i, k] of [[2, .22], [1, .5], [0, .8]]) {
+      const b = a[i], p = this.P[b], u = tip().sub(p).normalize(), v = h.clone().sub(p).normalize(); this.don(b, new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(u, v), k));
+      const o = this.L[b].angleTo(this.lq[b]); if (o > sin[i]) { this.L[b].slerp(this.lq[b], 1 - sin[i] / o); this.hesap(this.alt[b]); } // eklem sınırı: parmak geriye katlanmaz
+    } return this;
+  }
   /* bir elin sınır yüzeyi: tarak kemikleri ve parmaklar kapsül olarak. M: bu modelden hedef modele dönüşüm; r: [avuç, parmak] yarıçapı */
   elYuzey(t, r, M, o = {}) {
     const g = (a) => { const v = this.P[this.i(t + ' ' + a)].clone(); return M ? v.applyMatrix4(M) : v; }, K = [], H = g('Hand'); for (let f = 1; f < 5; f++) { const a = g('Finger' + f); K.push([H, a, r[0]]); if (o.parmak !== false) { const b = g('Finger' + f + '1'), c = g('Finger' + f + '2'); K.push([a, b, r[1]], [b, c, r[1]], [c, c.clone().addScaledVector(c.clone().sub(b).normalize(), r[1] * 2.4), r[1]]); } } if (o.bas) { const a = g('Finger0'), b = g('Finger01'), c = g('Finger02'); K.push([a, b, r[1] * 1.2], [b, c, r[1] * 1.1], [c, c.clone().addScaledVector(c.clone().sub(b).normalize(), r[1] * 2.4), r[1]]); }

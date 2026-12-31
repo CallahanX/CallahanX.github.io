@@ -3,7 +3,7 @@ import { T, malzeme, isik, ORTAK, tuvalDoku } from './motor.js?v=20261231a';
 import { olcek } from './kopru.js?v=20261231a';
 import { h1 } from './parca.js?v=20261231a';
 import { boyaIsik, esya } from './kisi.js?v=20261231a';
-import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, avucta, astroDurus, astroEl, balikciDurus, pilotDurus, eldeTut, eldeYaz } from './kisiler.js?v=20261231a';
+import { kisiKur, kizDurus, anneDurus, elEle, solKol, adamDurus, astroDurus, astroEl, balikciDurus, pilotDurus, eldeKoy, eldeYaz } from './kisiler.js?v=20261231a';
 import { binaMalzeme, zeminMalzeme, mahalle, Trafik, KATSEC_YER } from './sehir.js?v=20261231a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -105,7 +105,7 @@ export class Yer {
   sahilKisi() {
     const V = this.V.kisi, S = this.set.sahil, B = this.B; if (S.kz) return S; const K = S.kz = kisiKur(B, 'kiz', { pk: V.kizP, isk: V.kiz, dk: V.dk }), A = S.an = kisiKur(B, 'anne', { pk: V.anneP, isk: V.anne, dk: V.dk }), o = .86;
     K.g.rotation.y = A.g.rotation.y = Math.PI; K.g.scale.setScalar(o); A.g.position.set(...ANNE); S.g.add(K.g, A.g); const D = S.dn = esya(B, this.V.katY, this.V.elde.dondurma, { olc: 14, hat: .7, nk: .5 }); D.traverse((q) => { q.frustumCulled = false; }); K.g.add(D);
-    const h = V3(.262, .955, .03), z = (d) => solKol(kizDurus(K.k, h, d), S.kp).sakla(); kizDurus(K.k, h, V3(-.100, 1.005, .245)); anneDurus(A.k, V3(-.235, .935, .02)); elEle(K, A, V3(ANNE[0] + .205, .822, ANNE[2] - .02)); S.kp = K.k.sakla(); S.ap = A.k.sakla(); eldeTut(K.k, D, 'R', { y: .045, n: .020, u: -.006 }); S.kp2 = z(V3(-.128, 1.085, .305)); S.kp3 = z(V3(-.062, 1.150, .232)); S.kpC = kizDurus(K.k, V3(.262, .955, .10), V3(-.128, 1.085, .305)).sakla(); this.kizYaz({}); return S;
+    const h = V3(.262, .955, .03), z = (d) => solKol(kizDurus(K.k, h, d), S.kp).sakla(); const d0 = V3(-.050, 1.062, .262), d2 = V3(-.086, 1.135, .327); kizDurus(K.k, h, d0); anneDurus(A.k, V3(-.235, .935, .02)); elEle(K, A, V3(ANNE[0] + .205, .822, ANNE[2] - .02)); S.kp = K.k.sakla(); S.ap = A.k.sakla(); eldeKoy(K.k, D, 'R', new T.Matrix4().makeTranslation(d0.x, d0.y, d0.z)); S.kp2 = z(d2); S.kp3 = z(V3(-.020, 1.200, .254)); S.kpC = kizDurus(K.k, V3(.262, .955, .10), d2).sakla(); this.kizYaz({}); return S;
   }
   /* yeni iç setler: istasyon penceresi, kokpit, sandal; içlerindeki kişiler */
   icSet(ad) {
@@ -126,8 +126,8 @@ export class Yer {
   }
   /* balkondaki adamın gövdesi ve çayı */
   balkonKisi() {
-    const V = this.V.kisi, S = this.set.balkon, B = this.B; if (S.ad) return S; const A = S.ad = kisiKur(B, 'adam', { pk: V.adamP, isk: V.adam, dk: V.dk }); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .30); S.g.add(A.g); adamDurus(A.k, V3(.27, 1.085, .275), V3(-.150, 1.285, .285)); S.adp = A.k.sakla();
-    const C = S.cay = esya(B, this.V.katY, this.V.elde.bardak, { olc: 8, hat: .7, nk: .4 }); C.traverse((q) => { q.frustumCulled = false; }); A.g.add(C); return S;
+    const V = this.V.kisi, S = this.set.balkon, B = this.B; if (S.ad) return S; const A = S.ad = kisiKur(B, 'adam', { pk: V.adamP, isk: V.adam, dk: V.dk }); A.g.rotation.y = Math.PI; A.g.position.set(0, 0, .30); S.g.add(A.g); const c = V3(-.068, 1.330, .380); adamDurus(A.k, V3(.27, 1.085, .275), c); S.adp = A.k.sakla();
+    const C = S.cay = esya(B, this.V.katY, this.V.elde.bardak, { olc: 8, hat: .7, nk: .4 }); C.traverse((q) => { q.frustumCulled = false; }); A.g.add(C); eldeKoy(A.k, C, 'R', new T.Matrix4().makeRotationY(.7).setPosition(c)); return S;
   }
   /* kızın başı ve yüzü; egil > 0 yukarı bakar */
   kizYaz(o) {

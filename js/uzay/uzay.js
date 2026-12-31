@@ -73,9 +73,11 @@ const x = kar(-.6, 6.9, u), y = 1 - x; c.fov = 40; c.position.set(-15 * y * y + 
   }
   /* ---- U5: savunma uyduları uyanıyor */
   uyanis(u, c) {
-    this.ortam('e', { dp: [.4, -1.02, -.62], s: [-.35, .45, .62], la: 24, lo: -44 }); const a = kar(-.8, 2.6, u); const p = V3(0, 0, 0), d = V3(mix(-1, .15, a), mix(-.35, .28, a), mix(-.1, 1, a)); this.koy('uydu', 2, p, d, mix(.9, .12, a)); this.gm = [p, 14]; const q = this.dm.quaternion.clone();
+    this.ortam('e', { dp: [.4, -1.02, -.62], s: [-.35, .45, .62], la: 24, lo: -44 }); const a = kar(-.8, 2.6, u); const p = V3(0, 0, 0), d = V3(mix(-1, -.4, a), mix(-.35, -.9, a), mix(-.1, .3, a)); this.koy('uydu', 2, p, d, mix(.9, .5, a)); this.gm = [p, 14]; const q = this.dm.quaternion.clone();
     for (let i = 0; i < 9; i++) { const o = V3((i % 3 - 1) * 170 + 40 * h1(i), 20 + 36 * (h1(i * 3) - .5), -190 - 160 * Math.floor(i / 3)); const g = kar(.8 + i * .12, 3.2 + i * .12, u); this.koy('uydular', i, o, V3(mix(-1, .1, g), mix(-.3, .25, g), mix(-.1, 1, g)), mix(.9, .1, g)); }
-    const s = kar(1.3, 3.0, u), n = V3(0, 0, -4.4).applyQuaternion(q); if (s > 0) { this.P.ek(0, n.x, n.y, n.z, 2.2 + 3 * s, .45, .75, 1, 3.5 * s * s, 1); this.isikEk([n.x, n.y, n.z], .45, .75, 1, 60 * s * s, 1.5); for (let i = 0; i < 26; i++) { const f = (u * 1.4 + h1(i)) % 1, r = 5 * (1 - f), A = h1(i * 3) * 6.28, B = h1(i * 7) * 3.1; this.P.ek(1, n.x + Math.cos(A) * Math.sin(B) * r, n.y + Math.cos(B) * r, n.z + Math.sin(A) * Math.sin(B) * r, .035, .6, .85, 1, 5 * s * f, 0, 0, 0, -Math.cos(A) * Math.sin(B), -Math.cos(B), -Math.sin(A) * Math.sin(B), 1.1); } }
+    // uyanış: gövdedeki küçük kırmızı durum ışığı yanıp söner, arkadaki uydular ateşe başlar
+    const s = kar(.9, 1.2, u) * (.35 + .65 * Math.pow(.5 + .5 * Math.cos(u * 9), 3)), n = V3(.95, 1.2, .2).applyQuaternion(q); if (s > 0) this.P.ek(0, n.x, n.y, n.z, .16, 1, .20, .10, 5 * s, 1);
+    for (let i = 0; i < 9; i++) { const y = (u - 1.5 - i * .17) / .42; if (y <= 0 || y >= 1) continue; const o = V3((i % 3 - 1) * 170 + 40 * h1(i), 20 + 36 * (h1(i * 3) - .5), -190 - 160 * Math.floor(i / 3)); this.lazer(o, o.clone().add(V3((h1(i * 5) - .5) * 260, 170, -260)), y, [.4, .75, 1], 9, .28); }
     c.fov = 34; const x = kar(-.5, 3.6, u); c.position.set(mix(-11, -6, x), mix(4.4, 2.6, x), mix(12, 14, x)); c.lookAt(mix(.6, 0, x), .4, mix(-3, 0, x)); return { har: .4 };
   }
   /* savaş dekoru: rastgele patlama + lazer ağı */
