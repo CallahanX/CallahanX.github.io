@@ -292,7 +292,7 @@
       var sky, star, way, noi, blank, quad, stars, motes, lost = false, gen = 0;
       var NS = small ? 4200 : 9000, NM = small ? 26 : 60;
       var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
-      var sahne = { perde: 1, isik: [] }, yer = null;   // dış denetim: metin perdesi, ek ışıklar; Dünya'nın son yeri
+      var sahne = { perde: 1, isik: [], ufuk: null, arka: null }, yer = null;   // dış denetim: metin perdesi, ek ışıklar, açılış ufku, gezegenin arkasına çizim (giris.js); Dünya'nın son yeri
       var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
 
       function texture(img, ch, o) {
@@ -420,6 +420,12 @@
           a.y = mix(H * top + R0, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
           a.l = norm([mix(0.34, p.l[0], e), mix(0.44, p.l[1], e), mix(-0.83, p.l[2], ease(w / 0.8))]);
           a.lat = mix(-13, p.lat, e); a.lon = mix(43, p.lon, e); a.roll = mix(-6, p.roll, e);
+          var f = sahne.ufuk;
+          if (f) {                                                // giriş tasarımı ufkun yerini kendisi verir
+            a.R = Math.exp(mix(Math.log(f.R), Math.log(p.r * m), e)); a.x = mix(f.x, W * (wide ? p.x : 0.70), e);
+            a.y = mix(f.top + f.R, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
+            a.l = norm([mix(f.l[0], p.l[0], e), mix(f.l[1], p.l[1], e), mix(f.l[2], p.l[2], ease(w / 0.8))]);
+          }
         }
         a.l = norm(a.l);
         return a;
@@ -508,6 +514,11 @@
         /* gezegenler: uzaktaki önce */
         var list = route.map(function (k, i) { return pose(k, i, u); });
         useQuad();
+        if (sahne.arka && list[0] && list[0].k === 'earth') {
+          try { sahne.arka({ gl: gl, gen: gen, build: build, ready: ready, sampler: sampler, W: W, H: H, cw: cv.width, ch: cv.height, dpr: dpr, kay: ssy, t: T, e: e, yer: list[0], noi: noi, mx: lx }); }
+          catch (err) { sahne.arka = null; if (window.console) console.warn('[CX:giris]', err); }
+          useQuad();
+        }
         yer = null;
         list.forEach(function (a, i) {
           var p = P[a.k], b = B[a.k];
@@ -619,6 +630,7 @@
         level: function () { return level; },
         life: function () { return life; },
         sahne: sahne,
+        yenile: function () { still(); },
         yer: function () { return yer; },
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + (B[k].big ? '+' : ''); }); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },

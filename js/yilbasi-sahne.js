@@ -454,7 +454,7 @@
 
   /* ---------- 05 · BİRİKMİŞ KAR ---------- */
   // [seçici, kalınlık px]
-  var KAT = [['.hero-status', 4], ['.hero-new', 4.5], ['.badge', 5], ['.hero-cta .btn', 5.5], ['.hero-cta .icon-link', 5], ['.upd-film', 11], ['.upd-list', 10], ['.brief-strip', 9], ['.exp-card', 10], ['.method-steps', 9],
+  var KAT = [['.hero-new', 4.5], ['.badge', 5], ['.hero-cta .btn', 5.5], ['.hero-cta .icon-link', 5], ['.upd-film', 11], ['.upd-list', 10], ['.brief-strip', 9], ['.exp-card', 10], ['.method-steps', 9],
     ['.article-card', 8], ['.showcase', 11], ['.proj-card', 9], ['.matrix-col', 9], ['.terminal', 11], ['.li-cta', 8], ['main .card:not(.exp-card):not(.proj-card)', 8]];
   function Kar() {
     var kat = CX.el('div', { id: 'yb-kar', 'aria-hidden': 'true' }), S = [], dpr = Math.min(window.devicePixelRatio || 1, 2), t0 = T, ro = null, tm = 0, sayac = 0;
@@ -480,9 +480,10 @@
       var cs = getComputedStyle(el), px = parseFloat(cs.fontSize), kal = clamp(px * 0.105, 3, 8.5), w = el.offsetWidth, h = el.offsetHeight, r0 = el.getBoundingClientRect(); if (!w || !h) return null;
       var ol = r0.width / w || 1, Q = 2, c = document.createElement('canvas'); c.width = Math.ceil(w * Q); c.height = Math.ceil(h * Q);
       var x = c.getContext('2d', { willReadFrequently: true }); x.scale(Q, Q); x.font = cs.fontWeight + ' ' + px + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
-      var m = x.measureText('Hğ'), as = m.fontBoundingBoxAscent, wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, rg = document.createRange(), satir = {};
+      var as = x.measureText('Hğ').fontBoundingBoxAscent, son = null, wk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nd, rg = document.createRange(), satir = {};
       if (!as) return null;
       while ((nd = wk.nextNode())) for (var i = 0; i < nd.data.length; i++) {
+        if (son !== nd) { son = nd; x.font = cs.fontWeight + ' ' + getComputedStyle(nd.parentNode).fontSize + ' ' + cs.fontFamily; as = x.measureText('Hğ').fontBoundingBoxAscent; }   // satırların boyu farklı olabilir
         if (/\s/.test(nd.data[i])) continue; rg.setStart(nd, i); rg.setEnd(nd, i + 1); var b = rg.getBoundingClientRect(); if (!b.width) continue;
         var lx = (b.left - r0.left) / ol, ly = (b.top - r0.top) / ol, cx = cs.textTransform === 'uppercase' ? nd.data[i].toLocaleUpperCase('tr') : nd.data[i]; x.fillText(cx, lx, ly + as); satir[Math.round(ly)] = [ly, b.height / ol];
       }
