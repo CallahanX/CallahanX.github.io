@@ -1,5 +1,5 @@
 /* Sayfadan uzaya: yerçekimi kaybolur, sayfanın görüntüsü toza ayrılır, toz kaçış noktasına çekilir. */
-import { T, VS_TAM } from './motor.js?v=20261231b';
+import { T, VS_TAM } from './motor.js?v=20270101a';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const rn = (n) => { const x = Math.sin(n * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };

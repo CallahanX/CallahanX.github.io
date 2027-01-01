@@ -1,6 +1,6 @@
 /* Filmdeki kişiler: yükleme, duruşlar, ifadeler */
-import { T } from './motor.js?v=20261231b';
-import { Kisi, kapsuller } from './kisi.js?v=20261231b';
+import { T } from './motor.js?v=20270101a';
+import { Kisi, kapsuller } from './kisi.js?v=20270101a';
 
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), DQ = (x, y, z) => new T.Quaternion().setFromEuler(new T.Euler(x, y, z, 'YXZ'));
 const TARIF = {
