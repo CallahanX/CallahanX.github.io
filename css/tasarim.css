@@ -10,6 +10,8 @@
      11 Alt sayfalar · 12 Alt bilgi · 13 Hareket
    ========================================================== */
 
+:root { --dim: #b7bdc9; }   /* gezegenlerin üstünde de okunsun: karşıtlık en az 4,5 */
+
 /* ---------- 01 · TEMEL ---------- */
 body { position: relative; font-size: 17px; line-height: 1.6; }
 /* Arkadan öne: uzay (nano dalga onun içinde çizilir), kar, içerik */
@@ -203,7 +205,13 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .yazi-kopya.cok { white-space: pre-wrap; overflow-wrap: break-word; }
 .nano-yaz .yazi-kopya { visibility: visible; }
 .nano-yaz :is(input, textarea) { color: transparent; -webkit-text-fill-color: transparent; caret-color: #fff; }
-.yazi-tuval { position: absolute; max-width: none; pointer-events: none; }
+.field label .cnt { transition: color .25s; }
+.field label .cnt.az { color: #fff; }
+.field label .cnt.dolu { color: #ff8a98; }
+.field label .cnt.tasti { animation: tasti .32s ease-out; }
+@keyframes tasti { 25% { transform: translate(3px, 1px); } 55% { transform: translate(-2px, 0); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .field label .cnt.tasti { animation: none; } }
+.yazi-tuval { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
 .yazi-ses { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0 0 10px auto; padding: 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 15px; cursor: pointer; transition: color .2s; }
 .yazi-ses:hover { color: #fff; }
 .yazi-ses svg { width: 20px; height: 20px; }

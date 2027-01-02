@@ -16,7 +16,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
-  var KEY = 'cx_yazi_ses', PAY = 46;             // tuvalin alandan taşma payı (px)
+  var KEY = 'cx_yazi_ses', PAY = 46, PAB = 104;  // tuvalin alandan taşma payı, altta taşan harfler düşsün diye daha geniş (px)
   var SUR = 430, DAG = 380, COK = 70;            // bir harfin kurulma ve dağılma süresi (ms); bir seferde canlanan en çok harf
 
   /* ---------- Ses ---------- */
@@ -46,11 +46,12 @@
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + s); o.connect(g); g.connect(yon(p)); o.start(t); o.stop(t + s + .02);
   }
   function r(a, b) { return a + Math.random() * (b - a); }
-  /** tur: harf, bosluk, satir, sil, cok. p: harfin alandaki yeri (-1 sol, 1 sağ) */
+  /** tur: harf, bosluk, satir, sil, cok, tas. p: harfin alandaki yeri (-1 sol, 1 sağ) */
   function cal(tur, p) {
     var simdi = performance.now(); if (!acik || simdi - sonSes < 16 || !hazirla()) return; sonSes = simdi;
     var t = ctx.currentTime + .004, i; p = (p || 0) * .45;
     if (tur === 'sil') { tane(t, r(1500, 1900), 1.4, .30, .022, p); cin(t, r(1500, 1700), 620, .020, .09, p); for (i = 0; i < 3; i++) tane(t + .018 + i * .022, 5200 - i * 1100, 5, .07, .012, p + r(-.2, .2)); return; }
+    if (tur === 'tas') { tane(t, 2300, 1.2, .24, .020, p); cin(t + .02, 1250, 240, .026, .26, p); for (i = 0; i < 7; i++) tane(t + .07 + i * r(.026, .040), 5400 - i * 560, 5, .085 - i * .008, .012, p + r(-.25, .25)); return; }   // dökülüş: incelerek aşağı iner
     if (tur === 'bosluk') { tane(t, r(900, 1100), 1.1, .34, .030, p); tane(t + .03, 3000, 4, .05, .014, p); return; }
     if (tur === 'satir') { tane(t, 700, 1, .40, .045, p); cin(t + .01, 980, 660, .024, .14, p); for (i = 0; i < 4; i++) tane(t + .03 + i * .024, r(3200, 5200), 5, .07, .012, r(-.4, .4)); return; }
     var k = tur === 'cok' ? 9 : 4, f = r(1950, 2650);
@@ -129,7 +130,7 @@
     function tuval(A) {
       if (!cv) { cv = CX.el('canvas', { class: 'yazi-tuval', 'aria-hidden': 'true' }); c = cv.getContext('2d'); }
       if (alan !== A) { if (alan) birak(alan); alan = A; A.el.parentNode.appendChild(cv); }
-      var w = A.el.clientWidth + PAY * 2, h = A.el.clientHeight + PAY * 2; dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = A.el.clientWidth + PAY * 2, h = A.el.clientHeight + PAY + PAB; dpr = Math.min(2, window.devicePixelRatio || 1);
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
       cv.style.left = A.el.offsetLeft - PAY + 'px'; cv.style.top = A.el.offsetTop - PAY + 'px'; cv.style.display = '';
     }
@@ -151,6 +152,34 @@
       var t = performance.now(), adim = L.length > 14 ? 3.2 : 2;
       L.slice(0, COK).forEach(function (k) { if (!gorunur(A, k)) return; var P = parcala(A, k, adim), i; for (i = 0; i < P.length; i += 2) { var a = r(-2.9, -.25), v = r(14, 62); parca.push({ dag: 1, x: k.x + P[i], y: k.y + P[i + 1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, d: r(0, 6), z: adim * .58, t: t + r(0, 60), f: Math.random() }); } });
     }
+    /** Kopyada i'inci harfin sol üst köşesi (sonda görünmez boşluk olduğundan hep bir harf bulunur) */
+    function ucu(A, i) {
+      var t = A.kopya.getBoundingClientRect(), g = document.createRange(), o = null;
+      (function gez(n) { for (n = n.firstChild; n && !o; n = n.nextSibling) { if (n.nodeType === 1) { gez(n); continue; } if (i < n.length) { g.setStart(n, i); g.setEnd(n, i + 1); var q = g.getBoundingClientRect(); o = { x: q.left - t.left, y: q.top - t.top, b: q.height }; } else i -= n.length; } })(A.kopya);
+      return o;
+    }
+    /** Yazılan harf sınırı aştı: olduğu yerde belirir, tutunamaz, parçalarına ayrılıp alandan aşağı dökülür */
+    function tas(A, metin) {
+      cal('tas', .6); var s = CX.$('.cnt', A.wrap); if (s) { s.classList.remove('tasti'); void s.offsetWidth; s.classList.add('tasti'); }
+      if (!canli()) return;
+      var e = A.el, im = null, t = performance.now(), n = 0; try { im = e.selectionStart; } catch (x) { /* e-posta */ }
+      if (!A.kopya || A.en !== e.clientWidth) kopyaKur(A);
+      if (!A.canli.length) { A.eski = e.value; kopyaYaz(A); } else esle(A);
+      tuval(A); var u = ucu(A, im == null ? e.value.length : im); if (!u) return;
+      oc.font = A.font; var x = Math.min(Math.max(0, u.x), e.clientWidth - A.boy * .9), y = Math.max(-4, Math.min(u.y, e.clientHeight - u.b));
+      for (var i = 0; i < metin.length && n < 26 && parca.length < 2600; i++) {
+        oc.font = A.font; var w = oc.measureText(metin[i]).width; if (!/\S/.test(metin[i])) { x += w; continue; }
+        var P = parcala(A, { h: metin[i], w: w, b: u.b }, metin.length > 8 ? 2.5 : 1.75), yon = r(14, 60), j;
+        for (j = 0; j < P.length; j += 2) parca.push({ tas: 1, x: x + P[j], y: y + P[j + 1], vx: yon + r(-26, 26), vy: r(-70, 8), g: 90 + P[j + 1] * -2 + r(40, 150), sek: Math.random() < .55, d: r(0, 6), z: r(1.05, 1.45), t: t + n * 34, f: Math.random() });
+        x += w; n++; if (x > e.clientWidth - 4) x = e.clientWidth - A.boy * r(.9, 2.4);
+      }
+      if (!raf && parca.length) raf = requestAnimationFrame(kare);
+    }
+    /** Sınıra yaklaşınca yeni harften birkaç parça sızar; yaklaştıkça artar */
+    function sizinti(A, h, oran) {
+      var P = parcala(A, h, 1.75), n = Math.round(2 + 11 * oran), t = performance.now() + h.sur * .8; if (!P.length) return;
+      for (var i = 0; i < n; i++) { var j = (Math.random() * P.length / 2 | 0) * 2; parca.push({ tas: 1, x: h.x + P[j], y: h.y + P[j + 1], vx: r(-22, 34), vy: r(-20, 10), g: r(0, 160), sek: Math.random() < .5, d: r(0, 6), z: r(1, 1.35), t: t, f: Math.random() }); }
+    }
     function alti(x, y, z, d, ez) { c.moveTo(x + Math.cos(d) * z, y + Math.sin(d) * z * ez); for (var i = 1; i < 6; i++) c.lineTo(x + Math.cos(d + i * 1.0472) * z, y + Math.sin(d + i * 1.0472) * z * ez); c.closePath(); }
     function kare(t) {
       raf = 0; var A = alan; if (!A) return;
@@ -159,7 +188,15 @@
       var kova = RENK.map(function () { return []; }), kal = [];
       parca.forEach(function (p) {
         var q = t - p.t, x, y, al, z = p.z, ez = 1, ren; if (q < 0) { kal.push(p); return; }
-        if (p.dag) {
+        if (p.tas) {
+          if (p.g > q) { x = p.x; y = p.y; al = Math.min(1, q / 60); ren = 3; }
+          else {
+            var s1 = (q - p.g) / 1000, yer1 = A.el.clientHeight + 2, G = 760; if (s1 > 1.05) return;
+            x = p.x + p.vx * s1; y = p.y + p.vy * s1 + .5 * G * s1 * s1;
+            if (p.sek && p.y < yer1) { var th = (-p.vy + Math.sqrt(p.vy * p.vy + 2 * G * (yer1 - p.y))) / G; if (s1 > th) { var s2 = s1 - th, v1 = (p.vy + G * th) * .34, y1 = v1 * s2 - .5 * G * s2 * s2; y = yer1 - y1; } }   // alttaki telden bir kez seker
+            al = 1 - Math.max(0, (s1 - .35) / .7); al *= al; ez = .3 + .7 * Math.abs(Math.cos(p.d + q * .013)); ren = p.f < .3 ? 4 : p.f < .6 ? 3 : 2;
+          }
+        } else if (p.dag) {
           var u = q / DAG; if (u >= 1) return; var s = q / 1000; x = p.x + p.vx * s * (1 - u * .4); y = p.y + p.vy * s + 210 * s * s; al = (1 - u) * (1 - u); ez = .35 + .65 * Math.abs(Math.cos(p.d + q * .016)); z *= 1.15 - u * .4; ren = u < .15 ? 3 : p.f < .2 ? 4 : 1 + (p.f * 2 | 0);
         } else {
           if (p.k.at || q > p.k.sur || p.k.y + p.k.b < 4 || p.k.y > A.el.clientHeight - 4) return;   // harf kayıp alanın dışına çıktıysa parçası da çizilmez
@@ -180,12 +217,18 @@
 
     /* ---------- Alanlar ---------- */
     CX.$$('.field input, .field textarea', form).forEach(function (el) {
-      var A = { el: el, wrap: el.parentNode, eski: el.value, canli: [], kopya: null };
+      var A = { el: el, wrap: el.parentNode, eski: el.value, canli: [], kopya: null }, EN = el.maxLength;
       el.addEventListener('focus', function () { if (canli() && !A.canli.length) { A.eski = el.value; kopyaKur(A); kopyaYaz(A); } });
       el.addEventListener('input', CX.safe('yazi', function (ev) {
-        var v = el.value, e = A.eski, im = null; try { im = el.selectionEnd; } catch (x) { /* e-posta alanında imleç okunamaz */ }
+        var v = el.value, e = A.eski, im = null, fazla = ''; try { im = el.selectionEnd; } catch (x) { /* e-posta alanında imleç okunamaz */ }
         if (v === e) return;
         var d = fark(e, v, im), bas = d[0], son = d[1];
+        if (EN > 0 && v.length > EN) {                            // telefon klavyesi sınırı kelime bitene dek aşabilir: fazlası hemen kesilir
+          var u = v.length - son, kes = Math.max(bas, u - (v.length - EN)); fazla = v.slice(kes, u); v = (v.slice(0, kes) + v.slice(u)).slice(0, EN); el.value = v; son = v.length - kes;
+          try { el.setSelectionRange(kes, kes); } catch (x) { /* e-posta */ }
+          setTimeout(function () { tas(A, fazla); el.dispatchEvent(new Event('input', { bubbles: true })); }, 0);
+          if (v === e) return;
+        }
         var yeni = v.slice(bas, v.length - son), giden = e.slice(bas, e.length - son), p = 0;
         if (canli()) {
           if (!A.kopya || A.en !== el.clientWidth) { kopyaKur(A); if (!A.canli.length) A.kopya.textContent = e; }
@@ -193,13 +236,21 @@
           tuval(A);
           A.canli = A.canli.filter(function (h) { if (h.i >= bas && h.i < bas + giden.length) { h.at = true; return false; } if (h.i >= bas + giden.length) h.i += yeni.length - giden.length; return true; });
           var ek = []; if (yeni.length <= COK) for (var i = 0; i < yeni.length; i++) if (/\S/.test(yeni[i]) && !/[\ud800-\udfff\u0300-\u036f\u200d\ufe0f]/.test(yeni[i] + (yeni[i + 1] || ''))) ek.push({ i: bas + i, h: yeni[i], o: 0, x: 0, y: 0, w: 0, b: 0, t: 1e15, sur: SUR });
-          A.canli = A.canli.concat(ek); kopyaYaz(A); dagit(A, L); ek.forEach(function (h, k) { if (gorunur(A, h)) kurul(A, h, k, ek.length); else { h.t = 0; } });
+          A.canli = A.canli.concat(ek); kopyaYaz(A); dagit(A, L); ek.forEach(function (h, k) { if (gorunur(A, h)) { kurul(A, h, k, ek.length); if (EN > 0 && ek.length < 4 && v.length > EN * .8) sizinti(A, h, (v.length / EN - .8) * 5); } else h.t = 0; });
           if (A.canli.length) A.wrap.classList.add('nano-yaz');
           if (ek.length) p = ek[ek.length - 1].x / Math.max(1, el.clientWidth) * 2 - 1; else if (L.length) p = L[0].x / Math.max(1, el.clientWidth) * 2 - 1;
           if (!raf && (parca.length || A.canli.length)) raf = requestAnimationFrame(kare);
         }
         A.eski = v;
         cal(!yeni ? 'sil' : yeni.length > 3 ? 'cok' : yeni === '\n' ? 'satir' : /^\s+$/.test(yeni) ? 'bosluk' : 'harf', Math.max(-1, Math.min(1, p)));
+      }));
+      // sınır doluyken yazılan ya da yapıştırılan fazlalık alana girmez, dökülür
+      el.addEventListener('beforeinput', CX.safe('yazi-sinir', function (o) {
+        if (!(EN > 0) || o.isComposing || !/^insert/.test(o.inputType || '')) return;
+        var m = o.data != null ? o.data : o.dataTransfer ? o.dataTransfer.getData('text/plain') : '', sec = 0; if (!m) return;
+        try { sec = el.selectionEnd - el.selectionStart; } catch (x) { /* yoksay */ } if (!sec && el.type === 'email') sec = String(window.getSelection() || '').length;
+        var bos = EN - (el.value.length - sec); if (m.length <= bos) return;
+        if (bos <= 0) { o.preventDefault(); tas(A, m); } else setTimeout(function () { tas(A, m.slice(bos)); }, 30);
       }));
       el.addEventListener('scroll', function () { if (A.kopya && A.canli.length) { esle(A); yer(A); } }, { passive: true });
       form.addEventListener('reset', function () { if (alan === A) birak(A); A.canli = []; setTimeout(function () { A.eski = el.value; }, 0); });
