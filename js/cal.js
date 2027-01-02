@@ -139,7 +139,7 @@
         var acts = CX.el('div', { class: 'cal-acts' });
         var ev = e.item && e.item.ev;
         if (e.kind === 'tour') ev = CX.calData.tour[e.idx].sel;
-        if (ev && e.kind !== 'tour') acts.appendChild(btn(CX.t('cal.evidence'), '', function () { evidence(ev); }));
+        if (ev && e.kind !== 'tour') acts.appendChild(btn(CX.t(ev === '#terminal' ? 'cal.terminal' : 'cal.evidence'), '', function () { evidence(ev); }));
         if (e.kind === 'unknown' || (e.item && e.item.act === 'contact')) acts.appendChild(btn(CX.t('cal.contact'), 'pri', goContact));
         if (e.kind === 'tour' && e === entries[entries.length - 1] && tour === e.idx) {
           if (e.idx > 0) acts.appendChild(btn(CX.t('cal.prev'), '', function () { stopAt(e.idx - 1); }));
@@ -337,18 +337,20 @@
         if (it.act === 'blink') S().blink();
         if (it.act === 'tour') { setTimeout(function () { stopAt(0); }, CX.reduced ? 0 : 600); return; }
         if (it.act === 'message') { setTimeout(leaveMessage, CX.reduced ? 0 : 700); }
+        if (it.act === 'terminal') { setTimeout(function () { if (isOpen()) evidence('#terminal'); }, 1100); } // cevap okunacak kadar beklenir
         autoSay(e);
       }, delay);
     }
 
     /* ---------- Kanıt, iletişim, mesaj ---------- */
     function highlight(el) {
-      var card = el.closest('.card, .showcase, .matrix, .brief, .terminal, .form-shell, .method, .hero-grid') || el;
+      var card = el.closest('.card, .showcase, .matrix, .brief, .form-shell, .method, .hero-grid') || el;
       card.classList.remove('cal-hl'); void card.offsetWidth; card.classList.add('cal-hl');
       setTimeout(function () { card.classList.remove('cal-hl'); }, 2000);
     }
     function evidence(ev) {
       if (ev.charAt(0) !== '#') { location.href = ev; return; }
+      if (ev === '#terminal') { if (CX.terminal) CX.terminal.open(); return; } // pencere açılınca CAL kapanır
       var el = CX.$(ev);
       if (!el) return;
       if (mq.matches) setMini(true);

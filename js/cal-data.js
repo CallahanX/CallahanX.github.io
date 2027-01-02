@@ -8,7 +8,7 @@
      a: { tr: 'Cevap (2-4 cümle)', en: 'Answer' },
      ev: '#kanit-elemani-id' veya 'egitim.html#bolum',   // isteğe bağlı
      next: ['id1', 'id2'],                                // önerilen sorular
-     act: 'contact' | 'tour' | 'message' | 'blink' }      // isteğe bağlı
+     act: 'contact' | 'tour' | 'message' | 'blink' | 'terminal' } // isteğe bağlı
    Anahtar kelimeler küçük harfle ve Türkçe karakter olmadan yazılır (ı→i, ş→s...).
    4+ harfli kelime ön ek olarak eşleşir ("staj" → "stajların"); 3 ve daha kısa
    kelime tam eşleşir, ön ek istenirse sonuna "*" konur ("dil*" → "dilleri").
@@ -196,7 +196,12 @@
         k: { tr: ['site nasil', 'bu site', 'portfoy', 'nasil yapildi', 'kaynak kod'], en: ['this site', 'built', 'portfolio', 'source code', 'made'] },
         a: { tr: 'HTML, CSS ve framework\'süz JavaScript ile yazıldı, GitHub Pages\'te statik olarak yayınlanıyor. Ben de aynı yöntemle çalışıyorum: dış servis yok, cevaplarım bu sayfada hazır duruyor.',
              en: 'It is built with HTML, CSS and framework-free JavaScript and served statically on GitHub Pages. I work the same way: no external service, my answers ship with the page.' },
-        ev: '#terminal', next: ['software', 'amiral'] },
+        ev: '#terminal', next: ['terminal', 'software', 'amiral'] },
+      { id: 'terminal', q: { tr: 'Terminali aç', en: 'Open the terminal' },
+        k: { tr: ['terminal', 'terminali ac', 'komut satiri', 'komut yaz', 'komutlar', 'konsol', 'cmd', 'bash'], en: ['terminal', 'open the terminal', 'command line', 'commands', 'console', 'shell', 'bash', 'cmd'] },
+        a: { tr: 'Terminali açıyorum. "help" yazınca bütün komutlar listelenir. Üst bardaki düğme ya da Ctrl+J de aynı pencereyi açar.',
+             en: 'Opening the terminal. Type "help" to list every command. The button in the top bar or Ctrl+J opens the same window.' },
+        ev: '#terminal', act: 'terminal', next: ['uzay', 'site'] },
       { id: 'tldr', q: { tr: '10 saniyede anlat', en: 'Explain in 10 seconds' },
         k: { tr: ['10 saniye', 'kisaca', 'ozet', 'hizli anlat'], en: ['10 seconds', 'tldr', 'summary', 'in short', 'quick'] },
         a: { tr: '• Bilgisayar Programcılığı öğrencisi, elektrik-elektronik altyapılı.\n• 2 savunma sanayii stajı: UDEA Elektronik, CS Savunma ve Havacılık.\n• Siber Vatan 2027 katılımcısı; Linux, ağ güvenliği ve web üzerine çalışıyor.',
