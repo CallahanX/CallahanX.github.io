@@ -13,7 +13,7 @@
   if (!CX || !CX.register) return;
 
   var BAS = [12, 15], BIT = [1, 6];          // [ay, gün], ikisi de dahil
-  var VER = '?v=20270101b', KEY = 'cx_yilbasi';
+  var VER = '?v=20270102a', KEY = 'cx_yilbasi';
 
   var zorla = '', kayma = 0, bugun = new Date();
   try { zorla = new URLSearchParams(location.search).get('yilbasi') || ''; } catch (e) { zorla = ''; }

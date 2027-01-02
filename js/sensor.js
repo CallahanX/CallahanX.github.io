@@ -92,7 +92,7 @@
        sağ alt köşeye küçük bir HUD lens olarak süzülür. Konum ve
        boyut da lerp ile yumuşatılır; lens hiçbir zaman tıklamayı
        engellemez (pointer-events: none). */
-    var anchor = CX.$('#sensor-anchor'), giris = CX.$('.giris-ic');
+    var anchor = CX.$('#sensor-anchor');
     var place = { x: 0, y: 0, s: 0, init: false };
     var docked = null;
     var LERP_PLACE = 0.14;
@@ -125,13 +125,8 @@
         return { x: vw - MOBILE_SIZE - 14, y: vh - MOBILE_SIZE - 14, s: MOBILE_SIZE, dock: true, where: 'mobile', hide: contactSeen || formFocused() };
       }
       // 3) Masaüstü: sol orta merkez (left 24px, dikeyde ortalı)
-      var y = headerH + (vh - headerH - DOCK_SIZE) / 2, hide = false;
-      // giriş bölümü ekran genişliğindedir: göz onun yazılarının altına iner, sığmıyorsa bekler
-      if (giris) {
-        var alt = giris.getBoundingClientRect().bottom + 16;
-        if (alt > y) { hide = alt > vh - DOCK_SIZE - 12; y = Math.min(alt, vh - DOCK_SIZE - 12); }
-      }
-      return { x: 24, y: y, s: DOCK_SIZE, dock: true, where: 'side', hide: hide };
+      var y = headerH + (vh - headerH - DOCK_SIZE) / 2;
+      return { x: 24, y: y, s: DOCK_SIZE, dock: true, where: 'side', hide: false };
     }
     function applyPlace(snap) {
       var t = placeTarget();
