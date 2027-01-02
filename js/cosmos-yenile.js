@@ -89,7 +89,7 @@
   }
 
   var TOZ_V = '#version 300 es\nprecision highp float; precision highp sampler2D;\n' + ORTAK + [
-    'layout(location=0) in vec4 a; uniform sampler2D K; uniform vec2 res; uniform vec4 bb; uniform vec3 hr; uniform vec4 scr; uniform float guc, yan, disk, rs; out vec3 c; out vec3 yn; out float op;',
+    'layout(location=0) in vec4 a; uniform sampler2D K; uniform vec2 res; uniform vec4 bb; uniform vec3 hr; uniform vec4 scr; uniform float guc, yan, disk, rs, bi; out vec3 c; out vec3 yn; out float op;',
     'float veil2(vec2 p){ float y = scr.w > 0. ? smoothstep(scr.w+.05, scr.w-.20, 1.-p.y*px/res.y) : 1.; return 1.-scr.z*y*smoothstep(scr.y+.14-.025*yan, scr.y-.08*(1.-yan), abs(p.x*px/res.x-scr.x)); }',
     'vec3 don(vec3 p, float u){ float s = sin(u), k = cos(u); return p*k + cross(W,p)*s + W*dot(W,p)*(1.-k); }',
     'vec4 b; vec2 z; float th, rd;',
@@ -122,8 +122,8 @@
     '  vec4 k = renk(n), k2 = renk(m); if (k.a < .06 && r > 1.) return; k.rgb /= max(k.a, .2); k2.rgb /= max(k2.a, .2);',
     '  vec3 P = konum(n, sn), O = konum(n, sn-.035); float ar = P.z < 0. ? smoothstep(rs-.03, rs+.02, length(P.xy)) : 1.; if (ar <= 0.) return;',
     '  float ps = disk > .5 ? 1.+.16*P.z : 1.; vec2 p = vec2(at.x+P.x*at.z, at.y-P.y*at.z), v = vec2(P.x-O.x, O.y-P.y)*at.z;',
-    '  float bo = (.74+1.5*b.z*b.z*b.z)*(at.z < 170. ? .85 : 1.1)*ps, uz = clamp(length(v)/(bo*2.4), 1., 3.2), ta = sn*(1.5+3.5*b.x)+b.w*6.28, yu = abs(cos(ta)), kal = sn-z.x, gel = z.y-sn, yol = clamp(kal/(z.y-z.x), 0., 1.);',
-    '  gl_Position = vec4(p.x*px/res.x*2.-1., 1.-p.y*px/res.y*2., 0., 1.); gl_PointSize = max(bo*2.*uz*px, 1.5); yn = vec3(length(v) > .4 ? normalize(v) : vec2(cos(b.y*6.28),sin(b.y*6.28)), max(uz, 1./(.38+.62*yu)));',
+    '  float bo = (.74+1.5*b.z*b.z*b.z)*(at.z < 170.*bi ? .85 : 1.1)*ps*bi, uz = clamp(length(v)/(bo*2.4), 1., 3.2), ta = sn*(1.5+3.5*b.x)+b.w*6.28, yu = abs(cos(ta)), kal = sn-z.x, gel = z.y-sn, yol = clamp(kal/(z.y-z.x), 0., 1.);',
+    '  gl_Position = vec4(p.x*px/res.x*2.-1., 1.-p.y*px/res.y*2., 0., 1.); gl_PointSize = max(bo*2.*uz*px, 1.5); yn = vec3(length(v) > .4*bi ? normalize(v) : vec2(cos(b.y*6.28),sin(b.y*6.28)), max(uz, 1./(.38+.62*yu)));',
     /* bulutta ışık: güneşe bakan yan aydınlık, öbür yan loş ama kaybolmaz */
     '  float l = max(dot(normalize(P+1e-4), L)*.75+.25, disk > .5 ? .10 : .34), vp = pow(veil2(p), .72)*guc, is = exp(-kal*3.2)+.9*exp(-gel*4.5);',
     '  float k3 = smoothstep(.1,.7,kal)*smoothstep(.1,.7,gel); vec3 to = mix(k.rgb, k2.rgb, smoothstep(.3,.8,yol)); to = f > .97 ? to*(.62+.50*yu) : to*.34+vec3(.170,.195,.230)*(.25+l)*(.5+.7*yu);',
@@ -169,8 +169,8 @@
       // merkezi ekranda olan gezegen döner buluta dağılır; yarısından azı görünende ve dev ufukta bulut olduğu yerde kalır
       var py = a.R * 0.2, disk = a.R < Math.min(v.W, v.H) * 0.95 && a.x > -py && a.x < v.W + py && a.y > -py && a.y < v.H + py, ux0 = Math.max(0, -a.x, a.x - v.W), uy0 = Math.max(0, -a.y, a.y - v.H), r0 = disk ? 0 : Math.max(0, Math.min(0.9, Math.hypot(ux0, uy0) / a.R - 0.02));
       if (disk) b = [-sinir, -sinir, sinir, sinir];
-      is = { k: a.k, t0: now, son: now, n: 0, top: 0, bb: b, disk: disk, r0: r0, C: [c0[0], c0[1], c1[0], c1[1]], sp: [m0, m1], en: Math.max(12, Math.min(v.small ? 18 : 25, a.R * 0.055)) / a.R,   // plaka eni yarıçapa bağlı: kaydırırken plakalar yüzeyde kaymaz
-        adet: Math.round(Math.max(5000, Math.min(COK * (a.k === 'saturn' ? 0.41 : 0.62), (disk ? 4 * a.R * a.R : alan(a, v)) / 6)) * (v.level > 1 ? 0.5 : 1) * yuk * (a.k === 'saturn' ? 2.4 : 1)) };
+      is = { k: a.k, t0: now, son: now, n: 0, top: 0, bb: b, disk: disk, r0: r0, C: [c0[0], c0[1], c1[0], c1[1]], sp: [m0, m1], en: Math.max(12 * v.birim, Math.min((v.small ? 18 : 25) * v.birim, a.R * 0.055)) / a.R,   // plaka eni yarıçapa bağlı: kaydırırken plakalar yüzeyde kaymaz
+        adet: Math.round(Math.max(5000, Math.min(COK * (a.k === 'saturn' ? 0.41 : 0.62), (disk ? 4 * a.R * a.R : alan(a, v)) / (6 * v.birim * v.birim))) * (v.level > 1 ? 0.5 : 1) * yuk * (a.k === 'saturn' ? 2.4 : 1)) };
       return true;
     }
 
@@ -218,12 +218,12 @@
         });
         if (sn < TB - 0.5) dolu = 1 - yumusak((sn - DT * 0.35) / (DT * 0.65 + DK + 0.4));
         o.useQuad(); gl.useProgram(y.p); ortak(y.u); gl.uniform4fv(y.u['kb[0]'] || y.u.kb, kb);
-        gl.uniform1f(y.u.cy, Math.min(0.20, 62 / a.R)); gl.uniform1f(y.u.cek, (is.disk || is.r0 ? 1 : 0.55) * yumusak((sn - TB + 1.6) / 1.6) * (1 - yumusak((sn - TB - RK * 0.55) / (TY - TB)))); gl.enable(gl.SCISSOR_TEST);
+        gl.uniform1f(y.u.cy, Math.min(0.20, 62 * v.birim / a.R)); gl.uniform1f(y.u.cek, (is.disk || is.r0 ? 1 : 0.55) * yumusak((sn - TB + 1.6) / 1.6) * (1 - yumusak((sn - TB - RK * 0.55) / (TY - TB)))); gl.enable(gl.SCISSOR_TEST);
         gl.scissor(Math.floor(b[0] * v.dpr), Math.floor(h - b[3] * v.dpr), Math.max(0, Math.ceil((b[2] - b[0]) * v.dpr)), Math.max(0, Math.ceil((b[3] - b[1]) * v.dpr)));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.SCISSOR_TEST);
         gl.useProgram(t.p); ortak(t.u); gl.uniform1f(t.u.disk, is.disk ? 1 : 0); gl.uniform1f(t.u.rs, dolu); gl.uniform4f(t.u.bb, is.bb[0], is.bb[1], is.bb[2], is.bb[3]);
         // yükselme ve yörünge payı piksel cinsinden sabit: dev ufukta da küçük gezegende de aynı ölçekte görünür
-        var R = a.R; gl.uniform3f(t.u.hr, Math.min(0.55, 170 / R), Math.min(1.7, 260 / R), Math.min(0.20, 34 / R));
+        var R = a.R; gl.uniform3f(t.u.hr, Math.min(0.55, 170 * v.birim / R), Math.min(1.7, 260 * v.birim / R), Math.min(0.20, 34 * v.birim / R)); gl.uniform1f(t.u.bi, v.birim);
         gl.bindBuffer(gl.ARRAY_BUFFER, tampon); gl.enableVertexAttribArray(0); gl.disableVertexAttribArray(1); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 16, 0);
         gl.drawArrays(gl.POINTS, 0, is.adet); o.useQuad();
         if (sn > SON) {
