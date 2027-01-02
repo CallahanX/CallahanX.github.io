@@ -430,6 +430,7 @@
       panel.hidden = false;
       void panel.offsetWidth;
       panel.classList.add('open');
+      var eye = CX.$('#sensor-wrap'), er = eye && eye.getBoundingClientRect();
       setMini(false);
       CX.$$('[aria-controls="cal-panel"]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
       S().dockTo(slot);
@@ -443,6 +444,8 @@
         }
       }
       syncVoiceUi(); viewport();
+      // Panel, CAL'ın gözünden çıkan nano parçalarla kurulur (js/nano.js)
+      if (CX.nano && er && er.width) { panel.classList.add('nano-kur'); if (!CX.nano.kur(panel, { from: [er.left + er.width / 2, er.top + er.height / 2], end: function () { panel.classList.remove('nano-kur'); } })) panel.classList.remove('nano-kur'); }
       setTimeout(function () { input.focus({ preventScroll: true }); }, CX.reduced ? 0 : 120);
     }
     function close(keepFocus) {
