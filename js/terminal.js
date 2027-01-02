@@ -141,7 +141,7 @@
             ['StartInstances: i-07be52d0a91f4c8e2 (zifir)', 'info'],
             [L({ tr: 'UYARI  bu örnek karantinada. Neden: kendi kendine çalışmaya başladı.', en: 'WARNING  this instance is quarantined. Reason: it started running by itself.' }), 'warn'],
             ['stopped -> pending -> running', 'err'],
-            [L({ tr: 'Kısa film: 2 dk 26 sn, sesli. Ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 2 min 26 s, with sound. Contains flashes and explosions. Press Esc to exit.' }), 'dim']
+            [L({ tr: 'Kısa film: 2 dk 26 sn, sesli. Ani parlama ve patlama içerir.', en: 'Short film: 2 min 26 s, with sound. Contains flashes and explosions.' }), 'dim']
           ];
         }
         if (isUzayClear('aws', args)) return [];
@@ -149,7 +149,7 @@
           return [
             ['GroundStation: ReserveContact  satellite=callahan-1  region=orbit-1', 'info'],
             [L({ tr: 'Bağlantı penceresi açık. Son Emir görevi hazırlanıyor.', en: 'Contact window is open. Preparing mission The Last Order.' }), ''],
-            [L({ tr: 'Kısa film: 3 dk 36 sn, sesli. Savaş sahnesi, ani parlama ve patlama içerir. Çıkmak için Esc.', en: 'Short film: 3 min 36 s, with sound. Contains war scenes, flashes and explosions. Press Esc to exit.' }), 'dim']
+            [L({ tr: 'Kısa film: 3 dk 36 sn, sesli. Savaş sahnesi, ani parlama ve patlama içerir.', en: 'Short film: 3 min 36 s, with sound. Contains war scenes, flashes and explosions.' }), 'dim']
           ];
         }
         if (args.join(' ') !== 's3 ls') {

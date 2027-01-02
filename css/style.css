@@ -541,8 +541,10 @@ html.film-on, html.film-on body { overflow: hidden; }
 .film-sub[data-who="ULTRON"] b { color: #cfe6ff; }
 .film-ctl { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; display: flex; gap: 8px; opacity: 0; transition: opacity .3s; }
 .film.ui .film-ctl, .film-ctl:focus-within:has(:focus-visible) { opacity: 1; }
-.film-btn { min-height: 44px; padding: 8px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; background: rgba(6,8,11,.78); color: #fff; font-family: var(--font-mono); font-size: 13px; cursor: pointer; }
-.film-btn:hover { border-color: var(--cyan); }
+.film-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px 8px 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; background: rgba(6,8,11,.78); color: #fff; font-family: var(--font-mono); font-size: 13px; cursor: pointer; }
+.film-btn:hover { border-color: #fff; }
+.film-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.film-btn:hover svg { transform: translateX(2px); }
 .film-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 @media (orientation: portrait) { .film-sub { bottom: max(9vh, 64px); }
   .film-sub b { display: block; margin: 0 0 4px; font-size: 13px; }

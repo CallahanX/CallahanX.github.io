@@ -398,14 +398,26 @@
       doneName = firstName;
       if (doneText) doneText.textContent = CX.t('form.doneName', { name: firstName });
       if (CX.reduced) { form.hidden = true; if (done) done.classList.add('show'); return; }
+      // Gönder düğmesinden kopan parçalar teşekkür yazısını kurar; olmazsa form eskisi gibi yukarı fırlar
+      var kutu = done && done.firstElementChild, b = sendBtn && sendBtn.getBoundingClientRect();
+      if (kutu && b && CX.nano && CX.nano.hazir()) {
+        done.classList.add('show', 'nano-kur');
+        if (CX.nano.kur(kutu, { from: [b.left + b.width / 2, b.top + b.height / 2], end: function () { done.classList.remove('nano-kur'); } })) {
+          form.classList.add('dagil');
+          setTimeout(gizle, 720);
+          return;
+        }
+        done.classList.remove('show', 'nano-kur');
+      }
       form.classList.add('launch');
       setTimeout(function () { if (done) done.classList.add('show'); }, 380);
-      setTimeout(function () { form.setAttribute('aria-hidden', 'true'); form.style.visibility = 'hidden'; if (again) again.focus({ preventScroll: true }); }, 720);
+      setTimeout(gizle, 720);
     }
+    function gizle() { form.setAttribute('aria-hidden', 'true'); form.style.visibility = 'hidden'; if (again) again.focus({ preventScroll: true }); }
     function resetForm() {
       stopGuide(false);
       form.reset();
-      form.classList.remove('launch');
+      form.classList.remove('launch', 'dagil');
       form.hidden = false;
       form.removeAttribute('aria-hidden');
       form.style.visibility = '';

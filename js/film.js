@@ -78,9 +78,9 @@
     if (CX.calVoice) CX.calVoice.stop();
     var c2 = CX.el('canvas', { class: 'film-2d', 'aria-hidden': 'true' }), cg = CX.el('canvas', { class: 'film-gl', 'aria-hidden': 'true' });
     var who = CX.el('b', {}), say = CX.el('span', {}), sub = CX.el('p', { class: 'film-sub' }, [who, say]);
-    var bSnd = CX.el('button', { type: 'button', class: 'film-btn', 'aria-pressed': 'true', text: L({ tr: 'Ses açık', en: 'Sound on' }) });
-    var bSkip = CX.el('button', { type: 'button', class: 'film-btn', text: L({ tr: 'Atla', en: 'Skip' }) + ' · Esc' });
-    var root = CX.el('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': L({ tr: 'CAL ve ZİFİR kısa filmi', en: 'CAL vs ZİFİR short film' }) }, [c2, cg, sub, CX.el('div', { class: 'film-ctl' }, [bSnd, bSkip])]);
+    var bSkip = CX.el('button', { type: 'button', class: 'film-btn', 'aria-keyshortcuts': 'Escape', text: L({ tr: 'Atla', en: 'Skip' }) });
+    bSkip.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h12M10.5 6.5l5.5 5.5-5.5 5.5M20 6v12"/></svg>');
+    var root = CX.el('div', { class: 'film', role: 'dialog', 'aria-modal': 'true', 'aria-label': L({ tr: 'CAL ve ZİFİR kısa filmi', en: 'CAL vs ZİFİR short film' }) }, [c2, cg, sub, CX.el('div', { class: 'film-ctl' }, [bSkip])]);
     document.body.appendChild(root); document.documentElement.classList.add('film-on');
     // Kalite: dokunmatik cihaz orta kademeden, bilgisayar en üstten başlar; çöküş sırasında ölçülüp ayarlanır
     var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, tier = o.tier || (touch ? 1 : 2), cap = o.cap || (tier > 1 ? 1200 : 1080), tests = [];
@@ -132,7 +132,7 @@
     }
     function key(e) {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(true); }
-      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === bSkip ? bSnd : bSkip).focus(); wake(); }
+      else if (e.key === 'Tab') { e.preventDefault(); bSkip.focus(); wake(); }
       else if ((e.ctrlKey || e.metaKey) && /^k$/i.test(e.key)) { e.preventDefault(); e.stopPropagation(); }
     }
     function wake() { root.classList.add('ui'); clearTimeout(idle); idle = setTimeout(function () { root.classList.remove('ui'); }, 2600); }
@@ -150,7 +150,6 @@
       if (o.onEnd) CX.safe('film-end', o.onEnd)(skipped);
     }
     bSkip.addEventListener('click', function () { finish(true); });
-    bSnd.addEventListener('click', function () { audio.muted = !audio.muted; bSnd.setAttribute('aria-pressed', audio.muted ? 'false' : 'true'); bSnd.textContent = audio.muted ? L({ tr: 'Ses kapalı', en: 'Sound off' }) : L({ tr: 'Ses açık', en: 'Sound on' }); });
     window.addEventListener('keydown', key, true); window.addEventListener('resize', size); document.addEventListener('visibilitychange', vis);
     root.addEventListener('pointermove', wake); root.addEventListener('pointerdown', wake); root.addEventListener('wheel', block, { passive: false }); root.addEventListener('touchmove', block, { passive: false });
     cur = { seek: function (t) { T = t; draw(t); }, stop: function () { finish(true); } };
