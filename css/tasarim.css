@@ -196,6 +196,18 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .c-links b { font-weight: 500; } .c-links small { grid-row: 2; font-size: 15.5px; color: var(--muted); overflow-wrap: anywhere; } .c-links .ok { grid-row: span 2; }
 .field label { font-size: 15px; }
 .field input, .field textarea { font-size: 18px; }
+/* Gönderilince form çekilir, teşekkür yazısı parçalardan kurulur (js/form.js) */
+.sling-form.dagil { opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); }
+/* Nano yazı (js/yazi.js): harf kurulurken alanın yazısı saydam, yerine aynı ölçüdeki kopya görünür */
+.yazi-kopya { position: absolute; overflow: hidden; visibility: hidden; white-space: pre; color: #fff; pointer-events: none; }
+.yazi-kopya.cok { white-space: pre-wrap; overflow-wrap: break-word; }
+.nano-yaz .yazi-kopya { visibility: visible; }
+.nano-yaz :is(input, textarea) { color: transparent; -webkit-text-fill-color: transparent; caret-color: #fff; }
+.yazi-tuval { position: absolute; max-width: none; pointer-events: none; }
+.yazi-ses { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 0 0 10px auto; padding: 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 15px; cursor: pointer; transition: color .2s; }
+.yazi-ses:hover { color: #fff; }
+.yazi-ses svg { width: 20px; height: 20px; }
+.yazi-ses[aria-pressed="true"] .carpi, .yazi-ses[aria-pressed="false"] .dalga { display: none; }
 .consent { padding: 18px 20px; border-left-width: 1px; background: none; }
 .consent-notice, .consent-box label { font-size: 15px; }
 .form-actions.locked .btn { border-color: var(--line-2); background: none; color: var(--muted); cursor: not-allowed; }
