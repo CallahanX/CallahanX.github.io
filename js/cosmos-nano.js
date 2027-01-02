@@ -16,7 +16,7 @@
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
-  var EN = 30, ENK = 24;                 // plaka eni (px): geniş ekran, telefon
+  var EN = 15, ENK = 12;                 // plaka eni (px): geniş ekran, telefon
   var MAX = 4, SURE = 2.3, HIZ = 620;    // aynı anda en çok dalga, süre (sn), halkanın hızı (px/sn)
   var dalga = [];
 
@@ -41,11 +41,11 @@
     '    y+=z*sin(f);eg-=z*cos(f)*v/max(r,1.);am+=z*(.30+.70*abs(sin(f*.5+.5)));ka+=D[i].w*smoothstep(0.,16.,s)*exp(-s/38.)*(.5+.5*exp(-r/700.));}',
     '  if(am<.004){discard;}am=min(am,1.);ka=min(ka,1.);',
     '  vec2 u=abs(h.xy),d3=vec2(.5,.8660254);float t=max(dot(u,d3),u.x)*2.,w=2./(e*px);',
-    '  float bo=.985-.13*am-.05*max(y,0.),pl=smoothstep(bo+w*.7,bo-w*.7,t),pah=smoothstep(bo-.20,bo-.03,t),ic=smoothstep(bo-.11,bo-.01,t);',
+    '  float bo=.985-(.11+.30*w)*am-.05*max(y,0.),pl=smoothstep(bo+w*.6,bo-w*.6,t),pah=smoothstep(bo-.24,bo-.03,t),ic=smoothstep(bo-.09-.6*w,bo-.01,t);',
     '  vec2 yon=u.x>dot(u,d3)?vec2(sign(h.x),0.):vec2(sign(h.x)*.5,sign(h.y)*.8660254);',
     '  vec3 N=normalize(vec3(eg*1.15+(vec2(rn,rn2)-.5)*.55*am+yon*pah*.75*am,1.));',
     /* plaka arkadaki görüntüyü kırar ve kendi parçasını hafifçe büyütür */
-    '  vec2 k=p+N.xy*e*1.15+(m-p)*.34*am*(1.+.6*y);vec3 c=texture(K,vec2(k.x*px/res.x,1.-k.y*px/res.y)).rgb;',
+    '  vec2 k=p+N.xy*(e*.9+5.)+(m-p)*.34*am*(1.+.6*y);vec3 c=texture(K,vec2(k.x*px/res.x,1.-k.y*px/res.y)).rgb;',
     '  float pe=1.-scr.z*.42*smoothstep(scr.y+.14,scr.y-.08,abs(gl_FragCoord.x/res.x-scr.x)),ay=dot(c,vec3(.3,.59,.11));',
     /* ışık sol üstten: dalganın bir yamacı aydınlanır, öteki kararır */
     '  const vec3 L=vec3(-.46,-.66,.594);float is=(dot(N,L)-L.z)*1.5,pr=pow(max(dot(reflect(vec3(0,0,-1),N),vec3(-.50,-.62,.605)),0.),14.);',
@@ -109,7 +109,7 @@
       kova.forEach(function (k, b) {
         if (!k.length) return; c2.beginPath();
         for (var q = 0; q < k.length; q += 4) for (var t = 0, e = s * (.93 - k[q + 3] * .2); t < 7; t++) { var w = (t + .5) * 1.0471976, X = k[q] + Math.cos(w) * e, Y = k[q + 1] + Math.sin(w) * e; if (t) c2.lineTo(X, Y); else c2.moveTo(X, Y); }
-        c2.fillStyle = 'rgba(150,185,210,' + (.015 + b * .03) + ')'; c2.strokeStyle = 'rgba(170,215,238,' + (.12 + b * .15) + ')'; c2.fill(); c2.stroke();
+        c2.fillStyle = 'rgba(150,185,210,' + (.015 + b * .03) + ')'; c2.strokeStyle = 'rgba(170,215,238,' + (.08 + b * .11) + ')'; c2.fill(); c2.stroke();
       });
     });
     if (n) raf = requestAnimationFrame(cizgi); else cv.style.display = 'none';

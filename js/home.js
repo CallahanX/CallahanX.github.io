@@ -89,6 +89,10 @@
         } else if (u.action === 'dalga') {
           go = CX.reduced || !CX.dalga ? document.createTextNode('') : CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function (e) { var r = go.getBoundingClientRect(); CX.dalga(e.detail ? e.clientX : r.left + r.width / 2, e.detail ? e.clientY : r.top + r.height / 2); });
+        } else if (u.action === 'yenile') {
+          go = CX.reduced || !CX.cosmosYenile ? document.createTextNode('') : CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
+          // uzay düz görselse ya da ekranda gezegen yoksa yerine nano dalga çıkar
+          go.addEventListener('click', function () { var r = go.getBoundingClientRect(); if (!(CX.cosmos && CX.cosmos.yenile()) && CX.dalga) CX.dalga(r.left + r.width / 2, r.top + r.height / 2); });
         } else if (u.action === 'zifir') {
           go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
