@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Dört servolu, Arduino ile çalışan pleksi robot kolun 3D modeli ve yedi başlıklı yıkım simülasyonu." data-i18n-attr="content:rk.desc">
+  <meta name="theme-color" content="#07080a">
+  <link rel="canonical" href="https://dogukanozkan.dev/robot-kol.html">
+  <!-- Paylaşım önizlemesi. Site adresi değişince: python3 araclar/adres.py https://yeni-adres -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="callahan.exe">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://dogukanozkan.dev/robot-kol.html">
+  <meta property="og:title" content="Robot Kol · Doğukan Özkan">
+  <meta property="og:description" content="Dört servolu, Arduino ile çalışan pleksi robot kolun 3D modeli ve yedi başlıklı yıkım simülasyonu.">
+  <meta property="og:image" content="https://dogukanozkan.dev/img/kapak.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Doğukan Özkan, callahan.exe: Samanyolu galaksisinin parlak merkezi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%2307080a'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='19'%20fill='none'%20stroke='%23e5233a'%20stroke-width='3'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='7'%20fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="rk.docTitle">Robot Kol · Doğukan Özkan // callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20270106a">
+  <link rel="stylesheet" href="css/tasarim.css?v=20270105a">
+  <link rel="stylesheet" href="css/robot-kol.css?v=20270107a">
+  <script src="js/warp.js?v=20270107a"></script>
+</head>
+<body data-gezegen="moon,mars,saturn">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>Callahan</a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" class="active" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" class="nav-mob" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="kbd-btn term-btn" href="index.html#terminal" aria-label="Terminali aç (Ctrl J)" title="Terminali aç (Ctrl J)" data-i18n-attr="aria-label:a11y.term,title:a11y.term"><span class="term-ik" aria-hidden="true"><i>&gt;</i>_</span><kbd>Ctrl</kbd><kbd>J</kbd></a>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero rk-hero" aria-labelledby="rk-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <a href="index.html#robot-kol" data-i18n="nav.proj">Projeler</a> / <span data-i18n="rk.ad">Robot Kol</span></nav>
+        <p class="tur" data-i18n="rk.tur">Lise yıllarından bir Arduino projesi</p>
+        <h1 id="rk-title" data-i18n="rk.ad">Robot Kol</h1>
+        <p data-i18n="rk.giris">Dört servoyla çalışan pleksi robot kol. 3D modelini döndür, servolarını oynat, parçalarına ayır. Sonra aynı kolu bir şehrin ortasına koy ve başlığını seç.</p>
+        <div class="eylem"><button type="button" class="btn" data-sim data-i18n="rk.basla">Simülasyonu Başlat</button><a class="baglanti" href="#model" data-i18n="rk.incele">3D modeli incele</a></div>
+      </div>
+    </section>
+
+    <section id="model" aria-labelledby="model-title">
+      <div class="sec-head rk-bas"><div class="wrap">
+        <h2 class="sec-title" id="model-title" data-i18n="rk.m.h">Kitin 3D modeli</h2>
+        <p class="sec-lead" data-i18n="rk.m.p">Ölçüler kitin fotoğrafından hesaplandı. Model de fotoğraftaki duruşla açılıyor.</p>
+      </div></div>
+      <div class="levha"><div class="wrap rk-model">
+        <div class="rk-sahne" id="rk-sahne">
+          <p class="rk-bekle" id="rk-bekle" data-i18n="rk.m.yuk">3D model hazırlanıyor</p>
+          <p class="rk-parca" id="rk-parca" aria-hidden="true"></p>
+          <div class="rk-yakin"><button type="button" id="rk-yakin" aria-label="Yakınlaş" data-i18n-attr="aria-label:rk.m.yak">+</button><button type="button" id="rk-uzak" aria-label="Uzaklaş" data-i18n-attr="aria-label:rk.m.uz">−</button></div>
+        </div>
+        <div class="rk-ayar">
+          <h3 data-i18n="rk.m.servo">Servolar</h3>
+          <div class="rk-kay"><label for="rk-taban" data-i18n="rk.s.taban">Taban</label><output for="rk-taban">90°</output><input type="range" id="rk-taban" data-servo="taban" min="0" max="180" value="90"></div>
+          <div class="rk-kay"><label for="rk-omuz" data-i18n="rk.s.omuz">Omuz</label><output for="rk-omuz">109°</output><input type="range" id="rk-omuz" data-servo="omuz" min="45" max="150" value="109"></div>
+          <div class="rk-kay"><label for="rk-dirsek" data-i18n="rk.s.dirsek">Dirsek</label><output for="rk-dirsek">77°</output><input type="range" id="rk-dirsek" data-servo="dirsek" min="25" max="130" value="77"></div>
+          <div class="rk-kay"><label for="rk-kiskac" data-i18n="rk.s.kiskac">Kıskaç</label><output for="rk-kiskac">11°</output><input type="range" id="rk-kiskac" data-servo="kiskac" min="0" max="90" value="11"></div>
+          <div class="rk-dg"><button type="button" class="btn btn-ghost btn-sm" id="rk-ayir" aria-pressed="false" data-i18n="rk.m.ayir">Parçalarına ayır</button><button type="button" class="btn btn-ghost btn-sm" id="rk-bagla" aria-pressed="false" data-i18n="rk.m.bagla">Arduino'ya bağla</button><button type="button" class="btn btn-ghost btn-sm" id="rk-sifir" data-i18n="rk.m.sifir">Başa al</button></div>
+          <h3 data-i18n="rk.k.h">Kutudan çıkanlar</h3>
+          <ul class="rk-liste" id="rk-liste">
+            <li><button type="button" data-parca="pleksi" aria-pressed="false"><b data-i18n="rk.k.pleksi">Pleksi parça</b><span>36</span></button></li>
+            <li><button type="button" data-parca="servo" aria-pressed="false"><b data-i18n="rk.k.servo">Tower Pro SG90 servo</b><span>4</span></button></li>
+            <li><button type="button" data-parca="vida" aria-pressed="false"><b data-i18n="rk.k.vida">M3 vida, 6 ile 20 mm arası beş boy</b><span>36</span></button></li>
+            <li><button type="button" data-parca="somun" aria-pressed="false"><b data-i18n="rk.k.somun">M3 somun</b><span>10</span></button></li>
+          </ul>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="simulasyon" aria-labelledby="sim-title">
+      <div class="sec-head rk-bas"><div class="wrap">
+        <h2 class="sec-title" id="sim-title" data-i18n="rk.sim.h">Yıkım simülasyonu</h2>
+        <p class="sec-lead" data-i18n="rk.sim.p">Nişan aldığın yere kol döner, gerisini taktığın başlık halleder. Binalar katman katman çöker, kırılan parçalar birbirine çarpar.</p>
+      </div></div>
+      <div class="levha"><div class="wrap">
+        <button type="button" class="rk-kapak" data-sim aria-label="Yıkım simülasyonunu başlat" data-i18n-attr="aria-label:rk.sim.aria"><img src="img/robot-kol.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="Robot kol akşam ışıklarında bir binayı roketle yıkarken" data-i18n-attr="alt:rk.sim.alt"></button>
+        <div class="eylem rk-sim-eylem"><button type="button" class="btn" data-sim data-i18n="rk.basla">Simülasyonu Başlat</button><p class="rk-not" data-i18n="rk.sim.not">Üç harita var: akşam vakti şehir, liman ve yerçekimi düşük ay üssü.</p></div>
+        <dl class="rk-baslik">
+          <div><dt data-i18n="rk.b1">Kıskaç</dt><dd data-i18n="rk.b1d">Parçayı tutar, ikinci basışta fırlatır.</dd></div>
+          <div><dt data-i18n="rk.b2">Balyoz</dt><dd data-i18n="rk.b2d">Yukarıdan iner, çevresini de sarsar.</dd></div>
+          <div><dt data-i18n="rk.b3">Gülle</dt><dd data-i18n="rk.b3d">Zincirin ucunda savrulur, kol döndükçe hızlanır.</dd></div>
+          <div><dt data-i18n="rk.b4">Testere</dt><dd data-i18n="rk.b4d">Duvarı sürüklediğin yerden ikiye böler.</dd></div>
+          <div><dt data-i18n="rk.b5">Lazer</dt><dd data-i18n="rk.b5d">Parçayı kızdırıp keser, varilleri patlatır.</dd></div>
+          <div><dt data-i18n="rk.b6">Roket</dt><dd data-i18n="rk.b6d">Dört tüpü var, sırayla yeniden dolar.</dd></div>
+          <div><dt data-i18n="rk.b7">Mıknatıs</dt><dd data-i18n="rk.b7d">Arabaları ve konteynerleri havada toplar.</dd></div>
+          <div><dt data-i18n="rk.b8">Kontroller</dt><dd data-i18n="rk.b8d">Fareyle nişan al ve tıkla. 1 ile 7 arası başlık değiştirir, boşluk vurur, Esc çıkar. Telefonda dokunman yeter.</dd></div>
+        </dl>
+      </div></div>
+    </section>
+
+    <section id="nasil" aria-labelledby="nasil-title">
+      <div class="sec-head rk-bas"><div class="wrap"><h2 class="sec-title" id="nasil-title" data-i18n="rk.n.h">Nasıl çalışıyor?</h2></div></div>
+      <div class="levha"><div class="wrap">
+        <div class="bloklar">
+          <article><h3 data-i18n="rk.n1">Servo açısını darbeden okur</h3><p data-i18n="rk.n1d">Arduino her servoya saniyede 50 kez kısa bir darbe gönderir. Darbenin uzunluğu açıyı belirler: write(90) komutu servoyu ortaya getirir.</p></article>
+          <article><h3 data-i18n="rk.n2">Kıskaç hep yere paralel</h3><p data-i18n="rk.n2d">Arkadaki ve üstteki ince çubuklar iki paralelkenar oluşturur. Omuz ve dirsek ne yaparsa yapsın bilek yatay kalır, bunun için ayrı bir motor gerekmez.</p></article>
+          <article><h3 data-i18n="rk.n3">Hedeften açıya: ters kinematik</h3><p data-i18n="rk.n3d">Simülasyonda sen bir nokta seçersin. Kolun iki parçasıyla hedefin uzaklığı bir üçgen kurar, üçgen çözülünce omuz ve dirsek açısı çıkar.</p></article>
+          <article><h3 data-i18n="rk.n4">Çöküş hesaplanıyor</h3><p data-i18n="rk.n4d">Yıkım hazır bir animasyon değil. Her duvar ve döşeme ayrı bir cisimdir; çarpışmaları tarayıcıda, bu sayfa için yazılan fizik motoru çözer.</p></article>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="kod" aria-labelledby="kod-title">
+      <div class="sec-head rk-bas"><div class="wrap">
+        <h2 class="sec-title" id="kod-title" data-i18n="rk.c.h">Arduino tarafı</h2>
+        <p class="sec-lead" data-i18n="rk.c.p">Yukarıdaki dört kaydırıcı, kodda dört satıra denk gelir. Modelde bir servoyu oynat, açısı burada da değişsin.</p>
+      </div></div>
+      <div class="levha"><div class="wrap rk-kod-duzen">
+        <div class="rk-kod"><pre tabindex="0" aria-label="Örnek Arduino kodu" data-i18n-attr="aria-label:rk.c.aria"><code id="rk-kod"></code></pre><button type="button" class="btn btn-ghost btn-sm" id="rk-kopya" data-i18n="rk.c.kop">Kodu kopyala</button></div>
+        <div class="rk-yan">
+          <p data-i18n="rk.c.n1">Bu, sayfa için yazılmış kısa bir örnek. Pin numaraları modeldeki bağlantıyla aynı.</p>
+          <p data-i18n="rk.c.n2">Dört servo birlikte çalışırken USB'den gelen akım yetmeyebilir. Servolara ayrı bir 5 V kaynak ver, kaynağın GND ucunu Arduino'nunkiyle birleştir.</p>
+          <p data-i18n="rk.c.n3">Model, Robotistan'ın REX Discovery Serisi Pleksi Robot Kol kitine göre çizildi. Kitin tasarımı açık kaynaklı MeArm projesinden geliyor, Arduino kutunun içinde yok.</p>
+          <div class="eylem"><a class="baglanti" href="https://www.robotistan.com/pleksi-robot-kol-arduino-uyumlu" target="_blank" rel="noopener noreferrer" data-i18n="rk.c.kit">Kitin sayfası</a><a class="baglanti" href="makale.html" data-i18n="rk.c.mak">Kablodan koda geçiş hikâyem</a></div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <nav class="legal-links" aria-label="Hukuki metinler" data-i18n-attr="aria-label:legal.nav"><a href="yasal.html#kvkk" data-i18n="legal.fKvkk">KVKK Aydınlatma</a> · <a href="yasal.html#gizlilik" data-i18n="legal.fPriv">Gizlilik Politikası</a> · <a href="yasal.html#cerez" data-i18n="legal.fCookie">Çerez Politikası</a></nav>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <!-- Yıkım simülasyonu tam ekran burada açılır -->
+  <div class="yk" id="yk" tabindex="-1" role="dialog" aria-modal="true" aria-label="Yıkım simülasyonu" data-i18n-attr="aria-label:rk.sim.h" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js?v=20270107b" defer></script>
+  <script src="js/yilbasi.js?v=20270106a" defer></script>
+  <script src="js/cosmos.js?v=20270106a" defer></script>
+  <script src="js/cosmos-life.js?v=20270104a" defer></script>
+  <script src="js/cosmos-nano.js?v=20270105f" defer></script>
+  <script src="js/cosmos-yenile.js?v=20270105f" defer></script>
+  <script src="js/i18n.js?v=20270107b" defer></script>
+  <script src="js/data.js?v=20270107b" defer></script>
+  <script src="js/nano-eye.js?v=20270103a" defer></script>
+  <script src="js/robot-kol.js?v=20270107a" defer></script>
+</body>
+</html>

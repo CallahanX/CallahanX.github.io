@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Arduino akıllı ev projesinin 3D simülasyonu: gerçek Arduino kodu tarayıcıda çalışır; ışıklar, garaj kapısı, gaz alarmı ve bahçe sulaması denenebilir." data-i18n-attr="content:ev.desc">
+  <meta name="theme-color" content="#07080a">
+  <link rel="canonical" href="https://dogukanozkan.dev/akilli-ev.html">
+  <!-- Paylaşım önizlemesi. Site adresi değişince: python3 araclar/adres.py https://yeni-adres -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="callahan.exe">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:url" content="https://dogukanozkan.dev/akilli-ev.html">
+  <meta property="og:title" content="Akıllı Ev · 3D Simülasyon · Doğukan Özkan">
+  <meta property="og:description" content="Gerçek Arduino kodunu tarayıcıda çalıştıran 3D akıllı ev simülasyonu.">
+  <meta property="og:image" content="https://dogukanozkan.dev/img/kapak.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Doğukan Özkan, callahan.exe: Samanyolu galaksisinin parlak merkezi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='10'%20fill='%2307080a'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='19'%20fill='none'%20stroke='%23e5233a'%20stroke-width='3'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='7'%20fill='%2322d3ee'/%3E%3C/svg%3E">
+  <title data-i18n="ev.docTitle">Akıllı Ev · 3D Simülasyon · callahan.exe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20270106a">
+  <link rel="stylesheet" href="css/tasarim.css?v=20270105a">
+  <link rel="stylesheet" href="css/akilli-ev.css?v=20270107a">
+  <script src="js/warp.js?v=20270107a"></script>
+</head>
+<body data-cosmos="calm" data-gezegen="mars">
+  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+  <!-- ================= ÜST BAR ================= -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>Callahan</a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
+        <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
+        <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="index.html#projeler" data-i18n="nav.proj">Projeler</a>
+        <a href="index.html#terminal" class="nav-mob" data-i18n="nav.term">Terminal</a>
+        <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="kbd-btn term-btn" href="index.html#terminal" aria-label="Terminali aç (Ctrl J)" title="Terminali aç (Ctrl J)" data-i18n-attr="aria-label:a11y.term,title:a11y.term"><span class="term-ik" aria-hidden="true"><i>&gt;</i>_</span><kbd>Ctrl</kbd><kbd>J</kbd></a>
+        <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="ev-sayfa" id="ev-sayfa">
+      <div class="sb-bar ev-bar">
+        <a class="btn btn-ghost btn-sm" href="index.html#akilli-ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="sb.back">Portföye Dön</span></a>
+        <h1 class="sb-title"><span data-i18n="ev.ad">Akıllı Ev</span> <small data-i18n="ev.alt">3D Simülasyon</small></h1>
+        <div class="sb-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="ev-kodac" aria-expanded="false" aria-controls="ev-kod" data-i18n="ev.kodac">Arduino kodu</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ev-ses" aria-pressed="true" data-i18n="ev.ses1">Ses açık</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="ev-tam" data-i18n="sb.full">Tam Ekran</button>
+        </div>
+      </div>
+
+      <div class="ev-govde" id="ev-govde">
+        <section class="ev-sahne" id="ev-sahne" aria-label="3D akıllı ev maketi" data-i18n-attr="aria-label:ev.sahne">
+          <canvas id="ev-tuval" tabindex="0" aria-label="Maketi çevirmek için sürükle" data-i18n-attr="aria-label:ev.tuval"></canvas>
+          <nav class="ev-kam" id="ev-kam" aria-label="Bakış açısı" data-i18n-attr="aria-label:ev.kam" hidden>
+            <button type="button" data-kam="genel" aria-pressed="true" data-i18n="ev.k1">Genel</button>
+            <button type="button" data-kam="garaj" aria-pressed="false" data-i18n="ev.k2">Garaj</button>
+            <button type="button" data-kam="salon" aria-pressed="false" data-i18n="ev.k3">Salon</button>
+            <button type="button" data-kam="mutfak" aria-pressed="false" data-i18n="ev.k4">Mutfak</button>
+            <button type="button" data-kam="bahce" aria-pressed="false" data-i18n="ev.k5">Bahçe</button>
+            <button type="button" data-kam="kart" aria-pressed="false" data-i18n="ev.k6">Arduino</button>
+            <button type="button" data-kam="ekran" aria-pressed="false" data-i18n="ev.k7">Ekran</button>
+          </nav>
+          <div class="ev-yakin" id="ev-yakin" hidden>
+            <button type="button" data-yakin="-1" aria-label="Yakınlaştır" data-i18n-attr="aria-label:ev.yakin">+</button>
+            <button type="button" data-yakin="1" aria-label="Uzaklaştır" data-i18n-attr="aria-label:ev.uzak">−</button>
+          </div>
+          <div class="ev-basla" id="ev-basla">
+            <p data-i18n="ev.giris">Masadakiler kitin parçaları. Başlatınca hepsi evdeki yerine oturur, kablolar çekilir ve Arduino çalışmaya başlar.</p>
+            <button type="button" class="btn" id="ev-baslat" data-i18n="ev.baslat">Simülasyonu başlat</button>
+          </div>
+          <div class="ev-dene" id="ev-dene" role="group" aria-label="Evi dene" data-i18n-attr="aria-label:ev.dene" hidden>
+            <button type="button" id="ev-araba" data-i18n="ev.gel">Arabayı eve getir</button>
+            <button type="button" id="ev-sur" aria-pressed="false" data-i18n="ev.sur">Kendin sür</button>
+            <button type="button" id="ev-gaz" aria-pressed="false" data-i18n="ev.gaz">Gaz kaçır</button>
+            <button type="button" id="ev-gece" aria-pressed="false" data-i18n="ev.gece">Gece yap</button>
+            <button type="button" id="ev-kuru" data-i18n="ev.kuru">Toprağı kurut</button>
+            <button type="button" id="ev-sok" data-i18n="ev.sok">Parçalarına ayır</button>
+          </div>
+          <div class="ev-pad" id="ev-pad" hidden>
+            <button type="button" data-tus="sol" aria-label="Sola" data-i18n-attr="aria-label:ev.sol">←</button>
+            <button type="button" data-tus="sag" aria-label="Sağa" data-i18n-attr="aria-label:ev.sag">→</button>
+            <button type="button" data-tus="geri" aria-label="Geri" data-i18n-attr="aria-label:ev.geri">↓</button>
+            <button type="button" data-tus="ileri" aria-label="İleri" data-i18n-attr="aria-label:ev.ileri">↑</button>
+          </div>
+          <div class="ev-etiket" id="ev-etiket" hidden><b></b><span></span></div>
+          <p class="ev-haber" id="ev-haber" role="status" aria-live="polite"></p>
+          <p class="ev-yok" id="ev-yok" hidden data-i18n="ev.yok">Bu tarayıcıda 3D çizim açılamadı. Tarayıcını güncelleyip ya da başka bir cihazda yeniden dene.</p>
+        </section>
+
+        <section class="ev-tel" id="ev-tel" aria-label="Telefon uygulaması" data-i18n-attr="aria-label:ev.tel" hidden>
+          <header><b data-i18n="ev.telad">Telefon</b><span id="ev-bt" data-durum="yok">HC-06</span></header>
+          <div class="ev-alarm" id="ev-alarm" hidden><b data-i18n="ev.al1">Gaz kaçağı var</b><button type="button" id="ev-sustur" data-i18n="ev.al2">Sireni sustur</button></div>
+          <dl class="ev-olcum"><div><dt data-i18n="ev.o1">Sıcaklık</dt><dd id="ev-o1">–</dd></div><div><dt data-i18n="ev.o2">Nem</dt><dd id="ev-o2">–</dd></div><div><dt data-i18n="ev.o3">Gaz</dt><dd id="ev-o3">–</dd></div><div><dt data-i18n="ev.o4">Toprak</dt><dd id="ev-o4">–</dd></div></dl>
+          <h2 data-i18n="ev.t1">Işıklar</h2>
+          <div class="ev-dg">
+            <button type="button" data-isik="salon" aria-pressed="false" data-i18n="ev.k3">Salon</button>
+            <button type="button" data-isik="mutfak" aria-pressed="false" data-i18n="ev.k4">Mutfak</button>
+            <button type="button" data-isik="bahce" aria-pressed="false" data-i18n="ev.k5">Bahçe</button>
+            <button type="button" id="ev-halka" aria-pressed="false" data-i18n="ev.halka">Renkli halka</button>
+          </div>
+          <label class="ev-oto"><input type="checkbox" id="ev-oto" checked><span data-i18n="ev.oto">Bahçe ışığı hava kararınca kendiliğinden yansın</span></label>
+          <h2 data-i18n="ev.t2">Garaj ve bahçe</h2>
+          <div class="ev-dg">
+            <button type="button" id="ev-kapi" aria-pressed="false" data-i18n="ev.kapi0">Kapıyı aç</button>
+            <button type="button" id="ev-sula" aria-pressed="false" data-i18n="ev.sula">Bahçeyi sula</button>
+          </div>
+          <h2 data-i18n="ev.t3">Işık şovu</h2>
+          <div class="ev-dg ev-sarki">
+            <button type="button" data-sarki="1" aria-pressed="false" data-i18n="ev.s1">Türk Marşı</button>
+            <button type="button" data-sarki="2" aria-pressed="false">Für Elise</button>
+            <button type="button" data-sarki="3" aria-pressed="false" data-i18n="ev.s3">Neşeye Övgü</button>
+          </div>
+          <h2 data-i18n="ev.t4">LCD oyunu</h2>
+          <div class="ev-dg">
+            <button type="button" id="ev-oyun" aria-pressed="false" data-i18n="ev.oyun0">Oyunu başlat</button>
+            <button type="button" id="ev-serit" disabled data-i18n="ev.serit">Şerit değiştir</button>
+          </div>
+          <p class="ev-ipucu" id="ev-ipucu" data-i18n="ev.ipucu">Engel gelince şerit değiştir. Boşluk tuşu da çalışır.</p>
+        </section>
+
+        <section class="ev-kod" id="ev-kod" aria-label="Arduino kodu ve seri monitör" data-i18n-attr="aria-label:ev.kodaria" hidden>
+          <div class="ev-sek" role="tablist">
+            <button type="button" role="tab" id="ev-s1" aria-selected="true" aria-controls="ev-p1" data-i18n="ev.kod1">Kod</button>
+            <button type="button" role="tab" id="ev-s2" aria-selected="false" aria-controls="ev-p2" tabindex="-1" data-i18n="ev.kod2">Seri monitör</button>
+            <button type="button" class="ev-kapat" id="ev-kodkapa" aria-label="Kapat" data-i18n-attr="aria-label:ev.kapat">×</button>
+          </div>
+          <div id="ev-p1" role="tabpanel" aria-labelledby="ev-s1">
+            <div class="ev-git" id="ev-git"></div>
+            <div class="ev-satirlar" id="ev-satirlar" tabindex="0"></div>
+            <p class="ev-ipucu" data-i18n="ev.kodnot">Parlayan satırlar şu anda Arduino'da çalışıyor.</p>
+          </div>
+          <div id="ev-p2" role="tabpanel" aria-labelledby="ev-s2" hidden>
+            <div class="ev-seri" id="ev-seri" tabindex="0" role="log" aria-live="off"></div>
+            <form class="ev-gonder" id="ev-gonder"><label class="sr-only" for="ev-komut" data-i18n="ev.kmt">Karta komut gönder</label><input id="ev-komut" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Komut: S, s, K, k, 1, G…" data-i18n-attr="placeholder:ev.kmtph"><button type="submit" class="btn btn-sm" data-i18n="ev.gndr">Gönder</button></form>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="levha"><div class="wrap ev-yazi">
+      <section aria-labelledby="ev-h1">
+        <h2 class="sec-title" id="ev-h1" data-i18n="ev.h1">Kitten akıllı eve</h2>
+        <div class="ev-iki">
+          <p data-i18n="ev.p1">Robotistan'ın Arduino akıllı ev kitiyle kurduğumuz evde ışıklar Bluetooth ile telefondan açılıp kapanıyordu. Gaz kaçağını algılayan bir sistem ve araba yaklaşınca servo motorla açılan bir garaj kapısı vardı.</p>
+          <p data-i18n="ev.p2">Bu sayfa o evi 3D olarak yeniden kuruyor. Maketin oranları kitin fotoğrafından ölçüldü, parçalar gerçek boyutlarında modellendi. Gece lambası, bahçe sulaması, ışık şovu ve LCD oyunu simülasyona sonradan eklendi.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ev-h2">
+        <h2 class="sec-title" id="ev-h2" data-i18n="ev.h2">Ev neye nasıl tepki veriyor?</h2>
+        <div class="bloklar ev-blok">
+          <article><h3 data-i18n="ev.b1">Garaj kapısı</h3><p data-i18n="ev.b1p">PIR sensörü kapının önündeki hareketi görür, SG90 servo kapıyı 90 derece kaldırır. Hareket bittikten beş saniye sonra kapı iner. İçeriden çıkarken sensör arabayı göremez, o zaman kapı telefondan açılır.</p><button type="button" class="baglanti" data-dene="araba" data-i18n="ev.b1d">Arabayı eve getir</button></article>
+          <article><h3 data-i18n="ev.b2">Gaz kaçağı</h3><p data-i18n="ev.b2p">MQ-2 değeri 400'ü geçince siren çalar, kırmızı LED yanıp söner, ekranda uyarı çıkar. Ev havalansın diye garaj kapısı da açılır. Değer 250'nin altında üç saniye kalınca alarm biter.</p><button type="button" class="baglanti" data-dene="gaz" data-i18n="ev.b2d">Gaz kaçır</button></article>
+          <article><h3 data-i18n="ev.b3">Telefondan kontrol</h3><p data-i18n="ev.b3p">Telefondaki her düğme HC-06 modülüne tek harf yollar: S salonu açar, s kapatır, K kapıyı kaldırır. Kart da saniyede iki kez durumunu geri gönderir.</p><button type="button" class="baglanti" data-dene="isik" data-i18n="ev.b3d">Salon ışığını yak</button></article>
+          <article><h3 data-i18n="ev.b4">Gece lambası</h3><p data-i18n="ev.b4p">LDR karanlıkta direncini artırır, kart bunu analog girişten okur. Oda kararınca bahçe ışığı yanar, aydınlanınca söner.</p><button type="button" class="baglanti" data-dene="gece" data-i18n="ev.b4d">Işıkları söndür</button></article>
+          <article><h3 data-i18n="ev.b5">Bahçe sulama</h3><p data-i18n="ev.b5p">Toprak nemi yüzde 30'un altına düşünce röle çeker, bardaktaki pompa saksıya su verir. Yüzde 60'ta durur.</p><button type="button" class="baglanti" data-dene="kuru" data-i18n="ev.b5d">Toprağı kurut</button></article>
+          <article><h3 data-i18n="ev.b6">Eğlence</h3><p data-i18n="ev.b6p">Buzzer üç klasik ezgi çalar, NeoPixel halka ve oda ışıkları notalara uyar. LCD'de de iki şeritli bir araba oyunu var: araba ve engeller kodun ekrana tanıttığı özel karakterler.</p><button type="button" class="baglanti" data-dene="sov" data-i18n="ev.b6d">Işık şovunu başlat</button></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="ev-h3">
+        <h2 class="sec-title" id="ev-h3" data-i18n="ev.h3">Ekrandaki ev gerçek Arduino kodunu çalıştırıyor</h2>
+        <div class="ev-iki">
+          <ol class="adimlar">
+            <li><strong data-i18n="ev.a1">Kod yazıldı ve derlendi</strong><span data-i18n="ev.a1p">akilli_ev.ino, Arduino UNO için derlendi: 16 KB, kartın belleğinin yarısı.</span></li>
+            <li><strong data-i18n="ev.a2">Tarayıcıda sanal bir UNO var</strong><span data-i18n="ev.a2p">ATmega328P işlemcisini avr8js taklit eder. Derlenmiş kod içinde komut komut çalışır.</span></li>
+            <li><strong data-i18n="ev.a3">Pinler çözülüyor</strong><span data-i18n="ev.a3p">Servo darbesi, LCD veri yolu, NeoPixel bitleri ve buzzer frekansı gerçek kartta olduğu gibi pinlerden okunur.</span></li>
+            <li><strong data-i18n="ev.a4">3D ev buna göre davranıyor</strong><span data-i18n="ev.a4p">Araba, gaz ve ışık sensör değerlerini değiştirir. Ne olacağına yalnızca kod karar verir.</span></li>
+          </ol>
+          <div>
+            <p data-i18n="ev.p3">Kod Arduino IDE için yazıldı, aynı bağlantılarla gerçek karta da yüklenebilir. Gerçek kart üzerinde henüz denenmedi. Servo ve LiquidCrystal kütüphaneleri IDE ile gelir, Adafruit NeoPixel Kütüphane Yöneticisi'nden kurulur.</p>
+            <div class="eylem"><a class="btn" href="projects/akilli-ev/akilli_ev/akilli_ev.ino" download data-i18n="ev.indir">Kodu indir (.ino)</a><button type="button" class="baglanti" data-dene="kod" data-i18n="ev.canli">Çalışırken izle</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ev-h4">
+        <h2 class="sec-title" id="ev-h4" data-i18n="ev.h4">Bağlantılar</h2>
+        <p class="sec-lead" data-i18n="ev.p4">UNO'nun 20 pininin hepsi dolu. Yağmur sensörü ve RFID okuyucu bu yüzden masada kaldı: RFID tek başına beş pin ister.</p>
+        <div class="ev-tablo"><table class="ds-table"><thead><tr><th scope="col">Pin</th><th scope="col" data-i18n="ev.th2">Parça</th><th scope="col" data-i18n="ev.th3">Görevi</th></tr></thead><tbody id="ev-pinler">
+          <tr><td>D0, D1</td><td data-i18n="ev.pa1">HC-06 Bluetooth</td><td data-i18n="ev.pg1">Telefonla haberleşir. Modülün RX ucu 3,3 V ister, D1 dirençlerle bölünür.</td></tr>
+          <tr><td>D2</td><td data-i18n="ev.pa2">HC-SR501 PIR</td><td data-i18n="ev.pg2">Garajın önündeki hareketi görür</td></tr>
+          <tr><td>D3</td><td data-i18n="ev.pa3">Buzzer ve kırmızı LED</td><td data-i18n="ev.pg3">Siren ve ezgiler</td></tr>
+          <tr><td>D4</td><td data-i18n="ev.pa4">DHT11</td><td data-i18n="ev.pg4">Sıcaklık ve nem</td></tr>
+          <tr><td>D5, D6</td><td data-i18n="ev.pa5">Sarı LED'ler</td><td data-i18n="ev.pg5">Salon ve mutfak ışığı</td></tr>
+          <tr><td>D7, D8, D10–D13</td><td data-i18n="ev.pa6">2x16 LCD</td><td data-i18n="ev.pg6">4 bitlik veri yolu: RS, EN, D4–D7</td></tr>
+          <tr><td>D9</td><td data-i18n="ev.pa7">SG90 servo</td><td data-i18n="ev.pg7">Garaj kapısı</td></tr>
+          <tr><td>A0</td><td data-i18n="ev.pa8">MQ-2</td><td data-i18n="ev.pg8">Yanıcı gaz ve duman</td></tr>
+          <tr><td>A1</td><td data-i18n="ev.pa9">LDR</td><td data-i18n="ev.pg9">Ortam ışığı, kartın iç direnciyle</td></tr>
+          <tr><td>A2</td><td data-i18n="ev.pa10">Toprak nem sensörü</td><td data-i18n="ev.pg10">Saksının nemi</td></tr>
+          <tr><td>A3</td><td data-i18n="ev.pa11">Röle</td><td data-i18n="ev.pg11">Su pompasını açıp kapatır</td></tr>
+          <tr><td>A4</td><td data-i18n="ev.pa12">NeoPixel halka</td><td data-i18n="ev.pg12">12 renkli LED, tek kablo</td></tr>
+          <tr><td>A5</td><td data-i18n="ev.pa13">Sarı LED</td><td data-i18n="ev.pg13">Bahçe ışığı</td></tr>
+        </tbody></table></div>
+        <p class="ev-not" data-i18n="ev.not">İç duvarlar, mobilya, saksı ve bardak kitte yok, simülasyon için eklendi. Kod da bu simülasyon için yazıldı. Çizim three.js, işlemci avr8js ile çalışır, ikisi de MIT lisanslı.</p>
+      </section>
+    </div></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Doğukan Özkan · callahan.exe</span>
+      <span><a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a> · <a data-link="github" href="https://github.com/CallahanX" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <nav class="legal-links" aria-label="Hukuki metinler" data-i18n-attr="aria-label:legal.nav"><a href="yasal.html#kvkk" data-i18n="legal.fKvkk">KVKK Aydınlatma</a> · <a href="yasal.html#gizlilik" data-i18n="legal.fPriv">Gizlilik Politikası</a> · <a href="yasal.html#cerez" data-i18n="legal.fCookie">Çerez Politikası</a></nav>
+    </div>
+  </footer>
+
+  <!-- Komut paleti -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Komut paleti" data-i18n-attr="aria-label:pal.aria">
+      <input id="palette-input" class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Bölüm veya komut ara…" data-i18n-attr="placeholder:pal.ph" autocomplete="off" spellcheck="false">
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span data-i18n="pal.f1">↑↓ gezin</span><span data-i18n="pal.f2">Enter çalıştır</span><span data-i18n="pal.f3">Esc kapat</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js?v=20270107b" defer></script>
+  <script src="js/cosmos.js?v=20270106a" defer></script>
+  <script src="js/cosmos-life.js?v=20270104a" defer></script>
+  <script src="js/cosmos-nano.js?v=20270105f" defer></script>
+  <script src="js/cosmos-yenile.js?v=20270105f" defer></script>
+  <script src="js/i18n.js?v=20270107b" defer></script>
+  <script src="js/data.js?v=20270107b" defer></script>
+  <script src="js/3d/three.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-avr.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-kod.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-kart.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-parca.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-sahne.js?v=20270107a" defer></script>
+  <script src="js/3d/ev-sayfa.js?v=20270107a" defer></script>
+</body>
+</html>
