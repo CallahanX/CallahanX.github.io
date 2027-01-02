@@ -1,7 +1,5 @@
 /* 404.html: tek ekranlık sayfa, alt bilgi ekranın dibinde kalır */
 .nf { min-height: calc(100vh - 118px); min-height: calc(100svh - 118px); display: flex; align-items: center; }
-.nf .page-hero { width: 100%; padding-bottom: 64px; }
-.nf .eyebrow { color: var(--red); margin-bottom: 16px; }
-.nf h1 { max-width: 15ch; text-wrap: balance; }
-.nf .page-hero p:not(.eyebrow) { max-width: 46ch; }
-.nf .hero-cta { margin-top: 30px; }
+.nf .page-hero { width: 100%; min-height: 0; padding-bottom: 64px; background: none; }
+.nf .page-hero h1 { max-width: 15ch; }
+.nf .page-hero p:not(.tur) { max-width: 46ch; }

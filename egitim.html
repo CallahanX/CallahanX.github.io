@@ -25,9 +25,10 @@
   <title data-i18n="meta.titleEdu">Eğitim &amp; Sertifikalar · Doğukan Özkan // callahan.exe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270102n">
-  <script src="js/warp.js?v=20261228a"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20270104a">
+  <link rel="stylesheet" href="css/tasarim.css?v=20270104a">
+  <script src="js/warp.js?v=20270104a"></script>
 </head>
 <body data-gezegen="saturn,neptune">
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -36,7 +37,7 @@
   <!-- ================= ÜST BAR ================= -->
   <header class="site-header">
     <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
-      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>Callahan</a>
       <div class="nav-links" id="nav-links">
         <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
         <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
@@ -67,90 +68,43 @@
       </div>
     </section>
 
-    <section class="sec" id="egitim" aria-labelledby="edu-sec-title">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <span class="sec-idx">01</span>
-          <h2 class="sec-title" id="edu-sec-title" data-i18n="edu.secEdu">Eğitim</h2>
-          <p class="sec-lead" data-i18n="edu.secEduLead">Elektrik-elektronik temelinin üzerine bilgisayar programcılığı.</p>
-        </header>
-        <div class="edu-list">
-          <article class="card card-corner edu-item reveal">
-            <div class="edu-when"><span data-i18n="edu.u.when">Ön Lisans</span><small data-i18n="edu.u.whenS">1. Sınıf · Devam ediyor</small></div>
-            <div>
-              <h3 data-i18n="edu.u.name">OSTİM Teknik Üniversitesi</h3>
-              <p class="deg" data-i18n="edu.u.deg">Bilgisayar Programcılığı (Ön Lisans)</p>
-              <p class="muted" data-i18n="edu.u.d">Programlama temelleri, web teknolojileri, veri tabanı ve sistem dersleri.</p>
-            </div>
+    <div class="levha"><div class="wrap">
+      <section id="egitim" aria-labelledby="edu-sec-title">
+        <h2 class="ara-baslik" id="edu-sec-title" data-i18n="edu.secEdu">Eğitim</h2>
+        <p class="ara-not" data-i18n="edu.secEduLead">Elektrik-elektronik temelinin üzerine bilgisayar programcılığı.</p>
+        <div class="belgeler">
+          <article class="reveal">
+            <p class="veren"><span data-i18n="edu.u.when">Ön Lisans</span><small data-i18n="edu.u.whenS">1. sınıf, devam ediyor</small></p>
+            <div><h3 data-i18n="edu.u.name">OSTİM Teknik Üniversitesi</h3><p class="deg" data-i18n="edu.u.deg">Bilgisayar Programcılığı (Ön Lisans)</p><p data-i18n="edu.u.d">Programlama temelleri, web teknolojileri, veri tabanı ve sistem dersleri.</p></div>
           </article>
-          <article class="card edu-item reveal">
-            <div class="edu-when"><span data-i18n="edu.h.when">Meslek Lisesi</span><small data-i18n="edu.h.whenS">Temmuz 2024 Mezunu</small></div>
-            <div>
-              <h3 data-i18n="edu.h.name">Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi</h3>
-              <p class="deg" data-i18n="edu.h.deg">Elektrik-Elektronik ve Haberleşme Teknolojisi</p>
-              <p class="muted" data-i18n="edu.h.d">Elektronik devreler, haberleşme sistemleri ve atölye uygulamaları. Ustalık Belgesi ile mezun.</p>
-            </div>
+          <article class="reveal">
+            <p class="veren"><span data-i18n="edu.h.when">Meslek Lisesi</span><small data-i18n="edu.h.whenS">Temmuz 2024 mezunu</small></p>
+            <div><h3 data-i18n="edu.h.name">Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi</h3><p class="deg" data-i18n="edu.h.deg">Elektrik-Elektronik ve Haberleşme Teknolojisi</p><p data-i18n="edu.h.d">Elektronik devreler, haberleşme sistemleri ve atölye uygulamaları. Ustalık Belgesi ile mezun.</p></div>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
+    </div></div>
 
     <section class="sec" id="sertifikalar" aria-labelledby="cert-title">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <span class="sec-idx">02</span>
-          <h2 class="sec-title" id="cert-title" data-i18n="edu.secCert">Programlar &amp; Sertifikalar</h2>
-          <p class="sec-lead" data-i18n="edu.secCertLead">Siber güvenlik, yazılım araçları ve girişimcilik alanlarındaki programlar.</p>
-        </header>
-        <div class="cert-grid">
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c1.i">Ankara Kalkınma Ajansı</span>
-            <h3 data-i18n="edu.c1.t">Türkiye Siber Vatan 2027</h3>
-            <p data-i18n="edu.c1.d">Siber güvenlik odaklı eğitim ve yetkinlik geliştirme programı.</p>
-            <a class="btn btn-ghost btn-sm" data-link="certSiberVatan" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c6.i">BTK Akademi · Aralık 2026</span>
-            <h3 data-i18n="edu.c6.t">Sıfırdan İleri Seviye Python Programlama</h3>
-            <p data-i18n="edu.c6.d">Python ile temelden ileri seviyeye programlama; veri yapıları, fonksiyonlar ve nesne yönelimli yaklaşım.</p>
-            <a class="btn btn-ghost btn-sm" href="belgeler/sertifikalar/btk-python.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c7.i">BTK Akademi · Aralık 2026</span>
-            <h3 data-i18n="edu.c7.t">Siber Güvenlikte Linux İşletim Sistemleri</h3>
-            <p data-i18n="edu.c7.d">Siber güvenlik bakış açısıyla Linux: dosya sistemi, kullanıcı ve izin yönetimi, temel sıkılaştırma.</p>
-            <a class="btn btn-ghost btn-sm" href="belgeler/sertifikalar/btk-linux.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c2.i">BTK Akademi · Aralık 2026</span>
-            <h3 data-i18n="edu.c2.t">Versiyon Kontrolleri: Git ve GitHub</h3>
-            <p data-i18n="edu.c2.d">Sürüm kontrolü, dal yönetimi ve GitHub üzerinde iş birliği.</p>
-            <a class="btn btn-ghost btn-sm" href="belgeler/sertifikalar/btk-git-github.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c3.i">BTK Akademi · Aralık 2026</span>
-            <h3 data-i18n="edu.c3.t">Siber Risk Yönetimi</h3>
-            <p data-i18n="edu.c3.d">Siber risklerin belirlenmesi, değerlendirilmesi ve yönetimi.</p>
-            <a class="btn btn-ghost btn-sm" href="belgeler/sertifikalar/btk-siber-risk.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer">KOSGEB</span>
-            <h3 data-i18n="edu.c4.t">Geleneksel ve İleri Girişimci Eğitimleri</h3>
-            <p data-i18n="edu.c4.d">İş planı, girişimcilik süreçleri ve destek mekanizmaları.</p>
-            <a class="btn btn-ghost btn-sm" data-link="certKosgeb" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
-          <article class="card cert reveal">
-            <span class="issuer" data-i18n="edu.c5.i">Akademi · +100 Saat</span>
-            <h3 data-i18n="edu.c5.t">Türk Dünyası Genç Turizm Elçileri ve Kültürel Diplomasi Akademisi</h3>
-            <p data-i18n="edu.c5.d">Kültürel diplomasi ve iletişim üzerine 100 saati aşkın uygulamalı program.</p>
-            <a class="btn btn-ghost btn-sm" data-link="certTurizm" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
-          </article>
+      <header class="sec-head reveal"><div class="wrap">
+        <h2 class="sec-title" id="cert-title" data-i18n="edu.secCert">Programlar &amp; Sertifikalar</h2>
+        <p class="sec-lead" data-i18n="edu.secCertLead">Siber güvenlik, yazılım araçları ve girişimcilik alanlarındaki programlar.</p>
+      </div></header>
+      <div class="levha"><div class="wrap">
+        <div class="belgeler">
+          <article class="reveal"><p class="veren" data-i18n="edu.c1.i">Ankara Kalkınma Ajansı</p><div><h3 data-i18n="edu.c1.t">Türkiye Siber Vatan 2027</h3><p data-i18n="edu.c1.d">Siber güvenlik odaklı eğitim ve yetkinlik geliştirme programı.</p></div><a class="baglanti" data-link="certSiberVatan" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span></a></article>
+          <article class="reveal"><p class="veren" data-i18n="edu.c6.i">BTK Akademi, Aralık 2026</p><div><h3 data-i18n="edu.c6.t">Sıfırdan İleri Seviye Python Programlama</h3><p data-i18n="edu.c6.d">Python ile temelden ileri seviyeye programlama; veri yapıları, fonksiyonlar ve nesne yönelimli yaklaşım.</p></div><a class="baglanti" href="belgeler/sertifikalar/btk-python.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span></a></article>
+          <article class="reveal"><p class="veren" data-i18n="edu.c7.i">BTK Akademi, Aralık 2026</p><div><h3 data-i18n="edu.c7.t">Siber Güvenlikte Linux İşletim Sistemleri</h3><p data-i18n="edu.c7.d">Siber güvenlik bakış açısıyla Linux: dosya sistemi, kullanıcı ve izin yönetimi, temel sıkılaştırma.</p></div><a class="baglanti" href="belgeler/sertifikalar/btk-linux.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span></a></article>
+          <article class="reveal"><p class="veren" data-i18n="edu.c2.i">BTK Akademi, Aralık 2026</p><div><h3 data-i18n="edu.c2.t">Versiyon Kontrolleri: Git ve GitHub</h3><p data-i18n="edu.c2.d">Sürüm kontrolü, dal yönetimi ve GitHub üzerinde iş birliği.</p></div><a class="baglanti" href="belgeler/sertifikalar/btk-git-github.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span></a></article>
+          <article class="reveal"><p class="veren" data-i18n="edu.c3.i">BTK Akademi, Aralık 2026</p><div><h3 data-i18n="edu.c3.t">Siber Risk Yönetimi</h3><p data-i18n="edu.c3.d">Siber risklerin belirlenmesi, değerlendirilmesi ve yönetimi.</p></div><a class="baglanti" href="belgeler/sertifikalar/btk-siber-risk.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.pdf">Sertifikayı Gör (PDF)</span></a></article>
+          <article class="reveal"><p class="veren">KOSGEB</p><div><h3 data-i18n="edu.c4.t">Geleneksel ve İleri Girişimci Eğitimleri</h3><p data-i18n="edu.c4.d">İş planı, girişimcilik süreçleri ve destek mekanizmaları.</p></div><a class="baglanti" data-link="certKosgeb" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span></a></article>
+          <article class="reveal"><p class="veren" data-i18n="edu.c5.i">Akademi, +100 Saat</p><div><h3 data-i18n="edu.c5.t">Türk Dünyası Genç Turizm Elçileri ve Kültürel Diplomasi Akademisi</h3><p data-i18n="edu.c5.d">Kültürel diplomasi ve iletişim üzerine 100 saati aşkın uygulamalı program.</p></div><a class="baglanti" data-link="certTurizm" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.view">LinkedIn'de Görüntüle</span></a></article>
         </div>
-        <div class="li-cta reveal">
+        <div class="belge-son reveal">
           <p data-i18n="edu.cta">Tüm sertifikaları ve doğrulama bilgilerini LinkedIn profilimde görebilirsiniz.</p>
           <a class="btn" data-link="linkedinCerts" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/details/certifications/" target="_blank" rel="noopener noreferrer" data-i18n="edu.ctaBtn">LinkedIn Sertifikaları</a>
         </div>
-      </div>
+      </div></div>
     </section>
   </main>
 
@@ -173,11 +127,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270102c" defer></script>
+  <script src="js/core.js?v=20270104a" defer></script>
   <script src="js/yilbasi.js?v=20270102c" defer></script>
-  <script src="js/cosmos.js?v=20270102b" defer></script>
-  <script src="js/cosmos-life.js?v=20261230u" defer></script>
-  <script src="js/i18n.js?v=20270102c" defer></script>
-  <script src="js/data.js?v=20270102c" defer></script>
+  <script src="js/cosmos.js?v=20270104a" defer></script>
+  <script src="js/cosmos-life.js?v=20270104a" defer></script>
+  <script src="js/cosmos-nano.js?v=20270104a" defer></script>
+  <script src="js/i18n.js?v=20270104a" defer></script>
+  <script src="js/data.js?v=20270104a" defer></script>
+  <script src="js/nano-eye.js?v=20270103a" defer></script>
 </body>
 </html>

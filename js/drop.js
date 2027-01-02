@@ -85,7 +85,7 @@
 
       var R = run = { btn: btn, section: section, card: card, from: from, camOn: true, last: 0, looked: false, camV: 0, quit: 0, teller: CX.$$('.string', card), h: null };
       var px = r.left, py = r.top + from, bas = [0, 0], orta = [0, 0];
-      var kart = function () { var k = card.getBoundingClientRect(); return [k.left, k.top]; };
+      var kt = -1, kyer = null, kart = function (t) { if (t !== kt || !kyer) { var k = card.getBoundingClientRect(); kt = t; kyer = [k.left, k.top]; } return kyer; };   // aynı karede bir kez ölçülür
       var kirp = function (q) { card.style.clipPath = q === Infinity ? '' : 'circle(' + q.toFixed(0) + 'px at ' + hit[0].toFixed(0) + 'px ' + hit[1].toFixed(0) + 'px)'; };
       kirp(0);
 
@@ -94,7 +94,7 @@
         B: { slots: sl, s: ks * 1.01, hit: hit, at: kart },
         ta: .10, taD: .26, tb: tb, tbD: KUR, fl: .44, hold: .13, peel: .38, R: Math.min(34, window.innerWidth * .07), sf: 3.1, tint: tint,
         yol: function (t, u, out) { // baş önden gider, kuyruk sayfanın akışıyla yukarı uzar
-          var k = kart(), q = t - u * .20, V2 = window.innerHeight, W2 = window.innerWidth, hx = W2 * .5 + (r.left + r.width / 2 - W2 * .5) * .45;
+          var k = kart(t), q = t - u * .20, V2 = window.innerHeight, W2 = window.innerWidth, hx = W2 * .5 + (r.left + r.width / 2 - W2 * .5) * .45;
           var a = sm((q - .12) / .55), b = sm((t - tb + .34) / .40), w = 1 - b;
           bas[0] = r.left + r.width * (.5 + (u - .5) * .7 * (1 - a)); bas[1] = py + r.height / 2 - window.scrollY;
           out[0] = bas[0] + (hx - bas[0]) * a; out[1] = bas[1] + (V2 * .56 - bas[1]) * a;

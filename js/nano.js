@@ -54,7 +54,7 @@
   }
 
   var cv = null, gl = null, c2 = null, prog = null, U = {}, ib = null, bad = false, W = 0, H = 0, dpr = 1;
-  var runs = [], raf = 0, buf = new Float32Array(0), cap2 = 0;
+  var runs = [], belge = false, raf = 0, buf = new Float32Array(0), cap2 = 0;
 
   function kaydir() { // tuvali ilk gerektiğinde kurar
     if (cv) return true;
@@ -115,6 +115,10 @@
     raf = 0;
     if (!runs.length) { cv.style.display = 'none'; return; }
     boyut();
+    // sayfadaki öğeleri kuran sürüler sayfayla birlikte kayar: tarayıcı iki kare arasında tuvali de taşır
+    var bel = runs.every(function (r) { return r.belge; });
+    if (bel !== belge) { belge = bel; cv.classList.toggle('belge', bel); if (!bel) cv.style.transform = ''; }
+    if (bel) cv.style.transform = 'translate3d(0,' + window.scrollY.toFixed(2) + 'px,0)';
     if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform2f(U.uV, W, H); gl.uniform1i(U.uS, 0); }
     else { c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.clearRect(0, 0, cv.width, cv.height); }
     runs.slice().forEach(function (r) {
@@ -138,7 +142,7 @@
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf, 0, n * F);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
     });
-    if (runs.length) raf = requestAnimationFrame(kare); else cv.style.display = 'none';
+    if (!runs.length) cv.style.display = 'none'; else if (!raf) raf = requestAnimationFrame(kare);
   }
   function sil(r) { if (r.dead) return; r.dead = true; runs.splice(runs.indexOf(r), 1); if (r.tex && gl) gl.deleteTexture(r.tex); if (r.end) CX.safe('nano-son', r.end)(); }
   function bitir() { runs.slice().forEach(sil); if (raf) cancelAnimationFrame(raf); raf = 0; if (cv) cv.style.display = 'none'; }
@@ -219,7 +223,7 @@
       face: A.face || null,
       /** Kapanan şeklin yarıçapı (px): bu mesafenin içi kurulmuş ve açılmıştır */
       acik: function (t) { var x = (t - o.tb - hold - .05) / o.tbD; return x <= 0 ? 0 : x >= 1.02 ? Infinity : ob.max * Math.pow(Math.min(1, x), 1 / .86); },
-      fade: 1, sonu: top,
+      fade: 1, sonu: top, belge: !!o.belge,
       step: function (t, dt) {
         if (o.kare && o.kare(t, dt) === false) return -1;
         if (t > top || run.fade <= 0) return -1;
@@ -257,7 +261,7 @@
           if (px[i * 2] < 1e8 && mxV) { vx = (x - px[i * 2]) / dt * .008; vy = (y - px[i * 2 + 1]) / dt * .008; var vl = Math.hypot(vx, vy), vm = Math.min(mxV, s * 1.1); if (vl > vm) { vx *= vm / vl; vy *= vm / vl; } else if (vl < .6) vx = vy = 0; }
           px[i * 2] = x; px[i * 2 + 1] = y;
           b[j] = x; b[j + 1] = y; b[j + 2] = s; b[j + 3] = al * run.fade; b[j + 4] = axis; b[j + 5] = tilt; b[j + 6] = roll; b[j + 7] = face;
-          b[j + 8] = B.yuz ? bi[i * 3] : ai[i * 3]; b[j + 9] = B.yuz ? bi[i * 3 + 1] : ai[i * 3 + 1]; b[j + 10] = glow; b[j + 11] = r2 < (tint ? .90 : .05) ? 1 : 0; b[j + 12] = vx; b[j + 13] = vy; b[j + 14] = ton; b[j + 15] = 0;
+          b[j + 8] = B.yuz ? bi[i * 3] : ai[i * 3]; b[j + 9] = B.yuz ? bi[i * 3 + 1] : ai[i * 3 + 1]; b[j + 10] = glow; b[j + 11] = r2 < .05 + .85 * tint ? 1 : 0; b[j + 12] = vx; b[j + 13] = vy; b[j + 14] = ton; b[j + 15] = 0;
           n++;
         }
         // akımın ortasındaki yumuşak ışık
@@ -302,7 +306,7 @@
   }
 
   CX.nano = {
-    akis: akis, kur: kur, dose: dose, yuz: yuz, kutu: kutu, boy: boy, butce: function () { return kaydir() ? butce() : 0; }, sm: sm, io: io, bitir: bitir,
+    akis: akis, kur: kur, say: function () { return runs.length; }, dose: dose, yuz: yuz, kutu: kutu, boy: boy, butce: function () { return kaydir() ? butce() : 0; }, sm: sm, io: io, bitir: bitir,
     hazir: function () { return !CX.reduced && !bad && kaydir(); }, gl: function () { return !!gl; }
   };
   // Gölgelendirici boş bir anda derlenir; ilk tıklama takılmaz

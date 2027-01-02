@@ -344,7 +344,7 @@
 
     /* ---------- Kanıt, iletişim, mesaj ---------- */
     function highlight(el) {
-      var card = el.closest('.card, .showcase, .matrix, .brief, .form-shell, .method, .hero-grid') || el;
+      var card = el.closest('.satir, .proje, .method, .form-shell') || el;
       card.classList.remove('cal-hl'); void card.offsetWidth; card.classList.add('cal-hl');
       setTimeout(function () { card.classList.remove('cal-hl'); }, 2000);
     }

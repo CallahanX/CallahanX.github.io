@@ -38,13 +38,13 @@
     },
 
     /* ---------- Yeni Güncellemeler listesi ----------
-       En yenisi en üstte. "Yeni" etiketi, tarihten sonraki 7 gün boyunca kendiliğinden görünür.
-       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır */
+       En yenisi en üstte. İlk dördü görünür, kalanı sayfadaki düğmeyle açılır.
+       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır, 'dalga' uzayda nano dalga başlatır */
     updates: [
-      { date: '2027-01-02', action: 'cal',
-        title: { tr: 'CAL artık nano parçalardan kurulu', en: 'CAL is now built from nano plates' },
-        text: { tr: 'Gözü yer değiştirirken parçalanıp yeniden birleşiyor. Bölüm düğmeleri, asistan paneli ve terminal de aynı sürüyle kuruluyor.', en: 'Its eye breaks apart and reassembles as it moves. Section buttons, the assistant panel and the terminal are built by the same swarm.' },
-        cta: { tr: "CAL'a sor", en: 'Ask CAL' } },
+      { date: '2027-01-02', action: 'dalga',
+        title: { tr: 'Site tasarımı yenilendi', en: 'The site has a new design' },
+        text: { tr: 'Uzay artık bütün sayfanın arkasında. Boş bir yere tıkla: gezegenler ve yıldızlar nano plakalara ayrılıp dalgalanır.', en: 'Space now runs behind the whole page. Click an empty spot: planets and stars break into nano plates and ripple.' },
+        cta: { tr: 'Dalgayı başlat', en: 'Start a ripple' } },
       { date: '2027-01-02', action: 'terminal',
         title: { tr: 'Terminal artık her yerden açılıyor', en: 'The terminal now opens from anywhere' },
         text: { tr: "Üst bardaki düğmeye ya da Ctrl+J'ye bas, istersen CAL'a \"terminali aç\" de.", en: 'Press the button in the top bar or Ctrl+J, or just tell CAL to "open the terminal".' },
@@ -68,22 +68,15 @@
       { date: '2026-12-20', action: 'cal',
         title: { tr: 'CAL artık sesli', en: 'CAL now speaks' },
         text: { tr: 'Sitenin asistanı iki farklı sesle konuşuyor, hangisi olacağını sen seçiyorsun.', en: 'The site assistant speaks Turkish in two different voices, and you choose which one.' },
-        cta: { tr: "CAL'a sor", en: 'Ask CAL' } },
-      { date: '2026-12-20', href: '#baston',
-        title: { tr: 'Akıllı Baston teknik özeti', en: 'Smart Cane datasheet' },
-        text: { tr: 'Tasarım hedefleri ve mesafeye göre uyarı grafiği eklendi.', en: 'Design targets and the distance-to-alert chart were added.' },
-        cta: { tr: 'Özete git', en: 'Go to the datasheet' } }
+        cta: { tr: "CAL'a sor", en: 'Ask CAL' } }
     ],
 
-    /* ---------- Amiral Defence: ana vitrin ----------
-       Ekran görüntülerini /img klasörüne koyup screenshots dizisine ekleyin:
-       { src: 'img/amiral-1.webp', alt: { tr: '...', en: '...' } }
+    /* ---------- Amiral Defence ----------
+       Ekran görüntüsü: screenshots dizisinin ilk kaydı.
        Köşeli parantezli metinler yer tutucudur, gerçek bilgilerle değiştirin. */
     amiral: {
       title: 'Amiral Defence',
-      kicker: { tr: 'Ana Vitrin · Web Mimarisi', en: 'Flagship · Web Architecture' },
-      status: { tr: 'Canlı Sandbox', en: 'Live Sandbox' },
-      statusKind: 'live', // 'dev' | 'live' | 'rd'
+      kicker: { tr: 'Web sitesi konsepti', en: 'Website concept' },
       summary: {
         tr: 'Kurgusal bir savunma ve havacılık şirketi (KALKAN) için geliştirilmiş, teknik ve kurumsal bir web sitesi konsepti. Kaydırdıkça katmanlarına ayrılan elektro-optik hedefleme podu ve etkileşimli mühendislik modülleri içerir.',
         en: 'A technical, corporate website concept for a fictional defence and aerospace company (KALKAN). Features an electro-optical targeting pod that separates into layers on scroll and interactive engineering modules.'

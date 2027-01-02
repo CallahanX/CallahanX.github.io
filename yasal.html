@@ -25,9 +25,10 @@
   <title data-i18n="legal.docTitle">Hukuki Metinler · Doğukan Özkan // callahan.exe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270102n">
-  <script src="js/warp.js?v=20261228a"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20270104a">
+  <link rel="stylesheet" href="css/tasarim.css?v=20270104a">
+  <script src="js/warp.js?v=20270104a"></script>
 </head>
 <body data-cosmos="calm" data-gezegen="moon,neptune,saturn">
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -36,7 +37,7 @@
   <!-- ================= ÜST BAR ================= -->
   <header class="site-header">
     <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
-      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>Callahan</a>
       <div class="nav-links" id="nav-links">
         <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
         <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
@@ -62,7 +63,6 @@
     <header class="article-hero legal-hero">
       <div class="legal-wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="edu.crumb">Ana Sayfa</a> / <span data-i18n="legal.crumb">Hukuki Metinler</span></nav>
-        <span class="eyebrow">callahan.exe // legal</span>
         <h1 id="legal-title" data-i18n="legal.title">Hukuki Metinler</h1>
         <p class="article-meta"><span data-i18n="legal.meta">Sürüm 1.2 · Yürürlük ve son güncelleme: 2 Ocak 2027</span></p>
         <aside class="legal-note" role="note">
@@ -72,7 +72,7 @@
       </div>
     </header>
 
-    <div class="legal-wrap legal-layout">
+    <div class="levha legal-levha"><div class="legal-wrap legal-layout">
       <nav class="legal-toc" aria-labelledby="toc-title">
         <span class="legal-toc-title" id="toc-title" data-i18n="legal.toc">İçindekiler</span>
         <ol>
@@ -91,7 +91,6 @@
              ===================================================== -->
         <section class="legal-sec" id="kvkk" aria-labelledby="kvkk-h">
           <div class="lb" lang="tr">
-            <span class="legal-idx">01</span>
             <h2 id="kvkk-h">KVKK Kapsamında Genel Aydınlatma Metni</h2>
             <p>Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun ("KVKK") 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca, <b>dogukanozkan.dev</b> alan adlı kişisel portföy sitesini ("Site") ziyaret eden kişileri bilgilendirmek amacıyla hazırlanmıştır.</p>
 
@@ -163,7 +162,6 @@
           </div>
 
           <div class="lb" lang="en">
-            <span class="legal-idx">01</span>
             <h2>General Privacy Notice under the KVKK</h2>
             <p>This notice is provided under Article 10 of the Turkish Personal Data Protection Law No. 6698 ("KVKK") and the Communiqué on the Procedures and Principles for Fulfilling the Obligation to Inform, to inform visitors of the personal portfolio website at <b>dogukanozkan.dev</b> (the "Site").</p>
 
@@ -241,7 +239,6 @@
              ===================================================== -->
         <section class="legal-sec" id="iletisim-formu" aria-labelledby="form-h">
           <div class="lb" lang="tr">
-            <span class="legal-idx">02</span>
             <h2 id="form-h">İletişim Formu Aydınlatma Metni</h2>
             <p>Veri sorumlusu <b>Doğukan Özkan (callahan.exe)</b> olarak, Sitedeki "Bana Ulaş" iletişim formu aracılığıyla paylaştığınız kişisel verileri KVKK m. 10 uyarınca aşağıdaki şekilde işlediğimi bildiririm.</p>
             <dl class="legal-facts">
@@ -262,7 +259,6 @@
           </div>
 
           <div class="lb" lang="en">
-            <span class="legal-idx">02</span>
             <h2>Contact Form Privacy Notice</h2>
             <p>As data controller, <b>Doğukan Özkan (callahan.exe)</b> informs you under KVKK Article 10 of how the personal data you share through the Site's "Contact" form is processed.</p>
             <dl class="legal-facts">
@@ -288,7 +284,6 @@
              ===================================================== -->
         <section class="legal-sec" id="acik-riza" aria-labelledby="riza-h">
           <div class="lb" lang="tr">
-            <span class="legal-idx">03</span>
             <h2 id="riza-h">İletişim Formu Açık Rıza Metni</h2>
             <p>İletişim formunu göndermeden önce işaretlenmesi zorunlu onay kutusunun metni aşağıdadır. Bu onay, aydınlatma metninden ayrı tutulmuştur; aydınlatma metnini okumak bir onay gerektirmez.</p>
             <blockquote class="legal-quote">Mesajıma dönüş yapılabilmesi için ad soyad, e-posta ve mesaj bilgilerimin, İletişim Formu Aydınlatma Metni'nde belirtilen Supabase, Resend ve Google altyapısı aracılığıyla yurt dışına aktarılmasına, olası riskler hakkında bilgilendirilmiş olarak açık rıza veriyorum.</blockquote>
@@ -300,7 +295,6 @@
             </ul>
           </div>
           <div class="lb" lang="en">
-            <span class="legal-idx">03</span>
             <h2>Contact Form Explicit Consent</h2>
             <p>Below is the text of the checkbox that must be ticked before the contact form can be sent. This consent is kept separate from the privacy notice; reading the notice does not require consent.</p>
             <blockquote class="legal-quote">So that I can receive a reply, I give my explicit consent, having been informed of the possible risks, to the transfer abroad of my name, email and message through the Supabase, Resend and Google infrastructure described in the Contact Form Privacy Notice.</blockquote>
@@ -318,7 +312,6 @@
              ===================================================== -->
         <section class="legal-sec" id="gizlilik" aria-labelledby="priv-h">
           <div class="lb" lang="tr">
-            <span class="legal-idx">04</span>
             <h2 id="priv-h">Gizlilik Politikası</h2>
             <p>Bu politika, Siteyi kullanırken gizliliğinizin nasıl korunduğunu özetler. Kişisel verilerin işlenmesine ilişkin yasal ayrıntılar <a href="#kvkk">KVKK Aydınlatma Metni</a>'nde yer alır.</p>
             <h3>1. Temel ilkeler</h3>
@@ -344,7 +337,6 @@
             <p>Gizlilikle ilgili tüm sorularınız için: <a href="mailto:dknozkn@gmail.com">dknozkn@gmail.com</a></p>
           </div>
           <div class="lb" lang="en">
-            <span class="legal-idx">04</span>
             <h2>Privacy Policy</h2>
             <p>This policy summarises how your privacy is protected while you use the Site. The legal details of personal data processing are in the <a href="#kvkk">KVKK Privacy Notice</a>.</p>
             <h3>1. Core principles</h3>
@@ -376,7 +368,6 @@
              ===================================================== -->
         <section class="legal-sec" id="cerez" aria-labelledby="cookie-h">
           <div class="lb" lang="tr">
-            <span class="legal-idx">05</span>
             <h2 id="cookie-h">Çerez Politikası</h2>
             <p><b>Site, çerez (cookie) kullanmaz.</b> Analiz, reklam, pazarlama veya üçüncü taraf takip çerezi yerleştirilmez; bu nedenle bir çerez onay bannerı gösterilmez. Bazı tercihlerinizi hatırlamak için yalnızca tarayıcınızın <b>yerel depolama (localStorage)</b> alanı, uzay filmi için kendi şarkınızı seçerseniz ek olarak <b>IndexedDB</b> alanı kullanılır. Bu kayıtlar cihazınızda kalır, hiçbir sunucuya gönderilmez ve kişisel veri içermez.</p>
             <h3>1. Zorunlu / işlevsel yerel depolama kayıtları</h3>
@@ -412,7 +403,6 @@
             </ul>
           </div>
           <div class="lb" lang="en">
-            <span class="legal-idx">05</span>
             <h2>Cookie Policy</h2>
             <p><b>The Site does not use cookies.</b> No analytics, advertising, marketing or third-party tracking cookies are set, which is why no cookie banner is shown. Only your browser's <b>local storage (localStorage)</b> is used to remember a few preferences, plus <b>IndexedDB</b> if you choose your own song for the space film. These entries stay on your device, are never sent to any server and contain no personal data.</p>
             <h3>1. Strictly necessary / functional local storage entries</h3>
@@ -465,7 +455,7 @@
 
         <p class="legal-end"><a class="btn btn-ghost btn-sm" href="index.html#iletisim" data-i18n="legal.back">← İletişim formuna dön</a></p>
       </article>
-    </div>
+    </div></div>
   </main>
 
   <footer class="site-footer">
@@ -487,12 +477,14 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270102c" defer></script>
+  <script src="js/core.js?v=20270104a" defer></script>
   <script src="js/yilbasi.js?v=20270102c" defer></script>
-  <script src="js/cosmos.js?v=20270102b" defer></script>
-  <script src="js/cosmos-life.js?v=20261230u" defer></script>
-  <script src="js/i18n.js?v=20270102c" defer></script>
-  <script src="js/data.js?v=20270102c" defer></script>
+  <script src="js/cosmos.js?v=20270104a" defer></script>
+  <script src="js/cosmos-life.js?v=20270104a" defer></script>
+  <script src="js/cosmos-nano.js?v=20270104a" defer></script>
+  <script src="js/i18n.js?v=20270104a" defer></script>
+  <script src="js/data.js?v=20270104a" defer></script>
+  <script src="js/nano-eye.js?v=20270103a" defer></script>
   <script src="js/legal.js?v=20261220f" defer></script>
 </body>
 </html>

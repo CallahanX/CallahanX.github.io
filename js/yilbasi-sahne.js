@@ -454,8 +454,7 @@
 
   /* ---------- 05 · BİRİKMİŞ KAR ---------- */
   // [seçici, kalınlık px]
-  var KAT = [['.hero-status', 4], ['.hero-new', 4.5], ['.badge', 5], ['.hero-cta .btn', 5.5], ['.pf-bag > li', 5], ['.hero-cta .icon-link', 5], ['.upd-film', 11], ['.upd-list', 10], ['.brief-strip', 9], ['.exp-card', 10], ['.method-steps', 9],
-    ['.article-card', 8], ['.showcase', 11], ['.proj-card', 9], ['.matrix-col', 9], ['.li-cta', 8], ['main .card:not(.exp-card):not(.proj-card)', 8]];
+  var KAT = [['.hero-cta .btn', 5.5], ['.pf-is img', 6], ['.upd-media', 10], ['.shot-main', 10], ['.method-steps', 6], ['.form-actions .btn', 5.5]];
   function Kar() {
     var kat = CX.el('div', { id: 'yb-kar', 'aria-hidden': 'true' }), S = [], dpr = Math.min(window.devicePixelRatio || 1, 2), t0 = T, ro = null, tm = 0, sayac = 0;
     document.body.appendChild(kat);
@@ -759,7 +758,7 @@
     if (parts.kar && v > 0.5) parts.kar.supur(x, y, mvx, mvy); if (parts.isik && e.pointerType !== 'touch') parts.isik.imlec(parts.isik.bul(x, y));
   }
   function tikla(e) {
-    if (!on || show || film()) return; var a = e.target.closest && e.target.closest('.btn, .badge, .hero-new, .icon-link'); if (a && parts.kar) parts.kar.silkele(a);
+    if (!on || show || film()) return; var a = e.target.closest && e.target.closest('.btn'); if (a && parts.kar) parts.kar.silkele(a);
     if (parts.isik && !(e.target.closest && e.target.closest('a, button, input, textarea'))) { var b = parts.isik.bul(e.clientX, e.clientY); if (b) { e.preventDefault(); e.stopPropagation(); parts.isik.bas(b); } }
   }
   var rt = 0, rw = 0;

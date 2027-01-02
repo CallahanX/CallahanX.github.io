@@ -10,7 +10,7 @@ import { KATMANY } from './sehir.js?v=20270101a';
 import { Uzay } from './uzay.js?v=20270101a';
 import { Yer } from './yer.js?v=20270101a';
 import './yercekim.js?v=20270101a';
-import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20270101a';
+import { Sayfa, Toz, Akis, fotograf } from './sayfa.js?v=20270103a';
 
 const V3 = (x, y, z) => new T.Vector3(x, y, z), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), kar = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, yum = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * x * (x * (x * 6 - 15) + 10); };
 const KOK = new URL('../../', import.meta.url).href, D = KOK + 'img/cosmos/', F = KOK + 'film/', SES = KOK + 'audio/film/', SUR = new URL(import.meta.url).search; // SUR: sürüm eki, film dosyaları güncellenince önbellekte eskisi kalmasın

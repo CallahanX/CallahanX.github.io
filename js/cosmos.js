@@ -28,7 +28,7 @@
   var DITHER = 'float n1(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }\n' +
     // üçgen dağılımlı titreşim: koyu geçişlerde basamak görünmez
     'vec3 dit(vec3 c){ return c + (n1(gl_FragCoord.xy)+n1(gl_FragCoord.xy+71.7)-1.)/255.; }\n' +
-    'uniform vec4 scr; uniform vec2 res; float veil(){ return 1. - scr.z*smoothstep(scr.y+.14, scr.y-.08, abs(gl_FragCoord.x/res.x-scr.x)); }\n';
+    'uniform vec4 scr; uniform vec2 res; float veil(){ float y = scr.w > 0. ? smoothstep(scr.w+.05, scr.w-.20, gl_FragCoord.y/res.y) : 1.; return 1. - scr.z*y*smoothstep(scr.y+.14, scr.y-.08, abs(gl_FragCoord.x/res.x-scr.x)); }\n';
 
   var SKY_V = '#version 300 es\nin vec2 a; out vec2 v; void main(){ v = a; gl_Position = vec4(a,0.,1.); }';
   var SKY_F = HEAD + DITHER + [
@@ -326,6 +326,8 @@
       var sky, star, way, noi, blank, quad, stars, motes, lost = false, gen = 0;
       var NS = small ? 4200 : 9000, NM = small ? 26 : 60;
       var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
+      var nano = null;                                  // tıklanınca yayılan plaka dalgası (cosmos-nano.js)
+      var gezPerde = 1;                                 // gezegenlere ek kısma: kapakta 0, içerikte 1
       var sahne = { perde: 1, isik: [] }, yer = null;   // dış denetim: metin perdesi, ek ışıklar; Dünya'nın son yeri
       var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
 
@@ -434,32 +436,14 @@
 
       /* ---------- Durum ---------- */
       var T = 40, last = 0, born = 0, raf = 0, active = 0, route = ['earth'], S = 1;
-      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1, kapak = null, panel = null, hizli = 0, acikTa = 0, bant = null;
+      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1, kapak = null;
       function measure() {
         scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         var kp = CX.$('.pf-kapak'), kr = kp && kp.getBoundingClientRect();   // ana sayfa kapağı: Dünya'nın ufku buradan doğar
         kapak = kr ? { top: kr.top + window.scrollY + 64, h: kr.height - 64 } : null;
-        var pg = CX.$('.pf-govde'), pr = pg && pg.getBoundingClientRect();     // son 90 piksel dışında opak (css/profil.css)
-        panel = pr ? [pr.top + window.scrollY, pr.top + window.scrollY + pr.height - 90] : null;
         var U = scrollMax / Math.max(1, H), n = clamp(Math.round(U / (coarse ? 2.2 : 1.6)), 1, 6);
         route = own.length ? own.slice(0, Math.max(1, n)) : SHORT[n];
         S = Math.max(1.1, U / route.length);                      // iki durak arası (ekran boyu cinsinden)
-      }
-
-      /** Panelin örttüğü şerit [üst, alt]. Kaydırma kareden önde gidebilir: hız arttıkça pay bırakılır. */
-      function ortulu(now) {
-        if (/yb-gosteri|uz-/.test(document.documentElement.className)) acikTa = now;   // sayfa çekilmiş, arkası görünüyor
-        if (!panel || now - acikTa < 1100) return null;
-        var y = window.scrollY, pay = 24 + Math.min(300, Math.abs(y - hizli) * 5), a = Math.max(0, panel[0] - y + pay), b = Math.min(H, panel[1] - y - pay); hizli = y;
-        return b - a > 60 ? [a, b] : null;
-      }
-      /** Çizim çağrısı: örtülü şerit varsa üstü ve altı ayrı ayrı çizer. */
-      function cek(tur, ilk, n) {
-        if (!bant) { gl.drawArrays(tur, ilk, n); return; }
-        var u = Math.round(bant[0] * dpr), a = Math.round((H - bant[1]) * dpr); gl.enable(gl.SCISSOR_TEST);
-        if (u > 0) { gl.scissor(0, cv.height - u, cv.width, u); gl.drawArrays(tur, ilk, n); }
-        if (a > 0) { gl.scissor(0, 0, cv.width, a); gl.drawArrays(tur, ilk, n); }
-        gl.disable(gl.SCISSOR_TEST);
       }
 
       /** Gezegenin o anki yeri. w: durağa uzaklık (-1 alttan giriyor, 0 tam karşıda, 1 üstten çıkıyor). */
@@ -525,11 +509,11 @@
         gl.uniform1f(u.px, 1 / (a.R * dpr)); a.spin = a.lon / 360 - ((T * (p.hz || 0)) % 360) / 360; gl.uniform1f(u.spin, a.spin); gl.uniform1f(u.t, T);
         gl.uniform1f(u.vis, b.vis * e); gl.uniform1f(u.expo, (p.expo || 1) * (calm ? 0.55 : 1));
         gl.uniform3f(u.L, a.l[0], a.l[1], a.l[2]); gl.uniformMatrix3fv(u.M, false, turn(a.lat, a.roll));
-        gl.uniform4f(u.scr, sc[0], sc[1], sc[2], 0);
+        gl.uniform4f(u.scr, sc[0], sc[1], Math.min(0.84, sc[2] * (1 + 0.20 * gezPerde)), sc[3]);   // gezegen gökyüzünden parlak: metnin arkasında biraz daha kısılır
         if (u.S) gl.uniform4f(u.S, extra[0], extra[1], extra[2], extra[3]);
         if (u['Q[0]']) lamps(u, a);
         if (u['H[0]']) { if (a.k && life && alive) living('mark', a, u, e); else { gl.uniform4fv(u['H[0]'], NONE); if (u['Z[0]']) gl.uniform4fv(u['Z[0]'], NONE); } }
-        cek(gl.TRIANGLE_STRIP, 0, 4);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
       /** Dışarıdan verilen ışıklar (CX.cosmos.sahne.isik): ekran konumu Dünya'nın eksenine çevrilir. */
@@ -544,15 +528,13 @@
       }
 
       function draw(now, dt) {
-        bant = ortulu(now);
         var e = CX.reduced || !dt ? 1 : ease((now - born) / 1800), u = ssy / H, prog = clamp(ssy / scrollMax, 0, 1), wide = W >= 1100;
         var hero = 1 - ease(u / 0.8), end = ease((prog - 0.80) / 0.20) * (scrollMax > H ? 1 : 0), box = Math.min(W, 1200);
-        // metin sütunu: [merkez, yarı genişlik, kısma]
-        var sc = wide ? [mix(0.5, 0.5 - box * 0.24 / W, hero), mix(box * 0.42, box * 0.31, hero) / W, mix(0.52, 0.72, hero)] : [0.5, 0.8, mix(0.64, 0.66, hero)];
-
-        if (calm && wide) sc = [0.5, 400 / W, 0.74];                // okuma sütunu ortada: arkası iyice kararır
-        sc[2] *= sahne.perde;
-        if (kapak) sc[2] *= 1 - hero;                               // girişte yazının zeminini .pf-govde verir
+        // metin sütunu: [merkez, yarı genişlik, kısma, üst sınır (alttan oran, 0: hep)]
+        var sc = wide ? [mix(0.5, 0.5 - box * 0.24 / W, hero), mix(box * 0.48, box * 0.31, hero) / W, mix(0.66, 0.74, hero), 0] : [0.5, 0.8, 0.68, 0];
+        if (calm && wide) sc = [0.5, 400 / W, 0.74, 0];             // okuma sütunu ortada: arkası iyice kararır
+        if (kapak) { sc[0] = 0.5; sc[1] = mix(sc[1], 0.8, hero); sc[2] = mix(sc[2], 0.62, hero); sc[3] = Math.max(0.001, 1 - (kapak.top + kapak.h - ssy) / H); }   // kapak olduğu gibi kalır, altı kısılır
+        sc[2] *= sahne.perde; gezPerde = kapak ? 1 - hero : 1;
 
         /* gökyüzü: girişte Samanyolu'nun Kartal kolu, sonda galaksi merkezi */
         var j = Math.sin(prog * Math.PI), q = ease(prog);
@@ -562,8 +544,8 @@
         gl.disable(gl.BLEND); useQuad(); ready(gl, sky); gl.useProgram(sky.p);
         sampler(sky, 'way', 0, way); sampler(sky, 'noi', 4, noi);
         gl.uniform3fv(sky.u.F, C.f); gl.uniform3fv(sky.u.X, X); gl.uniform3fv(sky.u.Y, Y); gl.uniform2f(sky.u.res, cv.width, cv.height);
-        gl.uniform1f(sky.u.expo, (calm ? 0.17 : 0.29 + 0.09 * end) * e); gl.uniform4f(sky.u.scr, sc[0], sc[1], sc[2] * 1.05, 0);
-        cek(gl.TRIANGLE_STRIP, 0, 4);
+        gl.uniform1f(sky.u.expo, (calm ? 0.17 : 0.29 + 0.09 * end) * e); gl.uniform4f(sky.u.scr, sc[0], sc[1], sc[2] * 1.05, sc[3]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         ready(gl, star); gl.useProgram(star.p); gl.bindBuffer(gl.ARRAY_BUFFER, stars);
@@ -572,8 +554,8 @@
         gl.uniform3fv(star.u.F, C.f); gl.uniform3fv(star.u.X, C.x); gl.uniform3fv(star.u.Y, C.y); gl.uniform2f(star.u.inv, 1 / ax, 1 / tf);
         gl.uniform2f(star.u.off, -lx * 0.02 + T * 0.0012, u * 0.34); gl.uniform1f(star.u.t, T); gl.uniform1f(star.u.px, dpr);
         gl.uniform4f(star.u.scr, sc[0], sc[1], sc[2], 0);
-        gl.uniform1f(star.u.gain, (calm ? 0.55 : 0.92) * e); gl.uniform1f(star.u.s, 0); cek(gl.POINTS, 0, level > 2 ? NS * 0.6 | 0 : NS);
-        gl.uniform1f(star.u.s, 1); cek(gl.POINTS, NS, NM);
+        gl.uniform1f(star.u.gain, (calm ? 0.55 : 0.92) * e); gl.uniform1f(star.u.s, 0); gl.drawArrays(gl.POINTS, 0, level > 2 ? NS * 0.6 | 0 : NS);
+        gl.uniform1f(star.u.s, 1); gl.drawArrays(gl.POINTS, NS, NM);
 
         alive = !!dt && level < SADE;
         view = { F: C.f, X: C.x, Y: C.y, ax: ax, tf: tf, sc: sc, u: u, prog: prog, W: W, H: H, dpr: dpr, e: e, calm: calm, small: small, level: level, rush: Math.abs(sy - ssy) / H, age: (now - born) / 1000 };
@@ -582,7 +564,7 @@
         /* gezegenler: uzaktaki önce */
         var list = route.map(function (k, i) { return pose(k, i, u); });
         useQuad();
-        yer = null;
+        yer = null; var gorunen = [];
         list.forEach(function (a, i) {
           var p = P[a.k], b = B[a.k];
           if (Math.abs(a.w) < 1.75 && (i === 0 || now - born > 1500)) load(a.k, rich && level === 0 && (i > 0 || (b && b.ok && now - born > 2500)));
@@ -592,6 +574,7 @@
           b.vis = dt ? Math.min(1, b.vis + dt * 1.1) : 1;
           var near = 0.3 + a.R / H; a.x -= lx * 12 * near; a.y -= ly * 9 * near - Math.sin(T * 0.13 + i * 2) * 3;
           var ex = [0, 0, 0, 0], v = ease(b.vis) * e;
+          if (b.vis > 0.5) gorunen.push(a);
           if (a.k === 'earth') yer = { x: a.x, y: a.y, R: a.R, v: v };
           if (a.k === 'saturn') {
             var o = Math.sin(p.open * RAD), c = Math.cos(p.open * RAD), r = a.roll * RAD, cr = Math.cos(r), sr = Math.sin(r), l = a.l;
@@ -613,6 +596,7 @@
           }
         });
         living('front');
+        if (nano && dt) try { nano.ciz(view, gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
       }
       function saturn(b, p, a, sc, ex, v, l, r) {
         var o = ready(gl, b.prog); gl.useProgram(o.p);
@@ -644,8 +628,8 @@
       function sure() {
         var px = new Uint8Array(4), m = 1e9, i, t;
         function bekle() { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
-        for (bekle(), i = 0; i < 3; i++) { t = acikTa = performance.now(); draw(t, 1e-3); bekle(); m = Math.min(m, performance.now() - t); if (m > 120) break; }
-        acikTa = 0; return kapak ? m * 0.6 : m;                 // ana sayfada en ağır kare örtülü şeritsiz girişin yaklaşık %60'ı
+        for (bekle(), i = 0; i < 3; i++) { t = performance.now(); draw(t, 1e-3); bekle(); m = Math.min(m, performance.now() - t); if (m > 120) break; }
+        return m;
       }
       function tamSure() { return sure() / (LV[level] * LV[level] * (level >= SADE ? 0.6 : 1)); }
       /** İlk gezegen görününce ölçer. Uykudaki ekran kartı yavaş ölçülebilir: sonra iki kez daha bakar, rahatsa kalite yükselir. */
@@ -676,7 +660,7 @@
         if (prev) judge(now - prev, now);
         prev = now;
         if (frozen) return;
-        var busy = now - active < 1500 || now - born < 3200 || !!(life && life.busy);
+        var busy = now - active < 1500 || now - born < 3200 || !!(life && life.busy) || !!(nano && nano.mesgul);
         if (now - last < (busy && level < 3 ? 15 : level < 2 ? 31 : busy ? 31 : 41)) return;   // etkinken 60, dinlenirken 30 (zayıf cihazda 24) kare/sn
         var dt = Math.min(0.05, (now - last) / 1000); last = now;
         step(dt); draw(now, dt); olc(now);
@@ -705,14 +689,15 @@
       });
       document.addEventListener('cx:visibility', function (e) { paused = !e.detail && !document.hidden; e.detail ? start() : stop(); });
       cv.addEventListener('webglcontextlost', function (e) { if (frozen) return; e.preventDefault(); lost = true; stop(); });
-      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); resize(); start(); still(); }));
+      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); if (nano) nano.sifirla(); resize(); start(); still(); }));
 
       setup(); resize(); measure(); setInterval(measure, 4000); bildir(level);
-      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); }); CX.$$('.pf-kapak, .pf-govde').forEach(function (n) { ro.observe(n); }); }
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); }); CX.$$('.pf-kapak').forEach(function (n) { ro.observe(n); }); ro.observe(document.body); }
       if (CX.cosmosLife && !CX.reduced) {
         life = CX.cosmosLife({ gl: gl, build: build, ready: ready, sampler: sampler, useQuad: useQuad, noise: function () { return noi; }, HEAD: HEAD + DITHER,
           turn: turn, clamp: clamp, mix: mix, ease: ease, norm: norm, open: function () { return alive && !paused && !lost; } });
       }
+      if (CX.cosmosNano && !CX.reduced) nano = CX.cosmosNano({ gl: gl, build: build, ready: ready, useQuad: useQuad });
       born = performance.now(); active = born;
       draw(born, 0);
       cv.classList.add('on');
@@ -722,6 +707,7 @@
         sec: sec,
         life: function () { return life; },
         sahne: sahne,
+        uyan: function () { active = performance.now(); last = Math.min(last, active - 40); },
         yer: function () { return yer; },
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + (B[k].big ? '+' : ''); }); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },

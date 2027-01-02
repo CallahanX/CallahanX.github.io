@@ -346,7 +346,7 @@
       var p = o.ready(gl, PR[n]), u = p.u;
       gl.useProgram(p.p); o.sampler(p, 'noi', 4, o.noise());
       gl.uniform2f(u.res2, v.W, v.H); if (u.res) gl.uniform2f(u.res, gl.drawingBufferWidth, gl.drawingBufferHeight);
-      if (u.scr) gl.uniform4f(u.scr, v.sc[0], v.sc[1], v.sc[2], 0);
+      if (u.scr) gl.uniform4f(u.scr, v.sc[0], v.sc[1], v.sc[2], v.sc[3] || 0);
       if (u.t) gl.uniform1f(u.t, clock);
       return u;
     }
