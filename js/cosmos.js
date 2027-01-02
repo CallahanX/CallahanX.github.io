@@ -346,6 +346,7 @@
       var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
       var ince = null, inceVar = 0;                     // bulutların ince dokusu
       var nano = null;                                  // tıklanınca yayılan plaka dalgası (cosmos-nano.js)
+      var yenile = null;                                // gezegenin baştan oluşması (cosmos-yenile.js)
       var gezPerde = 1;                                 // gezegenlere ek kısma ve sütun kenarında bitiş: telefon kapağında 0, başka her yerde 1
       var sahne = { perde: 1, isik: [] }, yer = null;   // dış denetim: metin perdesi, ek ışıklar; Dünya'nın son yeri
       var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
@@ -626,14 +627,15 @@
           if (a.y + ext < 0 || a.y - ext > H || a.x + ext < 0 || a.x - ext > W) { return; }
           b.vis = dt ? Math.min(1, b.vis + dt * 1.1) : 1;
           var near = 0.3 + a.R / H; a.x -= lx * 12 * near; a.y -= ly * 9 * near - Math.sin(T * 0.13 + i * 2) * 3;
-          var ex = [0, 0, 0, 0], v = ease(b.vis) * e;
+          var ex = [0, 0, 0, 0], v = ease(b.vis) * e, yn = !!dt && !!yenile && yenile.k === a.k;
+          if (yn) yenile.once();
           if (b.vis > 0.5) gorunen.push(a);
           if (a.k === 'earth') yer = { x: a.x, y: a.y, R: a.R, v: v };
           if (a.k === 'saturn') {
             var o = Math.sin(p.open * RAD), c = Math.cos(p.open * RAD), r = a.roll * RAD, cr = Math.cos(r), sr = Math.sin(r), l = a.l;
             ex = [o, c, 0, 0];
             // halka düzlemi yatay kalsın diye ekran döndürülür: ışık da aynı açıyla döner
-            saturn(b, p, a, sc, ex, v, [l[0] * cr + l[1] * sr, -l[0] * sr + l[1] * cr, l[2]], r); return;
+            saturn(b, p, a, sc, ex, v, [l[0] * cr + l[1] * sr, -l[0] * sr + l[1] * cr, l[2]], r); if (yn) kur(a, now, v, sc); return;
           }
           var mo = null;
           if (a.k === 'jupiter') {
@@ -642,15 +644,24 @@
             var th = -0.55 + a.w * 0.5 + Math.sin(T * 0.012) * 0.45, d = 1.75, m = [Math.sin(th + 0.95) * d, 0.10 + 0.05 * Math.sin(T * 0.02), Math.cos(th + 0.95) * d];
             ex = [m[0], m[1], m[2], 0.058]; mo = m;
           }
-          paint(b, p, a, sc, ex, v); living('over', a);
+          paint(b, p, a, sc, ex, v); if (yn) kur(a, now, v, sc); living('over', a);
           if (mo && B.europa && B.europa.ok) {
             B.europa.vis = b.vis;
             paint(B.europa, { hz: 0.4, ext: 1.05, expo: 0.95 }, { x: a.x + mo[0] * a.R, y: a.y - mo[1] * a.R, R: a.R * 0.058, l: a.l, lat: 0, lon: 30, roll: 0 }, sc, [0, 0, 0, 0], v);
           }
         });
         living('front');
+        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1);
+        sonGez = gorunen;
         if (nano && dt) try { nano.ciz(view, gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
       }
+      /** Ayrı dokuya çizilmiş gezegeni plakalar ve parçacıklarla sahneye işler; hata olursa yalnızca bu efekt susar. */
+      function kur(a, now, v, sc) {
+        try { yenile.sonra(a, view, now, v * (calm ? 0.6 : 1), [sc[0], sc[1], Math.min(0.84, sc[2] * (1 + 0.28 * gezPerde)), sc[3], gezPerde]); }
+        catch (err) { yenile.iptal(); yenile = null; if (window.console) console.warn('[CX:cosmos-yenile]', err); }
+        useQuad();
+      }
+      var sonGez = [], kaydi = 0;   // görünen gezegenler, son kaydırma anı
       function saturn(b, p, a, sc, ex, v, l, r) {
         var o = ready(gl, b.prog); gl.useProgram(o.p);
         if (o.u.rot) gl.uniform2f(o.u.rot, Math.cos(r), Math.sin(r));
@@ -721,13 +732,13 @@
         raf = 0;
         if (!CX.pageVisible || lost || frozen || paused) return;
         raf = requestAnimationFrame(loop);
-        if (prev) judge(now - prev, now);
+        if (yenile && yenile.mesgul) gaps.length = sum = 0; else if (prev) judge(now - prev, now);   // gezegen yenilenirken kalite kararı verilmez
         prev = now;
         if (frozen) return;
-        var busy = now < zorla || now - active < 1500 || now - born < 3200 || !!(life && life.busy) || !!(nano && nano.mesgul);
+        var busy = now < zorla || now - active < 1500 || now - born < 3200 || !!(life && life.busy) || !!(nano && nano.mesgul) || !!(yenile && yenile.mesgul);
         if (now - last < (busy && level < 3 ? 15 : level < 2 ? 31 : busy ? 31 : 41)) return;   // etkinken 60, dinlenirken 30 (zayıf cihazda 24) kare/sn
         var dt = Math.min(0.05, (now - last) / 1000); last = now;
-        step(dt); draw(now, dt); olc(now);
+        step(dt); draw(now, dt); if (!(yenile && yenile.mesgul)) olc(now);
       }
       var paused = false;
       function start() { if (!raf && CX.pageVisible && !paused && !lost && !frozen && !CX.reduced) { prev = 0; last = performance.now() - 16; raf = requestAnimationFrame(loop); } }
@@ -741,7 +752,7 @@
         if (e.pointerType === 'touch') return;
         mx = clamp(e.clientX / W * 2 - 1, -1, 1); my = clamp(e.clientY / H * 2 - 1, -1, 1); active = performance.now();
       }, { passive: true });
-      window.addEventListener('scroll', function () { sy = Math.max(0, window.scrollY); active = performance.now(); if (frozen || CX.reduced) requestAnimationFrame(still); }, { passive: true });
+      window.addEventListener('scroll', function () { sy = Math.max(0, window.scrollY); active = kaydi = performance.now(); if (frozen || CX.reduced) requestAnimationFrame(still); }, { passive: true });
       var rt = 0, rw = window.innerWidth;
       window.addEventListener('resize', function () {
         clearTimeout(rt);
@@ -753,7 +764,7 @@
       });
       document.addEventListener('cx:visibility', function (e) { paused = !e.detail && !document.hidden; e.detail ? start() : stop(); });
       cv.addEventListener('webglcontextlost', function (e) { if (frozen) return; e.preventDefault(); lost = true; stop(); });
-      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); if (nano) nano.sifirla(); resize(); start(); still(); }));
+      cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); if (nano) nano.sifirla(); if (yenile) yenile.sifirla(); resize(); start(); still(); }));
 
       setup(); resize(); measure(); setInterval(measure, 4000); bildir(level);
       if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); }); CX.$$('.pf-kapak').forEach(function (n) { ro.observe(n); }); ro.observe(document.body); }
@@ -761,6 +772,7 @@
         life = CX.cosmosLife({ gl: gl, build: build, ready: ready, sampler: sampler, useQuad: useQuad, noise: function () { return noi; }, HEAD: HEAD + DITHER,
           turn: turn, clamp: clamp, mix: mix, ease: ease, norm: norm, open: function () { return alive && !paused && !lost; } });
       }
+      if (CX.cosmosYenile && !CX.reduced) yenile = CX.cosmosYenile({ gl: gl, build: build, ready: ready, useQuad: useQuad, turn: turn, veil: HEAD + DITHER, acik: P.saturn.open });
       if (CX.cosmosNano && !CX.reduced) nano = CX.cosmosNano({ gl: gl, build: build, ready: ready, useQuad: useQuad });
       born = performance.now(); active = born;
       draw(born, 0);
@@ -773,6 +785,7 @@
         sahne: sahne,
         uyan: function () { active = performance.now(); last = Math.min(last, active - 40); },
         yer: function () { return yer; },
+        yenile: function () { var t = !!yenile && level < 3 && yenile.hemen(sonGez, view); if (t) this.uyan(); return t; },   // görünen gezegeni hemen baştan kurar
         ready: function () { return Object.keys(B).filter(function (k) { return B[k].ok; }).map(function (k) { return k + (B[k].big ? '+' : '') + (B[k].zen ? '*' + B[k].zen.toFixed(1) : ''); }); },
         draw: function (t, s, x, y, dt) { T = t; ssy = sy = s; lx = mx = x || 0; ly = my = y || 0; draw(born + 1e5, dt || 0); },
         stop: function () { frozen = true; stop(); }

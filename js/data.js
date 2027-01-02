@@ -39,8 +39,12 @@
 
     /* ---------- Yeni Güncellemeler listesi ----------
        En yenisi en üstte. İlk dördü görünür, kalanı sayfadaki düğmeyle açılır.
-       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır, 'dalga' uzayda nano dalga başlatır */
+       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır, 'dalga' uzayda nano dalga başlatır, 'yenile' ekrandaki gezegeni baştan kurar */
     updates: [
+      { date: '2027-01-02', action: 'yenile',
+        title: { tr: 'Gezegenler baştan kuruluyor', en: 'Planets rebuild themselves' },
+        text: { tr: 'Ekrandaki gezegen arada bir nano parçacıklara ayrılıp baştan oluşuyor. Beklemeden görmek için düğmeye bas.', en: 'Every so often the planet on screen breaks into nano particles and forms again from scratch. Press the button to see it right away.' },
+        cta: { tr: 'Şimdi yenile', en: 'Rebuild now' } },
       { date: '2027-01-02', action: 'dalga',
         title: { tr: 'Site tasarımı yenilendi', en: 'The site has a new design' },
         text: { tr: 'Uzay artık bütün sayfanın arkasında. Boş bir yere tıkla: gezegenler ve yıldızlar nano plakalara ayrılıp dalgalanır.', en: 'Space now runs behind the whole page. Click an empty spot: planets and stars break into nano plates and ripple.' },
