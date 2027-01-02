@@ -769,7 +769,9 @@
   function kur() {
     if (on) return; on = true; olcu(); rw = W; sy = Math.max(0, window.scrollY); document.documentElement.classList.add('yb'); if (coarse) document.documentElement.classList.add('yb-dokun');
     var w = CX.$('#sensor-wrap'); if (w) { sapka = CX.el('img', { class: 'yb-sapka', src: IMG + 'sapka.webp' + Y.ver, alt: '', draggable: 'false' }); w.appendChild(sapka); }
-    if (!CX.reduced) { parts.gok = CX.safe('yilbasi-gok', Gok)() || null; parts.on = CX.safe('yilbasi-on', On)() || null; }
+    // zayıf cihaz (cosmos.js ölçer): kar seyrek başlar; düz görsele geçilmişse havada kar hiç açılmaz
+    var kl = CX.kalite ? CX.kalite() : 0; yuk = Math.max(yuk, kl > 2 ? 2 : kl > 1 ? 1 : 0);
+    if (!CX.reduced && kl < 4) { parts.gok = CX.safe('yilbasi-gok', Gok)() || null; parts.on = CX.safe('yilbasi-on', On)() || null; }
     parts.isik = CX.safe('yilbasi-isik', Isik)() || null; parts.sayac = CX.safe('yilbasi-sayac', Sayac)() || null;
     var kar = CX.safe('yilbasi-kar', function () { if (on) parts.kar = Kar(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(kar); else kar();
@@ -781,6 +783,10 @@
   window.addEventListener('pointermove', hareket, { passive: true }); window.addEventListener('click', tikla, true); window.addEventListener('resize', boyut);
   if (CX.reduced) window.addEventListener('scroll', function () { if (on) sabit(); }, { passive: true });
   document.addEventListener('cx:lang', function () { if (parts.kar) setTimeout(parts.kar.tazele, 60); });
+  document.addEventListener('cx:kalite', function (e) {
+    var y = e.detail > 2 ? 2 : e.detail > 1 ? 1 : 0; if (!on || show || (y <= yuk && e.detail < 4)) return; yuk = Math.max(y, yuk);
+    ['gok', 'on'].forEach(function (k) { if (!parts[k]) return; if (e.detail < 4) parts[k].size(); else { CX.safe('yilbasi-sok', parts[k].sok)(); parts[k] = null; } });
+  });
   document.addEventListener('cx:visibility', function (e) { paused = !e.detail && !document.hidden; if (e.detail) basla(); else { dur(); if (document.hidden && show) show.bitir(); } });
 
   Y.sahne = { kur: kur, sok: sok, z: 0, parts: function () { return parts; }, kare: kare, zaman: function () { return T; }, dur: dur, surer: function () { return !!show; } };

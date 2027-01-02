@@ -8,7 +8,8 @@
 .hero.profil { padding: 0; }
 .pf-kapak.hero-sensor { display: flex; flex-direction: row; justify-content: flex-end; align-items: center; min-height: calc(var(--header-h) + clamp(150px, 20vh, 200px)); padding-top: var(--header-h); }
 .pf-kapak .hero-main:empty { display: none; }
-.pf-govde { border-top: 1px solid var(--line-2); background: linear-gradient(rgba(9,10,14,.9), rgba(9,10,14,.86) 70%, rgba(9,10,14,0)); padding-bottom: clamp(44px, 6vw, 72px); }
+.pf-govde { border-top: 1px solid var(--line-2); background: linear-gradient(#0a0b0f calc(100% - 90px), rgba(10,11,15,0)); padding-bottom: clamp(44px, 6vw, 72px); }
+/* Son 90 piksel dışında opaktır: js/cosmos.js o şeridin arkasını hiç çizmez (panel). Ölçü değişirse orada da değişmeli. */
 .pf-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 clamp(36px, 5vw, 72px); align-items: start; }
 
 /* ---------- Sol: kimlik ---------- */
@@ -65,6 +66,9 @@
 .pf-kapak .yb-sayac.dar { margin: 0; }
 .pf-kapak :is(.yb-etiket, .yb-kapa, .yb-sure i) { color: #eef1f6; }
 .pf-kapak :is(#yb-ac, .yb-oyna, .dar .yb-kutu), .pf-kapak .dar .yb-kapa { background: rgba(8,9,14,.78); }
+
+/* ---------- Zayıf cihaz: kademeyi js/cosmos.js seçer (html[data-kalite], 4 = düz görsel) ---------- */
+.no-js .hero.profil, [data-kalite="4"] .hero.profil { background: url(../img/profil/kapak.webp) 50% 0 / max(100%, 1100px) auto no-repeat; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1060px) {

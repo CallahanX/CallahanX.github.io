@@ -71,7 +71,7 @@
     var inView = true;
     var rafId = 0;
     var state = '';
-    var lastRO = 0;
+    var lastRO = 0, atla = false;
 
     /* ---- CAL arayüzü durumu ---- */
     var mode = null;          // null → otomatik (scan/lock); aksi halde CAL'ın verdiği mod
@@ -206,7 +206,7 @@
       pupilTarget = tone && state === 'respond' ? 0.58 : (PUPIL[state] || 1);
       pupilScale += (pupilTarget - pupilScale) * (CX.reduced ? 1 : 0.12);
       applyPlace(false);
-      if (now < frozenUntil) { rafId = requestAnimationFrame(frame); return; }
+      if (now < frozenUntil || (atla = !atla && CX.kalite && CX.kalite() > 2)) { rafId = requestAnimationFrame(frame); return; }   // zayıf cihazda iki karede bir
 
       var slow = tone ? 0.3 : 1;  // Karanlık tarzda takip yavaşlar
       irisPos.x += (target.x - irisPos.x) * LERP_IRIS * slow;
