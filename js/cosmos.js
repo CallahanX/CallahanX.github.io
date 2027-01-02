@@ -652,9 +652,9 @@
           }
         });
         living('front');
-        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1 && !(life && life.busy));
+        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1 && !(life && life.busy) && !(nano && nano.mesgul));
         sonGez = gorunen;
-        if (nano && dt) try { nano.ciz(view, gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
+        if (nano && dt) try { nano.ciz(view, yenile && yenile.mesgul ? gorunen.filter(function (a) { return a.k !== yenile.k; }) : gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
       }
       /** Ayrı dokuya çizilmiş gezegeni plakalar ve parçacıklarla sahneye işler; hata olursa yalnızca bu efekt susar. */
       function kur(a, now, v, sc) {
