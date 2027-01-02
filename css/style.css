@@ -1001,7 +1001,7 @@ html[lang="tr"] .lb[lang="en"], html[lang="en"] .lb[lang="tr"] { display: none; 
 .warp-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4000; pointer-events: none; opacity: 0; }
 .warp-canvas.on { opacity: 1; }
 /* Varış perdesi: JS canvas'ı kurana kadar sayfayı örter; JS çalışmazsa 2.5 sn sonra kendiliğinden kalkar */
-html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001; background: #020306; pointer-events: none; animation: warp-safe 0s linear 2.5s forwards; }
+html.warp-arrive::after { content: ''; position: fixed; inset: 0; z-index: 4001; background: #0b0d11; pointer-events: none; animation: warp-safe 0s linear 2.5s forwards; }
 @keyframes warp-safe { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .reveal { filter: none; transform: none; } }
 
@@ -1116,5 +1116,4 @@ html.uz-don :is(.site-header, .sensor-wrap, .cal-panel, #yb-gok, #yb-on, #yb-isi
 }
 
 /* ---------- Zayıf cihaz: kademeyi js/cosmos.js seçer (html[data-kalite]: 0 tam ... 4 düz görsel) ---------- */
-[data-kalite="3"] .site-header, [data-kalite="4"] .site-header { background: rgba(7,8,10,.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
 :is([data-kalite="3"], [data-kalite="4"]) :is(.exe-txt, .exe-btn::before, .exe-btn::after, .exe-arc .arc) { animation: none; }

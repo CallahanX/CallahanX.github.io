@@ -132,7 +132,7 @@
     var items = CX.$$('.reveal');
     if (CX.reduced || !('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); if (CX.belir) CX.belir(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (n) { io.observe(n); });
   });

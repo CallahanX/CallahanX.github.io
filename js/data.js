@@ -42,8 +42,8 @@
        href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır */
     updates: [
       { date: '2027-01-02', action: 'cal',
-        title: { tr: 'CAL artık nano parçalardan kurulu', en: 'CAL is now built from nano plates' },
-        text: { tr: 'Gözü yer değiştirirken parçalanıp yeniden birleşiyor. Bölüm düğmeleri, asistan paneli ve terminal de aynı sürüyle kuruluyor.', en: 'Its eye breaks apart and reassembles as it moves. Section buttons, the assistant panel and the terminal are built by the same swarm.' },
+        title: { tr: 'Site artık nano parçalardan kurulu', en: 'The site is now built from nano plates' },
+        text: { tr: "Kartlar, başlıklar, pencereler ve sayfa geçişleri metal plakalardan birleşiyor. CAL'ın gözü de aynı sürüyle yer değiştiriyor.", en: "Cards, headings, windows and page transitions assemble from metal plates. CAL's eye moves around with the same swarm." },
         cta: { tr: "CAL'a sor", en: 'Ask CAL' } },
       { date: '2027-01-02', action: 'terminal',
         title: { tr: 'Terminal artık her yerden açılıyor', en: 'The terminal now opens from anywhere' },
