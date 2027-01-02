@@ -151,7 +151,7 @@
       if (!href) return;
       e.preventDefault();
       var r = a.getBoundingClientRect(), fare = !!e.detail;
-      leave(href, /(amiral|grid)\.html/.test(href), fare ? e.clientX : r.left + r.width / 2, fare ? e.clientY : r.top + r.height / 2);
+      leave(href, /(amiral|grid|robot-kol|akilli-ev)\.html/.test(href), fare ? e.clientX : r.left + r.width / 2, fare ? e.clientY : r.top + r.height / 2);
     });
     // Geri tuşuyla önbellekten dönülürse perde açık kalmasın
     window.addEventListener('pageshow', function (e) {

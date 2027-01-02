@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="css/style.css?v=20270106a">
   <link rel="stylesheet" href="css/tasarim.css?v=20270105a">
   <link rel="stylesheet" href="css/profil.css?v=20270104a">
-  <script src="js/warp.js?v=20270104a"></script>
+  <script src="js/warp.js?v=20270107a"></script>
 </head>
 <body>
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -344,6 +344,35 @@
           </div>
         </article>
 
+        <!-- Akıllı Ev: 3D simülasyon -->
+        <article class="proje ters reveal" id="akilli-ev" aria-labelledby="ev-title">
+          <a class="shot-main" href="akilli-ev.html" aria-label="Akıllı Ev 3D simülasyonunu aç" data-i18n-attr="aria-label:proj.ev.aria">
+            <img src="img/akilli-ev.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Akıllı evin 3D maketi: gece, ışıkları yanan ev ve garaja yaklaşan kırmızı araba" data-i18n-attr="alt:proj.ev.alt">
+          </a>
+          <div class="proje-yazi">
+            <p class="tur" data-i18n="proj.ev.status">Arduino projesi, 3D simülasyon</p>
+            <h3 id="ev-title" data-i18n="proj.ev.title">Akıllı Ev</h3>
+            <p data-i18n="proj.ev.sum">Arduino ile kurulan akıllı evin tarayıcıda çalışan 3D maketi. Işıklar ve garaj kapısı telefondan yönetiliyor, araba yaklaşınca kapı açılıyor, gaz kaçağında siren çalıyor.</p>
+            <div class="eylem">
+              <a class="btn" href="akilli-ev.html" data-i18n="proj.ev.open">Simülasyonu Aç</a>
+              <a class="baglanti" href="https://github.com/CallahanX/CallahanX.github.io/tree/main/projects/akilli-ev" target="_blank" rel="noopener noreferrer" data-i18n="proj.src">Kaynak Kodu</a>
+            </div>
+          </div>
+          <div class="proje-alt">
+            <div><h4 data-i18n="proj.ev.h1">Ev</h4><ul class="liste">
+              <li data-i18n="proj.ev.a1">Hareketi görünce açılan garaj kapısı</li>
+              <li data-i18n="proj.ev.a2">Gaz alarmı, gece lambası ve bahçe sulaması</li>
+              <li data-i18n="proj.ev.a3">Işık şovu ve LCD ekranda oynanan oyun</li>
+            </ul></div>
+            <div><h4 data-i18n="proj.ev.h2">Simülasyon</h4><ul class="liste">
+              <li data-i18n="proj.ev.b1">Derlenmiş Arduino kodu sanal bir UNO'da çalışır</li>
+              <li data-i18n="proj.ev.b2">Servo, ekran ve LED'ler pinlerdeki sinyale uyar</li>
+              <li data-i18n="proj.ev.b3">Kod satırları çalışırken izlenir</li>
+            </ul></div>
+            <div><h4 data-i18n="proj.tech">Teknoloji</h4><p class="tag-row"><span class="tag">Arduino C++</span><span class="tag">three.js</span><span class="tag">avr8js</span><span class="tag">Web Audio</span></p></div>
+          </div>
+        </article>
+
         <!-- TÜBİTAK 2209-A Akıllı Baston -->
         <article class="satir reveal" id="baston" aria-labelledby="baston-title">
           <header>
@@ -379,7 +408,7 @@
             <p data-i18n="proj.ard.sub">Elektrik-elektronik eğitimi boyunca geliştirilen prototipler</p>
           </header>
           <div class="uclu">
-            <div><h4 data-i18n="proj.ard.i1">Akıllı Ev Otomasyonu</h4><p data-i18n="proj.ard.i1d">Sensör tabanlı aydınlatma ve cihaz kontrolü senaryoları.</p></div>
+            <div><h4 data-i18n="proj.ard.i1">Akıllı Ev Otomasyonu</h4><p data-i18n="proj.ard.i1d">Sensör tabanlı aydınlatma ve cihaz kontrolü senaryoları.</p><a class="baglanti" href="akilli-ev.html" data-i18n="proj.ard.sim">3D simülasyonu aç</a></div>
             <div><h4 data-i18n="proj.ard.i2">Robot Kol</h4><p data-i18n="proj.ard.i2d">Servo motorlarla çok eksenli hareket ve konum kontrolü.</p></div>
             <div><h4 data-i18n="proj.ard.i3">Otonom Araç</h4><p data-i18n="proj.ard.i3d">Mesafe sensörüyle engel algılama ve yön kararları.</p></div>
           </div>
@@ -603,21 +632,21 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270106a" defer></script>
+  <script src="js/core.js?v=20270107a" defer></script>
   <script src="js/yilbasi.js?v=20270106a" defer></script>
   <script src="js/cosmos.js?v=20270106a" defer></script>
   <script src="js/cosmos-life.js?v=20270104a" defer></script>
   <script src="js/cosmos-nano.js?v=20270105f" defer></script>
   <script src="js/cosmos-yenile.js?v=20270105f" defer></script>
-  <script src="js/i18n.js?v=20270106a" defer></script>
-  <script src="js/data.js?v=20270105d" defer></script>
+  <script src="js/i18n.js?v=20270107a" defer></script>
+  <script src="js/data.js?v=20270107a" defer></script>
   <script src="js/home.js?v=20270106a" defer></script>
   <script src="js/nano-eye.js?v=20270103a" defer></script>
   <script src="js/nano.js?v=20270104a" defer></script>
   <script src="js/nano-site.js?v=20270106a" defer></script>
   <script src="js/sensor.js?v=20270104a" defer></script>
   <script src="js/drop.js?v=20270104a" defer></script>
-  <script src="js/cal-data.js?v=20270102c" defer></script>
+  <script src="js/cal-data.js?v=20270107a" defer></script>
   <script src="js/cal-fx.js?v=20270106a" defer></script>
   <script src="js/cal-voice.js?v=20270106a" defer></script>
   <script src="js/cal.js?v=20270104a" defer></script>
