@@ -133,7 +133,7 @@
   function stopAll() { stopFile(); }
 
   CX.calFx = {
-    supported: !!AC,
+    supported: !!AC && !CX.canli,   // teslim kopyasında kayıtlar yok
     unlock: unlock,
     ready: ready,
     playFile: playFile,

@@ -65,6 +65,7 @@
   /* ---------- Oynatma ---------- */
   function play(o) {
     o = o || {};
+    if (CX.canli) { CX.canliAc('#guncellemeler'); return Promise.resolve(false); }
     if (cur || loading) return Promise.resolve(false);
     loading = true;
     // Ses izni tıklama/Enter anında alınır; dosya sonradan bağlanır

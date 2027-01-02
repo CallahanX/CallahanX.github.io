@@ -46,12 +46,19 @@
 
   CX.register = function (name, init) { modules.push({ name: name, init: init }); };
 
-  /** Yalnızca http(s) / mailto bağlantılarına izin verir. */
+  /* Hafif teslim kopyası: <html data-canli="https://…/">. Filmler ve CAL'ın ses kayıtları o kopyada
+     bulunmaz, canlı siteden açılır. Canlı sitede öznitelik yoktur, değer boştur. */
+  CX.canli = document.documentElement.getAttribute('data-canli') || '';
+  CX.canliAc = function (yol) { window.open(CX.canli + (yol || ''), '_blank', 'noopener'); };
+  /** Sayfa sunucudan değil, doğrudan bilgisayardaki dosyadan mı açıldı? */
+  CX.dosyadan = location.protocol === 'file:';
+
+  /** Yalnızca http(s) / mailto bağlantılarına izin verir; dosyadan açılan sayfada yanındaki dosyalara da. */
   CX.safeUrl = function (url) {
     if (typeof url !== 'string' || !url) return '';
     try {
       var u = new URL(url, location.href);
-      return /^(https?:|mailto:)$/.test(u.protocol) ? u.href : '';
+      return /^(https?:|mailto:)$/.test(u.protocol) || (CX.dosyadan && u.protocol === 'file:') ? u.href : '';
     } catch (e) { return ''; }
   };
 

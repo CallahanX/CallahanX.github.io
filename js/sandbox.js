@@ -40,7 +40,7 @@
     }
 
     // Proje dosyası yoksa iframe'de 404 sayfası yerine açıklayıcı bir not göster
-    if (window.fetch) {
+    if (window.fetch && !CX.dosyadan && new URL(src, location.href).origin === location.origin) {
       fetch(src, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
         if (!r.ok) { var m = CX.$('#sb-missing'); if (m) m.hidden = false; frame.hidden = true; }
       }).catch(function () { /* çevrimdışı vb.: iframe kendi hatasını gösterir */ });

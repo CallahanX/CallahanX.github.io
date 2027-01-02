@@ -34,7 +34,7 @@
   CX.register('legal-modal', function () {
     var dlg = CX.$('#legal-modal');
     var triggers = CX.$$('[data-legal-modal]');
-    if (!dlg || !triggers.length || typeof dlg.showModal !== 'function') return; // eski tarayıcı: bağlantı normal açılır
+    if (!dlg || !triggers.length || typeof dlg.showModal !== 'function' || CX.dosyadan) return; // eski tarayıcı ya da dosyadan açılış: bağlantı normal açılır
     var body = CX.$('#legal-modal-body', dlg);
     var full = CX.$('#legal-modal-full', dlg);
     var cache = null; // Promise<Document>
