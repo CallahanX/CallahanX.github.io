@@ -41,6 +41,10 @@
        En yenisi en üstte. İlk dördü görünür, kalanı sayfadaki düğmeyle açılır.
        href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır, 'dalga' uzayda nano dalga başlatır, 'yenile' ekrandaki gezegeni baştan kurar */
     updates: [
+      { date: '2027-01-02', href: 'akilli-ev.html',
+        title: { tr: 'Akıllı Ev 3D simülasyonu', en: 'Smart Home 3D simulation' },
+        text: { tr: 'Arduino akıllı evi tarayıcıda dene: arabayı garaja sok, gaz kaçır, ışık şovunu başlat. Kod sanal bir Arduino UNO üzerinde çalışıyor.', en: 'Try the Arduino smart home in your browser: drive the car into the garage, leak some gas, start the light show. The code runs on a virtual Arduino UNO.' },
+        cta: { tr: 'Simülasyonu aç', en: 'Open the simulation' } },
       { date: '2027-01-02', action: 'yenile',
         title: { tr: 'Gezegenler baştan kuruluyor', en: 'Planets rebuild themselves' },
         text: { tr: 'Ekrandaki gezegen arada bir bütünüyle nano parçacıklara dağılıyor, sonra çekirdeğinden başlayıp yeniden oluşuyor. Beklemeden görmek için düğmeye bas.', en: 'Every so often the whole planet on screen scatters into nano particles, then forms again from its core outwards. Press the button to see it right away.' },
