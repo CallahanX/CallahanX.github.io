@@ -46,6 +46,17 @@
     'hero.cta1': 'View Projects',
     'hero.cta2': 'Get in Touch',
 
+    'pf.acik': 'Open to internships and R&D collaboration',
+    'pf.okul': 'Computer Programming, OSTİM Technical University',
+    'pf.staj': '2 defence industry internships: UDEA Electronics, CS\u00a0Defence',
+    'pf.bag': 'Links',
+    'pf.posta': 'E-mail',
+    'pf.cal': 'Ask my assistant about me',
+    'pf.is': 'Featured work',
+    'pf.is1': 'Defence company website concept',
+    'pf.is2': 'Online car show idea',
+    'pf.is3': 'Short film that plays in the browser',
+
     'upd.new': 'New',
     'upd.pill': 'The film THE LAST ORDER is live',
     'upd.title': "What's New",

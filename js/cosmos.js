@@ -395,9 +395,11 @@
 
       /* ---------- Durum ---------- */
       var T = 40, last = 0, born = 0, raf = 0, active = 0, route = ['earth'], S = 1;
-      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1;
+      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1, kapak = null;
       function measure() {
         scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var kp = CX.$('.pf-kapak'), kr = kp && kp.getBoundingClientRect();   // ana sayfa kapağı: Dünya'nın ufku buradan doğar
+        kapak = kr ? { top: kr.top + window.scrollY + 64, h: kr.height - 64 } : null;
         var U = scrollMax / Math.max(1, H), n = clamp(Math.round(U / (coarse ? 2.2 : 1.6)), 1, 6);
         route = own.length ? own.slice(0, Math.max(1, n)) : SHORT[n];
         S = Math.max(1.1, U / route.length);                      // iki durak arası (ekran boyu cinsinden)
@@ -419,6 +421,12 @@
           a.x = mix(W * (wide ? 0.63 : 0.56), W * (wide ? p.x : 0.70), e);
           a.y = mix(H * top + R0, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
           a.l = norm([mix(0.34, p.l[0], e), mix(0.44, p.l[1], e), mix(-0.83, p.l[2], ease(w / 0.8))]);
+          if (kapak) {
+            R0 = W * (wide ? 0.98 : 1.55); top = kapak.top + kapak.h * (wide ? 0.34 : 0.42);
+            a.R = Math.exp(mix(Math.log(R0), Math.log(p.r * m), e)); a.x = mix(W * (wide ? 0.66 : 0.72), W * (wide ? p.x : 0.70), e);
+            a.y = mix(top + R0, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
+            a.l = norm([mix(0.30, p.l[0], e), mix(0.60, p.l[1], e), mix(-0.64, p.l[2], ease(w / 0.8))]);
+          }
           a.lat = mix(-13, p.lat, e); a.lon = mix(43, p.lon, e); a.roll = mix(-6, p.roll, e);
         }
         a.l = norm(a.l);
@@ -479,6 +487,7 @@
 
         if (calm && wide) sc = [0.5, 400 / W, 0.74];                // okuma sütunu ortada: arkası iyice kararır
         sc[2] *= sahne.perde;
+        if (kapak) sc[2] *= 1 - hero;                               // girişte yazının zeminini .pf-govde verir
 
         /* gökyüzü: girişte Samanyolu'nun Kartal kolu, sonda galaksi merkezi */
         var j = Math.sin(prog * Math.PI), q = ease(prog);
