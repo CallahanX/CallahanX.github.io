@@ -1092,3 +1092,7 @@ html.uz-don :is(.site-header, .sensor-wrap, .cal-panel, #yb-gok, #yb-on, #yb-isi
 .brief { background: linear-gradient(180deg, rgba(15,17,21,.88), rgba(11,13,16,.88)); }
 .upd-sec { background: none; }
 }
+
+/* ---------- Zayıf cihaz: kademeyi js/cosmos.js seçer (html[data-kalite]: 0 tam ... 4 düz görsel) ---------- */
+[data-kalite="3"] .site-header, [data-kalite="4"] .site-header { background: rgba(7,8,10,.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+:is([data-kalite="3"], [data-kalite="4"]) :is(.exe-txt, .exe-btn::before, .exe-btn::after, .exe-arc .arc) { animation: none; }

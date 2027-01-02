@@ -236,7 +236,7 @@
     'legal.desc': 'KVKK privacy notice, contact form notice and explicit consent, privacy policy and cookie policy of the Doğukan Özkan (callahan.exe) portfolio.',
     'legal.crumb': 'Legal',
     'legal.title': 'Legal Notices',
-    'legal.meta': 'Version 1.1 · Effective and last updated: 29 December 2026',
+    'legal.meta': 'Version 1.2 · Effective and last updated: 2 January 2027',
     'legal.noteTitle': 'Legal review note',
     'legal.noteText': 'These texts are automatically generated drafts based on the Turkish Personal Data Protection Law No. 6698 (KVKK) and related legislation. They must be reviewed by a lawyer for final legal approval. In case of any discrepancy between the Turkish and English versions, the Turkish version prevails.',
     'legal.toc': 'Contents',
