@@ -344,6 +344,35 @@
           </div>
         </article>
 
+        <!-- Robot Kol: 3D model ve yıkım simülasyonu -->
+        <article class="proje reveal" id="robot-kol" aria-labelledby="kol-title">
+          <a class="shot-main" href="robot-kol.html#basla" aria-label="Robot Kol yıkım simülasyonunu başlat" data-i18n-attr="aria-label:proj.kol.aria">
+            <img src="img/robot-kol.jpg" width="1152" height="648" loading="lazy" decoding="async" alt="Robot kol akşam ışıklarında bir binayı roketle yıkarken" data-i18n-attr="alt:proj.kol.alt">
+          </a>
+          <div class="proje-yazi">
+            <p class="tur" data-i18n="proj.kol.status">Arduino projesi, 3D simülasyon</p>
+            <h3 id="kol-title" data-i18n="proj.kol.title">Robot Kol</h3>
+            <p data-i18n="proj.kol.sum">Dört servolu pleksi robot kolun 3D modeli ve yıkım simülasyonu. Kol bir şehrin ortasında duruyor: başlığını seç, nişan al, binaları yık.</p>
+            <div class="eylem">
+              <a class="btn" href="robot-kol.html#basla" data-i18n="proj.kol.open">Simülasyonu Başlat</a>
+              <a class="baglanti" href="robot-kol.html" data-i18n="proj.kol.model">3D modeli incele</a>
+            </div>
+          </div>
+          <div class="proje-alt">
+            <div><h4 data-i18n="proj.kol.h1">Kol</h4><ul class="liste">
+              <li data-i18n="proj.kol.a1">Vidalarına kadar çizilmiş, parçalarına ayrılan model</li>
+              <li data-i18n="proj.kol.a2">Taban, omuz, dirsek ve kıskaç servosu ayrı ayrı oynar</li>
+              <li data-i18n="proj.kol.a3">Seçtiğin açılar örnek Arduino koduna yazılır</li>
+            </ul></div>
+            <div><h4 data-i18n="proj.kol.h2">Simülasyon</h4><ul class="liste">
+              <li data-i18n="proj.kol.b1">Kıskaç, balyoz, gülle, testere, lazer, roket ve mıknatıs</li>
+              <li data-i18n="proj.kol.b2">Şehir, liman ve ay üssü haritaları</li>
+              <li data-i18n="proj.kol.b3">Çöküşü bu sayfa için yazılan fizik motoru hesaplar</li>
+            </ul></div>
+            <div><h4 data-i18n="proj.tech">Teknoloji</h4><p class="tag-row"><span class="tag">Arduino</span><span class="tag">three.js</span><span class="tag">WebGL2</span><span class="tag">Web Audio</span></p></div>
+          </div>
+        </article>
+
         <!-- Akıllı Ev: 3D simülasyon -->
         <article class="proje ters reveal" id="akilli-ev" aria-labelledby="ev-title">
           <a class="shot-main" href="akilli-ev.html" aria-label="Akıllı Ev 3D simülasyonunu aç" data-i18n-attr="aria-label:proj.ev.aria">
@@ -409,7 +438,7 @@
           </header>
           <div class="uclu">
             <div><h4 data-i18n="proj.ard.i1">Akıllı Ev Otomasyonu</h4><p data-i18n="proj.ard.i1d">Sensör tabanlı aydınlatma ve cihaz kontrolü senaryoları.</p><a class="baglanti" href="akilli-ev.html" data-i18n="proj.ard.sim">3D simülasyonu aç</a></div>
-            <div><h4 data-i18n="proj.ard.i2">Robot Kol</h4><p data-i18n="proj.ard.i2d">Servo motorlarla çok eksenli hareket ve konum kontrolü.</p></div>
+            <div><h4 data-i18n="proj.ard.i2">Robot Kol</h4><p data-i18n="proj.ard.i2d">Servo motorlarla çok eksenli hareket ve konum kontrolü.</p><a class="baglanti" href="robot-kol.html" data-i18n="proj.ard.sim">3D simülasyonu aç</a></div>
             <div><h4 data-i18n="proj.ard.i3">Otonom Araç</h4><p data-i18n="proj.ard.i3d">Mesafe sensörüyle engel algılama ve yön kararları.</p></div>
           </div>
         </article>
@@ -632,21 +661,21 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270107a" defer></script>
+  <script src="js/core.js?v=20270107b" defer></script>
   <script src="js/yilbasi.js?v=20270106a" defer></script>
   <script src="js/cosmos.js?v=20270106a" defer></script>
   <script src="js/cosmos-life.js?v=20270104a" defer></script>
   <script src="js/cosmos-nano.js?v=20270105f" defer></script>
   <script src="js/cosmos-yenile.js?v=20270105f" defer></script>
-  <script src="js/i18n.js?v=20270107a" defer></script>
-  <script src="js/data.js?v=20270107a" defer></script>
+  <script src="js/i18n.js?v=20270107b" defer></script>
+  <script src="js/data.js?v=20270107b" defer></script>
   <script src="js/home.js?v=20270106a" defer></script>
   <script src="js/nano-eye.js?v=20270103a" defer></script>
   <script src="js/nano.js?v=20270104a" defer></script>
   <script src="js/nano-site.js?v=20270106a" defer></script>
   <script src="js/sensor.js?v=20270104a" defer></script>
   <script src="js/drop.js?v=20270104a" defer></script>
-  <script src="js/cal-data.js?v=20270107a" defer></script>
+  <script src="js/cal-data.js?v=20270107b" defer></script>
   <script src="js/cal-fx.js?v=20270106a" defer></script>
   <script src="js/cal-voice.js?v=20270106a" defer></script>
   <script src="js/cal.js?v=20270104a" defer></script>
