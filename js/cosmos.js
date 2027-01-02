@@ -563,7 +563,8 @@
         gl.uniform4f(u.scr, sc[0], sc[1], Math.min(0.84, sc[2] * (1 + 0.28 * gezPerde)), sc[3]); gl.uniform1f(u.yan, gezPerde);   // gezegen gökyüzünden parlak: metnin arkasında, sütunun kenarına kadar daha çok kısılır
         if (u.S) gl.uniform4f(u.S, extra[0], extra[1], extra[2], extra[3]);
         if (u['Q[0]']) lamps(u, a);
-        if (u['H[0]']) { if (a.k && life && alive) living('mark', a, u, e); else { gl.uniform4fv(u['H[0]'], NONE); if (u['Z[0]']) gl.uniform4fv(u['Z[0]'], NONE); } }
+        if (u['H[0]']) { if (a.k && life && alive && !(yenile && yenile.k === a.k)) living('mark', a, u, e);   // dağılmış gezegene göktaşı düşmez
+           else { gl.uniform4fv(u['H[0]'], NONE); if (u['Z[0]']) gl.uniform4fv(u['Z[0]'], NONE); } }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
 
@@ -644,14 +645,14 @@
             var th = -0.55 + a.w * 0.5 + Math.sin(T * 0.012) * 0.45, d = 1.75, m = [Math.sin(th + 0.95) * d, 0.10 + 0.05 * Math.sin(T * 0.02), Math.cos(th + 0.95) * d];
             ex = [m[0], m[1], m[2], 0.058]; mo = m;
           }
-          paint(b, p, a, sc, ex, v); if (yn) kur(a, now, v, sc); living('over', a);
+          paint(b, p, a, sc, ex, v); if (yn) kur(a, now, v, sc); else living('over', a);
           if (mo && B.europa && B.europa.ok) {
             B.europa.vis = b.vis;
             paint(B.europa, { hz: 0.4, ext: 1.05, expo: 0.95 }, { x: a.x + mo[0] * a.R, y: a.y - mo[1] * a.R, R: a.R * 0.058, l: a.l, lat: 0, lon: 30, roll: 0 }, sc, [0, 0, 0, 0], v);
           }
         });
         living('front');
-        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1);
+        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1 && !(life && life.busy));
         sonGez = gorunen;
         if (nano && dt) try { nano.ciz(view, gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
       }
@@ -666,7 +667,7 @@
         var o = ready(gl, b.prog); gl.useProgram(o.p);
         if (o.u.rot) gl.uniform2f(o.u.rot, Math.cos(r), Math.sin(r));
         var s = { k: a.k, x: a.x, y: a.y, R: a.R, l: l, lat: p.open, lon: a.lon, roll: 0, c: Math.cos(r), s: Math.sin(r), ob: 0.915, open: ex };
-        paint(b, p, s, sc, ex, v); living('over', s);
+        paint(b, p, s, sc, ex, v); if (!(yenile && yenile.k === a.k)) living('over', s);
       }
 
       /* ---------- Döngü ---------- */

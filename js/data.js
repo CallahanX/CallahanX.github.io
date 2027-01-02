@@ -43,7 +43,7 @@
     updates: [
       { date: '2027-01-02', action: 'yenile',
         title: { tr: 'Gezegenler baştan kuruluyor', en: 'Planets rebuild themselves' },
-        text: { tr: 'Ekrandaki gezegen arada bir nano parçacıklara ayrılıp baştan oluşuyor. Beklemeden görmek için düğmeye bas.', en: 'Every so often the planet on screen breaks into nano particles and forms again from scratch. Press the button to see it right away.' },
+        text: { tr: 'Ekrandaki gezegen arada bir bütünüyle nano parçacıklara dağılıyor, sonra çekirdeğinden başlayıp yeniden oluşuyor. Beklemeden görmek için düğmeye bas.', en: 'Every so often the whole planet on screen scatters into nano particles, then forms again from its core outwards. Press the button to see it right away.' },
         cta: { tr: 'Şimdi yenile', en: 'Rebuild now' } },
       { date: '2027-01-02', action: 'dalga',
         title: { tr: 'Site tasarımı yenilendi', en: 'The site has a new design' },
