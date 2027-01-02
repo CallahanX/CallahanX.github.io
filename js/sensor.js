@@ -102,9 +102,9 @@
     var place = { x: 0, y: 0, s: 0, init: false };
     var docked = null;
     var LERP_PLACE = 0.14;
-    var DOCK_SIZE = 132;      // köşe/kenar HUD boyutu (px)
-    var DOCK_MIN_VW = 1264;   // bu genişliğin altında kenarda yer yok: göz metni ve formu kapatmasın
-    var ICERIK = 1112;        // sayfa içeriğinin genişliği
+    var DOCK_SIZE = 84;       // köşedeki göz (px)
+    var DOCK_MIN_VW = 1344;   // bu genişliğin altında kenarda yer yok: küçük düğme olur
+    var ICERIK = 1176;        // sayfa içeriğinin genişliği (css/tasarim.css .wrap)
     var MOBILE_SIZE = 58;     // dar ekranda sağ altta duran küçük göz düğmesi
     function formFocused() {
       var a = document.activeElement;
@@ -131,9 +131,9 @@
       if (vw < DOCK_MIN_VW) {
         return { x: vw - MOBILE_SIZE - 14, y: vh - MOBILE_SIZE - 14, s: MOBILE_SIZE, dock: true, where: 'mobile', hide: contactSeen || formFocused() };
       }
-      // 3) Masaüstü: sol kenar boşluğunun ortası (dikeyde ortalı)
-      var bos = (document.documentElement.clientWidth - ICERIK) / 2, d = Math.max(60, Math.min(DOCK_SIZE, bos - 16));
-      return { x: Math.min(24, (bos - d) / 2), y: headerH + (vh - headerH - d) / 2, s: d, dock: true, where: 'side', hide: false };
+      // 3) Masaüstü: sağ alt köşe, içeriğin dışındaki boşlukta
+      var cw = document.documentElement.clientWidth, bos = (cw - ICERIK) / 2, d = Math.max(60, Math.min(DOCK_SIZE, bos - 20)), pay = Math.min(28, (bos - d) / 2);
+      return { x: cw - d - pay, y: vh - d - 28, s: d, dock: true, where: 'side', hide: false };
     }
     function applyPlace(snap) {
       var t = placeTarget();

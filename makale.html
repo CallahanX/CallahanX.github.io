@@ -25,10 +25,10 @@
   <title data-i18n="art.docTitle">Kablodan Koda · Doğukan Özkan // callahan.exe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270103a">
-  <link rel="stylesheet" href="css/nano.css?v=20270103a">
-  <script src="js/warp.js?v=20270103a"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20270103b">
+  <link rel="stylesheet" href="css/tasarim.css?v=20270103b">
+  <script src="js/warp.js?v=20270103b"></script>
 </head>
 <body data-cosmos="calm" data-gezegen="neptune,moon,saturn">
   <canvas id="cosmos" aria-hidden="true"></canvas>
@@ -37,7 +37,7 @@
   <!-- ================= ÜST BAR ================= -->
   <header class="site-header">
     <nav class="nav" aria-label="Ana menü" data-i18n-attr="aria-label:a11y.nav">
-      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>CALLAHAN<small>// callahan.exe</small></a>
+      <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">C</span>Callahan</a>
       <div class="nav-links" id="nav-links">
         <a href="index.html#hero" data-i18n="nav.home">Ana Sayfa</a>
         <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
@@ -68,6 +68,7 @@
         <p class="article-meta" data-i18n="art.meta">Doğukan Özkan</p>
       </div>
     </header>
+    <div class="levha yazi-levha">
     <article class="prose" id="article-body" aria-labelledby="art-title">
       <p class="lede" data-i18n="art.p1">Lisede Arduino ile yazdığım birkaç satır kod, sensörden veri okuyup bir motoru hareket ettirdi. O ana kadar kod yazmak da geliştirme ortamını kullanmak da gözümü korkutuyordu. Motorun hareket ettiğini görünce yazılıma bakışım değişti.</p>
       <p data-i18n="art.p2">O sırada Ostim Şehit Alper Zor Mesleki ve Teknik Anadolu Lisesi'nde Elektrik-Elektronik Haberleşme Teknolojileri okuyordum. Şimdi OSTİM Teknik Üniversitesi'nde Bilgisayar Programcılığı okuyorum, Türkiye Siber Vatan Programı'nda da siber güvenlik çalışıyorum.</p>
@@ -87,11 +88,12 @@
     </article>
     <footer class="article-foot">
       <p data-i18n="art.endNote">Bu makale ilk olarak LinkedIn'de yayımlandı.</p>
-      <span class="tag-row">
-        <a class="btn btn-ghost btn-sm" href="index.html#deneyim" data-i18n="art.back">← Ana sayfaya dön</a>
-        <a class="btn btn-sm" data-link="article" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/recent-activity/articles/" target="_blank" rel="noopener noreferrer"><span data-i18n="art.li">LinkedIn'de Görüntüle</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+      <span class="eylem">
+        <a class="baglanti" href="index.html#deneyim" data-i18n="art.back">Ana sayfaya dön</a>
+        <a class="btn btn-sm" data-link="article" href="https://www.linkedin.com/in/do%C4%9Fukan-%C3%B6zkan-a53174336/recent-activity/articles/" target="_blank" rel="noopener noreferrer"><span data-i18n="art.li">LinkedIn'de Görüntüle</span></a>
       </span>
     </footer>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -113,16 +115,14 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270103a" defer></script>
+  <script src="js/core.js?v=20270103b" defer></script>
   <script src="js/yilbasi.js?v=20270102c" defer></script>
-  <script src="js/cosmos.js?v=20270102b" defer></script>
+  <script src="js/cosmos.js?v=20270103b" defer></script>
   <script src="js/cosmos-life.js?v=20261230u" defer></script>
-  <script src="js/i18n.js?v=20270102c" defer></script>
-  <script src="js/data.js?v=20270103a" defer></script>
+  <script src="js/i18n.js?v=20270103b" defer></script>
+  <script src="js/data.js?v=20270103b" defer></script>
   <script src="js/nano-eye.js?v=20270103a" defer></script>
-  <script src="js/nano.js?v=20270103a" defer></script>
-  <script src="js/nano-zemin.js?v=20270103a" defer></script>
-  <script src="js/nano-site.js?v=20270103a" defer></script>
+  <script src="js/nano-zemin.js?v=20270103b" defer></script>
   <script src="js/article.js?v=20261220f" defer></script>
 </body>
 </html>

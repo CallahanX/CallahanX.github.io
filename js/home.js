@@ -1,20 +1,19 @@
 /* ==========================================================
    CALLAHAN // home.js
    Ana sayfa etkileşimleri: Yeni Güncellemeler ve Amiral Defence
-   vitrini (data.js'ten),
-   4 adımlı metodoloji sekmeleri, Akıllı Baston blok şeması.
+   (metinleri data.js'ten), 4 adımlı metodoloji sekmeleri,
+   Akıllı Baston blok şeması.
    ========================================================== */
 (function () {
   'use strict';
   var CX = window.CX;
   if (!CX || !CX.register) return;
 
-  /* ---------- Amiral Defence vitrini ---------- */
+  /* ---------- Amiral Defence ---------- */
   CX.register('amiral', function () {
     var root = CX.$('#amiral');
     var d = CX.data && CX.data.amiral;
     if (!root || !d) return;
-    var shotIdx = 0;
 
     function list(id, items) {
       var ul = CX.$(id);
@@ -23,44 +22,17 @@
       (items || []).forEach(function (it) { ul.appendChild(CX.el('li', { text: CX.pick(it) })); });
     }
 
-    function showShot(i) {
-      var shots = (d.screenshots || []).filter(function (s) { return s && CX.safeUrl(s.src); });
-      var main = CX.$('#amiral-shot');
-      var thumbs = CX.$('#amiral-thumbs');
-      if (!main || !thumbs) return;
-      if (!shots.length) return; // yer tutucu HTML'de kalır
-      shotIdx = Math.max(0, Math.min(i, shots.length - 1));
-      var s = shots[shotIdx];
-      main.textContent = '';
-      var img = CX.el('img', { src: s.src, alt: CX.pick(s.alt) || (d.title + ' · ' + CX.t('amiral.shot')), loading: 'lazy', decoding: 'async' });
-      img.addEventListener('error', function () { main.textContent = ''; main.appendChild(CX.el('div', { class: 'shot-ph', text: CX.t('amiral.noShot') })); });
-      main.appendChild(img);
-      main.appendChild(CX.el('span', { class: 'shot-play', 'aria-hidden': 'true', text: '▶ LIVE SANDBOX' }));
-      thumbs.textContent = '';
-      if (shots.length > 1) {
-        shots.forEach(function (sh, k) {
-          var b = CX.el('button', { type: 'button', 'aria-label': CX.t('amiral.shot') + ' ' + (k + 1), 'aria-current': k === shotIdx ? 'true' : 'false' }, [
-            CX.el('img', { src: sh.src, alt: '', loading: 'lazy' })
-          ]);
-          b.addEventListener('click', function () { showShot(k); });
-          thumbs.appendChild(b);
-        });
-      }
-    }
-
     function render() {
       var set = function (id, txt) { var n = CX.$(id); if (n) n.textContent = txt; };
       set('#amiral-title', d.title || 'Amiral Defence');
       set('#amiral-kicker', CX.pick(d.kicker));
       set('#amiral-sum', CX.pick(d.summary));
-      var st = CX.$('#amiral-status');
-      if (st) { st.textContent = CX.pick(d.status); st.className = 'status ' + (/^(dev|live|rd)$/.test(d.statusKind) ? d.statusKind : 'dev'); }
       list('#amiral-arch', d.architecture);
       list('#amiral-design', d.design);
       var tech = CX.$('#amiral-tech');
       if (tech) {
         tech.textContent = '';
-        (d.tech || []).forEach(function (t, i) { tech.appendChild(CX.el('span', { class: 'tag' + (i === 0 ? ' r' : ''), text: t })); });
+        (d.tech || []).forEach(function (t) { tech.appendChild(CX.el('span', { class: 'tag', text: t })); });
       }
       var live = CX.$('#amiral-live'); var liveUrl = CX.safeUrl(d.liveUrl);
       if (live) {
@@ -75,7 +47,8 @@
       if (media && liveUrl) media.href = liveUrl;
       var src = CX.$('#amiral-src'); var srcUrl = CX.safeUrl(d.sourceUrl);
       if (src) { if (srcUrl) { src.href = srcUrl; src.hidden = false; } else src.hidden = true; }
-      showShot(shotIdx);
+      var img = CX.$('#amiral-shot img'), s = (d.screenshots || [])[0];
+      if (img && s) { if (img.getAttribute('src') !== s.src) img.src = s.src; img.alt = CX.pick(s.alt); }
     }
     render();
     document.addEventListener('cx:lang', CX.safe('amiral-lang', render));
@@ -86,39 +59,46 @@
     var root = CX.$('#guncellemeler');
     var ol = CX.$('#upd-list');
     if (!root || !ol) return;
-    var NEW_DAYS = 7;
+    var ILK = 4;   // açılışta görünen kayıt sayısı; kalanı düğmeyle açılır
+    var hepsi = CX.$('#upd-hepsi'), tumu = false;
 
-    function fresh(iso) { return (Date.now() - new Date(iso + 'T00:00:00').getTime()) / 864e5 < NEW_DAYS; }
     function date(iso) {
       return new Date(iso + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
     }
+    var kayit = (CX.data && CX.data.updates) || [];
     function openCal() { if (CX.cal && CX.cal.open) CX.cal.open(); }
+
+    function ac() {
+      if (!hepsi) return;
+      ol.classList.toggle('tumu', tumu); hepsi.hidden = kayit.length <= ILK;
+      hepsi.setAttribute('aria-expanded', String(tumu)); hepsi.textContent = CX.t(tumu ? 'upd.less' : 'upd.all');
+    }
+    if (hepsi) hepsi.addEventListener('click', function () { tumu = !tumu; ac(); });
 
     function render() {
       ol.textContent = '';
-      ((CX.data && CX.data.updates) || []).forEach(function (u) {
+      kayit.forEach(function (u, i) {
         var cta = CX.pick(u.cta), go;
         if (u.action === 'cal') {
-          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           // açılış tıklaması paneli dışarı tıklama sayıp kapatmasın
           go.addEventListener('click', function () { setTimeout(openCal, 30); });
         } else if (u.action === 'terminal') {
-          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function () { if (CX.terminal) CX.terminal.open(); });
         } else if (u.action === 'zifir') {
-          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
         } else {
           var here = u.href.charAt(0) === '#';
-          go = CX.el('a', { class: 'upd-go', href: here ? u.href : CX.safeUrl(u.href), 'data-drop': here ? u.href : null, text: cta });
+          go = CX.el('a', { class: 'upd-go baglanti', href: here ? u.href : CX.safeUrl(u.href), 'data-drop': here ? u.href : null, text: cta });
         }
-        ol.appendChild(CX.el('li', null, [
-          CX.el('p', { class: 'upd-meta' }, [fresh(u.date) ? CX.el('b', { class: 'upd-badge', text: CX.t('upd.new') }) : null, CX.el('time', { datetime: u.date, text: date(u.date) })].filter(Boolean)),
-          CX.el('h3', { text: CX.pick(u.title) }), CX.el('p', { class: 'upd-text', text: CX.pick(u.text) }), go
+        ol.appendChild(CX.el('li', { class: i >= ILK ? 'fazla' : null }, [
+          CX.el('div', null, [CX.el('time', { datetime: u.date, text: date(u.date) }), CX.el('h3', { text: CX.pick(u.title) })]),
+          CX.el('p', { class: 'upd-text', text: CX.pick(u.text) }), go
         ]));
       });
-      CX.$$('[data-date]', root).forEach(function (n) { n.textContent = date(n.getAttribute('datetime')); });
-      CX.$$('[data-new]', root).forEach(function (n) { n.hidden = !fresh(n.getAttribute('data-new')); });
+      ac();
       label();
     }
 

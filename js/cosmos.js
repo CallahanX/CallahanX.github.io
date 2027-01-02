@@ -434,24 +434,25 @@
 
       /* ---------- Durum ---------- */
       var T = 40, last = 0, born = 0, raf = 0, active = 0, route = ['earth'], S = 1;
-      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1, kapak = null, panel = null, hizli = 0, acikTa = 0, bant = null;
+      var mx = 0, my = 0, lx = 0, ly = 0, sy = window.scrollY, ssy = sy, scrollMax = 1, kapak = null, levha = [], hizli = 0, acikTa = 0, bant = null;
       function measure() {
         scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         var kp = CX.$('.pf-kapak'), kr = kp && kp.getBoundingClientRect();   // ana sayfa kapağı: Dünya'nın ufku buradan doğar
         kapak = kr ? { top: kr.top + window.scrollY + 64, h: kr.height - 64 } : null;
-        var pg = CX.$('.pf-govde'), pr = pg && pg.getBoundingClientRect();     // son 90 piksel dışında opak (css/profil.css)
-        panel = pr ? [pr.top + window.scrollY, pr.top + window.scrollY + pr.height - 90] : null;
+        // levhalar son 90 piksel dışında opaktır (css/tasarim.css)
+        levha = CX.$$('.levha').map(function (n) { var r = n.getBoundingClientRect(); return [r.top + window.scrollY, r.bottom + window.scrollY - 90]; });
         var U = scrollMax / Math.max(1, H), n = clamp(Math.round(U / (coarse ? 2.2 : 1.6)), 1, 6);
         route = own.length ? own.slice(0, Math.max(1, n)) : SHORT[n];
         S = Math.max(1.1, U / route.length);                      // iki durak arası (ekran boyu cinsinden)
       }
 
-      /** Panelin örttüğü şerit [üst, alt]. Kaydırma kareden önde gidebilir: hız arttıkça pay bırakılır. */
+      /** Levhaların örttüğü en büyük şerit [üst, alt]. Kaydırma kareden önde gidebilir: hız arttıkça pay bırakılır. */
       function ortulu(now) {
         if (/yb-gosteri|uz-/.test(document.documentElement.className)) acikTa = now;   // sayfa çekilmiş, arkası görünüyor
-        if (!panel || now - acikTa < 1100) return null;
-        var y = window.scrollY, pay = 24 + Math.min(300, Math.abs(y - hizli) * 5), a = Math.max(0, panel[0] - y + pay), b = Math.min(H, panel[1] - y - pay); hizli = y;
-        return b - a > 60 ? [a, b] : null;
+        if (!levha.length || now - acikTa < 1100) return null;
+        var y = window.scrollY, pay = 24 + Math.min(300, Math.abs(y - hizli) * 5), en = null; hizli = y;
+        levha.forEach(function (l) { var a = Math.max(0, l[0] - y + pay), b = Math.min(H, l[1] - y - pay); if (b - a > (en ? en[1] - en[0] : 60)) en = [a, b]; });
+        return en;
       }
       /** Çizim çağrısı: örtülü şerit varsa üstü ve altı ayrı ayrı çizer. */
       function cek(tur, ilk, n) {
@@ -708,7 +709,7 @@
       cv.addEventListener('webglcontextrestored', CX.safe('cosmos-restore', function () { lost = false; setup(); if (life) life.reset(); resize(); start(); still(); }));
 
       setup(); resize(); measure(); setInterval(measure, 4000); bildir(level);
-      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); }); CX.$$('.pf-kapak, .pf-govde').forEach(function (n) { ro.observe(n); }); }
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { measure(); }); CX.$$('.pf-kapak, .levha').forEach(function (n) { ro.observe(n); }); }
       if (CX.cosmosLife && !CX.reduced) {
         life = CX.cosmosLife({ gl: gl, build: build, ready: ready, sampler: sampler, useQuad: useQuad, noise: function () { return noi; }, HEAD: HEAD + DITHER,
           turn: turn, clamp: clamp, mix: mix, ease: ease, norm: norm, open: function () { return alive && !paused && !lost; } });

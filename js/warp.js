@@ -15,7 +15,7 @@
   var arrive = null;
   try { arrive = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) { arrive = null; }
   if (arrive && !reduced) root.classList.add('warp-arrive', 'warp-var');
-  if (!reduced) root.classList.add('nano-ilk');   // giriş parçaları kurulana kadar saklı (css/nano.css, js/nano-site.js)
+  if (!reduced && /(\/|index\.html)$/.test(location.pathname)) root.classList.add('nano-ilk');   // ana sayfada fotoğraf, parçaları kurulana kadar saklı (css/tasarim.css, js/nano-site.js)
 
   var canvas, gl, ctx, W, H, dpr, U, raf = 0, busy = false;
 

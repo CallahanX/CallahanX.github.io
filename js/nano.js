@@ -192,23 +192,6 @@
     return { cv: cn, w: r.width, h: r.height, rad: rad };
   }
 
-  /** Yalnızca yazı (zeminsiz); satır satır değil sözcük sözcük çizilir, böylece alt satıra geçen başlık da doğru çıkar */
-  function yazi(el) {
-    var r = el.getBoundingClientRect(), k = Math.min(window.devicePixelRatio || 1, 2), cn = document.createElement('canvas'), g = cn.getContext('2d', { willReadFrequently: true }), ust = 4;
-    cn.width = Math.max(1, Math.round(r.width * k)); cn.height = Math.max(1, Math.round((r.height + 2 * ust) * k)); g.scale(k, k); g.textBaseline = 'alphabetic';
-    var yr = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, R = document.createRange();
-    while ((n = yr.nextNode())) {
-      var p = getComputedStyle(n.parentNode), re = /\S+/g, m; g.font = p.fontStyle + ' ' + p.fontWeight + ' ' + p.fontSize + ' ' + p.fontFamily; g.fillStyle = p.color;
-      try { g.letterSpacing = p.letterSpacing === 'normal' ? '0px' : p.letterSpacing; } catch (e) { /* eski tarayıcı */ }
-      while ((m = re.exec(n.data))) {
-        R.setStart(n, m.index); R.setEnd(n, m.index + m[0].length); var b = R.getClientRects()[0]; if (!b) continue;
-        var q = g.measureText(m[0]), up = q.fontBoundingBoxAscent, dn = q.fontBoundingBoxDescent;
-        g.fillText(m[0], b.left - r.left, b.top - r.top + ust + (b.height - up - dn) / 2 + up);
-      }
-    }
-    return { cv: cn, w: r.width, h: r.height + 2 * ust, ust: ust, k: k, g: g };
-  }
-
   /** Alan başına plaka bütçesi: zayıf cihazda az ve iri */
   function butce() { return !gl ? 760 : [5200, 3600, 2200][lvl()] || 2200; }
   function boy(alan, n, en, cok) { return clamp(Math.sqrt(alan / (2.598 * n)), en, cok); }
@@ -235,7 +218,7 @@
       ilk[i] = ka !== son ? 1 : 0; son = ka; px[i * 2] = 1e9;
       rs[i * 3] = rn(i, 1); rs[i * 3 + 1] = rn(i, 2); rs[i * 3 + 2] = rn(i, 3);
     }
-    var hold = o.hold === undefined ? .13 : o.hold, don = o.don || .2, top = o.tb + o.tbD + (B.yuz ? .16 : hold + don) + .06, ray = o.R || 26, pt = [0, 0], tint = o.tint || 0;
+    var hold = o.hold === undefined ? .13 : o.hold, don = .2, top = o.tb + o.tbD + (B.yuz ? .16 : hold + don) + .06, ray = o.R || 26, pt = [0, 0], tint = o.tint || 0;
     var run = {
       face: A.face || null,
       /** Kapanan şeklin yarıçapı (px): bu mesafenin içi kurulmuş ve açılmıştır */
@@ -270,7 +253,6 @@
             } else {
               x = b0[0] + bi[i * 3]; y = b0[1] + bi[i * 3 + 1]; s = B.s; var g = t - tb; glow = Math.exp(-g * 14) * .9 + .02; tilt = .5 * Math.exp(-g * 9) * Math.sin(g * 34);
               if (B.yuz) { face = g > .06 ? 1 : 0; glow *= 1 - sm(g / .2); }
-              else if (o.eri && g > hold) { var ce = (g - hold) / don; if (ce >= 1) continue; al = 1 - ce * ce; glow = .55 * (1 - ce) * (1 - ce); }
               else if (g > hold) { var c = (g - hold) / don; if (c >= 1) continue; axis = Math.atan2(bi[i * 3 + 1] - B.hit[1], bi[i * 3] - B.hit[0]) + PI / 2; tilt = c * c * PI * .5; al = 1 - c * c * c; glow = .75 * (1 - c); s *= 1 - .25 * c; }
             }
           }
@@ -292,30 +274,6 @@
       end: o.end
     };
     return ekle(run);
-  }
-
-  /** Basılan düğmenin kenar plakaları yerinden oynar ve geri kenetlenir */
-  function sicra(el, x, y, tint) {
-    if (bad || !kaydir()) return null;
-    var r = el.getBoundingClientRect(), s = 3, P = [], adim = S3 * s * 1.02, i, L = 2 * (r.width + r.height); if (!r.width || runs.length > 6) return null;
-    if (!isFinite(x) || x < r.left - 2 || x > r.right + 2) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
-    for (i = 0; i < L && P.length < 220; i += adim) {
-      var q = i < r.width ? [i, 0] : i < r.width + r.height ? [r.width, i - r.width] : i < 2 * r.width + r.height ? [2 * r.width + r.height - i, r.height] : [0, L - i], d = Math.hypot(q[0] + r.left - x, q[1] + r.top - y);
-      if (d < 190) P.push([q[0], q[1], d, rn(P.length, 4), rn(P.length, 5)]);
-    }
-    if (buf.length < (P.length + 2) * F) buf = new Float32Array((P.length + 2) * F);
-    var top = .62, x0 = x - r.left, y0 = y - r.top;
-    return ekle({ face: null, fade: 1, belge: false, step: function (t) {
-      if (t > top) return -1;
-      var k = el.getBoundingClientRect(), n = 0;
-      P.forEach(function (p) {
-        var g = (t - p[2] / 1500) / .46; if (g <= 0 || g >= 1) return;
-        var a = Math.sin(PI * Math.pow(g, .62)), m = (9 + 20 * p[3]) * a * (1 - p[2] / 260), vx = p[0] - x0, vy = (p[1] - y0) * 1.8, l = Math.max(1, Math.hypot(vx, vy)), j = n * F;
-        buf[j] = k.left + p[0] + vx / l * m; buf[j + 1] = k.top + p[1] + vy / l * m; buf[j + 2] = s * (.7 + .8 * a * p[4]); buf[j + 3] = Math.min(1, a * 2.2); buf[j + 4] = p[3] * 6.28; buf[j + 5] = a * 2.6 * p[4]; buf[j + 6] = a * p[3] * 2; buf[j + 7] = 0;
-        buf[j + 8] = buf[j + 9] = 0; buf[j + 10] = .5 * (1 - g) + .1; buf[j + 11] = tint ? 1 : 0; buf[j + 12] = buf[j + 13] = 0; buf[j + 14] = p[4]; buf[j + 15] = 0; n++;
-      });
-      return n;
-    } });
   }
 
   /** Bir öğeyi görünen alanıyla döşenecek kutuya çevirir (öğe koordinatında) */
@@ -348,9 +306,9 @@
   }
 
   CX.nano = {
-    akis: akis, kur: kur, sicra: sicra, yazi: yazi, say: function () { return runs.length; }, dose: dose, yuz: yuz, kutu: kutu, boy: boy, butce: function () { return kaydir() ? butce() : 0; }, sm: sm, io: io, bitir: bitir,
+    akis: akis, kur: kur, say: function () { return runs.length; }, dose: dose, yuz: yuz, kutu: kutu, boy: boy, butce: function () { return kaydir() ? butce() : 0; }, sm: sm, io: io, bitir: bitir,
     hazir: function () { return !CX.reduced && !bad && kaydir(); }, gl: function () { return !!gl; }
   };
   // Gölgelendirici boş bir anda derlenir; ilk tıklama takılmaz
-  window.addEventListener('load', function () { setTimeout(function () { if (!CX.reduced && document.querySelector('[data-drop], #sensor-wrap, .reveal, .btn')) CX.safe('nano-isin', kaydir)(); }, 1800); });
+  window.addEventListener('load', function () { setTimeout(function () { if (!CX.reduced && document.querySelector('[data-drop], #sensor-wrap')) CX.safe('nano-isin', kaydir)(); }, 1800); });
 })();
