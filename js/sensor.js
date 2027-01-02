@@ -4,6 +4,7 @@
    kilit braketleri daha geç gelerek "odaklanma" hissi verir.
    İmleç bir süre hareket etmezse sensör yavaş bir tarama
    desenine geçer. Sensör sayfayla birlikte gezer (hero yuvası ↔ köşe HUD).
+   Görüntüyü js/nano-eye.js çizer; WebGL yoksa SVG göz çalışır.
    Sekme gizlendiğinde requestAnimationFrame döngüsü tamamen durur.
    ========================================================== */
 (function () {
@@ -62,6 +63,11 @@
 
     var roState = CX.$('#ro-state'), roXY = CX.$('#ro-xy'), roDist = CX.$('#ro-dist'), roFocus = CX.$('#ro-focus');
 
+    // Nano göz: WebGL varsa SVG'nin yerini alır (js/nano-eye.js)
+    var nano = CX.nanoEye ? CX.safe('nano-goz', CX.nanoEye)(wrap) : null;
+    if (nano && !CX.reduced) nano.build = 0;   // ilk açılışta plaka plaka kurulur
+    var yol = null;           // göz sürü hâlinde yer değiştirirken { t0, h }
+
     var target = { x: 0, y: 0 };
     var irisPos = { x: 0, y: 0 };
     var lockPos = { x: 0, y: 0 };
@@ -97,8 +103,9 @@
     var docked = null;
     var LERP_PLACE = 0.14;
     var DOCK_SIZE = 132;      // köşe/kenar HUD boyutu (px)
-    var DOCK_MIN_VW = 1100;   // bu genişliğin altında kenar HUD metni kapatır → gizlenir
-    var MOBILE_SIZE = 58;     // 1100px altında sağ altta duran küçük göz düğmesi
+    var DOCK_MIN_VW = 1264;   // bu genişliğin altında kenarda yer yok: göz metni ve formu kapatmasın
+    var ICERIK = 1112;        // sayfa içeriğinin genişliği
+    var MOBILE_SIZE = 58;     // dar ekranda sağ altta duran küçük göz düğmesi
     function formFocused() {
       var a = document.activeElement;
       return !!(a && a.closest && a.closest('#contact-form'));
@@ -124,14 +131,16 @@
       if (vw < DOCK_MIN_VW) {
         return { x: vw - MOBILE_SIZE - 14, y: vh - MOBILE_SIZE - 14, s: MOBILE_SIZE, dock: true, where: 'mobile', hide: contactSeen || formFocused() };
       }
-      // 3) Masaüstü: sol orta merkez (left 24px, dikeyde ortalı)
-      var y = headerH + (vh - headerH - DOCK_SIZE) / 2;
-      return { x: 24, y: y, s: DOCK_SIZE, dock: true, where: 'side', hide: false };
+      // 3) Masaüstü: sol kenar boşluğunun ortası (dikeyde ortalı)
+      var bos = (document.documentElement.clientWidth - ICERIK) / 2, d = Math.max(60, Math.min(DOCK_SIZE, bos - 16));
+      return { x: Math.min(24, (bos - d) / 2), y: headerH + (vh - headerH - d) / 2, s: d, dock: true, where: 'side', hide: false };
     }
     function applyPlace(snap) {
       var t = placeTarget();
       if (!t) return;
-      if (!place.init || snap) { place.x = t.x; place.y = t.y; place.s = t.s; place.init = true; }
+      if (place.init && !snap && place.where !== t.where) gez(t);
+      place.where = t.where;
+      if (!place.init || snap || yol) { place.x = t.x; place.y = t.y; place.s = t.s; place.init = true; }
       else {
         // Yuvadayken sayfa kaydırmasını gecikmesiz izle; geçişlerde yumuşat
         var k = (!t.dock && !docked) ? 1 : (CX.reduced ? 1 : ((t.where === 'slot' || t.where === 'guide') && docked ? 0.2 : LERP_PLACE));
@@ -150,6 +159,30 @@
       wrap.style.height = size + 'px';
       wrap.style.transform = 'translate(' + Math.round(place.x) + 'px,' + Math.round(place.y) + 'px)';
     }
+    /** Göz yer değiştirince nano parçalara ayrılır, sürü olarak uçar, yeni yerinde yeniden kurulur */
+    function gez(t) {
+      if (!nano || !CX.nano || !CX.pageVisible || (CX.kalite && CX.kalite() > 2) || !CX.nano.hazir()) return;
+      var gizli = wrap.classList.contains('dock-hidden'), a = { x: place.x, y: place.y, s: place.s }, N = CX.nano;
+      if (gizli && t.hide) return;
+      if (yol) { a.x = yol.orta[0] - a.s / 2; a.y = yol.orta[1] - a.s / 2; var eski = yol; yol = null; eski.h.stop(); }
+      var ps = clamp2(a.s / 30, 2, 4.4), bs = clamp2(t.s / 30, 2, 4.4), me = yol = { t0: performance.now(), orta: [a.x + a.s / 2, a.y + a.s / 2], h: null };
+      var at = function () { return [place.x, place.y]; };
+      me.h = N.akis({
+        A: { slots: N.dose(a.s, a.s, ps, 0, true), s: ps, from: [a.s / 2, a.s / 2], at: function () { return [a.x, a.y]; } },
+        B: { slots: N.dose(t.s, t.s, bs, 0, true), s: bs, hit: [t.s / 2, t.s / 2], at: at },
+        ta: 0, taD: .10, tb: .44, tbD: .26, fl: .30, hold: .02, peel: .24, R: 16, sf: 2.3, tint: 1, hale: 0,
+        yol: function (tt, u, out) {
+          var k = N.sm((tt - u * .16) / .5), x0 = a.x + a.s / 2, y0 = a.y + a.s / 2, x1 = place.x + place.s / 2, y1 = place.y + place.s / 2, d = Math.hypot(x1 - x0, y1 - y0), e = Math.sin(Math.PI * k) * Math.min(110, d * .22);
+          out[0] = x0 + (x1 - x0) * k - (y1 - y0) / (d || 1) * e; out[1] = y0 + (y1 - y0) * k + (x1 - x0) / (d || 1) * e;
+          if (u < .1) { me.orta[0] = out[0]; me.orta[1] = out[1]; }
+        },
+        kare: function (tt) { if (yol === me) nano.build = clamp2((tt - .42) / .55, 0, 1); },
+        end: function () { if (yol === me) { yol = null; wrap.classList.remove('nano-yol'); } }
+      });
+      if (!me.h) { yol = null; return; }
+      nano.build = 0; wrap.classList.add('nano-yol');
+    }
+    function clamp2(v, a, b) { return v < a ? a : v > b ? b : v; }
     window.addEventListener('resize', function () { applyPlace(true); start(); });
     window.addEventListener('scroll', function () { start(); }, { passive: true });
 
@@ -214,11 +247,16 @@
       lockPos.x += (target.x * 1.05 - lockPos.x) * LERP_LOCK;
       lockPos.y += (target.y * 1.05 - lockPos.y) * LERP_LOCK;
 
+      if (nano) {
+        if (!yol && nano.build < 1) nano.build = Math.min(1, nano.build + .03);
+        if (!wrap.classList.contains('dock-hidden')) nano.render({ now: now, size: Math.round(place.s), gx: irisPos.x / MAX_IRIS, gy: irisPos.y / MAX_IRIS, pupil: pupilScale, state: state, dark: !!tone });
+      } else {
       iris.setAttribute('transform', 'translate(' + irisPos.x.toFixed(2) + ' ' + irisPos.y.toFixed(2) + ')');
       // Göz bebeği irisin biraz daha önünde: derinlik / paralaks hissi
       pupil.setAttribute('transform', 'translate(' + (irisPos.x * 0.22).toFixed(2) + ' ' + (irisPos.y * 0.22).toFixed(2) + ')' +
         (Math.abs(pupilScale - 1) > 0.005 ? ' translate(200 200) scale(' + pupilScale.toFixed(3) + ') translate(-200 -200)' : ''));
       lock.setAttribute('transform', 'translate(' + lockPos.x.toFixed(2) + ' ' + lockPos.y.toFixed(2) + ')');
+      }
 
       // Okumaları ~10 Hz güncelle (gereksiz DOM yazımı yok)
       if (now - lastRO > 100) {
@@ -254,6 +292,7 @@
     var blinkTimer = 0, unknownTimer = 0;
     function blink(slow) {
       if (CX.reduced) return;
+      if (nano) { nano.blink(slow === true); return; }
       wrap.classList.remove('blink', 'slow'); void wrap.getBoundingClientRect();
       wrap.classList.add('blink'); if (slow === true) wrap.classList.add('slow');
       setTimeout(function () { wrap.classList.remove('blink', 'slow'); }, slow === true ? 240 : 260);
@@ -272,6 +311,7 @@
       var t = performance.now();
       if (CX.reduced || !pulseRing || t - lastPulse < 360) return;
       lastPulse = t;
+      if (nano) { nano.pulse(); return; }
       pulseRing.classList.remove('go'); void pulseRing.getBoundingClientRect(); pulseRing.classList.add('go');
     }
 

@@ -686,6 +686,9 @@
         winOpen = true;
         clearTimeout(hideTimer);
         win.hidden = false; void win.offsetWidth; win.classList.add('open');
+        // Pencere, açan düğmeden çıkan nano parçalarla kurulur (js/nano.js)
+        var kutu = CX.$('.terminal', win), dg = CX.$('[data-open-terminal]'), dr = dg && dg.getBoundingClientRect();
+        if (CX.nano && dr && dr.width) { kutu.classList.add('nano-kur'); if (!CX.nano.kur(kutu, { from: [dr.left + dr.width / 2, dr.top + dr.height / 2], end: function () { kutu.classList.remove('nano-kur'); } })) kutu.classList.remove('nano-kur'); }
         behind(true); syncButtons(); fit(); welcome();
       }
       (touch.matches ? win : input).focus({ preventScroll: true });
