@@ -116,7 +116,12 @@
       f.wrap.classList.toggle('valid', ok);
       if (f.msg) f.msg.textContent = ok ? CX.t('form.ok.' + f.key) : CX.t(f.errKey, f.errVars);
     }
-    function count(f) { if (f.cnt) f.cnt.textContent = f.el.value.length + ' / ' + LIMITS[f.key][1]; }
+    function count(f) {
+      if (!f.cnt) return;
+      var en = LIMITS[f.key][1], n = Math.min(en, f.el.value.length);
+      f.cnt.textContent = (n >= en ? CX.t('form.dolu') + ' · ' : '') + n + ' / ' + en;
+      f.cnt.classList.toggle('az', n >= en * .8 && n < en); f.cnt.classList.toggle('dolu', n >= en);
+    }
 
     function setStatus(key, kind, vars) {
       statusKey = key; statusKind = kind || ''; statusVars = vars || null;
@@ -506,7 +511,7 @@
     }));
 
     document.addEventListener('cx:lang', function () {
-      fields.forEach(function (f) { if (guide && guide.f === f) guideHint(f); else paint(f); });
+      fields.forEach(function (f) { count(f); if (guide && guide.f === f) guideHint(f); else paint(f); });
       paintConsent();
       if (doneText && doneName) doneText.textContent = CX.t('form.doneName', { name: doneName });
       if (statusKey) setStatus(statusKey, statusKind, statusVars);
