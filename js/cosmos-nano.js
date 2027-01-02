@@ -85,7 +85,7 @@
         gez.slice(-2).forEach(function (a, i) { G.set([a.x, a.y, a.R, 1], i * 4); });
         o.useQuad(); gl.useProgram(pr.p); gl.disable(gl.BLEND); gl.enable(gl.SCISSOR_TEST);
         gl.scissor(Math.floor(x0 * v.dpr), Math.floor(h - y1 * v.dpr), Math.ceil((x1 - x0) * v.dpr), Math.ceil((y1 - y0) * v.dpr));
-        gl.uniform1i(u.K, 0); gl.uniform2f(u.res, w, h); gl.uniform1f(u.px, v.dpr); gl.uniform1f(u.en, v.small ? ENK : EN);
+        gl.uniform1i(u.K, 0); gl.uniform2f(u.res, w, h); gl.uniform1f(u.px, v.dpr); gl.uniform1f(u.en, v.small ? ENK : EN * (v.birim || 1));
         gl.uniform4fv(u['D[0]'], D); gl.uniform4fv(u['G[0]'], G); gl.uniform4f(u.scr, v.sc[0], v.sc[1], v.sc[2], 0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.SCISSOR_TEST); gl.enable(gl.BLEND);
       }
