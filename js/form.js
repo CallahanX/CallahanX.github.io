@@ -50,7 +50,7 @@
   function dayOf(ms) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date(ms)); }
   function sentToday() { return getLast() > 0 && dayOf(getLast()) === dayOf(Date.now()); }
   // Bu durumlarda kullanıcıya doğrudan yazabileceği adres de gösterilir
-  var OFFER_MAIL = { 'form.limit': 1, 'form.full': 1, 'form.fail': 1, 'form.notConfigured': 1 };
+  var OFFER_MAIL = { 'form.limit': 1, 'form.full': 1, 'form.fail': 1, 'form.notConfigured': 1, 'form.canli': 1 };
 
   CX.register('form', function () {
     var form = CX.$('#contact-form');
@@ -481,6 +481,9 @@
         consent.focus();
         return;
       }
+
+      // 4) Teslim kopyası: sunucu yalnızca canlı siteden gelen mesajı kabul eder
+      if (CX.canli) { setStatus('form.canli', 'wait'); return; }
 
       var name = cleanName(CX.$('#f-name').value);
       var payload = {

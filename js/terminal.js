@@ -527,6 +527,10 @@
         addOut(function () { return [[CX.t('term.notFound', { cmd: name.slice(0, 40) }), 'err']]; });
         return;
       }
+      if (CX.canli && (isFilm(name, args) || isUzay(name, args))) {   // teslim kopyası: film dosyaları yok
+        addOut(function () { return [[L({ tr: 'Bu, sitenin küçük teslim kopyası. Film canlı sitede açılıyor: ', en: 'This is the small submission copy of the site. The film opens on the live site: ' }) + CX.canli, 'info']]; });
+        CX.canliAc('#guncellemeler'); return;
+      }
       addOut(function () { return cmd.out(args); });
       if (isFilm(name, args)) startFilm();
       if (isUzayClear(name, args)) clearUzay();

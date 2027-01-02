@@ -135,7 +135,7 @@
       else video.pause();
     }
     if (video && pause && 'IntersectionObserver' in window) {
-      video.muted = true; pause.hidden = false;
+      video.muted = true; video.disablePictureInPicture = true; pause.hidden = false;
       pause.addEventListener('click', function () { stopped = !stopped; label(); sync(); });
       new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(video);
       document.addEventListener('cx:visibility', sync);

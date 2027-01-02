@@ -7,7 +7,8 @@
 #yb-gok { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; z-index: -1; pointer-events: none; animation: yb-gel 1.6s ease-out both; }
 #yb-on { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 860; pointer-events: none; }
 #yb-isik { position: fixed; left: 0; width: 100%; max-width: none; z-index: 990; pointer-events: none; }
-#yb-kar { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
+/* Yatay kayan şeritteki kar tuvalleri sayfayı genişletmesin: katman sayfa kadar, taşan kırpılır */
+#yb-kar { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: clip; z-index: 3; pointer-events: none; }
 #yb-kar canvas { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; transition: opacity .9s var(--ease); }
 #yb-kar canvas.var { opacity: 1; }
 html.yb-el, html.yb-el body { cursor: pointer; }

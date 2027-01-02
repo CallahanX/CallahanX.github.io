@@ -175,7 +175,7 @@
     enabled: function () { return read(KEY_ON, '0') === '1'; },
     setEnabled: function (on) { write(KEY_ON, on ? '1' : '0'); if (!on) stop(); emit('state'); },
     /** Ziyaretçi ses seçimini yaptı mı? (CAL 2.0 / MiniCAL / sadece yazı) */
-    picked: function () { return read(KEY_PICK, '') === '1'; },
+    picked: function () { return !!CX.canli || read(KEY_PICK, '') === '1'; },
     /** v: 'dark' | 'calm' → o ses açık; 'off' → sadece yazı */
     choose: function (v) {
       write(KEY_PICK, '1');

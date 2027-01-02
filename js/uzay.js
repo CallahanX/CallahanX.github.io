@@ -56,6 +56,7 @@
   /** o: { file, onSong(ad), onProgress(oran, ad), onStart, onEnd(atlandı), onError(tür), origin:[x,y] } */
   function play(o) {
     o = o || {};
+    if (CX.canli) { CX.canliAc('#guncellemeler'); return false; }
     if (busy) return false;
     if (!supported()) { if (o.onError) o.onError('webgl'); return false; }
     busy = true;

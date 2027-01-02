@@ -23,17 +23,25 @@
   window.addEventListener('scroll', function () { var t = performance.now(), dt = Math.max(8, t - sonT); hiz = dt > 200 ? 0 : hiz * .6 + Math.abs(window.scrollY - sonY) / dt * 400; sonY = window.scrollY; sonT = t; }, { passive: true });
   function acele() { return kok.classList.contains('drop-cam') || performance.now() - sonT < 120 && hiz > 3200; }
 
+  /** Çizilecek görsel. Dosyadan açılan sayfada tarayıcı yerel görseli WebGL'e vermez; js/dokular.js içindeki eşi kullanılır. */
+  function asil(img) {
+    if (!CX.dosyadan || !img) return img;
+    if (!img.cxEs) { var v = (window.CX_DOKU || {})[(img.getAttribute('src') || '').split('?')[0]]; if (!v) return null; img.cxEs = new Image(); img.cxEs.src = v; }
+    return img.cxEs;
+  }
+  function hazirMi(img) { var a = asil(img); return !!a && a.complete && a.naturalWidth > 0; }
+
   /** Görselin plakalara dağıtılacak kopyası; yuvarlak: fotoğraf çerçevesi dışarıda kalır */
   function yuz(img, r, yuvarlak) {
     var cn = document.createElement('canvas'), k = Math.min(window.devicePixelRatio || 1, 2, 1600 / r.width), g = cn.getContext('2d'), b = yuvarlak ? parseFloat(getComputedStyle(img).borderTopWidth) || 0 : 0, w = r.width - 2 * b, h = r.height - 2 * b;
     cn.width = Math.round(r.width * k); cn.height = Math.round(r.height * k); g.scale(k, k);
     if (yuvarlak) { g.beginPath(); g.arc(r.width / 2, r.height / 2, w / 2, 0, 7); g.clip(); }
-    g.drawImage(img, b, b, w, h);
+    g.drawImage(asil(img), b, b, w, h);
     return { cv: cn, w: r.width, h: r.height, rad: 0 };
   }
 
   function foto(img) {
-    var N = CX.nano, r = img.getBoundingClientRect(); if (!N || !N.hazir() || !ekranda(r) || !img.naturalWidth) return;
+    var N = CX.nano, r = img.getBoundingClientRect(); if (!N || !N.hazir() || !ekranda(r) || !img.naturalWidth || !hazirMi(img)) return;
     var R = r.width, b = N.dose(R, R, N.boy(R * R * .78, 900, 3, 7), 0, true), a = [], i, at = yeri(img), son = function () { img.classList.remove('nano-saklan'); };
     for (i = 0; i < b.length; i += 2) { var w = Math.random() * 6.283, d = R * (.5 + Math.random() * .8); a.push(R / 2 + Math.cos(w) * d * 1.3, R / 2 + Math.sin(w) * d); }
     img.classList.add('nano-saklan');
@@ -52,7 +60,7 @@
     return [clamp(r.left + r.width / 2, 20, window.innerWidth - 20), window.innerHeight + 30, false];
   }
   function gorsel(img) {
-    var N = CX.nano, r = img.getBoundingClientRect(); if (acele() || !N || !N.hazir() || !N.gl() || !ekranda(r) || !img.naturalWidth || N.say() > 2) return;
+    var N = CX.nano, r = img.getBoundingClientRect(); if (acele() || !N || !N.hazir() || !N.gl() || !ekranda(r) || !img.naturalWidth || !hazirMi(img) || N.say() > 2) return;
     var S = kaynak(r), s = N.boy(r.width * r.height, Math.min(3000, N.butce() * .7), 5, 12), b = N.dose(r.width, r.height, s, 0), a = N.dose(30, 30, 2.6, 0, true), hit = [clamp(S[0] - r.left, r.width * .1, r.width * .9), clamp(S[1] - r.top, r.height * .1, r.height * .9)];
     var yol = Math.max(1, Math.hypot(r.left + hit[0] - S[0], r.top + hit[1] - S[1])), uc = clamp(.2 + yol / 2600, .22, .5), egri = Math.min(140, yol * .22), at = yeri(img), son = function () { img.classList.remove('nano-saklan'); };
     img.classList.add('nano-saklan');
@@ -71,7 +79,7 @@
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); var i = CX.$('img', e.target); if (!i) return; if (i.complete) CX.safe('nano-gorsel', gorsel)(i); });
     }, { threshold: .4 });
-    CX.$$('.shot-main').forEach(function (n) { io.observe(n); });
+    CX.$$('.shot-main').forEach(function (n) { asil(CX.$('img', n)); io.observe(n); });
 
     var img = CX.$('.pf-foto'), bitti = false;
     var basla = CX.safe('nano-ilk', function () {
@@ -79,6 +87,7 @@
       if (kok.classList.contains('warp-var')) { document.addEventListener('cx:vardi', basla, { once: true }); return; }   // sayfa geçişinin duvarı açılmaya başlasın
       bitti = true; kok.classList.remove('nano-ilk'); if (img) foto(img);
     });
-    if (!img || img.complete) requestAnimationFrame(basla); else { img.addEventListener('load', basla); img.addEventListener('error', basla); setTimeout(basla, 1200); }
+    var g = asil(img) || img;
+    if (!g || g.complete) requestAnimationFrame(basla); else { g.addEventListener('load', basla); g.addEventListener('error', basla); setTimeout(basla, 1200); }
   });
 })();

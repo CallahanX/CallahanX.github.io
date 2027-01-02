@@ -273,6 +273,8 @@
 
   /** Görseli ana iş parçacığını bekletmeden çözer. */
   function image(src) {
+    var g = window.CX_DOKU;   // teslim kopyası: dokular js/dokular.js içinde gömülü, istenen boy yoksa öteki kullanılır
+    if (g) return new Promise(function (ok, no) { var v = g[src] || g[src + '-s'] || g[src.replace(/-s$/, '')], im = new Image(); if (!v) { no(new Error(src)); return; } im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(src)); }; im.src = v; });
     var url = DIR + src + '.webp' + VER;
     function tag() { return new Promise(function (ok, no) { var im = new Image(); im.decoding = 'async'; im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(src)); }; im.src = url; }); }
     if (!window.createImageBitmap || !window.fetch) return tag();
