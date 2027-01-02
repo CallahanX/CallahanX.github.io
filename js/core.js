@@ -106,10 +106,11 @@
       });
       links.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      document.addEventListener('cx:overlay', close);
     }
 
     // Aktif bölüm vurgusu (yalnızca ana sayfadaki #çapalar için)
-    var navAnchors = CX.$$('#nav-links a[href^="#"]');
+    var navAnchors = CX.$$('#nav-links a[href^="#"]:not([href="#terminal"])');
     if (!navAnchors.length || !('IntersectionObserver' in window)) return;
     var map = {};
     navAnchors.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
@@ -158,8 +159,7 @@
     };
     var runCmd = function (cmd) {
       return function () {
-        if (onHome && CX.terminal) { go('terminal')(); CX.terminal.run(cmd); }
-        else location.href = 'index.html#terminal';
+        if (CX.terminal) CX.terminal.run(cmd); else location.href = 'index.html#terminal';
       };
     };
     var items = function () {
@@ -169,7 +169,7 @@
         { label: t('pal.exp'), group: t('pal.g.nav'), run: go('deneyim') },
         { label: t('pal.proj'), group: t('pal.g.nav'), run: go('projeler') },
         { label: t('pal.skills'), group: t('pal.g.nav'), run: go('yetkinlik') },
-        { label: t('pal.term'), group: t('pal.g.nav'), run: go('terminal') },
+        { label: t('pal.term'), group: 'Ctrl J', run: function () { if (CX.terminal) CX.terminal.open(); else location.href = 'index.html#terminal'; } },
         { label: t('pal.contact'), group: t('pal.g.nav'), run: go('iletisim') },
         { label: t('pal.edu'), group: t('pal.g.page'), run: function () { location.href = 'egitim.html'; } },
         { label: t('pal.article'), group: t('pal.g.page'), run: function () { location.href = 'makale.html'; } },
@@ -242,6 +242,20 @@
     root.addEventListener('mousedown', function (e) { if (e.target === root) close(); });
     CX.$$('[data-open-palette]').forEach(function (b) { b.addEventListener('click', open); });
     document.addEventListener('cx:lang', function () { if (!root.hidden) render(); });
+    document.addEventListener('cx:overlay', function () { if (!root.hidden) close(); });
+  });
+
+  /* ---------- Modül: terminal kısayolu (Ctrl/Cmd + J) ---------- */
+  // Terminal penceresi ana sayfada; öteki sayfalarda kısayol, üst bardaki bağlantı gibi oraya götürür
+  CX.register('terminal-key', function () {
+    document.addEventListener('keydown', function (e) {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key !== 'j' && e.key !== 'J')) return;
+      var link = CX.$('a.term-btn');
+      if (!CX.terminal && !link) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      if (CX.terminal) CX.terminal.toggle(); else location.href = link.href;
+    });
   });
 
   /* ---------- Başlatıcı ---------- */

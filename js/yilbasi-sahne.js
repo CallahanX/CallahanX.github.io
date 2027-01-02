@@ -455,7 +455,7 @@
   /* ---------- 05 · BİRİKMİŞ KAR ---------- */
   // [seçici, kalınlık px]
   var KAT = [['.hero-status', 4], ['.hero-new', 4.5], ['.badge', 5], ['.hero-cta .btn', 5.5], ['.pf-bag > li', 5], ['.hero-cta .icon-link', 5], ['.upd-film', 11], ['.upd-list', 10], ['.brief-strip', 9], ['.exp-card', 10], ['.method-steps', 9],
-    ['.article-card', 8], ['.showcase', 11], ['.proj-card', 9], ['.matrix-col', 9], ['.terminal', 11], ['.li-cta', 8], ['main .card:not(.exp-card):not(.proj-card)', 8]];
+    ['.article-card', 8], ['.showcase', 11], ['.proj-card', 9], ['.matrix-col', 9], ['.li-cta', 8], ['main .card:not(.exp-card):not(.proj-card)', 8]];
   function Kar() {
     var kat = CX.el('div', { id: 'yb-kar', 'aria-hidden': 'true' }), S = [], dpr = Math.min(window.devicePixelRatio || 1, 2), t0 = T, ro = null, tm = 0, sayac = 0;
     document.body.appendChild(kat);

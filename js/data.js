@@ -41,6 +41,10 @@
        En yenisi en üstte. "Yeni" etiketi, tarihten sonraki 7 gün boyunca kendiliğinden görünür.
        href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır */
     updates: [
+      { date: '2027-01-02', action: 'terminal',
+        title: { tr: 'Terminal artık her yerden açılıyor', en: 'The terminal now opens from anywhere' },
+        text: { tr: "Üst bardaki düğmeye ya da Ctrl+J'ye bas, istersen CAL'a \"terminali aç\" de.", en: 'Press the button in the top bar or Ctrl+J, or just tell CAL to "open the terminal".' },
+        cta: { tr: 'Terminali aç', en: 'Open the terminal' } },
       { date: '2026-12-30', href: '#hero',
         title: { tr: 'Uzay arka planı canlandı', en: 'The space background came alive' },
         text: { tr: "Dünya'dan galaksinin merkezine giderken bir gözün arka planda olsun, orada bir şeyler oluyor.", en: 'Keep an eye on the background on your way from Earth to the centre of the galaxy. Things happen out there.' },

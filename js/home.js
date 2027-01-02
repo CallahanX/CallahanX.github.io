@@ -102,6 +102,9 @@
           go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
           // açılış tıklaması paneli dışarı tıklama sayıp kapatmasın
           go.addEventListener('click', function () { setTimeout(openCal, 30); });
+        } else if (u.action === 'terminal') {
+          go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
+          go.addEventListener('click', function () { if (CX.terminal) CX.terminal.open(); });
         } else if (u.action === 'zifir') {
           go = CX.el('button', { type: 'button', class: 'upd-go', text: cta });
           go.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });
@@ -120,12 +123,11 @@
     }
 
     CX.$$('[data-film]', root).forEach(function (b) {
-      // film komutla açılır: terminale götürüp komutu orada çalıştırır
+      // film komutla açılır: terminal penceresini açıp komutu orada çalıştırır
       b.addEventListener('click', function () {
         if (video) video.pause();
         if (!CX.terminal || (CX.uzay && CX.uzay.active())) return;
         CX.terminal.run('aws uzay start');
-        var el = document.getElementById('terminal'); if (el) el.scrollIntoView({ behavior: CX.reduced ? 'auto' : 'smooth' });
       });
     });
 

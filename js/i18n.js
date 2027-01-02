@@ -27,6 +27,7 @@
     'a11y.nav': 'Main menu',
     'a11y.menu': 'Toggle menu',
     'a11y.palette': 'Open command palette (Ctrl K)',
+    'a11y.term': 'Open the terminal (Ctrl J)',
 
     'nav.home': 'Home',
     'nav.new': "What's New",
@@ -205,9 +206,10 @@
     'skills.proof': 'Evidence',
 
     'term.title': 'CallahanOS Terminal',
-    'term.lead': 'Explore my profile from the command line. Network and cloud commands are simulations and never connect to a real system.',
+    'term.sim2': 'Network and cloud commands are simulations and never connect to a real system.',
+    'term.close': 'Close the terminal',
     'term.try': 'Try:',
-    'term.note': 'Tip: click or press any key while output is typing to complete it instantly. ↑/↓ history, Tab completion, Ctrl+K command palette.',
+    'term.note': '↑/↓ history, Tab completion, Ctrl+J open/close.',
     'term.inputAria': 'Terminal command line',
 
     'contact.title': 'Get in Touch',
@@ -385,7 +387,7 @@
 
       'sensor.lock': 'KİLİT', 'sensor.scan': 'TARAMA',
       'sensor.listen': 'DİNLİYOR', 'sensor.analyze': 'ANALİZ', 'sensor.respond': 'YANIT', 'sensor.unknown': 'BİLMİYORUM',
-      'cal.ask': "CAL'a sor", 'cal.evidence': 'Kanıtı göster', 'cal.contact': 'İletişim', 'cal.prev': 'Geri', 'cal.next': 'İleri', 'cal.finish': 'Bitir',
+      'cal.ask': "CAL'a sor", 'cal.evidence': 'Kanıtı göster', 'cal.terminal': 'Terminali aç', 'cal.contact': 'İletişim', 'cal.prev': 'Geri', 'cal.next': 'İleri', 'cal.finish': 'Bitir',
       'cal.listen': 'Dinle', 'cal.stop': 'Durdur', 'cal.listenAria': 'Bu cevabı sesli dinle', 'cal.stopAria': 'Sesli okumayı durdur',
       'cal.voiceOn': 'Sesli okumayı aç', 'cal.voiceOff': 'Sesli okumayı kapat', 'cal.noVoice': 'Bu cihazda Türkçe ses yok.',
       'cal.pick.q': 'Benimle nasıl konuşmak istersin? Bir ses seç ya da sadece yazıyla devam et.',
@@ -457,7 +459,7 @@
 
       'sensor.lock': 'LOCK', 'sensor.scan': 'SCAN',
       'sensor.listen': 'LISTENING', 'sensor.analyze': 'ANALYSING', 'sensor.respond': 'RESPONDING', 'sensor.unknown': 'UNKNOWN',
-      'cal.ask': 'Ask CAL', 'cal.evidence': 'Show evidence', 'cal.contact': 'Contact', 'cal.prev': 'Back', 'cal.next': 'Next', 'cal.finish': 'Finish',
+      'cal.ask': 'Ask CAL', 'cal.evidence': 'Show evidence', 'cal.terminal': 'Open the terminal', 'cal.contact': 'Contact', 'cal.prev': 'Back', 'cal.next': 'Next', 'cal.finish': 'Finish',
       'cal.listen': 'Listen', 'cal.stop': 'Stop', 'cal.listenAria': 'Listen to this answer', 'cal.stopAria': 'Stop reading aloud',
       'cal.voiceOn': 'Turn voice on', 'cal.voiceOff': 'Turn voice off', 'cal.noVoice': 'No English voice on this device.',
       'cal.pick.q': 'How would you like to talk with me? Pick a voice or continue with text only.',

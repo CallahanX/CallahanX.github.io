@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270102b">
+  <link rel="stylesheet" href="css/style.css?v=20270102c">
   <link rel="stylesheet" href="css/profil.css?v=20270102b">
   <script src="js/warp.js?v=20261228a"></script>
 </head>
@@ -43,7 +43,7 @@
         <a href="#guncellemeler" data-i18n="nav.new">Yenilikler</a>
         <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
         <a href="#projeler" data-i18n="nav.proj">Projeler</a>
-        <a href="#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="#terminal" class="nav-mob" data-i18n="nav.term">Terminal</a>
         <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
         <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
       </div>
@@ -52,11 +52,39 @@
           <button type="button" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <button type="button" class="kbd-btn term-btn" data-open-terminal aria-haspopup="dialog" aria-controls="terminal" aria-expanded="false" aria-label="Terminali aç (Ctrl J)" title="Terminali aç (Ctrl J)" data-i18n-attr="aria-label:a11y.term,title:a11y.term"><span class="term-ik" aria-hidden="true"><i>&gt;</i>_</span><kbd>Ctrl</kbd><kbd>J</kbd></button>
         <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
       </div>
     </nav>
   </header>
+
+  <!-- ================= TERMİNAL PENCERESİ ================= -->
+  <!-- Üst bardaki düğme, Ctrl+J, CAL, komut paleti ya da #terminal bağlantısı açar (js/terminal.js) -->
+  <div class="term-win" id="terminal" role="dialog" aria-labelledby="term-title" aria-describedby="term-sim" tabindex="-1" hidden>
+    <div class="terminal">
+      <div class="term-bar">
+        <button type="button" class="d" data-close-terminal tabindex="-1" aria-hidden="true"></button><span class="d"></span><span class="d"></span>
+        <h2 class="term-title" id="term-title" data-i18n="term.title">CallahanOS Terminal</h2>
+        <span class="term-mode" id="term-mode">bash</span>
+        <button type="button" class="term-close" data-close-terminal aria-label="Terminali kapat" data-i18n-attr="aria-label:term.close"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="term-body" id="term-body">
+        <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+        <div class="term-in">
+          <label class="ps" for="term-input">callahan<b>@callahanos</b>:~$</label>
+          <input type="text" id="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-label="Terminal komut satırı" data-i18n-attr="aria-label:term.inputAria">
+        </div>
+        <div class="term-sweep" id="term-sweep" aria-hidden="true"></div>
+      </div>
+      <div class="term-foot">
+        <div class="chips" id="term-chips">
+          <span class="lbl" data-i18n="term.try">Dene:</span>
+        </div>
+        <p class="term-note"><span id="term-sim" data-i18n="term.sim2">Ağ ve bulut komutları simülasyondur; gerçek bir sisteme bağlanmaz.</span> <span class="term-keys" data-i18n="term.note">↑/↓ geçmiş, Tab tamamlama, Ctrl+J aç/kapat.</span></p>
+      </div>
+    </div>
+  </div>
 
   <main id="main">
 
@@ -495,41 +523,11 @@
       </div>
     </section>
 
-    <!-- ================= MİNİ TERMİNAL ================= -->
-    <section class="sec" id="terminal" aria-labelledby="term-title">
-      <div class="wrap">
-        <header class="sec-head reveal">
-          <span class="sec-idx">04</span>
-          <h2 class="sec-title" id="term-title" data-i18n="term.title">CallahanOS Terminal</h2>
-          <p class="sec-lead" data-i18n="term.lead">Profilimi komut satırından keşfedin. Ağ ve bulut komutları simülasyondur; gerçek bir sisteme bağlanmaz.</p>
-        </header>
-        <div class="terminal reveal">
-          <div class="term-bar">
-            <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="term-title">callahan@callahanos: ~</span>
-            <span class="term-mode" id="term-mode">bash</span>
-          </div>
-          <div class="term-body" id="term-body">
-            <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
-            <div class="term-in">
-              <label class="ps" for="term-input">callahan<b>@callahanos</b>:~$</label>
-              <input type="text" id="term-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-label="Terminal komut satırı" data-i18n-attr="aria-label:term.inputAria">
-            </div>
-            <div class="term-sweep" id="term-sweep" aria-hidden="true"></div>
-          </div>
-        </div>
-        <div class="chips reveal" id="term-chips">
-          <span class="lbl" data-i18n="term.try">Dene:</span>
-        </div>
-        <p class="term-note" data-i18n="term.note">İpucu: Çıktı yazılırken tıklayın veya bir tuşa basın, anında tamamlansın. ↑/↓ geçmiş, Tab tamamlama, Ctrl+K komut paleti.</p>
-      </div>
-    </section>
-
     <!-- ================= İLETİŞİM ================= -->
     <section class="sec" id="iletisim" aria-labelledby="contact-title">
       <div class="wrap">
         <header class="sec-head reveal">
-          <span class="sec-idx">05</span>
+          <span class="sec-idx">04</span>
           <h2 class="sec-title" id="contact-title" data-i18n="contact.title">Bana Ulaş</h2>
           <p class="sec-lead" data-i18n="contact.lead">Staj, Ar-Ge iş birliği veya proje görüşmesi için mesaj bırakın; en kısa sürede dönüş yaparım.</p>
         </header>
@@ -718,22 +716,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270101a" defer></script>
-  <script src="js/yilbasi.js?v=20270102b" defer></script>
+  <script src="js/core.js?v=20270102c" defer></script>
+  <script src="js/yilbasi.js?v=20270102c" defer></script>
   <script src="js/cosmos.js?v=20270102b" defer></script>
   <script src="js/cosmos-life.js?v=20261230u" defer></script>
-  <script src="js/i18n.js?v=20270102b" defer></script>
-  <script src="js/data.js?v=20261230z" defer></script>
-  <script src="js/home.js?v=20261230z" defer></script>
+  <script src="js/i18n.js?v=20270102c" defer></script>
+  <script src="js/data.js?v=20270102c" defer></script>
+  <script src="js/home.js?v=20270102c" defer></script>
   <script src="js/sensor.js?v=20270102b" defer></script>
   <script src="js/drop.js?v=20261228j" defer></script>
-  <script src="js/cal-data.js?v=20270101a" defer></script>
+  <script src="js/cal-data.js?v=20270102c" defer></script>
   <script src="js/cal-fx.js?v=20261220f" defer></script>
   <script src="js/cal-voice.js?v=20261220f" defer></script>
-  <script src="js/cal.js?v=20261220f" defer></script>
+  <script src="js/cal.js?v=20270102c" defer></script>
   <script src="js/film.js?v=20261228g" defer></script>
   <script src="js/uzay.js?v=20270101a" defer></script>
-  <script src="js/terminal.js?v=20270101a" defer></script>
+  <script src="js/terminal.js?v=20270102c" defer></script>
   <script src="js/form.js?v=20261229a" defer></script>
   <script src="js/legal.js?v=20261220f" defer></script>
 </body>

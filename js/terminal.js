@@ -1,5 +1,7 @@
 /* ==========================================================
    CALLAHAN // terminal.js — CallahanOS mini terminal
+   - Sayfanın üstünde bir pencere: üst bardaki düğme, Ctrl+J, CAL,
+     komut paleti ya da #terminal bağlantısı açar; Esc kapatır.
    - Güvenlik: tüm girdi/çıktı textContent ile basılır, innerHTML
      hiçbir yerde kullanılmaz. Girdi uzunluğu ve karakter seti
      sınırlandırılır.
@@ -249,9 +251,13 @@
     clear: {
       desc: { tr: 'ekranı temizler', en: 'clears the screen' },
       out: null
+    },
+    exit: {
+      desc: { tr: 'terminali kapatır', en: 'closes the terminal' },
+      out: null
     }
   };
-  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'uzay', 'zifir', 'hiz', 'clear'];
+  var ORDER = ['help', 'cal', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws', 'ec2', 'nmap', 'traceroute', 'htop', 'uzay', 'zifir', 'hiz', 'clear', 'exit'];
   var CHIPS = ['help', 'whoami', 'udea', 'cssavunma', 'arduino', 'sibervatan', 'amiral', 'grid', 'baston', 'aws s3 ls', 'aws uzay start', 'aws zifir start', 'ec2', 'nmap', 'traceroute', 'htop', 'hiz', 'clear'];
 
   // Yılbaşı döneminde (js/yilbasi.js) yılın adıyla bir komut eklenir: "2027"
@@ -265,7 +271,7 @@
         return [['$ systemctl start yeni-yil@' + YB, 'dim'], [L({ tr: 'Gökyüzü hazırlanıyor...', en: 'Preparing the sky...' }), 'ok']];
       }
     };
-    ORDER.splice(ORDER.length - 1, 0, YB); CHIPS.unshift(YB);
+    ORDER.splice(ORDER.indexOf('clear'), 0, YB); CHIPS.unshift(YB);
   }
 
   var HIZ_POOL = [
@@ -329,7 +335,8 @@
     var sweep = CX.$('#term-sweep');
     var chips = CX.$('#term-chips');
     var mode = CX.$('#term-mode');
-    if (!body || !out || !input) return;
+    var win = CX.$('#terminal');
+    if (!win || !body || !out || !input) return;
 
     var entries = [];       // { kind: 'cmd'|'out', text?, fn? }
     var queue = [];         // yazılmayı bekleyen satırlar
@@ -340,6 +347,10 @@
     var clearing = false;
     var hiz = null;
     var started = false;
+    var winOpen = false;    // pencere açık mı
+    var hideTimer = 0;
+    var lastFocus = null;
+    var touch = window.matchMedia('(hover: none) and (pointer: coarse)');
 
     /* ---- Çizim ---- */
     function scrollEnd() { body.scrollTop = body.scrollHeight; }
@@ -420,7 +431,7 @@
         entries = [];
         if (sweep) sweep.classList.remove('run');
         clearing = false;
-        input.focus({ preventScroll: true });
+        if (winOpen && !touch.matches) input.focus({ preventScroll: true });
       };
       if (CX.reduced || !sweep) { done(); return; }
       out.classList.add('fading');
@@ -509,6 +520,7 @@
       var args = parts.slice(1);
       if (name === 'clear' || name === 'cls') { doClear(); return; }
       addCmd(text);
+      if (name === 'exit' || name === 'quit') { close(); return; }
       if (name === 'hiz' || name === 'hız') { hizStart(); return; }
       var cmd = Object.prototype.hasOwnProperty.call(CMDS, name) ? CMDS[name] : null;
       if (!cmd || !cmd.out) {
@@ -527,8 +539,10 @@
       if (!CX.film || filmTimer || CX.film.active()) return;
       filmTimer = setTimeout(function () {
         filmTimer = 0;
+        var back = winOpen;
         CX.film.play({
           onEnd: function (skipped) {
+            if (back) open();
             addOut(function () {
               return [
                 [skipped ? L({ tr: 'CAL: Film durduruldu. Sistem kararlı.', en: 'CAL: Film stopped. System stable.' }) : L({ tr: 'ULTRON: Sistem temizlendi. Kayıp veri: 0.', en: 'ULTRON: System cleansed. Data lost: 0.' }), 'ok'],
@@ -560,7 +574,7 @@
       });
     }
     function launchUzay(file) {
-      var st = { p: 0, n: '', done: false };
+      var st = { p: 0, n: '', done: false }, back = false;
       var bar = function () { var k = Math.round(st.p * 24), s = ''; for (var i = 0; i < 24; i++) s += i < k ? '█' : '░'; return s + '  ' + Math.round(st.p * 100) + '%' + (st.done ? '' : '  ' + st.n); };
       var paint = function () { var n = out.querySelector('[data-live]'); if (n) n.textContent = bar(); };
       var shown = false, line = function () { if (shown) return; shown = true; addOut(function () { return [[bar(), 'info']]; }, true); var l = out.lastElementChild; if (l) l.setAttribute('data-live', '1'); scrollEnd(); };
@@ -569,8 +583,9 @@
         file: file, origin: [r.left + r.width * 0.35, Math.min(window.innerHeight * 0.9, Math.max(window.innerHeight * 0.1, r.top + r.height * 0.6))],
         onSong: function (ad) { st.s = ad; },
         onProgress: function (p, n) { st.p = p; st.n = n; if (!isTyping()) line(); if (shown) paint(); },
-        onStart: function () { line(); st.done = true; paint(); var l = out.querySelector('[data-live]'); if (l) l.removeAttribute('data-live'); addOut(function () { return [[L({ tr: 'Bağlantı kuruldu. Yerçekimi kapatılıyor.', en: 'Link established. Switching gravity off.' }), 'ok']].concat(st.s ? [[L({ tr: 'Şarkı: ', en: 'Song: ' }) + st.s, 'dim']] : []); }, true); },
+        onStart: function () { back = winOpen; line(); st.done = true; paint(); var l = out.querySelector('[data-live]'); if (l) l.removeAttribute('data-live'); addOut(function () { return [[L({ tr: 'Bağlantı kuruldu. Yerçekimi kapatılıyor.', en: 'Link established. Switching gravity off.' }), 'ok']].concat(st.s ? [[L({ tr: 'Şarkı: ', en: 'Song: ' }) + st.s, 'dim']] : []); }, true); },
         onEnd: function (skipped) {
+          if (back) open();
           addOut(function () {
             return [
               [skipped ? L({ tr: 'Görev iptal edildi. Yerçekimi geri geldi.', en: 'Mission aborted. Gravity restored.' }) : L({ tr: 'Görev tamamlandı. Geriye kalan: bir soru.', en: 'Mission complete. What remains: one question.' }), skipped ? 'warn' : 'ok'],
@@ -606,7 +621,7 @@
         run(v);
       } else if (e.key === 'Escape') {
         if (hiz) { e.preventDefault(); addCmd('^C'); hizEnd(true); }
-        else if (isTyping()) finishTyping();
+        else if (isTyping()) { e.preventDefault(); finishTyping(); }
       } else if (e.key === 'ArrowUp' && !hiz) {
         if (!history.length) return;
         e.preventDefault();
@@ -617,7 +632,7 @@
         e.preventDefault();
         hIdx = hIdx + 1;
         if (hIdx >= history.length) { hIdx = -1; input.value = ''; } else input.value = history[hIdx];
-      } else if (e.key === 'Tab' && !hiz) {
+      } else if (e.key === 'Tab' && !hiz && !e.shiftKey && input.value) { // boşken Tab düğmelere geçer
         e.preventDefault(); complete();
       } else if (e.key.toLowerCase() === 'l' && e.ctrlKey) {
         e.preventDefault(); doClear();
@@ -638,7 +653,7 @@
         b.addEventListener('click', CX.safe('term-chip', function () {
           if (hiz && c !== 'clear') { hizEnd(true); }
           run(c);
-          input.focus({ preventScroll: true });
+          if (!touch.matches || c === 'hiz') input.focus({ preventScroll: true }); // telefonda klavye çıktıyı örtmesin
         }));
         chips.appendChild(b);
       });
@@ -649,16 +664,71 @@
       started = true;
       addOut(function () { return [[CX.t('term.welcome1'), 'head'], [CX.t('term.welcome2'), 'dim'], ['', '']]; });
     }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (en) { if (en[0] && en[0].isIntersecting) { welcome(); io.disconnect(); } }, { threshold: 0.3 });
-      io.observe(body);
-    } else welcome();
-
     document.addEventListener('cx:lang', CX.safe('term-lang', function () {
       rerenderAll();
       if (hiz) setMode(L({ tr: 'HIZ TESTİ ', en: 'SPEED TEST ' }) + (hiz.round + 1) + '/' + HIZ_ROUNDS, true);
     }));
 
-    CX.terminal = { run: function (c) { welcome(); run(c); } };
+    /* ---- Pencere: üst bardaki düğme, Ctrl+J, CAL, komut paleti, #terminal bağlantıları ---- */
+    function syncButtons() { CX.$$('[data-open-terminal]').forEach(function (b) { b.setAttribute('aria-expanded', winOpen ? 'true' : 'false'); }); }
+    function behind(off) { CX.$$('#main, .site-footer, .sensor-wrap').forEach(function (n) { n.inert = off; }); }
+    function onStage() { var c = document.documentElement.classList; return c.contains('film-on') || c.contains('uz-on') || c.contains('yb-gosteri'); }
+    function fit() { // ekran klavyesi açılınca pencere onun üstünde kalır
+      var vv = window.visualViewport, h = winOpen && vv && vv.scale < 1.02 ? Math.round(window.innerHeight - vv.height - vv.offsetTop) : 0;
+      win.style.bottom = h > 0 ? h + 'px' : '';
+      if (winOpen) scrollEnd();
+    }
+    function open() {
+      if (onStage()) return;
+      if (!winOpen) {
+        document.dispatchEvent(new CustomEvent('cx:overlay')); // açık öteki panelleri kapat
+        lastFocus = document.activeElement;
+        winOpen = true;
+        clearTimeout(hideTimer);
+        win.hidden = false; void win.offsetWidth; win.classList.add('open');
+        behind(true); syncButtons(); fit(); welcome();
+      }
+      (touch.matches ? win : input).focus({ preventScroll: true });
+    }
+    function close(keepFocus) {
+      if (!winOpen) return;
+      winOpen = false;
+      if (filmTimer) { clearTimeout(filmTimer); filmTimer = 0; } // film daha başlamadıysa başlamasın
+      if (hiz) { addCmd('^C'); hizEnd(true); }
+      finishTyping();
+      win.classList.remove('open'); behind(false); syncButtons();
+      hideTimer = setTimeout(function () { win.hidden = true; fit(); }, CX.reduced ? 0 : 220);
+      if (keepFocus) return;
+      var to = lastFocus && lastFocus !== document.body && document.contains(lastFocus) && lastFocus.getClientRects().length ? lastFocus : CX.$('[data-open-terminal]');
+      if (to) to.focus({ preventScroll: true });
+    }
+    function toggle() { if (winOpen) close(); else open(); }
+
+    CX.$$('[data-open-terminal]').forEach(function (b) { b.addEventListener('click', CX.safe('term-open', toggle)); });
+    CX.$$('[data-close-terminal]', win).forEach(function (b) { b.addEventListener('click', function () { close(); }); });
+    win.addEventListener('mousedown', function (e) { if (e.target === win) { e.preventDefault(); close(); } });
+    win.addEventListener('wheel', function (e) { // arkadaki sayfa kaymasın
+      if (!e.ctrlKey && !(body.contains(e.target) && body.scrollHeight > body.clientHeight)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      if (a.getAttribute('href') === '#terminal') { e.preventDefault(); open(); }
+      else if (winOpen && a.closest('.site-header')) close(true);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (winOpen && e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); close(); }
+    });
+    document.addEventListener('cx:overlay', function () { close(true); });
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
+    function fromHash() {
+      if (location.hash !== '#terminal') return;
+      window.history.replaceState(window.history.state, '', location.pathname + location.search);
+      open();
+    }
+    window.addEventListener('hashchange', fromHash);
+
+    CX.terminal = { open: open, close: close, toggle: toggle, run: function (c) { open(); run(c); } };
+    fromHash();
   });
 })();

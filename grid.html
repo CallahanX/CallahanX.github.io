@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20270102b">
+  <link rel="stylesheet" href="css/style.css?v=20270102c">
   <script src="js/warp.js?v=20261228a"></script>
 </head>
 <body data-cosmos="calm" data-gezegen="mars">
@@ -42,7 +42,7 @@
         <a href="index.html#guncellemeler" data-i18n="nav.new">Yenilikler</a>
         <a href="index.html#deneyim" data-i18n="nav.exp">Deneyim</a>
         <a href="index.html#projeler" data-i18n="nav.proj">Projeler</a>
-        <a href="index.html#terminal" data-i18n="nav.term">Terminal</a>
+        <a href="index.html#terminal" class="nav-mob" data-i18n="nav.term">Terminal</a>
         <a href="egitim.html" data-i18n="nav.edu">Eğitim &amp; Sertifikalar</a>
         <a href="index.html#iletisim" data-i18n="nav.contact">İletişim</a>
       </div>
@@ -51,6 +51,7 @@
           <button type="button" data-lang="tr" aria-pressed="true">TR</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <a class="kbd-btn term-btn" href="index.html#terminal" aria-label="Terminali aç (Ctrl J)" title="Terminali aç (Ctrl J)" data-i18n-attr="aria-label:a11y.term,title:a11y.term"><span class="term-ik" aria-hidden="true"><i>&gt;</i>_</span><kbd>Ctrl</kbd><kbd>J</kbd></a>
         <button type="button" class="kbd-btn" data-open-palette aria-label="Komut paletini aç (Ctrl K)" data-i18n-attr="aria-label:a11y.palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links" data-i18n-attr="aria-label:a11y.menu"><span></span></button>
       </div>
@@ -104,11 +105,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/core.js?v=20270101a" defer></script>
+  <script src="js/core.js?v=20270102c" defer></script>
   <script src="js/cosmos.js?v=20270102b" defer></script>
   <script src="js/cosmos-life.js?v=20261230u" defer></script>
-  <script src="js/i18n.js?v=20270102b" defer></script>
-  <script src="js/data.js?v=20261230z" defer></script>
+  <script src="js/i18n.js?v=20270102c" defer></script>
+  <script src="js/data.js?v=20270102c" defer></script>
   <script src="js/sandbox.js?v=20261228a" defer></script>
 </body>
 </html>
