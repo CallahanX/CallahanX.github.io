@@ -308,10 +308,10 @@
       document.dispatchEvent(new CustomEvent('cx:kalite', { detail: n }));
     }
     CX.kalite = function () { return Math.max(0, kal); };
-    var kilit = false;   // bir üst kademe bu cihazda denendi ve takıldı: üç gün yeniden denenmez
-    function yaz(n, k) { try { localStorage.setItem(KEY, n + '.' + Date.now() + (k ? '.k' : '.a')); } catch (e) { /* yoksay */ } }
+    var kilit = false;   // bir üst kademe bu cihazda denendi ve takıldı: sonraki ziyaretlerde hemen değil, bir süre sonra yeniden denenir
+    function yaz(n, k) { try { localStorage.setItem(KEY, n + '.' + Date.now() + (k ? '.k2' : '.a2')); } catch (e) { /* yoksay */ } }
     function oku() { // son ölçüm üç gün geçerli
-      try { var a = (localStorage.getItem(KEY) || '').split('.'), n = parseInt(a[0], 10); if (!(n >= 0 && n <= DUZ && Date.now() - a[1] < 3 * GUN && a[2])) return -1; kilit = a[2] === 'k'; return n; } catch (e) { return -1; }
+      try { var a = (localStorage.getItem(KEY) || '').split('.'), n = parseInt(a[0], 10); if (!(n >= 0 && n <= DUZ && Date.now() - a[1] < 3 * GUN && /^[ak]2$/.test(a[2]))) return -1; kilit = a[2] === 'k2'; return n; } catch (e) { return -1; }
     }
     function plain() { cv.classList.add('plain', 'on'); bildir(DUZ); }
     var kayit = oku();
@@ -652,7 +652,7 @@
           }
         });
         living('front');
-        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && now > zorla && now - kaydi > 900 && e === 1 && !(life && life.busy) && !(nano && nano.mesgul));
+        if (yenile && dt) yenile.sira(now, gorunen, view, level < 3 && !dene && (level <= tavan || settled || now - born > 45000) && now > zorla && now - kaydi > 900 && e === 1 && !(life && life.busy) && !(nano && nano.mesgul));
         sonGez = gorunen;
         if (nano && dt) try { nano.ciz(view, yenile && yenile.mesgul ? gorunen.filter(function (a) { return a.k !== yenile.k; }) : gorunen); } catch (err) { nano = null; if (window.console) console.warn('[CX:cosmos-nano]', err); }
       }
@@ -671,9 +671,13 @@
       }
 
       /* ---------- Döngü ---------- */
-      var gaps = [], sum = 0, prev = 0, avg0 = 0, lev0 = 0, settled = false, agir = false, sinav = 0, sonra = 0, enIyi = 1e9, suc = 0, dene = null;
+      var gaps = [], sum = 0, prev = 0, avg0 = 0, lev0 = 0, settled = false, agir = false, sinav = 0, sonra = 0, enIyi = 1e9, suc = 0, dene = null, yine = kilit ? 75000 : 1e12, takildi = 0, sus = 0;
+      /** Kademe düşünce ya da takılınca: bir sonraki yükselme denemesi giderek daha geç, en çok üç kez. */
+      function ertele(now) { yine = ++takildi > 3 ? 1e12 : now - born + 30000 * takildi; }
+      function dur(now) { settled = true; ertele(now); }
       /** gap: iki tarayıcı karesi arası (ms). Yaklaşık bir saniyelik pencere yavaşsa, yavaşlığı ölçüsünde kademe düşer. */
       function judge(gap, now) {
+        if (settled && now - born > yine) { settled = false; avg0 = suc = 0; }   // yavaşlık geçmiş olabilir: bir süre sonra yeniden bakılır
         if (settled || (!sinav && now - born < 4000)) return;
         if (gap > 1500) { gaps.length = sum = 0; return; }      // uyku, sekme değişimi
         gaps.push(gap); sum += gap;
@@ -682,19 +686,26 @@
         var n = Math.ceil(gaps.length * 0.9), avg = 0, i; for (i = 0; i < n; i++) avg += gaps[i] / n;
         gaps.length = sum = 0;
         if (dene) {                                             // üst kademe deneniyor: akıcıysa kalır, değilse geri dönülür
-          if (avg > 20.5) { tavan = dene.n; dene = null; yaz(tavan, true); go(tavan); }
+          if (dene.iyi < 0) { dene.iyi = 0; return; }           // ilk saniye sayılmaz: tuval büyürken bir iki kare hep takılır
+          if (avg > 20.5) {
+            if (++dene.kotu < 2 && avg < 60) return;              // tek yavaş saniye denemeyi bozmaz
+            tavan = dene.n; dene = null; yine = ++takildi > 2 ? 1e12 : now - born + 40000 * takildi; yaz(tavan, takildi > 1); go(tavan);
+          }
           else if (++dene.iyi > 2) { dene = null; yaz(level); sonra = now + 4000; }
           return;
         }
         if (avg < 23) { avg0 = 0; suc = 0; return; }
+        // tek bir yavaş saniye karar verdirmez: arka arkaya üç pencere beklenir (çok ağırsa iki)
+        if (++suc < (avg > 90 ? 2 : 3)) return;
         // yavaşlık sahneden mi? Ekran kartı kareyi rahat çiziyorsa (başka sekme, dosya inmesi...) kalite boşuna düşmesin
-        if (avg < 90 && suc < 4 && level < 3) { var c = sure(); enIyi = Math.min(enIyi, tam(c)); if (c < 6) { suc++; return; } }
+        if (avg < 90 && suc < 8 && level < 3) { var c = sure(); enIyi = Math.min(enIyi, tam(c)); if (c < 9) return; }
+        suc = 0;
         // düşük güç kipinde tarayıcı 30 kareye kilitlenir: kademe düşmek işe yaramadıysa geri al ve bırak
-        if (avg0 && avg > avg0 * 0.88 && avg < 38) { settled = true; yaz(lev0, true); go(lev0); return; }
-        if (level === LV.length - 1 && avg < 45) { settled = true; return; }
+        if (avg0 && avg > avg0 * 0.88 && avg < 38) { dur(now); tavan = lev0; yaz(lev0); go(lev0); return; }
+        if (level === LV.length - 1 && avg < 45) { dur(now); return; }
         // düz görsele geçmeden önce bir pencere daha bekle: geçici bir yoğunluk olabilir
         if (level === LV.length - 1 && !agir) { agir = true; return; }
-        avg0 = avg; lev0 = level; tavan = Math.min(level < LV.length - 1 ? LV.length - 1 : DUZ, level + (avg > 90 ? 3 : avg > 45 ? 2 : 1)); yaz(Math.min(tavan, LV.length - 1), suc < 4); go(tavan);   // kare hızından gelen karar kalıcı olarak düz görsele kilitlemez
+        avg0 = avg; lev0 = level; tavan = Math.min(level < LV.length - 1 ? LV.length - 1 : DUZ, level + (avg > 90 ? 3 : avg > 45 ? 2 : 1)); yaz(Math.min(tavan, LV.length - 1)); ertele(now); sonra = now + 8000; go(tavan);   // kare hızından gelen karar kalıcı olarak düz görsele kilitlemez
       }
       /** Arka arkaya kare çizdirip bitmesini bekler; en hızlısı (ms). Uykudaki ekran kartı ilk kareleri yavaş çizer: uyanması için kısa bir süre sürer. */
       function sure() {
@@ -713,10 +724,10 @@
           var n = Math.max(sec(enIyi), tavan); if (kayit >= 0 && enIyi < 90) n = level;   // bu cihazda denenmiş kademe varsa ona güven
           if (n >= DUZ) yaz(n); if (n !== level) go(n); return;
         }
-        if (dene || settled || level <= tavan || now < sonra || now - active < 500 || queue.length || busyUp) return;
+        if (dene || settled || !level || (level <= tavan && now - born < yine) || now < sonra || now - active < 500 || queue.length || busyUp) return;
         var u = level - 1; sonra = now + 8000; enIyi = Math.min(enIyi, tam(sure()));
-        if (enIyi * LV[u] * LV[u] * (u >= SADE ? 0.6 : 1) > 13.5) { if (++sinav > 3) { tavan = level; yaz(level, true); } return; }
-        dene = { n: level, iyi: 0 }; zorla = now + 4500; go(u);
+        if (enIyi * LV[u] * LV[u] * (u >= SADE ? 0.6 : 1) > 13.5) { if (++sinav > 3) { sinav = 1; tavan = level; yine = now - born + 180000; yaz(level, true); } return; }
+        dene = { n: level, iyi: -1, kotu: 0 }; zorla = now + 4500; go(u);
       }
       var zorla = 0;
       function go(n) {
@@ -733,13 +744,15 @@
         raf = 0;
         if (!CX.pageVisible || lost || frozen || paused) return;
         raf = requestAnimationFrame(loop);
-        if (yenile && yenile.mesgul) gaps.length = sum = 0; else if (prev) judge(now - prev, now);   // gezegen yenilenirken kalite kararı verilmez
+        // tıklama dalgası ve gezegen yenilenmesi geçicidir: o sırada ve hemen ardından kalite kararı verilmez
+        if ((yenile && yenile.mesgul) || (nano && nano.mesgul)) sus = now + 700;
+        if (now < sus) gaps.length = sum = 0; else if (prev) judge(now - prev, now);
         prev = now;
         if (frozen) return;
         var busy = now < zorla || now - active < 1500 || now - born < 3200 || !!(life && life.busy) || !!(nano && nano.mesgul) || !!(yenile && yenile.mesgul);
         if (now - last < (busy && level < 3 ? 15 : level < 2 ? 31 : busy ? 31 : 41)) return;   // etkinken 60, dinlenirken 30 (zayıf cihazda 24) kare/sn
         var dt = Math.min(0.05, (now - last) / 1000); last = now;
-        step(dt); draw(now, dt); if (!(yenile && yenile.mesgul)) olc(now);
+        step(dt); draw(now, dt); if (now >= sus && !(yenile && yenile.mesgul)) olc(now);
       }
       var paused = false;
       function start() { if (!raf && CX.pageVisible && !paused && !lost && !frozen && !CX.reduced) { prev = 0; last = performance.now() - 16; raf = requestAnimationFrame(loop); } }
