@@ -346,7 +346,7 @@
       var life = null, alive = false, view = null;      // canlı ayrıntılar (cosmos-life.js)
       var ince = null, inceVar = 0;                     // bulutların ince dokusu
       var nano = null;                                  // tıklanınca yayılan plaka dalgası (cosmos-nano.js)
-      var gezPerde = 1;                                 // gezegenlere ek kısma: kapakta 0, içerikte 1
+      var gezPerde = 1;                                 // gezegenlere ek kısma ve sütun kenarında bitiş: telefon kapağında 0, başka her yerde 1
       var sahne = { perde: 1, isik: [] }, yer = null;   // dış denetim: metin perdesi, ek ışıklar; Dünya'nın son yeri
       var NONE = new Float32Array(12), B = {}, moonlet = { def: 'GAS;PLAIN;GAIN 1.1;HAZE vec3(0.)', tex: [['europa', 3, 1]] };
 
@@ -510,9 +510,10 @@
           a.x = mix(W * (wide ? 0.63 : 0.56), W * (wide ? p.x : 0.70), e);
           a.y = mix(H * top + R0, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
           a.l = norm([mix(0.34, p.l[0], e), mix(0.44, p.l[1], e), mix(-0.83, p.l[2], ease(w / 0.8))]);
-          if (kapak) {
-            R0 = W * (wide ? 0.98 : 1.55); top = kapak.top + kapak.h * (wide ? 0.34 : 0.42);
-            a.R = Math.exp(mix(Math.log(R0), Math.log(p.r * m), e)); a.x = mix(W * (wide ? 0.66 : 0.72), W * (wide ? p.x : 0.70), e);
+          if (kapak && wide) a.l = norm([mix(0.33, p.l[0], e), mix(0.49, p.l[1], e), mix(-0.78, p.l[2], ease(w / 0.8))]);   // geniş ekran: ufuk altta kalır, üstü açık gökyüzü
+          else if (kapak) {
+            R0 = W * 1.55; top = kapak.top + kapak.h * 0.42;
+            a.R = Math.exp(mix(Math.log(R0), Math.log(p.r * m), e)); a.x = mix(W * 0.72, W * 0.70, e);
             a.y = mix(top + R0, H * p.y, e) - Math.max(0, w - 0.34) * Math.max(0, w - 0.34) * H * 2.0;
             a.l = norm([mix(0.30, p.l[0], e), mix(0.60, p.l[1], e), mix(-0.64, p.l[2], ease(w / 0.8))]);
           }
@@ -582,8 +583,8 @@
         // metin sütunu: [merkez, yarı genişlik, kısma, üst sınır (alttan oran, 0: hep)]
         var sc = wide ? [mix(0.5, 0.5 - box * 0.24 / W, hero), mix(box * 0.48, box * 0.31, hero) / W, mix(0.66, 0.74, hero), 0] : [0.5, 0.8, 0.68, 0];
         if (calm && wide) sc = [0.5, 400 / W, 0.74, 0];             // okuma sütunu ortada: arkası iyice kararır
-        if (kapak) { sc[0] = 0.5; sc[1] = mix(sc[1], 0.8, hero); sc[2] = mix(sc[2], 0.62, hero); sc[3] = Math.max(0.001, 1 - (kapak.top + kapak.h - ssy) / H); }   // kapak olduğu gibi kalır, altı kısılır
-        sc[2] *= sahne.perde; gezPerde = kapak ? 1 - hero : 1;
+        if (kapak) { sc[0] = 0.5; sc[1] = wide ? box * 0.48 / W : mix(sc[1], 0.8, hero); sc[2] = mix(sc[2], wide ? 0.74 : 0.62, hero); sc[3] = Math.max(0.001, 1 - (kapak.top + kapak.h - ssy) / H + (wide ? 0.08 : 0)); }   // kapak olduğu gibi kalır, altı kısılır
+        sc[2] *= sahne.perde; gezPerde = kapak && !wide ? 1 - hero : 1;
 
         /* gökyüzü: girişte Samanyolu'nun Kartal kolu, sonda galaksi merkezi */
         var j = Math.sin(prog * Math.PI), q = ease(prog);
