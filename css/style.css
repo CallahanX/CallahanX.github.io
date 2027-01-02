@@ -12,15 +12,15 @@
   --bg-2: #0b0d10;
   --surface: #101217;
   --surface-2: #181b22;
-  --line: rgba(255, 255, 255, 0.10);
-  --line-2: rgba(255, 255, 255, 0.20);
+  --line: rgba(255, 255, 255, 0.15);
+  --line-2: rgba(255, 255, 255, 0.28);
   --red: #e5233a;
   --red-soft: rgba(229, 35, 58, 0.14);
   --cyan: #22d3ee;
   --amber: #f5b942;
   --text: #eceef2;
-  --muted: #a6acb8;
-  --dim: #868d9a;
+  --muted: #c8cdd7;
+  --dim: #acb3bf;
   --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -63,7 +63,9 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 /* Uzay arka planı (js/cosmos.js). .plain: WebGL yoksa veya veri tasarrufunda düz görsel */
 #cosmos { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; z-index: -1; opacity: 0; pointer-events: none; transition: opacity 1.4s ease-out; }
 #cosmos.on { opacity: 1; }
-#cosmos.plain { background: #05060a url(../img/cosmos/duz.webp) 62% 50% / cover no-repeat; }
+/* Düz görselde metin perdesi: üstte ince, aşağıda daha koyu */
+#cosmos.plain { background: linear-gradient(rgba(5,6,10,.10) 12%, rgba(5,6,10,.58) 46%), #05060a url(../img/cosmos/duz.webp) 62% 50% / cover no-repeat; }
+body[data-cosmos="calm"] #cosmos.plain { background: linear-gradient(rgba(5,6,10,.35), rgba(5,6,10,.72) 46%), #05060a url(../img/cosmos/duz.webp) 62% 50% / cover no-repeat; }
 
 /* ---------- 03 · ÜST BAR & KOMUT PALETİ ---------- */
 
@@ -168,7 +170,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border: 
 .field label .cnt { letter-spacing: 0; color: var(--dim); text-transform: none; font-variant-numeric: tabular-nums; }
 .field input, .field textarea { width: 100%; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; font-size: 16px; padding: 10px 0 12px; resize: vertical; }
 .field textarea { min-height: 120px; }
-.field input::placeholder, .field textarea::placeholder { color: #4b505a; }
+.field input::placeholder, .field textarea::placeholder { color: #878f9d; }
 .field .string { display: block; width: 100%; height: 22px; margin-top: -6px; overflow: visible; pointer-events: none; }
 .field .string path { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1.5; stroke-linecap: round; transition: stroke .2s; }
 .field.focus .string path { stroke: #fff; }

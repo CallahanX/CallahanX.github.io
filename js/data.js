@@ -39,12 +39,12 @@
 
     /* ---------- Yeni Güncellemeler listesi ----------
        En yenisi en üstte. İlk dördü görünür, kalanı sayfadaki düğmeyle açılır.
-       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır */
+       href: gidilecek sayfa ya da bölüm · action: 'cal' asistan panelini açar, 'zifir' CAL vs ZİFİR filmini başlatır, 'dalga' uzayda nano dalga başlatır */
     updates: [
-      { date: '2027-01-02', href: '#projeler',
+      { date: '2027-01-02', action: 'dalga',
         title: { tr: 'Site tasarımı yenilendi', en: 'The site has a new design' },
-        text: { tr: 'Daha sade bir düzen. Nano parçalar artık yalnızca dokunduğun yerde, geçişlerde ve pencerelerde ortaya çıkıyor.', en: 'A calmer layout. The nano plates now appear only where you touch, in transitions and in windows.' },
-        cta: { tr: 'Projelere bak', en: 'See the projects' } },
+        text: { tr: 'Uzay artık bütün sayfanın arkasında. Boş bir yere tıkla: gezegenler ve yıldızlar nano plakalara ayrılıp dalgalanır.', en: 'Space now runs behind the whole page. Click an empty spot: planets and stars break into nano plates and ripple.' },
+        cta: { tr: 'Dalgayı başlat', en: 'Start a ripple' } },
       { date: '2027-01-02', action: 'terminal',
         title: { tr: 'Terminal artık her yerden açılıyor', en: 'The terminal now opens from anywhere' },
         text: { tr: "Üst bardaki düğmeye ya da Ctrl+J'ye bas, istersen CAL'a \"terminali aç\" de.", en: 'Press the button in the top bar or Ctrl+J, or just tell CAL to "open the terminal".' },

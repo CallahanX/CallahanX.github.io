@@ -5,7 +5,7 @@
      parçalarla kurulur; her parça görselin kendi yerini taşır
    Hızlı kaydırmada, zayıf cihazda ya da bir hata olursa görsel
    beklemeden açılır. Hareket azaltma tercihinde hiçbiri çalışmaz.
-   Sürü: js/nano.js · Levhadaki ışık: js/nano-zemin.js
+   Sürü: js/nano.js · Uzaydaki dalga: js/cosmos-nano.js
    ========================================================== */
 (function () {
   'use strict';

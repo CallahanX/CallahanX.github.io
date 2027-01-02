@@ -86,6 +86,9 @@
         } else if (u.action === 'terminal') {
           go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function () { if (CX.terminal) CX.terminal.open(); });
+        } else if (u.action === 'dalga') {
+          go = CX.reduced || !CX.dalga ? document.createTextNode('') : CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
+          go.addEventListener('click', function (e) { var r = go.getBoundingClientRect(); CX.dalga(e.detail ? e.clientX : r.left + r.width / 2, e.detail ? e.clientY : r.top + r.height / 2); });
         } else if (u.action === 'zifir') {
           go = CX.el('button', { type: 'button', class: 'upd-go baglanti', text: cta });
           go.addEventListener('click', function () { if (video) video.pause(); if (CX.film) CX.film.play({ onEnd: sync }); });

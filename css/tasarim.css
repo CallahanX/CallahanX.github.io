@@ -1,10 +1,9 @@
 /* ==========================================================
    CALLAHAN // tasarim.css — Sayfa düzeni
-   Tek dil: düz koyu levha, ince çizgiler, iri başlıklar, tek vurgu
-   rengi (kırmızı). Uzay yalnızca bölüm başlıklarının arkasında
-   görünür; metinler her zaman levhanın üstündedir.
-   Levhaya tıklanınca altındaki nano plakalardan kısa bir dalga geçer
-   (js/nano-zemin.js).
+   Tek dil: bütün sayfanın arkasında açık uzay, üstünde ince çizgiler,
+   iri başlıklar ve tek vurgu rengi (kırmızı). İçeriğin zemini yoktur.
+   Boş bir yere tıklanınca uzayın nano plakalarından halka halka bir
+   dalga yayılır (js/cosmos-nano.js).
    Bölümler: 01 Temel · 02 Üst bar · 03 Düğme ve bağlantı
      04 Levha ve bölüm başlığı · 05 Satırlar · 06 Yöntem
      07 Projeler · 08 Yetkinlikler · 09 Yenilikler · 10 İletişim
@@ -13,7 +12,7 @@
 
 /* ---------- 01 · TEMEL ---------- */
 body { position: relative; font-size: 17px; line-height: 1.6; }
-/* Arkadan öne: uzay, kar, levhalar, nano dalga, içerik */
+/* Arkadan öne: uzay (nano dalga onun içinde çizilir), kar, içerik */
 #cosmos, #cosmos-eski { z-index: -3; } #yb-gok { z-index: -2; }
 h1, h2, h3 { font-stretch: 112%; font-weight: 600; letter-spacing: -.018em; line-height: 1.12; text-wrap: balance; }
 h4 { margin: 0 0 12px; font-size: 15px; font-weight: 500; letter-spacing: 0; line-height: 1.4; color: var(--dim); }
@@ -25,7 +24,7 @@ p { text-wrap: pretty; }
 /* Teknoloji ve ekipman adları virgüllü düz yazı olarak akar */
 .tag-row { margin: 0; }
 .tag:not(:last-child)::after { content: ', '; }
-.liste { display: grid; gap: 10px; color: #cdd1d9; }
+.liste { display: grid; gap: 10px; color: #d9dce3; }
 .liste li { position: relative; padding-left: 20px; }
 .liste li::before { content: ''; position: absolute; left: 0; top: .78em; width: 9px; height: 1px; background: var(--dim); }
 /* Başlık ve karşılığı */
@@ -35,7 +34,7 @@ p { text-wrap: pretty; }
 .bilgi dd { margin: 0; color: var(--text); }
 
 /* ---------- 02 · ÜST BAR ---------- */
-.site-header { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--header-h); background: #090a0d; border-bottom: 1px solid var(--line); }
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--header-h); background: rgba(7,8,11,.78); backdrop-filter: saturate(130%) blur(14px); -webkit-backdrop-filter: saturate(130%) blur(14px); border-bottom: 1px solid var(--line); }
 .nav { max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 28px; }
 .brand { display: flex; align-items: center; gap: 11px; margin-right: auto; color: #fff; font-stretch: 112%; font-weight: 600; font-size: 16.5px; letter-spacing: -.01em; white-space: nowrap; }
 .brand:hover { color: #fff; }
@@ -67,6 +66,7 @@ p { text-wrap: pretty; }
 
 /* ---------- 03 · DÜĞME VE BAĞLANTI ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 1px solid var(--red); border-radius: var(--radius); background: var(--red); color: #fff; font-family: inherit; font-weight: 600; font-size: 16px; line-height: 1.25; cursor: pointer; transition: background .2s, border-color .2s, color .2s, opacity .2s; }
+.btn, .term-open, #yb-ac { text-shadow: none; }
 .btn:hover { background: #f23b51; border-color: #f23b51; color: #fff; }
 .btn:active { background: #c91c31; border-color: #c91c31; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
@@ -82,17 +82,16 @@ svg.ok { flex: none; width: 18px; height: 18px; color: var(--dim); transition: c
 a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px, -2px); }
 
 /* ---------- 04 · LEVHA VE BÖLÜM BAŞLIĞI ---------- */
-/* Son 90 piksel dışında opaktır: js/cosmos.js o şeridin arkasını hiç çizmez. Ölçü değişirse orada da değişmeli. */
-.levha { position: relative; padding: clamp(12px, 1.6vw, 24px) 0 clamp(120px, 10.5vw, 156px); background: linear-gradient(var(--levha) calc(100% - 90px), rgba(11,12,16,0)); }
-/* Nano dalga levhanın üstünde, yazıların altında durur: zemin o zaman sanal öğeye taşınır */
-.nano-isik .levha { background: none; }
-.nano-isik .levha::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--levha) calc(100% - 90px), rgba(11,12,16,0)); pointer-events: none; }
-.nano-kat { position: fixed; left: 0; top: 0; width: 100%; height: 100%; max-width: none; z-index: -1; pointer-events: none; }
+/* Levhanın zemini yoktur: yazılar doğrudan uzayın üstünde durur. Okunaklılık iki yerden gelir:
+   js/cosmos.js metin sütununun arkasını kısar, yazıların çevresinde de yumuşak koyu bir hale vardır. */
+.levha, .sec-head, .page-hero, .article-hero, .site-footer { text-shadow: 0 0 2px rgba(4,5,8,.55), 0 0 14px rgba(4,5,8,.75); }
+.levha { position: relative; padding: clamp(12px, 1.6vw, 24px) 0 clamp(72px, 7vw, 108px); }
+.nano-kat { position: fixed; left: 0; top: 0; max-width: none; z-index: -1; pointer-events: none; }
 .sec { position: relative; }
-.sec-head { display: flex; align-items: flex-end; min-height: clamp(230px, 35vh, 330px); padding: 72px 0 clamp(20px, 2.6vw, 34px); background: linear-gradient(rgba(11,12,16,0), rgba(11,12,16,.66) 62%, var(--levha)); }
+.sec-head { display: flex; align-items: flex-end; min-height: clamp(200px, 29vh, 280px); padding: 72px 0 clamp(20px, 2.6vw, 34px); }
 .sec-head .wrap { width: 100%; }
 .sec-title { margin: 0; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.028em; }
-.sec-lead { max-width: 58ch; margin: 16px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: #c6cbd5; }
+.sec-lead { max-width: 58ch; margin: 16px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: #d6dae2; }
 .levha h3 { margin: 0; font-size: clamp(24px, 2.3vw, 31px); }
 
 /* ---------- 05 · SATIRLAR: staj, Arduino, makale ---------- */
@@ -138,9 +137,9 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .proje.ters .shot-main { order: 2; }
 .proje.ters { grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr); }
 .proje-yazi h3 { font-size: clamp(32px, 3.6vw, 48px); letter-spacing: -.028em; }
-.proje-yazi p:not(.tur) { margin: 18px 0 28px; color: #cdd1d9; }
+.proje-yazi p:not(.tur) { margin: 18px 0 28px; color: #d9dce3; }
 .proje-alt { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 56px); padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
-.proje-alt .tag-row { color: #cdd1d9; }
+.proje-alt .tag-row { color: #d9dce3; }
 .flow { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; align-items: center; margin: 4px 0 20px; }
 .flow-node { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 14px; align-items: center; height: 100%; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); text-align: left; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
 .flow-node svg { grid-row: span 2; width: 24px; height: 24px; }
@@ -149,7 +148,7 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .flow-node:hover { border-color: var(--line-2); color: #fff; }
 .flow-node[aria-pressed="true"] { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.05); color: #fff; }
 .flow-link { height: 1px; background: var(--line-2); }
-.flow-detail { max-width: 64ch; min-height: 5em; margin: 0; color: #cdd1d9; }
+.flow-detail { max-width: 64ch; min-height: 5em; margin: 0; color: #d9dce3; }
 .flow-detail b { color: #fff; font-weight: 600; }
 .ds-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
 .ds-table th, .ds-table td { padding: 12px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -176,7 +175,7 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .upd-pause.is-paused::before { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: #fff; }
 .upd-body { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 5.2fr) minmax(0, 3.4fr); gap: 16px clamp(28px, 4vw, 56px); align-items: start; padding: 30px 0 clamp(44px, 5vw, 72px); }
 .upd-body h3 { font-size: clamp(30px, 3.2vw, 42px); }
-.upd-text { margin: 0; color: #cdd1d9; }
+.upd-text { margin: 0; color: #d9dce3; }
 .upd-actions { display: grid; gap: 12px; justify-items: start; }
 .upd-warn { font-size: 15px; line-height: 1.45; color: var(--dim); }
 .upd-list li { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 6.4fr) minmax(0, 2.2fr); gap: 4px clamp(28px, 4vw, 56px); align-items: baseline; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -204,11 +203,11 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 #iletisim .levha { padding-bottom: clamp(90px, 9vw, 130px); }
 
 /* ---------- 11 · ALT SAYFALAR ---------- */
-.page-hero, .article-hero { display: flex; align-items: flex-end; min-height: clamp(380px, 62vh, 600px); padding: calc(var(--header-h) + 64px) 0 clamp(28px, 4vw, 48px); background: linear-gradient(rgba(11,12,16,0), rgba(11,12,16,.62) 60%, var(--levha)); }
+.page-hero, .article-hero { display: flex; align-items: flex-end; min-height: clamp(380px, 62vh, 600px); padding: calc(var(--header-h) + 64px) 0 clamp(28px, 4vw, 48px); }
 .page-hero > .wrap, .article-hero > div { width: 100%; }
 .page-hero h1, .article-hero h1 { max-width: 20ch; margin: 0; font-size: clamp(38px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.03em; }
 .article-hero h1 { max-width: none; font-size: clamp(34px, 4.3vw, 54px); line-height: 1.06; }
-.page-hero p { max-width: 58ch; margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 19px); color: #c6cbd5; }
+.page-hero p { max-width: 58ch; margin: 18px 0 0; font-size: clamp(17px, 1.4vw, 19px); color: #d6dae2; }
 .page-hero .tur { margin: 0 0 14px; font-size: 15px; color: #b9bfca; }
 .page-hero .eylem { margin-top: 28px; }
 .crumbs { margin-bottom: 20px; font-size: 15px; color: #b9bfca; }
@@ -242,7 +241,7 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .gp-page .sec-title { font-size: clamp(28px, 3vw, 40px); } .gp-page .sec-title:focus { outline: none; }
 .gp-page .sec-head { display: block; min-height: 0; margin-bottom: 32px; padding: 0; background: none; }
 .gp-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 88px); align-items: start; }
-.gp-text p { max-width: 64ch; color: #cdd1d9; }
+.gp-text p { max-width: 64ch; color: #d9dce3; }
 .gp-text h3 { margin: 36px 0 14px; font-size: 22px; }
 .gp-table .ds-table th { width: 50%; } .gp-table .ds-table td:first-child { color: var(--muted); }
 .gp-shots img { display: block; width: 100%; height: auto; border-radius: 14px; }
@@ -259,7 +258,7 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .legal-levha { padding-top: clamp(28px, 4vw, 48px); }
 .legal-wrap { max-width: 1240px; }
 .legal-hero .eyebrow { display: none; }
-.legal-note { display: block; max-width: 72ch; margin-top: 26px; padding: 0; border: 0; background: none; font-size: 15.5px; color: #c6cbd5; }
+.legal-note { display: block; max-width: 72ch; margin-top: 26px; padding: 0; border: 0; background: none; font-size: 15.5px; color: #d6dae2; }
 .legal-note b { display: block; margin-bottom: 2px; color: #fff; font-size: 15.5px; }
 .legal-layout { grid-template-columns: 250px minmax(0, 760px); gap: clamp(32px, 6vw, 88px); padding-bottom: 0; }
 .legal-toc { padding-top: 0; border-top: 0; }
@@ -282,7 +281,7 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
 .sandbox-page .btn-sm { min-height: 38px; }
 
 /* ---------- 12 · ALT BİLGİ ---------- */
-.site-footer { position: relative; padding: 34px 0 40px; border-top: 1px solid var(--line); background: var(--levha); font-size: 15px; color: var(--dim); }
+.site-footer { position: relative; padding: 34px 0 40px; border-top: 1px solid var(--line); font-size: 15px; color: var(--dim); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
 .site-footer a { color: var(--muted); } .site-footer a:hover { color: #fff; }
 .site-footer .legal-links { flex-basis: 100%; padding-top: 0; border-top: 0; font-size: 14px; }
@@ -334,4 +333,4 @@ a:hover > svg.ok, button:hover > svg.ok { color: #fff; transform: translate(2px,
   .prose { font-size: 17.5px; } .prose .lede { font-size: 20px; } .prose h2 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { transform: none; } .nano-ilk .pf-foto { animation: none; } }
-@media print { .nano-kat, .nano-tuval { display: none; } .levha, .sec-head { background: none; } }
+@media print { .nano-kat, .nano-tuval { display: none; } }
